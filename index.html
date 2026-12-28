@@ -3157,6 +3157,103 @@
         .cuaca-gagal p{font-size:12.5px;line-height:1.35}
         .cuaca-gagal button{flex:none;padding:7px 13px;min-height:36px;font-size:13px}
       }
+      /* ---------- menu & halaman Login (tampilan saja) ----------
+         Tombol Login kecil di bar atas (layar besar) dan menu
+         Login/Profil di bilah menu bawah menggantikan Jasa
+         Bangunan (Jasa Tukang Bangunan tetap ada di grid menu
+         utama). Halaman #login berisi form Masuk/Daftar; login
+         sungguhan baru aktif setelah database terhubung, jadi
+         form ini tidak menyimpan kata sandi dan tidak pura-pura
+         berhasil. */
+      .nav-login{
+        text-decoration:none;font-weight:800;font-size:13.5px;flex:none;
+        color:var(--sea-deep);border:2px solid var(--sea);
+        padding:6px 14px 6px 11px;border-radius:999px;min-height:36px;
+        display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+      }
+      .nav-login .ikon-minimal{width:18px;height:18px}
+      .nav-login:hover{background:var(--sea);color:#04222b}
+      .nav-login:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+      .nav-login[aria-current="page"]{background:var(--sea);color:#04222b}
+      @media (max-width:640px){.nav-login{display:none}}
+      .bilah-bawah-login .ikon-minimal{color:var(--sea-deep)}
+      .bilah-bawah-login[aria-current="page"] .ikon-minimal{color:#4fc3ff}
+      .login-page{padding:40px 0 72px}
+      .login-kartu{
+        max-width:440px;margin-inline:auto;background:var(--surface);
+        border:1px solid var(--line);border-radius:26px;
+        padding:30px 28px;box-shadow:var(--shadow);
+      }
+      .login-ikon{
+        width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+        background:var(--sea-soft);color:var(--sea-deep);margin-bottom:16px;
+      }
+      .login-ikon .ikon-minimal{width:32px;height:32px}
+      .login-kartu h1{margin:0;font-size:30px;line-height:1.15}
+      .login-kartu h1:focus{outline:none}
+      .login-sub{margin:8px 0 0;color:var(--muted);font-size:15.5px}
+      .login-catatan{
+        margin:18px 0 0;padding:13px 15px;border-radius:14px;
+        background:rgba(240,179,87,.12);border:1px solid rgba(240,179,87,.45);
+        color:#f6d9a8;font-size:14px;line-height:1.55;
+      }
+      .login-catatan strong{color:var(--sand)}
+      .login-tab{
+        display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:20px;
+        background:var(--surface-2);border:1px solid var(--line);
+        border-radius:999px;padding:4px;
+      }
+      .login-tab button{
+        font:inherit;font-weight:800;font-size:15px;cursor:pointer;
+        border:0;border-radius:999px;padding:10px;min-height:44px;
+        background:transparent;color:var(--muted);
+      }
+      .login-tab button[aria-pressed="true"]{background:var(--sea);color:#04222b}
+      .login-tab button:focus-visible{outline:3px solid var(--sand);outline-offset:1px}
+      .login-form{margin-top:20px;display:grid;gap:16px}
+      .login-field{display:grid;gap:7px}
+      .login-field label{font-weight:700;font-size:14.5px}
+      .login-field input{
+        font:inherit;font-size:16px;color:var(--ink);width:100%;
+        background:var(--surface-2);border:2px solid var(--line);
+        border-radius:14px;padding:12px 14px;min-height:50px;
+      }
+      .login-field input::placeholder{color:#7d9aa0}
+      .login-field input:focus{outline:none;border-color:var(--sea)}
+      .login-sandi{position:relative}
+      .login-sandi input{padding-right:84px}
+      .login-lihat{
+        position:absolute;right:6px;top:50%;transform:translateY(-50%);
+        font:inherit;font-weight:800;font-size:13px;cursor:pointer;
+        background:transparent;border:0;color:var(--sea-deep);
+        padding:8px 10px;border-radius:999px;min-height:38px;
+      }
+      .login-lihat:hover{background:var(--sea-soft)}
+      .login-lihat:focus-visible{outline:3px solid var(--sand);outline-offset:1px}
+      .login-status{
+        margin:0;padding:12px 14px;border-radius:14px;font-size:14.5px;
+        line-height:1.55;background:var(--sea-soft);color:var(--sea-deep);
+        border:1px solid var(--line);
+      }
+      .login-submit{
+        font:inherit;font-weight:800;font-size:16.5px;cursor:pointer;
+        background:var(--sea);color:#04222b;border:0;border-radius:999px;
+        padding:14px 20px;min-height:54px;width:100%;
+      }
+      .login-submit:hover{filter:brightness(1.08)}
+      .login-submit:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+      .login-ganti{margin:0;text-align:center;color:var(--muted);font-size:14.5px}
+      .login-ganti button{
+        font:inherit;font-weight:800;cursor:pointer;background:none;border:0;
+        color:var(--sea-deep);padding:6px 4px;min-height:36px;
+      }
+      .login-ganti button:hover{text-decoration:underline;text-underline-offset:3px}
+      .login-ganti button:focus-visible{outline:3px solid var(--sand);outline-offset:1px;border-radius:8px}
+      @media (max-width:640px){
+        .login-page{padding:198px 0 44px}
+        .login-kartu{padding:24px 20px;border-radius:22px}
+      }
+      @media (max-width:380px){.login-page{padding-top:192px}}
     </style>
   </head>
   <body>
@@ -3171,6 +3268,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
             <span>Cari apa aja di sini</span>
           </button>
+          <a class="nav-login" id="navLogin" href="#login" aria-label="Buka halaman Login">
+            <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="8"/><path d="M7 42c2.5-8 8.5-12 17-12s14.5 4 17 12"/></svg>
+            Login
+          </a>
           <a class="brand-name" href="#atas">Kabupaten Lingga Kepulauan Riau<small>Pesan ojek · tukang bangunan · rental · jasa angkutan · jual beli kendaraan · kafe and resto · penginapan · oleh-oleh</small></a>
         </div>
         <nav class="nav-links" aria-label="Navigasi halaman">
@@ -3311,7 +3412,7 @@
     <p class="apk-status" id="statusApk" role="status" aria-live="polite" hidden></p>
 
     
-    <nav class="bilah-bawah" aria-label="Menu bawah: Cari, Game, Beranda, Jual Beli Kendaraan, dan Jasa Bangunan">
+    <nav class="bilah-bawah" aria-label="Menu bawah: Cari, Game, Beranda, Jual Beli Kendaraan, dan Login">
       <button class="bilah-bawah-item" id="cariBtnBawah" type="button" aria-expanded="false" aria-controls="panelCari" aria-label="Cari isi website: pasang iklan, pesan ojek, jasa tukang bangunan, rental kendaraan, jasa angkutan, jual beli kendaraan, kafe and resto, penginapan, dan oleh-oleh per kecamatan">
         <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="21" cy="21" r="12"/><path d="m30 30 12 12"/></svg>
         <span>Cari</span>
@@ -3328,9 +3429,9 @@
         <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 4h10v10l-9 9-10-10z"/><circle cx="38" cy="9" r="1.8" fill="currentColor" stroke="none"/><path d="M7 28l5-9h14l6 9"/><path d="M4 28h36v9H4z"/><circle cx="13" cy="40" r="4"/><circle cx="31" cy="40" r="4"/></svg>
         <span>Jual Beli</span>
       </a>
-      <a class="bilah-bawah-item bilah-bawah-tukang" id="tukangBawah" href="#jasa-tukang-bangunan" aria-label="Buka halaman Jasa Tukang Bangunan: daftar tukang bangunan dengan bintang kepuasan pengguna di Kabupaten Lingga">
-        <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l10-7 5 8-10 7z"/><path d="M17 19 37 39"/><path d="M39 9 15 33l5 5L42 16z"/><path d="M35 13l3 3M30 18l3 3M25 23l3 3"/><path d="M39 9l4-3 3 4-4 6"/></svg>
-        <span>Jasa Bangunan</span>
+      <a class="bilah-bawah-item bilah-bawah-login" id="loginBawah" href="#login" aria-label="Login / Profil: buka halaman login">
+        <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="8"/><path d="M7 42c2.5-8 8.5-12 17-12s14.5 4 17 12"/></svg>
+        <span>Login</span>
       </a>
     </nav>
 
@@ -5247,6 +5348,56 @@
       </div>
     </div>
 
+    
+    <div class="login-page" id="halamanLogin" hidden>
+      <div class="wrap">
+        <div class="login-kartu">
+          <span class="login-ikon" aria-hidden="true"><svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="8"/><path d="M7 42c2.5-8 8.5-12 17-12s14.5 4 17 12"/></svg></span>
+          <h1 id="loginJudul" tabindex="-1">Login</h1>
+          <p class="login-sub">Masuk ke akunmu di website Kabupaten
+          Lingga Kepulauan Riau.</p>
+          <p class="login-catatan"><strong>Login belum aktif.</strong>
+          Tampilan ini baru dibuat — login dan pendaftaran akan aktif
+          setelah database terhubung. Untuk sekarang akun belum bisa
+          dibuat, dan kata sandi yang kamu ketik tidak disimpan.</p>
+          <div class="login-tab" role="group" aria-label="Pilih Masuk atau Daftar">
+            <button type="button" id="tabMasuk" aria-pressed="true">Masuk</button>
+            <button type="button" id="tabDaftar" aria-pressed="false">Daftar</button>
+          </div>
+          <form class="login-form" id="formLogin" novalidate>
+            <div class="login-field" id="namaWrap" hidden>
+              <label for="inputNama">Nama lengkap</label>
+              <input id="inputNama" name="nama" type="text"
+                     placeholder="Nama kamu" autocomplete="name" />
+            </div>
+            <div class="login-field">
+              <label for="inputAkun">Email atau nomor HP</label>
+              <input id="inputAkun" name="akun" type="text"
+                     placeholder="contoh@email.com atau 08xxxxxxxxxx"
+                     autocomplete="username" autocapitalize="none"
+                     spellcheck="false" />
+            </div>
+            <div class="login-field">
+              <label for="inputSandi">Kata sandi</label>
+              <div class="login-sandi">
+                <input id="inputSandi" name="kata-sandi" type="password"
+                       placeholder="Kata sandi kamu"
+                       autocomplete="current-password" />
+                <button type="button" class="login-lihat" id="lihatSandi"
+                        aria-pressed="false"
+                        aria-label="Lihat kata sandi yang diketik">Lihat</button>
+              </div>
+            </div>
+            <p class="login-status" id="statusLogin" role="status"
+               aria-live="polite" hidden></p>
+            <button type="submit" class="login-submit" id="tombolLoginSubmit">Masuk</button>
+            <p class="login-ganti"><span id="gantiTeks">Belum punya akun?</span>
+              <button type="button" id="gantiMode">Daftar</button></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
     <footer>
       <div class="wrap">
         <div class="foot-in">
@@ -5665,6 +5816,7 @@
         var halamanAngkutan = document.getElementById("halamanAngkutan");
         var halamanJualBeli = document.getElementById("halamanJualBeli");
         var halamanKafeResto = document.getElementById("halamanKafeResto");
+        var halamanLogin = document.getElementById("halamanLogin");
         var navOleh = document.getElementById("navOleh");
         var navOjek = document.getElementById("navOjek");
         var navPenginapan = document.getElementById("navPenginapan");
@@ -5673,6 +5825,7 @@
         var navAngkutan = document.getElementById("navAngkutan");
         var navJualBeli = document.getElementById("navJualBeli");
         var navKafeResto = document.getElementById("navKafeResto");
+        var navLogin = document.getElementById("navLogin");
         var olehMengambang = document.getElementById("olehMengambang");
         var ojekMengambang = document.getElementById("ojekMengambang");
         var penginapanMengambang = document.getElementById("penginapanMengambang");
@@ -5710,6 +5863,7 @@
             hash.indexOf("#jual-beli-") === 0;
           var keKafeResto = hash === "#kafe-and-resto" || hash === "#kafe-resto" ||
             hash === "#cafe-and-resto" || hash.indexOf("#kafe-and-resto-") === 0;
+          var keLogin = hash === "#login" || hash === "#masuk" || hash === "#daftar";
           panelOjekDarat.hidden = keLaut;
           panelOjekLaut.hidden = !keLaut;
           modeDarat.setAttribute("aria-current", keLaut ? "false" : "true");
@@ -5726,7 +5880,8 @@
           halamanAngkutan.hidden = !keAngkutan;
           halamanJualBeli.hidden = !keJualBeli;
           halamanKafeResto.hidden = !keKafeResto;
-          beranda.hidden = keOleh || keOjek || kePenginapan || keRental || keTukang || keAngkutan || keJualBeli || keKafeResto;
+          halamanLogin.hidden = !keLogin;
+          beranda.hidden = keOleh || keOjek || kePenginapan || keRental || keTukang || keAngkutan || keJualBeli || keKafeResto || keLogin;
           navOleh.toggleAttribute("aria-current", keOleh);
           if (keOleh) navOleh.setAttribute("aria-current", "page");
           olehMengambang.toggleAttribute("aria-current", keOleh);
@@ -5759,6 +5914,8 @@
           if (keKafeResto) navKafeResto.setAttribute("aria-current", "page");
           kafeRestoMengambang.toggleAttribute("aria-current", keKafeResto);
           if (keKafeResto) kafeRestoMengambang.setAttribute("aria-current", "page");
+          navLogin.toggleAttribute("aria-current", keLogin);
+          if (keLogin) navLogin.setAttribute("aria-current", "page");
           if (keOjek) {
             document.title = keLaut
               ? "Pesan Ojek Laut — Perahu/Pompong Antar Pulau Kabupaten Lingga"
@@ -5841,6 +5998,15 @@
               window.scrollTo(0, 0);
               if (!pertamaKali) document.getElementById("kafeRestoJudul").focus({ preventScroll: true });
             }
+          } else if (keLogin) {
+            document.title = hash === "#daftar"
+              ? "Daftar — Kabupaten Lingga Kepulauan Riau"
+              : "Login — Kabupaten Lingga Kepulauan Riau";
+            document.dispatchEvent(new CustomEvent("halaman-login", {
+              detail: { mode: hash === "#daftar" ? "daftar" : "masuk" }
+            }));
+            window.scrollTo(0, 0);
+            if (!pertamaKali) document.getElementById("loginJudul").focus({ preventScroll: true });
           } else if (keOleh) {
             document.title = "Oleh-Oleh Khas Lingga — Kabupaten Lingga Kepulauan Riau";
             window.scrollTo(0, 0);
@@ -6386,8 +6552,8 @@
       (function () {
         var berandaBawah = document.getElementById("berandaBawah");
         var jualBeliBawah = document.getElementById("jualBeliBawah");
-        var tukangBawah = document.getElementById("tukangBawah");
-        if (!berandaBawah || !jualBeliBawah || !tukangBawah) return;
+        var loginBawah = document.getElementById("loginBawah");
+        if (!berandaBawah || !jualBeliBawah || !loginBawah) return;
         function tandai(el, aktif) {
           if (aktif) el.setAttribute("aria-current", "page");
           else el.removeAttribute("aria-current");
@@ -6400,7 +6566,8 @@
             hash.indexOf("#jual-beli-") === 0;
           var keTukang = hash === "#jasa-tukang-bangunan" ||
             hash === "#tukang-bangunan" || hash.indexOf("#tukang-") === 0;
-          var keHalamanLain = keOjek || keJualBeli || keTukang ||
+          var keLogin = hash === "#login" || hash === "#masuk" || hash === "#daftar";
+          var keHalamanLain = keOjek || keJualBeli || keTukang || keLogin ||
             hash === "#oleh-oleh-khas-lingga" ||
             hash === "#penginapan" || hash === "#hotel" ||
             hash.indexOf("#penginapan-") === 0 ||
@@ -6410,7 +6577,7 @@
             hash === "#kafe-and-resto" || hash === "#kafe-resto" ||
             hash === "#cafe-and-resto" || hash.indexOf("#kafe-and-resto-") === 0;
           tandai(jualBeliBawah, keJualBeli);
-          tandai(tukangBawah, keTukang);
+          tandai(loginBawah, keLogin);
           tandai(berandaBawah, !keHalamanLain);
         }
         window.addEventListener("hashchange", perbaruiBilahBawah);
@@ -6582,6 +6749,82 @@
         }
         el("cuacaCobaLagi").addEventListener("click", muat);
         muat();
+      })();
+    </script>
+    <script>
+      /* Form Login/Daftar: tampilan saja sampai database
+         terhubung. Tidak mengirim dan tidak menyimpan apa pun;
+         tombol Masuk/Daftar hanya menampilkan keterangan bahwa
+         login belum aktif, lalu kolom kata sandi dikosongkan. */
+      (function () {
+        var form = document.getElementById("formLogin");
+        if (!form) return;
+        var tabMasuk = document.getElementById("tabMasuk");
+        var tabDaftar = document.getElementById("tabDaftar");
+        var namaWrap = document.getElementById("namaWrap");
+        var inputNama = document.getElementById("inputNama");
+        var inputAkun = document.getElementById("inputAkun");
+        var inputSandi = document.getElementById("inputSandi");
+        var lihatSandi = document.getElementById("lihatSandi");
+        var status = document.getElementById("statusLogin");
+        var submit = document.getElementById("tombolLoginSubmit");
+        var gantiTeks = document.getElementById("gantiTeks");
+        var gantiMode = document.getElementById("gantiMode");
+        var judul = document.getElementById("loginJudul");
+        var mode = "masuk";
+        function aturMode(baru) {
+          mode = baru === "daftar" ? "daftar" : "masuk";
+          var daftar = mode === "daftar";
+          tabMasuk.setAttribute("aria-pressed", daftar ? "false" : "true");
+          tabDaftar.setAttribute("aria-pressed", daftar ? "true" : "false");
+          namaWrap.hidden = !daftar;
+          judul.textContent = daftar ? "Daftar" : "Login";
+          submit.textContent = daftar ? "Daftar" : "Masuk";
+          gantiTeks.textContent = daftar ? "Sudah punya akun?" : "Belum punya akun?";
+          gantiMode.textContent = daftar ? "Masuk" : "Daftar";
+          inputSandi.setAttribute("autocomplete",
+            daftar ? "new-password" : "current-password");
+          status.hidden = true;
+          status.textContent = "";
+        }
+        tabMasuk.addEventListener("click", function () { aturMode("masuk"); });
+        tabDaftar.addEventListener("click", function () { aturMode("daftar"); });
+        gantiMode.addEventListener("click", function () {
+          aturMode(mode === "daftar" ? "masuk" : "daftar");
+        });
+        document.addEventListener("halaman-login", function (e) {
+          aturMode(e.detail && e.detail.mode);
+        });
+        lihatSandi.addEventListener("click", function () {
+          var tampil = inputSandi.type === "password";
+          inputSandi.type = tampil ? "text" : "password";
+          lihatSandi.textContent = tampil ? "Sembunyi" : "Lihat";
+          lihatSandi.setAttribute("aria-pressed", tampil ? "true" : "false");
+          lihatSandi.setAttribute("aria-label", tampil
+            ? "Sembunyikan kata sandi" : "Lihat kata sandi yang diketik");
+          inputSandi.focus();
+        });
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var akun = inputAkun.value.trim();
+          var sandi = inputSandi.value;
+          inputSandi.value = "";
+          status.hidden = false;
+          if (mode === "daftar" && !inputNama.value.trim()) {
+            status.textContent = "Isi dulu nama lengkap kamu.";
+            inputNama.focus();
+            return;
+          }
+          if (!akun || !sandi) {
+            status.textContent = "Isi dulu email atau nomor HP dan kata sandi kamu.";
+            (akun ? inputSandi : inputAkun).focus();
+            return;
+          }
+          status.textContent = mode === "daftar"
+            ? "Pendaftaran belum aktif — akun belum bisa dibuat sampai database terhubung. Kata sandi yang kamu ketik tidak disimpan."
+            : "Login belum aktif — kamu belum bisa masuk sampai database terhubung. Kata sandi yang kamu ketik tidak disimpan.";
+        });
+        aturMode(window.location.hash === "#daftar" ? "daftar" : "masuk");
       })();
     </script>
   </body>
