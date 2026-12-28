@@ -565,7 +565,8 @@
       .hobi-note p + p{margin-top:8px;color:var(--muted)}
 
       /* ---------- widget cuaca Kabupaten Lingga di beranda ----------
-         Kartu ringkas di bawah judul, di atas banner iklan. Data
+         Kartu ringkas kecil di paling bawah halaman beranda,
+         setelah banner iklan. Data
          diambil langsung saat halaman dibuka dari Open-Meteo
          (Dabo Singkep, -0.497, 104.565); bila gagal, dicoba
          MET Norway, lalu tampil pesan cadangan + tombol coba lagi. */
@@ -3114,7 +3115,7 @@
          Tepat di bawah judul Kabupaten Lingga Kepulauan Riau,
          tidak memakan ruang: ikon + suhu + kondisi + kelembapan/
          angin/terasa dalam satu baris, tanpa prakiraan 3 hari. */
-      .cuaca-sec{padding:10px 0 2px}
+      .cuaca-sec{padding:6px 0 30px}
       .cuaca-kartu{padding:10px 16px;border-radius:16px}
       .cuaca-kartu::after{display:none}
       .cuaca-isi{display:flex;align-items:center;gap:14px}
@@ -3133,7 +3134,7 @@
       .cuaca-ramalan{display:none}
       .cuaca-sumber{margin:0;font-size:10.5px;white-space:nowrap}
       @media (max-width:640px){
-        .cuaca-sec{padding:8px 0 0}
+        .cuaca-sec{padding:4px 0 24px}
         .cuaca-kartu{padding:8px 12px;border-radius:14px}
         .cuaca-isi{gap:8px}
         .cuaca-ikon{width:34px;height:34px;border-radius:10px}
@@ -3342,39 +3343,6 @@
       </section>
 
       
-      <section id="cuaca-lingga" class="cuaca-sec" aria-label="Cuaca terkini di Kabupaten Lingga">
-        <div class="wrap">
-          <article class="cuaca-kartu" id="cuacaKartu" aria-live="polite">
-            <div class="cuaca-isi">
-              <div class="cuaca-atas">
-                <div class="cuaca-kiri">
-                  <span class="cuaca-ikon" id="cuacaIkon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.5A4 4 0 0 0 7 19h10.5Z"/></svg>
-                  </span>
-                  <div>
-                    <p class="cuaca-judul">Cuaca di Dabo Singkep, Kab. Lingga</p>
-                    <p class="cuaca-suhu" id="cuacaSuhu">--<small>°C</small></p>
-                    <p class="cuaca-kondisi" id="cuacaKondisi">Memuat cuaca terkini…</p>
-                  </div>
-                </div>
-                <div class="cuaca-stat">
-                  <div><small>Kelembapan</small><b id="cuacaLembap">--%</b></div>
-                  <div><small>Angin</small><b id="cuacaAngin">-- km/j</b></div>
-                  <div><small>Terasa seperti</small><b id="cuacaTerasa">--°C</b></div>
-                </div>
-              </div>
-              <div class="cuaca-ramalan" id="cuacaRamalan" aria-label="Prakiraan cuaca tiga hari"></div>
-              <p class="cuaca-sumber" id="cuacaSumber">Sumber data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
-            </div>
-            <div class="cuaca-gagal">
-              <p>Cuaca Kabupaten Lingga belum bisa dimuat. Periksa koneksi internet, lalu coba lagi.</p>
-              <button type="button" id="cuacaCobaLagi">Coba lagi</button>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      
       <section id="pasang-iklan" class="pasang-iklan-sec" aria-label="Banner pemasangan iklan gratis">
         <div class="wrap">
           <article class="banner-iklan-gratis" aria-label="Banner pasang iklan gratis">
@@ -3408,6 +3376,40 @@
           </article>
         </div>
       </section>
+
+      
+      <section id="cuaca-lingga" class="cuaca-sec" aria-label="Cuaca terkini di Kabupaten Lingga">
+        <div class="wrap">
+          <article class="cuaca-kartu" id="cuacaKartu" aria-live="polite">
+            <div class="cuaca-isi">
+              <div class="cuaca-atas">
+                <div class="cuaca-kiri">
+                  <span class="cuaca-ikon" id="cuacaIkon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.5A4 4 0 0 0 7 19h10.5Z"/></svg>
+                  </span>
+                  <div>
+                    <p class="cuaca-judul">Cuaca di Dabo Singkep, Kab. Lingga</p>
+                    <p class="cuaca-suhu" id="cuacaSuhu">--<small>°C</small></p>
+                    <p class="cuaca-kondisi" id="cuacaKondisi">Memuat cuaca terkini…</p>
+                  </div>
+                </div>
+                <div class="cuaca-stat">
+                  <div><small>Kelembapan</small><b id="cuacaLembap">--%</b></div>
+                  <div><small>Angin</small><b id="cuacaAngin">-- km/j</b></div>
+                  <div><small>Terasa seperti</small><b id="cuacaTerasa">--°C</b></div>
+                </div>
+              </div>
+              <div class="cuaca-ramalan" id="cuacaRamalan" aria-label="Prakiraan cuaca tiga hari"></div>
+              <p class="cuaca-sumber" id="cuacaSumber">Sumber data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
+            </div>
+            <div class="cuaca-gagal">
+              <p>Cuaca Kabupaten Lingga belum bisa dimuat. Periksa koneksi internet, lalu coba lagi.</p>
+              <button type="button" id="cuacaCobaLagi">Coba lagi</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
     </main>
 
 
