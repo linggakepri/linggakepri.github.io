@@ -2785,19 +2785,23 @@
       .penginapan-aksi{gap:8px;margin-top:12px}
       .penginapan-aksi .btn{padding:11px 10px;font-size:14.5px;min-height:48px}
 
-      /* Tombol mengambang kanan jadi pil mini seperti aplikasi */
-      .mengambang-kanan{right:12px;gap:7px;
+      /* Tombol mengambang kanan jadi pil mini seperti aplikasi.
+         Permintaan Firdaus: ketiganya (WhatsApp, Telepon, dan
+         Download APK) dikecilkan sedikit lagi — tinggi, tulisan,
+         ikon, dan jarak antar-tombol dirapatkan, tetapi tetap
+         cukup besar untuk diketuk jempol. */
+      .mengambang-kanan{right:12px;gap:6px;
         bottom:calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
-      .wa-mengambang{font-size:13.5px;padding:10px 15px 10px 12px;gap:7px;min-height:44px}
-      .wa-mengambang svg{width:19px;height:19px}
-      .telepon-mengambang{font-size:14px;padding:5px 14px 5px 6px;gap:8px;min-height:44px}
-      .telepon-mengambang .telepon-lencana{width:32px;height:32px}
-      .telepon-mengambang svg{width:17px;height:17px}
-      .apk-mengambang{font-size:13.5px;padding:5px 15px 5px 6px;gap:7px;min-height:44px}
-      .apk-mengambang .robot-lencana{width:30px;height:30px}
-      .apk-mengambang .robot-lencana .robot-android{width:26px;height:26px}
-      .apk-status{bottom:calc(156px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
-      footer{padding:24px 0 168px;font-size:13.5px}
+      .wa-mengambang{font-size:12.5px;padding:8px 13px 8px 10px;gap:6px;min-height:40px}
+      .wa-mengambang svg{width:17px;height:17px}
+      .telepon-mengambang{font-size:13px;padding:4px 12px 4px 5px;gap:7px;min-height:40px}
+      .telepon-mengambang .telepon-lencana{width:28px;height:28px}
+      .telepon-mengambang svg{width:15px;height:15px}
+      .apk-mengambang{font-size:12.5px;padding:4px 13px 4px 5px;gap:6px;min-height:40px}
+      .apk-mengambang .robot-lencana{width:26px;height:26px}
+      .apk-mengambang .robot-lencana .robot-android{width:22px;height:22px}
+      .apk-status{bottom:calc(142px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+      footer{padding:24px 0 154px;font-size:13.5px}
       .profil-bawah-wrap{margin-top:18px}
       .profil-bawah{padding:11px 18px;font-size:15px;gap:9px}
       .profil-bawah img{width:26px;height:26px}
@@ -2906,8 +2910,8 @@
         .tukang-hero-aksi .btn,.tukang-tanya .btn{width:100%;justify-content:center;text-align:center}
         .mengambang-kanan{right:10px;gap:6px;
           bottom:calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
-        .apk-status{right:10px;bottom:calc(148px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
-        footer{padding-bottom:158px}
+        .apk-status{right:10px;bottom:calc(134px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+        footer{padding-bottom:144px}
       }
       @media (max-width:380px){
         .menu-mengambang-baris .menu-mengambang-item{font-size:10px;min-height:56px}
@@ -3052,19 +3056,19 @@
         bottom:calc(var(--bilah-bawah) + 12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
       .apk-status{
-        bottom:calc(var(--bilah-bawah) + 156px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        bottom:calc(var(--bilah-bawah) + 142px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
       /* Ruang bawah halaman ditambah setinggi bilah supaya isi
          terakhir (kaki halaman) tidak tertutup bilah bawah. */
-      footer{padding-bottom:calc(168px + var(--bilah-bawah))}
+      footer{padding-bottom:calc(154px + var(--bilah-bawah))}
       @media (max-width:640px){
         .mengambang-kanan{
           bottom:calc(var(--bilah-bawah) + 10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
         }
         .apk-status{
-          bottom:calc(var(--bilah-bawah) + 148px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+          bottom:calc(var(--bilah-bawah) + 134px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
         }
-        footer{padding-bottom:calc(158px + var(--bilah-bawah))}
+        footer{padding-bottom:calc(144px + var(--bilah-bawah))}
       }
     </style>
   
@@ -3783,45 +3787,54 @@
          jumlahnya; membuka #pesan menghilangkan titik itu. */
       /* Ikon saja (bulat) supaya bar atas desktop tidak penuh:
          Pencarian, Pesan, dan Login semuanya terlihat penuh
-         tanpa tumpang tindih dengan grid menu di kanannya. */
+         tanpa tumpang tindih dengan grid menu di kanannya.
+         Dibuat menyala kontras tinggi (permintaan Firdaus):
+         lingkaran putih terang berbingkai pink menyala dengan
+         cahaya di sekelilingnya dan amplop besar bergaris tebal
+         berwarna pink gelap, supaya langsung terlihat di latar
+         gelap pojok kanan atas. Titik merah notif tetap. */
       .nav-pesan{
         position:relative;
-        text-decoration:none;flex:none;width:38px;height:38px;
-        color:#fda4af;border:2px solid #fb7185;
+        text-decoration:none;flex:none;width:42px;height:42px;
+        background:#ffffff;color:#c9184a;
+        border:3px solid #ff2e7a;
+        box-shadow:0 0 0 2px #ffffff,0 0 20px rgba(255,46,122,.95),0 0 36px rgba(255,46,122,.55),0 8px 20px rgba(0,0,0,.45);
         padding:0;border-radius:50%;
         display:inline-flex;align-items:center;justify-content:center;
       }
       .nav-pesan span{display:none}
-      .nav-pesan .ikon-minimal{width:19px;height:19px}
+      .nav-pesan .ikon-minimal{width:24px;height:24px;stroke-width:4.6}
       @media (min-width:641px){
         .brand-group{gap:8px}
         .nav-beranda{font-size:18px;padding:9px 14px 9px 10px;gap:8px}
         .nav-cari{min-width:150px}
         .nav-login{padding:6px 11px 6px 9px}
       }
-      .nav-pesan:hover{background:#fb7185;color:#4c0519}
-      .nav-pesan:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
-      .nav-pesan[aria-current="page"]{background:#fb7185;color:#4c0519}
+      .nav-pesan:hover{background:#ff2e7a;color:#ffffff;border-color:#ffffff}
+      .nav-pesan:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+      .nav-pesan[aria-current="page"]{background:#ff2e7a;color:#ffffff;border-color:#ffffff}
       @media (max-width:640px){.nav-pesan{display:none}}
       .pesan-mengambang{
         position:relative;
-        flex:none;width:38px;height:38px;border-radius:50%;
+        flex:none;width:42px;height:42px;border-radius:50%;
         display:grid;place-items:center;text-decoration:none;
-        background:rgba(4,34,43,.55);color:#fda4af;
-        border:2px solid rgba(251,113,133,.9);
-        box-shadow:0 10px 24px rgba(4,34,43,.35);
+        background:#ffffff;color:#c9184a;
+        border:3px solid #ff2e7a;
+        box-shadow:0 0 0 2px #ffffff,0 0 20px rgba(255,46,122,.95),0 0 36px rgba(255,46,122,.55),0 8px 20px rgba(0,0,0,.45);
       }
-      .pesan-mengambang .ikon-minimal{width:20px;height:20px}
-      .pesan-mengambang:active{background:#fb7185;color:#4c0519}
-      .pesan-mengambang:focus-visible{outline:3px solid var(--sand);outline-offset:1px}
-      .pesan-mengambang[aria-current="page"]{background:#fb7185;color:#4c0519}
+      .pesan-mengambang .ikon-minimal{width:24px;height:24px;stroke-width:4.6}
+      .pesan-mengambang:active{background:#ff2e7a;color:#ffffff;border-color:#ffffff}
+      .pesan-mengambang:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+      .pesan-mengambang[aria-current="page"]{background:#ff2e7a;color:#ffffff;border-color:#ffffff}
       /* Titik merah notif pesan masuk belum dibaca, di pojok
-         kanan atas ikon amplop, berisi angka jumlahnya. */
+         kanan atas ikon amplop, berisi angka jumlahnya.
+         Tetap seperti semula, hanya bingkai putih dan cahayanya
+         dipertegas supaya tetap jelas di atas ikon yang menyala. */
       .notif-pesan{
-        position:absolute;top:-6px;right:-7px;z-index:2;
+        position:absolute;top:-7px;right:-8px;z-index:2;
         min-width:20px;height:20px;padding:0 5px;border-radius:999px;
-        background:#dc2626;color:#fff;border:2px solid #fff;
-        box-shadow:0 2px 8px rgba(0,0,0,.45);
+        background:#e60000;color:#fff;border:2.5px solid #fff;
+        box-shadow:0 2px 10px rgba(0,0,0,.55),0 0 12px rgba(255,0,0,.85);
         display:grid;place-items:center;pointer-events:none;
         font-size:11px;font-weight:900;line-height:1;
       }
