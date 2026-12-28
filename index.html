@@ -978,6 +978,10 @@
         display:grid;place-items:center;background:#ffc61a;color:#4a3200;font-size:15px;
       }
       .ojek-daerah-nav{display:flex;flex-wrap:wrap;gap:9px;margin:30px 0 4px}
+      /* Panel Ojek Darat tanpa kotak judul/penjelasan (permintaan
+         Firdaus, supaya tidak memakan ruang): pilihan kecamatan
+         langsung tampil di bawah tombol Ojek Darat/Ojek Laut. */
+      #panelOjekDarat .ojek-daerah-nav{margin-top:14px}
       .ojek-daerah-nav a{
         display:inline-flex;align-items:center;gap:7px;min-height:44px;
         text-decoration:none;font-weight:700;font-size:14.5px;color:var(--ink);
@@ -4573,26 +4577,7 @@
           </a>
         </nav>
 
-        <div id="panelOjekDarat">
-        <div class="ojek-hero">
-          <div class="ojek-hero-judul">
-            <span class="logo-ojek-besar ikon-besar-wrap" aria-hidden="true"><svg class="ikon-minimal ikon-besar" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="37" r="6"/><circle cx="38" cy="37" r="6"/><path d="M11 37l7-10h10l4 10"/><path d="M38 37l-5-13h5"/><path d="M14 27h-4"/><circle cx="29" cy="10" r="6"/><path d="M23 10h12"/><path d="M27 16l-7 11"/><path d="M25 20l9 4"/><path d="M20 27l8 5-2 5"/></svg></span>
-            <h1 id="ojekJudul" tabindex="-1">Pesan Ojek di <span class="accent">Kabupaten Lingga</span></h1>
-          </div>
-          <p>
-            Butuh ojek? Pilih <strong>kecamatan tempat kamu berada</strong>, lalu
-            ketuk tombol WhatsApp tukang ojek di daerah itu. Tulis
-            <strong>lokasi jemput</strong> dan <strong>tujuanmu</strong> di pesan
-            WhatsApp-nya. Tarif tanyakan dan sepakati langsung dengan tukang
-            ojeknya sebelum berangkat.
-          </p>
-          <ol class="ojek-langkah">
-            <li><b>1</b> Pilih kecamatanmu</li>
-            <li><b>2</b> Ketuk WhatsApp tukang ojeknya</li>
-            <li><b>3</b> Tulis lokasi jemput &amp; tujuan</li>
-          </ol>
-        </div>
-
+        <div id="panelOjekDarat" aria-label="Pesan Ojek Darat per kecamatan">
         <nav class="ojek-daerah-nav" aria-label="Loncat ke kecamatan">
           <a href="#ojek-singkep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg> Singkep</a>
           <a href="#ojek-singkep-barat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg> Singkep Barat</a>
@@ -7101,7 +7086,7 @@
             } else {
               window.scrollTo(0, 0);
               if (!pertamaKali) {
-                document.getElementById(keLaut ? "lautJudul" : "ojekJudul")
+                document.getElementById(keLaut ? "lautJudul" : "modeDarat")
                   .focus({ preventScroll: true });
               }
             }
