@@ -1403,9 +1403,12 @@
          tombol Jual Beli Kendaraan di barisan kedua menu, tepat di
          bawah Penginapan setelah Jasa Angkutan (alamat
          #jual-beli-kendaraan). Isinya daftar kendaraan dijual
-         berpola kartu ringkas: tiap kartu iklan menampilkan foto
-         kendaraan, nama/tipe, tahun, harga, alamat penjual, nomor
-         telepon (tombol tel:) dan WhatsApp penjual (tombol wa.me).
+         berpola kartu ringkas sama seperti Jasa Tukang Bangunan:
+         daftar hanya menampilkan foto kendaraan, merek/tipe, dan
+         harga singkat; detail lengkap (spesifikasi, tahun,
+         surat-menyurat STNK/BPKB, alamat kendaraan, nomor HP
+         penjual, tombol Hubungi Penjual telepon tel: dan WhatsApp
+         wa.me) baru terbuka saat tombol Selengkapnya ditekan.
          Belum ada iklan nyata, jadi daftar menampilkan kartu
          tempat kosong (tanpa kendaraan/tahun/harga/alamat/nomor
          karangan) plus ajakan pasang iklan gratis dan tombol
@@ -1458,6 +1461,20 @@
         letter-spacing:.04em;text-transform:uppercase;color:#f9a8d4;
       }
       .jual-beli-page .tukang-aksi{margin-top:0;padding-top:8px}
+      /* Kartu kendaraan tampil ringkas dulu, sama seperti kartu
+         tukang bangunan (permintaan Firdaus): daftar hanya
+         menampilkan foto kendaraan, merek/tipe, dan harga singkat.
+         Detail lengkap (spesifikasi, tahun, surat-menyurat
+         STNK/BPKB, alamat kendaraan, nomor HP penjual, tombol
+         Hubungi Penjual telepon/WhatsApp) tersembunyi dan baru
+         terbuka saat tombol Selengkapnya ditekan; tombol yang sama
+         berubah jadi Tutup untuk menutupnya lagi. Tombolnya memakai
+         pola .tukang-selengkapnya-btn dengan aksen merah muda. */
+      .jual-beli-page .tukang-selengkapnya-btn{
+        color:#fbcfe8;background:rgba(244,114,182,.14);border-color:#f472b6;
+      }
+      .jual-beli-page .tukang-selengkapnya-btn:hover{background:rgba(244,114,182,.26)}
+      .jual-beli-page .tukang-selengkapnya-btn:focus-visible{outline-color:#f9a8d4}
       @media (max-width:860px){.ojek-grid{grid-template-columns:1fr}}
       @media (max-width:640px){
         .ojek-page{padding:24px 0 56px}
@@ -4254,10 +4271,13 @@
             Mau <strong>beli mobil atau motor</strong>, atau mau
             <strong>jual kendaraanmu</strong>? Langsung lihat
             <strong>daftar kendaraan dijual</strong> di bawah ini —
-            tiap iklan ada <strong>foto kendaraan, merek/tipe,
-            spesifikasi, tahun, surat-menyurat (STNK/BPKB), harga,
-            dan alamat kendaraan</strong>, lengkap dengan nomor HP
-            dan tombol <strong>Hubungi Penjual</strong> lewat
+            daftarnya menampilkan <strong>foto kendaraan dan
+            merek/tipe-nya</strong>. Kalau mau melihat detail
+            kendaraan, ketuk tombol <strong>Selengkapnya</strong>:
+            ada <strong>spesifikasi, tahun, surat-menyurat
+            (STNK/BPKB), harga, dan alamat kendaraan</strong>,
+            lengkap dengan nomor HP dan tombol
+            <strong>Hubungi Penjual</strong> lewat
             telepon/WhatsApp, jadi kamu bisa menghubungi penjualnya
             langsung. Tidak perlu memilih kecamatan dulu.
           </p>
@@ -4272,8 +4292,8 @@
             berdua.</p>
           </div>
           <ol class="ojek-langkah">
-            <li><b>1</b> Lihat daftar kendaraan dijual</li>
-            <li><b>2</b> Cek spesifikasi, surat &amp; harga</li>
+            <li><b>1</b> Lihat foto &amp; merek kendaraan</li>
+            <li><b>2</b> Ketuk Selengkapnya, cek detailnya</li>
             <li><b>3</b> Hubungi penjualnya</li>
           </ol>
           <div class="tukang-hero-aksi">
@@ -4293,10 +4313,15 @@
             <h2>Daftar <span class="accent">kendaraan dijual</span></h2>
             <span class="ojek-tag ojek-tag-kosong">Belum ada iklan</span>
           </div>
-          <p>Di sinilah daftar kendaraan dijual tampil, lengkap
-          dengan <strong>foto, merek/tipe, spesifikasi, tahun,
-          surat-menyurat (STNK/BPKB), harga, alamat kendaraan, dan
-          nomor HP penjual</strong> di tiap kartu iklan. Saat ini
+          <p>Di sinilah daftar kendaraan dijual tampil — tiap
+          kartu iklan menampilkan <strong>foto kendaraan,
+          merek/tipe, dan harga singkat</strong>. Ketuk tombol
+          <strong>Selengkapnya</strong> di kartu kendaraan untuk
+          melihat detailnya: <strong>spesifikasi, tahun,
+          surat-menyurat (STNK/BPKB), alamat kendaraan, dan nomor
+          HP penjual</strong>, lalu ketuk <strong>Telepon</strong>
+          atau <strong>WhatsApp</strong> untuk menghubungi
+          penjualnya langsung. Saat ini
           <strong>belum ada iklan yang terpasang</strong>, jadi
           kartunya masih kosong seperti di bawah ini. Lagi cari
           kendaraan sekarang? Ketuk tombol WhatsApp hijau
@@ -4313,6 +4338,11 @@
               <h3>Belum ada kendaraan dijual</h3>
               <p class="tukang-keahlian-singkat">Merek/tipe kendaraan yang dijual akan tampil di sini</p>
               <p class="jual-beli-harga kosong">Harga — tampil di sini</p>
+              <button type="button" class="tukang-selengkapnya-btn" data-label-buka="Lihat selengkapnya detail kendaraan dijual" data-label-tutup="Tutup detail kendaraan dijual" aria-expanded="false" aria-controls="detailJualBeliKosong" aria-label="Lihat selengkapnya detail kendaraan dijual">
+                <span class="tukang-selengkapnya-teks">Selengkapnya</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="tukang-selengkapnya" id="detailJualBeliKosong" hidden>
               <ul class="tukang-detail">
                 <li>
                   <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
@@ -4341,6 +4371,7 @@
                 <a class="btn btn-wa" href="https://wa.me/6282169886856?text=Halo%2C%20saya%20mau%20tanya%20kendaraan%20yang%20dijual%20di%20Kabupaten%20Lingga." target="_blank" rel="noopener" aria-label="Hubungi penjual lewat WhatsApp; belum ada iklan, sementara WhatsApp admin di nomor 0821-6988-6856 untuk tanya kendaraan yang dijual"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg> WhatsApp</a>
               </div>
               <p class="tukang-aksi-catatan">Belum ada iklan terpasang, jadi tombol Hubungi Penjual di atas sementara menghubungi admin untuk tanya kendaraan yang dijual.</p>
+              </div>
             </article>
 
             <article class="tukang-card tukang-daftar-card">
@@ -4349,10 +4380,12 @@
               <strong>gratis</strong>, seperti Pasang Iklan Gratis.
               Kirim foto kendaraan, merek/tipe, spesifikasi, tahun,
               surat-menyurat (STNK/BPKB), harga, alamat kendaraan,
-              dan nomor HP-mu ke admin, nanti kendaraanmu tampil di
-              daftar kendaraan dijual ini lengkap dengan tombol
-              Hubungi Penjual, supaya pembeli bisa menghubungimu
-              langsung lewat telepon/WhatsApp.</p>
+              dan nomor HP-mu ke admin, nanti foto dan merek
+              kendaraanmu tampil di daftar kendaraan dijual ini,
+              dan detailnya terbuka saat pembeli mengetuk
+              Selengkapnya, lengkap dengan tombol Hubungi Penjual
+              supaya pembeli bisa menghubungimu langsung lewat
+              telepon/WhatsApp.</p>
               <a class="btn btn-ojek-cta btn-jual-beli-cta" href="https://wa.me/6282169886856?text=Halo%20admin%2C%20saya%20mau%20pasang%20iklan%20jual%20kendaraan%20gratis%20di%20halaman%20Jual%20Beli%20Kendaraan.%0ANama%20penjual%3A%0AMerek/tipe%20kendaraan%3A%0ASpesifikasi%20kendaraan%3A%0ATahun%20kendaraan%3A%0ASurat-menyurat%20%28STNK/BPKB%29%3A%0AHarga%20jual%3A%0AAlamat%20kendaraan%20%28di%20Kabupaten%20Lingga%29%3A%0ANomor%20HP%20saya%3A%0AFoto%20kendaraan%20saya%20kirim%20setelah%20pesan%20ini." target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
                 Pasang iklan gratis via WhatsApp
@@ -4394,12 +4427,19 @@
 
     <script>
       (function () {
-        // Kartu tukang tampil ringkas dulu: tombol Selengkapnya
-        // membuka detail lengkap kartu itu (level kepuasan, alamat,
-        // keahlian, wilayah kerja, nomor telepon, WhatsApp, tombol
-        // Telepon/WhatsApp), lalu tombol yang sama berubah jadi
-        // Tutup untuk menutupnya lagi. Berlaku untuk semua kartu
-        // tukang yang memakai pola ini.
+        // Kartu tampil ringkas dulu: tombol Selengkapnya membuka
+        // detail lengkap kartu itu, lalu tombol yang sama berubah
+        // jadi Tutup untuk menutupnya lagi. Berlaku untuk kartu
+        // tukang bangunan (ringkas: foto, nama, bintang kecil;
+        // detail: level kepuasan, alamat, keahlian, wilayah kerja,
+        // nomor telepon, WhatsApp, tombol Telepon/WhatsApp) dan
+        // kartu jual beli kendaraan (ringkas: foto kendaraan,
+        // merek/tipe, harga singkat; detail: spesifikasi, tahun,
+        // surat-menyurat STNK/BPKB, alamat kendaraan, nomor HP
+        // penjual, tombol Hubungi Penjual telepon/WhatsApp).
+        // Label tombol untuk pembaca layar: kartu tukang memakai
+        // data-nama, kartu lain memakai data-label-buka dan
+        // data-label-tutup.
         var tombolSelengkapnya = document.querySelectorAll(".tukang-selengkapnya-btn");
         Array.prototype.forEach.call(tombolSelengkapnya, function (tombol) {
           tombol.addEventListener("click", function () {
@@ -4407,13 +4447,12 @@
             if (!detail) return;
             var terbuka = tombol.getAttribute("aria-expanded") === "true";
             var nama = tombol.getAttribute("data-nama") || "tukang ini";
+            var labelBuka = tombol.getAttribute("data-label-buka") ||
+              "Lihat selengkapnya tentang tukang " + nama;
+            var labelTutup = tombol.getAttribute("data-label-tutup") ||
+              "Tutup detail tukang " + nama;
             tombol.setAttribute("aria-expanded", terbuka ? "false" : "true");
-            tombol.setAttribute(
-              "aria-label",
-              terbuka
-                ? "Lihat selengkapnya tentang tukang " + nama
-                : "Tutup detail tukang " + nama
-            );
+            tombol.setAttribute("aria-label", terbuka ? labelBuka : labelTutup);
             var teks = tombol.querySelector(".tukang-selengkapnya-teks");
             if (teks) teks.textContent = terbuka ? "Selengkapnya" : "Tutup";
             detail.hidden = terbuka;
@@ -4442,8 +4481,10 @@
         //   kecamatan, berpola Jasa Tukang Bangunan.
         // - Jual Beli Kendaraan: alamat #jual-beli-kendaraan
         //   (atau #jual-beli); daftar kendaraan dijual berpola
-        //   kartu ringkas foto/nama/tipe/tahun/harga/alamat/
-        //   telepon/WhatsApp penjual.
+        //   kartu ringkas foto kendaraan + merek/tipe + harga
+        //   singkat, detailnya (spesifikasi/tahun/STNK-BPKB/
+        //   alamat/nomor HP/tombol Hubungi Penjual) terbuka lewat
+        //   tombol Selengkapnya, sama seperti kartu tukang.
         // - Rental Kendaraan: alamat #rental-kendaraan membuka
         //   pilihan Mobil (tautan daerah #rental-mobil-<kecamatan>)
         //   dan #rental-kendaraan-motor membuka pilihan Motor
