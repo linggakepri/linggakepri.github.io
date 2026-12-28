@@ -1776,7 +1776,7 @@
          dipindahkan dari panel menu atas ke paling bawah badan
          halaman (kaki halaman/footer), tetap membuka halaman
          Profil Ripandi Pirdaus. Panel atas tetap: Beranda
-         transparan + kolom pencarian ramping + Download APK robot,
+         transparan + kolom pencarian ramping membentang sampai kanan,
          lalu satu baris tombol kecil yang rapat. */
       .nav-links{gap:4px}
       .nav-links a{font-size:12px;min-height:30px;padding:5px 9px}
@@ -1845,6 +1845,57 @@
       @media (max-width:360px){
         .menu-mengambang-baris .menu-mengambang-item{font-size:10px}
       }
+
+      /* ---------- Download APK mengambang di bawah WhatsApp ----------
+         Permintaan Firdaus: tombol Download APK dipindahkan dari
+         baris atas menjadi tombol mengambang bersama WhatsApp di
+         sisi kanan badan halaman, tepat di bawah tombol WhatsApp
+         mengambang, mengikuti scroll seperti live chat. Robot
+         Android hijau bergerak tetap ada di tombolnya. Baris atas
+         jadi Beranda transparan + kolom pencarian membentang
+         sampai kanan. */
+      .mengambang-kanan{
+        position:fixed;z-index:30;right:18px;
+        bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+      }
+      .mengambang-kanan .wa-mengambang{position:relative;right:auto;bottom:auto}
+      .apk-mengambang{
+        font:inherit;text-decoration:none;font-weight:800;font-size:14.5px;
+        background:#3ddc84;color:#04331a;border:0;cursor:pointer;
+        padding:6px 19px 6px 7px;border-radius:999px;white-space:nowrap;
+        display:inline-flex;align-items:center;gap:9px;min-height:48px;
+        box-shadow:0 16px 36px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.22);
+      }
+      .apk-mengambang .robot-lencana{width:36px;height:36px}
+      .apk-mengambang .robot-lencana .robot-android{width:31px;height:31px}
+      .apk-mengambang:hover{filter:brightness(1.07)}
+      .apk-mengambang:active{transform:scale(.97)}
+      .apk-mengambang:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+      /* Kolom pencarian bar atas membentang sampai kanan mengisi
+         ruang yang ditinggalkan tombol Download APK. */
+      .nav-cari{flex:1 1 auto;max-width:none}
+      /* Status unduhan muncul tepat di atas tumpukan tombol
+         mengambang kanan, dekat tombol yang diketuk. */
+      .apk-status{
+        top:auto;right:18px;
+        bottom:calc(132px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      footer{padding-bottom:176px}
+      @media (max-width:640px){
+        .apk-status{left:auto;right:14px;width:min(340px,calc(100vw - 28px));
+          bottom:calc(126px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+      }
+      @media (max-width:560px){
+        .mengambang-kanan{right:14px;gap:9px;
+          bottom:calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+        .apk-mengambang{font-size:14px;padding:5px 17px 5px 6px;min-height:46px;gap:8px}
+        .apk-mengambang .robot-lencana{width:34px;height:34px}
+        .apk-mengambang .robot-lencana .robot-android{width:29px;height:29px}
+      }
+      @media (prefers-reduced-motion: reduce){
+        .apk-mengambang:active{transform:none}
+      }
     </style>
   </head>
   <body>
@@ -1884,10 +1935,6 @@
             <span class="nav-galeri-label">Galeri</span>
           </a>
           <a class="nav-cv" href="#cv" aria-label="Lihat CV Ripandi Pirdaus">CV</a>
-          <button class="nav-apk apk-btn" type="button" aria-label="Download APK Lingga Kepri untuk Android, ukuran 141 KB">
-            <span class="robot-lencana" aria-hidden="true"><svg class="robot-android" viewBox="0 0 48 48" aria-hidden="true"><g class="robot-seluruh"><path class="robot-antena-kiri" d="M16 12 12.5 5.5" fill="none" stroke="#3ddc84" stroke-width="3" stroke-linecap="round"/><path class="robot-antena-kanan" d="M32 12l3.5-6.5" fill="none" stroke="#3ddc84" stroke-width="3" stroke-linecap="round"/><path d="M11 21.5a13 11 0 0 1 26 0Z" fill="#3ddc84"/><circle class="robot-mata" cx="18.5" cy="17" r="2.1" fill="#04331a"/><circle class="robot-mata" cx="29.5" cy="17" r="2.1" fill="#04331a"/><path d="M9.5 26v9" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/><path class="robot-lengan-kanan" d="M38.5 27 43 19" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/><rect x="13" y="24" width="22" height="14" rx="3" fill="#3ddc84"/><path class="robot-kaki-kiri" d="M19 39v4.5" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/><path class="robot-kaki-kanan" d="M29 39v4.5" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/></g></svg></span>
-            Download APK
-          </button>
         </nav>
       </div>
     </header>
@@ -1905,10 +1952,6 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         <span>Cari apa aja di sini</span>
       </button>
-        <button class="menu-mengambang-apk apk-btn" type="button" aria-label="Download APK Lingga Kepri untuk Android, ukuran 141 KB">
-          <span class="apk-kecil">Download</span>
-          <span class="apk-besar"><span class="robot-lencana" aria-hidden="true"><svg class="robot-android" viewBox="0 0 48 48" aria-hidden="true"><g class="robot-seluruh"><path class="robot-antena-kiri" d="M16 12 12.5 5.5" fill="none" stroke="#3ddc84" stroke-width="3" stroke-linecap="round"/><path class="robot-antena-kanan" d="M32 12l3.5-6.5" fill="none" stroke="#3ddc84" stroke-width="3" stroke-linecap="round"/><path d="M11 21.5a13 11 0 0 1 26 0Z" fill="#3ddc84"/><circle class="robot-mata" cx="18.5" cy="17" r="2.1" fill="#04331a"/><circle class="robot-mata" cx="29.5" cy="17" r="2.1" fill="#04331a"/><path d="M9.5 26v9" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/><path class="robot-lengan-kanan" d="M38.5 27 43 19" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/><rect x="13" y="24" width="22" height="14" rx="3" fill="#3ddc84"/><path class="robot-kaki-kiri" d="M19 39v4.5" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/><path class="robot-kaki-kanan" d="M29 39v4.5" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/></g></svg></span>APK</span>
-        </button>
       </div>
       <div class="menu-mengambang-baris">
         <a class="menu-mengambang-item oleh-mengambang" id="olehMengambang" href="#oleh-oleh-khas-lingga" aria-label="Buka halaman Oleh-Oleh Khas Lingga">
@@ -1958,10 +2001,16 @@
     </div>
 
     
+    <div class="mengambang-kanan">
     <a class="wa-mengambang" href="https://wa.me/6282169886856?text=Halo%20Ripandi%2C%20saya%20melihat%20website%20profil%20pribadimu." target="_blank" rel="noopener" aria-label="Chat WhatsApp Ripandi Pirdaus">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
       WhatsApp
     </a>
+    <button class="apk-mengambang apk-btn" type="button" aria-label="Download APK Lingga Kepri untuk Android, ukuran 141 KB">
+      <span class="robot-lencana" aria-hidden="true"><svg class="robot-android" viewBox="0 0 48 48" aria-hidden="true"><g class="robot-seluruh"><path class="robot-antena-kiri" d="M16 12 12.5 5.5" fill="none" stroke="#3ddc84" stroke-width="3" stroke-linecap="round"/><path class="robot-antena-kanan" d="M32 12l3.5-6.5" fill="none" stroke="#3ddc84" stroke-width="3" stroke-linecap="round"/><path d="M11 21.5a13 11 0 0 1 26 0Z" fill="#3ddc84"/><circle class="robot-mata" cx="18.5" cy="17" r="2.1" fill="#04331a"/><circle class="robot-mata" cx="29.5" cy="17" r="2.1" fill="#04331a"/><path d="M9.5 26v9" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/><path class="robot-lengan-kanan" d="M38.5 27 43 19" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/><rect x="13" y="24" width="22" height="14" rx="3" fill="#3ddc84"/><path class="robot-kaki-kiri" d="M19 39v4.5" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/><path class="robot-kaki-kanan" d="M29 39v4.5" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/></g></svg></span>
+      Download APK
+    </button>
+    </div>
 
     
     <p class="apk-status" id="statusApk" role="status" aria-live="polite" hidden></p>
