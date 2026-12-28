@@ -22,12 +22,18 @@
   }
   .wrap{max-width:540px;margin:0 auto;padding:10px 10px calc(10px + var(--bottom));display:flex;flex-direction:column;gap:8px;min-height:100dvh}
   /* HUD */
-  .hud{display:flex;align-items:stretch;gap:8px}
-  .stat{flex:1;background:var(--panel);border-radius:14px;padding:6px 10px;text-align:center;box-shadow:0 2px 0 rgba(0,60,80,.15)}
-  .stat small{display:block;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+  .hud{display:flex;align-items:stretch;gap:6px}
+  .stat{flex:1;min-width:0;background:var(--panel);border-radius:14px;padding:6px 4px;text-align:center;box-shadow:0 2px 0 rgba(0,60,80,.15)}
+  .stat small{display:block;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;opacity:.65;white-space:nowrap}
+  @media (max-width:480px){
+    .stat small{font-size:9.5px;letter-spacing:.02em}
+    .iconbtn{width:36px}
+    a.iconbtn.homeicon{padding:0 9px;font-size:14px;gap:4px}
+    a.iconbtn.homeicon .home-ico{font-size:17px}
+  }
   .stat b{font-family:"Fredoka",sans-serif;font-size:22px;line-height:1.05}
-  #lives{font-size:16px;letter-spacing:1px;white-space:nowrap}
-  .iconbtn{width:44px;flex:none;min-height:48px;border:0;border-radius:14px;background:var(--panel);color:var(--ink);font-size:21px;cursor:pointer;box-shadow:0 2px 0 rgba(0,60,80,.15)}
+  #lives{font-size:13.5px;letter-spacing:0;white-space:nowrap}
+  .iconbtn{width:40px;flex:none;min-height:48px;border:0;border-radius:14px;background:var(--panel);color:var(--ink);font-size:21px;cursor:pointer;box-shadow:0 2px 0 rgba(0,60,80,.15)}
   .iconbtn:active{transform:translateY(2px);box-shadow:none}
   /* Route */
   .route{background:var(--panel);border-radius:14px;padding:8px 12px 10px;box-shadow:0 2px 0 rgba(0,60,80,.15)}
@@ -81,6 +87,14 @@
   .homebtn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,50,70,.55)}
   .homebtn .home-ico{font-size:21px;line-height:1}
   a.iconbtn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+  a.iconbtn.homeicon{
+    width:auto;padding:0 13px;gap:6px;color:#fff;
+    font-family:"Fredoka",sans-serif;font-weight:700;font-size:15.5px;
+    background:linear-gradient(180deg,#06d6a0,#049a72);
+    box-shadow:0 3px 0 #036b52,0 2px 0 rgba(0,60,80,.15);
+  }
+  a.iconbtn.homeicon:active{transform:translateY(2px);box-shadow:0 1px 0 #036b52}
+  a.iconbtn.homeicon .home-ico{font-size:19px;line-height:1}
   .finalscore{font-family:"Fredoka",sans-serif;font-size:52px;color:#ffd166;line-height:1;margin:6px 0}
   /* Controls */
   .controls{display:flex;gap:10px;align-items:stretch}
@@ -101,12 +115,12 @@
 <div class="wrap">
 
   <div class="hud">
+    <a class="iconbtn homeicon" href="./" aria-label="Kembali ke Beranda" title="Kembali ke Beranda"><span class="home-ico">🏠</span>Beranda</a>
     <div class="stat"><small>Skor</small><b id="score">0</b></div>
     <div class="stat"><small>Nyawa</small><b id="lives">❤️❤️❤️</b></div>
     <div class="stat"><small>Pulau</small><b id="islands">0</b></div>
     <button class="iconbtn" id="btnSound" aria-label="Suara hidup atau mati">🔊</button>
     <button class="iconbtn" id="btnPause" aria-label="Jeda">⏸️</button>
-    <a class="iconbtn" href="./" aria-label="Kembali ke Beranda" title="Kembali ke Beranda">🏠</a>
   </div>
 
   <div class="route">
@@ -130,7 +144,6 @@
         <span>👆 Geser layar</span><span>◀ ▶ Tombol arah</span><span>🪨 Hindari karang</span><span>🐟 Ambil ikan +10</span><span>⛽ Isi bensin</span>
       </div>
       <button class="playbtn" id="btnStart">▶ &nbsp;MULAI BERLAYAR</button>
-      <a class="homebtn" href="./"><span class="home-ico">🏠</span> Kembali ke Beranda</a>
       <p style="font-size:13px;opacity:.9">Dabo Singkep • Batu Berdaun • Daik Lingga • Pancur • Senayang • Jagoh</p>
     </div>
 
@@ -141,7 +154,6 @@
       <div class="finalscore" id="finalScore">0</div>
       <p id="overStats"></p>
       <button class="playbtn" id="btnAgain">🔄 &nbsp;MAIN LAGI</button>
-      <a class="homebtn" href="./"><span class="home-ico">🏠</span> Kembali ke Beranda</a>
     </div>
 
     <div class="overlay" id="pauseScreen" hidden>
@@ -149,7 +161,6 @@
       <h1>Berlabuh Dulu</h1>
       <p>Pompong sedang berhenti sebentar.</p>
       <button class="playbtn" id="btnResume">▶ &nbsp;LANJUT BERLAYAR</button>
-      <a class="homebtn" href="./"><span class="home-ico">🏠</span> Kembali ke Beranda</a>
     </div>
   </div>
 
