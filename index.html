@@ -1043,6 +1043,27 @@
       .ojek-sopir .ojek-sopir-daerah{margin:3px 0 0;color:var(--muted);font-size:14.5px;font-weight:600}
       .ojek-sopir .ojek-nomor{margin:2px 0 0;color:var(--sea-deep);font-size:15px;font-weight:800;letter-spacing:.02em}
       .ojek-wa-btn{width:100%;justify-content:center;margin-top:16px;padding:15px 20px;font-size:16px}
+      /* Cari ojek di sekitarku: lokasi GPS pengguna hanya dipakai
+         di browser untuk menghitung jarak dan mengurutkan ojek
+         terdekat paling atas; tidak disimpan ke database. */
+      .ojek-sekitar{
+        margin-top:14px;background:var(--surface);border:1px solid #6b5510;
+        border-radius:20px;padding:16px;
+      }
+      .btn-cari-ojek-sekitar{
+        width:100%;justify-content:center;padding:15px 20px;font-size:16.5px;
+        background:#ffc61a;color:#4a3200;border:2px solid #ffc61a;
+      }
+      .btn-cari-ojek-sekitar:hover{filter:brightness(1.07)}
+      .btn-cari-ojek-sekitar[disabled]{opacity:.65}
+      .btn-cari-ojek-sekitar svg{width:20px;height:20px;flex:none}
+      .ojek-sekitar-status{margin:12px 0 0;color:var(--ink);font-size:15px;font-weight:700;line-height:1.5}
+      .ojek-sekitar-privasi{margin:6px 0 0;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.55}
+      .ojek-sopir .ojek-jarak{
+        display:inline-block;margin:8px 0 0;padding:4px 11px;border-radius:999px;
+        background:#3a2c05;color:#ffe08a;font-size:13.5px;font-weight:800;
+      }
+      .ojek-sopir .ojek-jarak[hidden]{display:none}
       .ojek-kosong{
         margin-top:18px;border:1.5px dashed #6b5510;background:var(--surface-2);
         border-radius:18px;padding:20px;
@@ -5161,6 +5182,15 @@
           </a>
         </nav>
 
+        <div class="ojek-sekitar" id="ojekSekitar">
+          <button type="button" class="btn btn-cari-ojek-sekitar" id="tombolCariOjekSekitar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+            Cari ojek di sekitarku
+          </button>
+          <p class="ojek-sekitar-status" id="statusOjekSekitar" role="status" aria-live="polite">Izinkan lokasi supaya ojek terdekat dari tempatmu tampil paling atas.</p>
+          <p class="ojek-sekitar-privasi">Lokasimu hanya dipakai di HP ini untuk menghitung jarak. Tidak disimpan dan tidak ditampilkan ke orang lain. Jarak dihitung dari perkiraan daerah ojek, bukan titik rumahnya.</p>
+        </div>
+
         <div class="daftar-ojek-bungkus">
           <button type="button" class="btn-daftar-ojek-utama" id="tombolDaftarOjek" aria-expanded="false" aria-controls="formDaftarOjek">Daftar Menjadi Ojek</button>
           <form class="form-daftar-ojek" id="formDaftarOjek" hidden>
@@ -5214,13 +5244,14 @@
             </div>
             <span class="ojek-tag">1 tukang ojek</span>
           </div>
-          <article class="ojek-sopir">
+          <article class="ojek-sopir" data-lat="-0.521" data-lng="104.513">
             <div class="ojek-sopir-atas">
               <img src="data:image/webp;base64,UklGRjgkAABXRUJQVlA4ICwkAABQ1ACdASqQAZABPrFSo02nJKepJPDbISAWCWduSPae116t3Gdql8ugBrO/8v/xu19+e/7PX9xN/Md2nt0duv7ZnRg7+XN9js5Z4j/08HL/1j8gait7TTRwM7NhB4WU/H8fZzn/gtDVyLYJb1FzwR28Xpt3ne/nXlyBmUaJduZC4RnapOYQuAIg2lNTYFSvIyGvdJEGoVYjGpcK3GAYrYkd9VFYC9vhifbRp1uULSjikQUOYM9+y9n73auKy0CbILLdPpW+lJwNMG7odpeT82qYjTb2n3zqjMuUjsaHPfOyKKm80xDWnrPCUW/7mTphAjrBKgk7A4kHTec5ruHgCTf+l36BQGhazpCZqLddckOE35GMyGhgMJMWjTtmrB4P1JR6w8adA3iCtknwGy4Sye97/Cg19ppXRqklRqiI54oktDoWVPpHInqd5bVEpfxY06d4V5CccvJdwrVEBrRvbHxmWuDVDZa9D9tQmHKwJmldvrL6KiOQ5OkNwI7e06d/GnlzB2u6+yK+nVzGF8rfj2nKEJH9t1EGuKRnmO+1o5ndw3mjBKGDtGnrHsWSIGFplHJSyvPs4wft40qViun5cnvB2NquIZzFIImYjFKGz9sseZfwQp7xu0IQgVgGlnNePL045SVziDsyiJVN+DSS9ZzCE54IdC93S9HJsRaIGre9WlbJhR7rVcVNfxrPX+aUW2DgL5uDMMXFufxR8zaBFbkctQ4nj1DuE7rCMashXPKb4wtq+yeLrvFpjlQO0mf9r2tr+cFGOLl6odiEPfHY2CIrhfUlybnHyrrmoIrX+lYV8ylIDVAgjRIEQ/bM1dGH2wd8isd2ycOhWVyvb5KiwwmtEwhp3AivRJzX26/0ZBNjq72iNGJNFuczoxjBWGGWno/aKuIM2IkygUxYIFHcdTW7ca0VJHnHVSUgYWYYY7dgRZUOe3PAF1xCOiCZOT+xl11EziOx/gyN0lohiRNKW8+KBV2wV0zrr+OsUISWfoJYxbigMybfocguloFlmMJ5S6ZHWSuPscssKVuXcog/AwTbUpd+NU8U3GNU/klNmBSvthm5300YhoLtCBsBX/pO49whriT589Nb7N3xaxtpTlCR+Id8EZ9a2aV4IQ2sHP5wVFgVWgbcTp9AQIWvq/6vJWTKMfaBobOP9qqsXKJddBDWQTGFMivghLJ2TtYVuuGJ1xHKQnDhvzwrFdt8dXhWU8UCGIgl/n0+XgQMUQcqIyQRfmpnYaffOfepKKVQLDSGSLyez+5I16N3/Pc/G9pCBhFXQB+O3CmRxnwcwmsSXo6VsGab99/lu5FHCIoIBGysG49HUljZimTN44JUv2cvFOqRoDJV21JrsTFI5tcxNS3+2Ks8o9nCXyHBW8jswus3aEmKhrrCYDsdzqS/ik5cIjxFGm7fQyRi+PiotIFmyhiU4W+g/RmPW3e6ZMo+yZJv10MbLRLPClQfAJvjx27Ak4peNPDsSRY7jxYob7W/rKIkCAEFmnNb581avORNn2wSMiyyGC4jgnAwAk40DEMxtfnXDZ/JwciDPgeOmM77F5LkHVF9fL+VwR2Pg4scCYI/0jJZ/B6CowqzJd1pUOpL2FCNJp+A15a+pO3N/8yIM4bEKSiQpy3XO+dPj1PsmUK/ZOnSVcqVq3XdYkmcBoEepMRxcPYvkwnYmUArms9dG4ZFzFe/NaEOI631RUMOmTUPufNFKusqmGhbmQg0K5Yl/BIlhDtyhjUEKIs4ouJexYVg6Xvdx7mFwe7k0y4u/vDvTiuwfnyIPWjEG0JXGpwLWWdhWjijj5x/sLiS+Ur/+5R/qaLxtUMuqHr/QttTngeeWX7pSGqIe8tB+MLcbxUe5WofErJus0nyIWeAvUJbe3KXzV4HC6ePlWUtHHHZ33jmzVdXMRZ3Fza7tjyx8FlakVUak/1ZKR7x2tEOg3LMHdlPxY4/by9+eP3DEsbfbS7rwK7DkmFWaeHkbPUR38BIYOOD/+yb9oDEFUVAkpRjJM4UqO5llKv3lut/1kPGfocV7HyTqCkX+2Dj2ZhkSzvifNxkSVK4ARX+HGtmld9/Xw4ClieEskU/TfzB+Y0eDtTq+2BvlyACZGFfBMc63I96uraljrlxrifIg05E/s1RdB93SpdJ5PTyPtUX3MDhtbn6Udy0F60+vTbIHJRtSsjdRkXMIX51v6LfEQ+Q+9OA7toqH6Tj9N08MtmUni2dMuRC3qvFka08CyZlIOorXRPV4Z+kEIHcAmgJcRjCOaICAcS6h9UwMPmcaerfNYAA/u1GNoFyM1tiZV/6FesvvpsdtlgdtBoORO8Vky6M6RgDtsnNoghHUka9c7MmkIhoz+DHMHpJM7PAgFJsPm5l/zEANrKZAxASlZIBKAt+U63ZJA4+sLkfyDbQoo0FWJB9L8KQToHCVxXTrrUZXSDtYkLA1ssAcdGXHBX8CEpIgQN6X8skyqjm6ZE9uS4YRXlhX/CfNcYIQd2DKMNLBGMaAV6VfxZ4SFjsP92dX9i1iqq0HH+mu9Z/VXaKXMWiRhzM80opUcumTVwiFjySf2U9iRyX0RarDt7Gr7EhkrcSiiYWzsnCHk0rfHvSFQYfaR6t+sQ/f/3gPgZ9hzJAhq+u5MfBfD2Vcsy2UGTlocBu2pxsViZ79XLw1bK4c3CfVPuKOHPALwPCXGI2v/sIM+RnJ8YVDqKzJTgyu10ykRysSJXYF36J0tPI+pTT68HLcsaiPNORmI0B6/XkRehZGDfnORl/DhqZYCPuLbMiHndqMU98Kf16hpWbrRolGnpE12eQqyU+n0bqV5Nm9eLPFac84ZFr7FEy5EDDlluI2Tn8BcAILjqm02xNZIFx26i6XhmtntoNDuNqGjve2tQDjOlUsIgOamJ9th7LUekcxHzNN03JqzM1TArA4fiacUm3UyuQaOsKkD+MlDaxX8qIpkiCUcIh/Tz+Napzdx6U9+CEvPGj67ZrjUvEerOfy9JwLaaDFtQwuIDdK8fl2cMnDgrtq5gWdD0HlsVhJaSmPE8mWLaTXxmbpnocLFpM01hrcujhAOOimrNkx48coK+KowT7LRWLqi5nFriMkDSZzPoyr4h7XOuSbYBYfjDAlWJUZNmm8pwgpzT/DjVCoAAKVeZwnmkWYe/2ocfHecMrjIkjvCT+Tx7NW18rqNCWPDLj2WGLndMWvOfeBVjBL3hcncF+dXVkejb8syM05qlCcG7qKxHX2Ioj/P+Dy6XU1ewqipURZuQvlpgu5+S6qyAibG0Bb6h8VwAKg/uqEu92jpJFNdDlkZ6oQLpkgvRIR/BX/6oCaVLlzaRTdLAwZEefh3XSj2Oib7EsKY2ZwGk+7DPmrc/S0xTy+Q82AXSF3DA2+g3igcOuZI5+EpfKxtKfQJK+eFOULmSRwg9glV14nL115G4Phl1XfQNdti/q6exlJYgQlOEr00iMlhLp9oIoihB6/6YWfS7tmKDamv1CrxUpW9SmuQ3tFEA1j8IrxDEFwec+NBpgo3lQ7cpyJnpZJRzct4WCn8Xa7ktFhbUmWFvahXnG+TqsmazyJp466qA4IHLBBzVvqEHSSRWyd5y8yvfQh9BocX49gTn9dmOMQR8x4eWvI6IyhTSR2tVTiCDaVKBrmtb+4lPOFN4RT5TlKBP2OIXqTn8wpysnDHJPc0LrWhg8VmUDtdXpO7RldHAvmIZkQEP+PR/awe1VA66dWx2wkByHemRAQHNp4XLSX2HJtMFZMnp7mUxR9JUdHEiLhCG5yAM3eHWP+dYhSgNzR3P45dHkKH5Mkxq3RXWzojC0/txXylxPV2hWRgeAKez3qzVpj3x7KH16lUUUSCcPxNB15q/z9IhylakUvw8m7tBNOPKEUrXZY6sNXgZVYKwO0JS6u7yrnYiyDVGGv8QUPryvfym81A+0f3Dk2N6AQ/uqD6guUsp4slg3V+gMC+ISB6IGmmYifCgiMD1ch6d2tC+q3aDzqs2e2eETsnaQAJ7ohNSTdw5wg9IBhBg+fZotywuAdfsMLa87me6lJRS4ia5d7IEKgRkftgkBvfIY3Wk5VfeaSrNr15JXK07HNWr+ovIFpMVb9FDfn7DF3elRJ/xdCbvnEoTirxMk6X1MSHALaxNFNRyuowjFstkThf6pQwKA6dY1S99soe/0bJywkqTMUutE0RstJEnyvYadikNpu4T7uJkv68mBQyqAVVwppwLPdl5RtsMpsdUDQNjq/slYvO7ZYu3Oa1PUxRb2pwExF/g3tBycxMZ8lf2Sl2HqROKDbEMiF7F9T4OWb60dFemlYoijw2KXrqh15i2cyJ27eocMmocsY+AU8vhkRZXbqxO28++TRkxLCmcMU5zy6wxluPRHCkIXeuatAqfMMMUHMVAPJ+2glQ3sFp1hFAvT/QKx6O5dtNzypkfh/ufgKKYpEjGtJVUmltj/CynhFGj5BiQa9Tysh6NFIXVCtkKhXX1zSvYsU62az8cvAeoTx3Vfb2DaKBvzCy29f0lwoRk4ngJHnaKxSjB8bnM+NLoFpmuGyVQrUxuxWrymUcirRDsDOY0GSislxMKCI19CBaJdvXZfYqMSE+kRKOG/rGssJWSi93sKmiqzqMXlmZavmOQIAkEMlA4OOi4SgmsJWlv9ohUMfdlGpGU6iiSzeZJkBVyw+lLYoU+U9hf/RnDERh36F8KHwFB5SfN0MUIb9EiYoKx+Xvjwzdb5diSWYaCKCqPJikOt0FS7/QW7URnxt7WmhWz66KwV4hq3cGl0eWaY7XSX96VMVm+AT4OcB6gjAYktrBHrHosTX5fLBYIXjgfHXswPsLzMnCUGrtT3DP3MWAJW4F0tAf19buDOoJoiK7ZjCw12ypHBVZ2K/bNIPlySFW8acA/gQwgduvPuckasPywFUSHVThxaWsavWVssAgA7iLkDSxlu8OQ+3RcxAyDfcV6U1rFgb02uylp2XXLYB0zmuCshtVdklNQXHIRrZWOc1dSmxwTEhoZr0rXvZmqH4PysTvvo7V8KOvp3FXFkqRubfWrA1y6NJn+THolTXxyRzLWykTsda4E/OcelHjhJlpBVBVeF2zbp//t6G2w4jINctXrOKcUO98hUVRzk+pxrG4S9txw3uGqceqxlzJBLmOaIyqSHrPz2Uadk6xG7r142e1w0yW6+nM1klRNnA/v7iFZOXTp0jXdr0lbYXxehjOspftwSgrtaQCQTkQqy6ABlRP+vIYS1taa9mhMdSfjHZNj55BJieQjUZXObcXOq+Q0u46SN7FdQkidekGzm231bbTj9rUxcqcND/EBwBL37Cb/J7wGGCVXIv93Ol25myITHRay+Cclbfsbz8hTPSyNh14kmymoeYeP4XWFeVWV1ghUyCEVfNQxudbNZnXF1vbe32PkO792Fm0bJpKAd7xBGkSYahpMTmsqlrdLpvYacgJMFS4JcV4nc6Wva//XZVbU7p/rwSXGZLGvJnGSJx+LNhaiDEeEdW9O9CkdmGhIoCQlHnJClZr7tkZPqdktnF0TT0lVIMhRH8aP0Yn2ZwE/L5GqiDex87VaB3sKWl9itBZcUsIR6M/9HSu+tlmSC+xfT1UgyVdRl+X8TsL2eFP/2gYUmVhWt3dekb4EM+Tr2hl5IZDzJkLHKPIBcfNhTTTm4qIgLIdf+x05jN7Nxh7sfUoSQOxoRfVy1D20RO88zTKjwXxvfuKRnqXkeDl2uusF2itG/e/osipY2mI1vu9aZ6E3zjuOhLeOJnFVBaf8ameMJC77pDXJM1YRyIowD1hLcrYO/BA5UVxUeP2CImlaSd6LEpHr1JXcyEET9z5YAtlPlVxY+woWT7Rwj/tHfOBLao2FtXvEjGHvp3EJaIjR6j0kMLhBuwlLbeXI/frmRDj7g41xHUCHBrwu5zOTQFBHSP9SCe/fM3t0ClWjBAyBW+xp4ebaFuB1YfIld3Tp4Q2RbCJodWeQBDfnmDHLD/V7ryqpykJ5/qHIDoCjwayJ6MYwm/RLw2EgNEUDc7XIxKemIJKu/fuTmt4mEYIPtrX4b2TKFMEgt7hPhhE4nATkEpxhgAXCuJRjzVLj8NsGP4wBcX2GpHsrAb6qi2+kHnTXkqNphdIQeCHQ5sY1gbdkpxIuzEx5q5WMVq83BWCcHdtwoz50d681R01YE8bDWHuHE6mrhptSWrDL4m2ex0fNHoBFKPbyudhnQ1XD4E1+AXPhyHY77VL+mc+7D4tnekAxqnZ0upMWfMRR3B633G5zz9rWEkhGiLGsuHaU3KxHCwfx0nYJNn4k0yACCxR3FKn4CPQ/q6Xnpfu2MJL8hj89xPoWhYEjwMc3TMGIgYwIYZxp1/I3pEqC/cKZAnmSNgNQTxf3L0E6HvNvHZUH13THmTjsy7r3LIGP/p/HVOAI9gF8h35WoTNPa3JhAucQXqY9/lK3LYv5Y5FsfGtrE5HMKTLB4pZoy4T3b/T7ksrSH4uLVkFqgAjDitpl5euDTvq/cJwLqQi4CJ2r8uXpwSADk9w4ZJefKdAYBE9oux6mzje+p8mqMbddusTQPXJF0YHBKB/aOBnlfeWpPRbGTg8ZfehoyAymWl/UUcaaxH43nBx1uywYBuLDjBI0jV+4GZIBw3CCcMJJRX3zufAfPPervrztWeXDATDByziE4KXpfWC77fevKsz9mECDZHIEnjaGNWUZ+2LwEtJ/8JnKfGExNdj/Ar4RlN/3dJuOqA4eGC4lTjEQ/V4qc/dUjnRnqy8YPg6KN52WP3wnx62+9NTq0mD0dx8Ynwc8BFXN6eEcZbbfp5iiNFSSlUUOhRlLr7P1yoMgv4Hjyi4hqrMaFQVxD1NF+BwhwgruHsR0mQEkVTG64hw3ERZdW7/ZXdLs0K9lCnmJr+M4v2Gc+JiVmlHMze49UkIpvRi4Ey7/r8qZ7nN/S35dlQ5StPcjI/xeXj2/dYV/YQYsukHZpHV3+64afJnZxeb7Qdl35Xtn4kGmd/Y9nSyIjQB1emGB1tIGeE6D/VsC3IwcHYXK/QQPpsTriOcrbtG/VaVv47qhJ3D38M42UgY9hIBP4RgcUEMsuwhOcttVYTbcN61RmesUitIgGnqmQafz/isQ3LloqtziZyC+M3MQ0hFqbY2A+rl8ier4smjtgF78jHpATjm7bGaTwiypAS6uqBchmNo2hUsiKLs1JdvTUuzWC6PnnyL5mgINBtNYeZjwwateiK4pFm0zaTJ2kgNu93scRG1yjjzvXOzcp8CghlA5IJHbELYcuPF/K2FFXC35pXLKCB6WxORXKRIZNszIZcgHmr76ixAPgnar4d9WAM3YAqxdHP8M6c3IW4Fncpny85SXz997fNn/nzS9edQRf1kpuUDEFFJs6/pj83TSiWooF0WTF29yehNqU2CClnpUACDrTnIs5zYaRJxIQXmE5BC1TvGMMLEM7A4G1B6aLR+kjmfGX4w1qm1MCCuHx2KTaMkzz6NOfDGlRpR91+WnXdpKNsxUzjRgKG9UL0SakEyEy01v96m6Ove+JcBZjxktwt3jjHOtFoCnIHndaNJO6bWj0gPBM/VANEJtp3t9JuJyfzbM10C2wfLREcrNGRrhtgwVX0V9tZ5by4E/j1bLGmR6Ka0ua3BFAHY0J+6pmG4gGvT0aLD4JjO+EOHdVh8p2hMtakbEZ9dUC+aXrF1mDZnEGOCQOSb2s7HMQWblIk3nsEA85K83zjm2at59+tLNaspf13lVGywVyHBBV2JKPNmFBpeahabPLpXHuEJsssMVnoUofXVGeYoSRNZt37P6xp8LqoiNpH84xhwpaVLVV+KikwoEZ+Gp5Oe6t90I07xUi8frUOhIkpHbAi+eLkDadbJxN00wOciOlC8lsUfo1UgmE5vU/4jqaS1BU1gfud19aNHyPcxRDr8RoHS9J2aY6HKHZ5MaRi1CIK25QV/4ib6kUgMZ3T7Wk5HyiUYnnBZevnfe4etPQ20Od6cxP9hH4sD1O6/g0OR1cr0l1nDDIlrdH/JYoxcfplIJwFHEd+IkyIKzSa3FT8sYhpZA07wRuSX/uCHqfoqwKoFS2JjxLLryqDnE7QcDnVT7EDX0fSivRQHsosok1PaZkzZWl7aoDU/6XLdwb0UHfWlq3q30VXJPXe8xaEqoFGQ9C1Q4R7aCGWxbpAvYF//vAMTHal6lLmb798J4XlGLm7IuS+eTEeEqTYmNhlDIbo0hXCZcJtw+qI9kYzIFyyzyufrAxP/DSWLfxV6GN882Ugz3KWO7R4chk0bIUbkvfjBrq9llDsj90e24AEZssbTzQ3MNP5T9BScYuhdt9M0IaeGDR9Y3Tz+B13OMC5AO3jx9AY1sb/Yoi6AdSU1aIl3rjfvlJJVgdgy+DYjYxRXOK2D/QABF79T3/fKXuo0KEwygbV3uiy6oP+03waJ7utsLOvpvupARPQTE4S5cNd9ZNuf/l/S3jHRv4abFKN8uhHQ7xip9WunOrYIMvX4ovyOiRGy6fwa5VOPixQpP/lwyikTzCHMwZW4g6r1Zq85fi3NDkQOQCs251eBWKVRqwmPFt9stmp4j3esLUAXJ77yq1ZMHRnUb0NSwLU/K0DYi0JIo1DNSaEe7K94h6ctUGnYmoZcx2S4+nVH/fuDw8sQnSvfvry3et7ZDlDw4kmjcwuqDKaX+8tu1JFpjc5LBJFoX9Y9IgvxCbV4BxSehIYeAPjgzlHPVfl1s+erC146NyUKLgKlP40xzsvcmVC7MCr0zhzLWSXxqzi9hPV6ntNLbObyJIaaYlAiTF8QA+pvDRvn9fX39S0IjmzEHUDPNrbUksPzH1MQk+aFOhmMAJAn3G6YzAJW2/6hjURmNOlHbG7J7gBs4W/uEdhDOXjg5l5x1QHBmVnYwKOIxnLprcunoF3Yi9ZV103+YpKL52MzyFb6K+piBVBMiwlIJcKHZi4oNa4AehcOVA2rLB6GrsHtoBCNwuX8mt1MyNsScmJ2TROzm/OfMaZasxCjvACfdLYXB0KfndcSjVd2AIDFqQDMKqISpUtmjPkdFp72HwWUyz+7HMF9IRmJtiNKVoI4vZJ/edD94QPMTW1e/ZTdj8VpjLrVXn+M29eSeE6nEj7Do5dx0UhrORtA+rbF/HFU3zmOrK+EoWr94CqJri+oJgggOWZCECknyZHD1fNr7bwLhIesrefLwdRSekHQqD0K0Tny3zQd4C35pcAKHlERmbqSoqxNJBIB7ieJTWkDZBmyuwuU+wWZbkPwUHuAaSV/yJc2NQ3Ricz8IOSEhSzgNuVMk5Bj7l1rr4t0y30FmlvpGWtVARfliMdr6uAle08ajQoqpSj69+HMsu5uVpUra9w9lO0k6wTW7A0ksimSH9DKu151X8m7r/5H40mntvB7AcyCiP7xay1n2OZj3hiIYxQI813EWtG0HZAG/jtk5YpefjI3a48qgzSRGIqem/OTtFjBCY8EYS76/yAgaYg9THTF60C+QcteO+UIOCNuIHjOhdA/lhS0ztq9fZJjLfR6XfEatqUGsR4hMajMwM5NM9dJ4pEHBHDK4UD7W52ZvhpqKbzDUwFg3KwOeP+BoHQjQ/S0vyEZuJtIhiFmMb+Fxkv3t7HArD8IjbSi3WB/EhRb3oLrEdbLhNbAzw56hWR35mQlqDifFPHGkLyrOmRLj/hq7Ep18F3U4AcjiFCUMIh7E4fUiV3uXySMfZSjq/dBS/uhW7vIbiufN5ZF+sNjeKfYNhErU2LbvmTuRFf3zuuJD/MLzrN+RhKv/gEcMSQGlpqFNSJRC0Ba2aa+SSZ3eQm8ACcYbTptda03Kqsiy7DQvAn4SrI9LRjAlIK3TpjtH3wvvxpUo4zrKy9j0uGdQDWzCG4+R+fNLaL42CLDPwlbohqDdxv+1Kn5pb+ONzi68YliwocebydeLzOMycpyZDdcuQDhWtkELbmehj8q30dt/1E553O1O2UznHHyiq2u39D71Ck8ck+erFuVVq+L0P5/Y1YG7D4UucMxnoa+qNSF8CKpt1btVl24eHHKrddAYl2PcOPLLsPF18ZQusHY9YLFuULeUmG2R6oawrWhLRXkPyzUsOhVRUjUjsWbsVUpI/jQ/iyDrndhTggoT3/QxnegyllB25t4jSzaWnD2BmgFNSjVsBuDHiQEQxZOQpjoJkiYcAEnalxaO8LCx63QyTQD2pcwslHwbsXsDyasK/R5U/z/NkEc4YYob9zsnwr1edNxQ7TXVtzd8upHVnwZg3tft8z7GOCw/lRFUd7GyVQYAv3hnEYGauNNaVe1TtYXlN/UF55XC0bh/ACiR20SDmQN2Uv0L8IjsqY0w+RyP458YUFbauISKFvixQCG6MmXGGs3WS1fcRA1P/ylVu5mwnvHLv9KMgaTJ1oWAkEyZHP7URbWvwQUgeDTP7bhH71pxmb5Tn3aOBixez8Q6VS6TbkE5Y7C+6CaJlXB1z3RcOsBluSc+o/e8ZwZ4OqFJkoQm6Pp79Q644BpBn/bwAdKuATSTUPgH/8d7riMPFwKVsD6qmqb6HWPCkabZUgwR+kit9ssfwt9gi5qM3yYJHG0K6dJ378lmgXBbPbdTk7mAvbwBgGn0v6eWyJ84qv5N1qZ4+ZD/aDYgX+RUPBiIiniVQxCAi2CHXN9ktqfo7oQLAbKYlG6fro4s9LYSRMiIiNL73mu9pKkGuX7S6dAApvQY0qYZbvSTPp2dR1luyAU8tncWQfATlu42OTFktHFFIvlwv7SE5oJSyh+vRtoxTyzeHaWJZ/7t8kEPjpLSrPlpbkcYvnuDRV1AUvvDAE39BFkJK8UuFfyqqxrfLfh8YFmwiljR2FWdvJD+2sZ83Rg54Rgvt6m8nV3VW2oyhqeA9vPXtxSUFs0o3uofiMNBEiauHiq6yS3+pQ7imsHC1FcqAsgsw6VAW7MqlgDap8Bk7xMZ7ZFML1p0dKTcbPOqP2VGHKjVze7+MRps5c4sLq39nXvfEoyOk0x6hARBEPjAHSqMWPMsyPChsChEjDanC5yurUuRU38sMyt8bYQBVS2lam1zprrWR/XhFMjb6Tx7ZlDUMT0PutpvQm7rwcIXs+O2fI7m2JwIphCcoKp3qRoANGrFUW5XaCmDVtZxPBzTv2ZLlw2UsooHIyd6VLCyXG6k5qX+s+rTHF6nWO7zTvMHSc6qrl2TJDLfNbRAeV8x/K4/rKJbtcpiDe3dmBvF8n2UN4BlesRu4t/1Dee5YOUj1yUtGv6MQNpcFsqgXA9y5MSULKhct9hiueJtzvMGFtlagGLBYJ1/b4QwLuYqAmDj7CYCc6gc5ID5yAj6PBtPZFKxs5m7AyB80bw/C58fNRVIyYPwNQhqmADiimqpCL82p0RyXJ7tRYhCrziHWHhuNv6frreTuUJbsgP+00P4Uq+y2mY1F6JscKbRr85H94a8UfFNCY7/wqR7GPFc3vBE7wwzXXCyb2AaE19w3RdJ5b2T+V+WJBg8+JIXYU1Tp9GYmT6PNSVXDeW2HI2ofXE44Kb4wvqkqj8QbL6+IYPNmQi+eHehmuriWvmNfJh1B1HvXLGKaYdbTAelPG+xJKSCf39esnQ72VaL7a9Qu/GkvVc1giNKtMuKW/whcwtHaRFClxVSc3UayHZ92WcO8OQSlqYodu1pjBLDsP1bCDkSIBZ073QtyFwkXM8idaMeXcqYLtC+30SioGWkPiXm9CuFP1cOmXyGZ3EDiS4GZ8E1bYjry3IIkeHS608ehJIl4Ng2lRHydT8QrM3Tw+3yl1Jo4JtYc1V/qcqVB2pcR9G0BhonEVblPjbaOtBs3r5DWMzTDfkG145GIbyEm0SagxwvW/vEneRCpg1FJTpdJVi4mnI+dnfw1JTu94OUfiUuACSb4zqwTnqVBN3vnJRpHKregTXqYI0jAUse157/fC6h42VWWwtJPc3O3P3Q2gsUlEPHz3QVR17+6HrYnDYE4JMXVEAsH6RrV9+XGl+myOB/zs9dn/Pw8/s9tqWCP0cRzBZ7nfOLgaIBpaDa2+bn3n3DYk4VD7IdMlOBy6jOYIb1JRzMm8sxPWq9pIMM5K7kpeOlXmqm5874t6gBDDKoslNMGQJ8UhIzaUGApmff3uYZrte4Ky8lai2M6ja0IByjVcktbkYZdruxdqVot5Cl60KjXgZYYmoowaG6esxc/IabO3JwlPecbm9y2bp0Czs8pfuhtBMPDk5HBXMj1A5PmwIrmAzl/4qoVzFer2JwiL1bdo0E0OpzKQKjd/CjXwN5diho2EaANgAokKfKFMnQWNtUZVuM36FvX/Sh/Vv4QRa59M8RbvPUSPlp/RsdgWwnNKw+goRaNPGBMa2+78k9KmOC+9Dp2T3QHx697R+M+hrENMkvo7Y0ojiXJVKEv6IMnmmTBy/YHXdaXio+93wi6D39YaZuoAA==" alt="Foto Ripandi Pirdaus (Firdaus), tukang ojek Kecamatan Singkep" loading="lazy" width="76" height="76" />
               <div>
                 <h3>Ripandi Pirdaus (Firdaus)</h3>
                 <p class="ojek-sopir-daerah">Desa Batu Berdaun, Kecamatan Singkep</p>
                 <p class="ojek-nomor">WA 0821-6988-6856</p>
+                <p class="ojek-jarak" hidden></p>
               </div>
             </div>
             <a class="btn btn-wa ojek-wa-btn" href="https://wa.me/6282169886856?text=Halo%20Firdaus%2C%20saya%20mau%20pesan%20ojek%20di%20Kecamatan%20Singkep.%0ALokasi%20jemput%3A%20%0ATujuan%3A%20" target="_blank" rel="noopener" aria-label="Pesan ojek ke Firdaus lewat WhatsApp">
@@ -14536,6 +14567,25 @@
           daerah.classList.add("ojek-daerah-ada");
           var kartu = document.createElement("article");
           kartu.className = "ojek-sopir";
+          /* Titik perkiraan kecamatan untuk hitung jarak ojek
+             terdekat (bukan titik rumah). Tambah/ubah di sini
+             bila ada daerah baru. */
+          var titikKecamatan = {
+            "singkep": [-0.521, 104.513],
+            "singkep-barat": [-0.487, 104.444],
+            "lingga": [-0.191, 104.591],
+            "lingga-timur": [-0.255, 104.798],
+            "lingga-utara": [-0.204, 104.753],
+            "senayang": [0.060, 104.647],
+            "selayar": [-0.290, 104.433],
+            "bakung-serumpun": [-0.050, 104.550],
+            "kepulauan-posek": [-0.150, 104.320]
+          };
+          var titik = titikKecamatan[slugKecamatan(orang.kecamatan)];
+          if (titik) {
+            kartu.setAttribute("data-lat", titik[0]);
+            kartu.setAttribute("data-lng", titik[1]);
+          }
           var atas = document.createElement("div");
           atas.className = "ojek-sopir-atas";
           var isiKartu = document.createElement("div");
@@ -14554,6 +14604,10 @@
             kendaraanTeks.textContent = orang.kendaraan;
             isiKartu.appendChild(kendaraanTeks);
           }
+          var jarakTeks = document.createElement("p");
+          jarakTeks.className = "ojek-jarak";
+          jarakTeks.hidden = true;
+          isiKartu.appendChild(jarakTeks);
           atas.appendChild(isiKartu);
           kartu.appendChild(atas);
           if (nomor) {
@@ -14572,6 +14626,7 @@
             kartu.appendChild(btnWa);
           }
           daerah.appendChild(kartu);
+          if (window.aturUrutOjekSekitar) window.aturUrutOjekSekitar();
           var tag = daerah.querySelector(".ojek-tag");
           if (tag) {
             var jumlah = daerah.querySelectorAll(".ojek-sopir").length;
@@ -14593,6 +14648,141 @@
         }).then(function (daftar) {
           if (Array.isArray(daftar)) daftar.forEach(tampilkanOjekDisetujui);
         }).catch(function () { /* daftar yang ada tetap tampil */ });
+      })();
+    </script>
+    <script>
+      /* Cari ojek di sekitarku (halaman Pesan Ojek):
+         saat halaman Pesan Ojek dibuka, browser diminta izin
+         lokasi GPS, lalu tukang ojek diurutkan dari yang
+         terdekat dari pengguna (jarak perkiraan dari daerah/
+         kecamatan ojek, bukan titik rumah) dan tiap kartu
+         menampilkan jaraknya. Lokasi pengguna HANYA dipakai
+         di browser ini untuk menghitung jarak: tidak dikirim
+         ke server, tidak disimpan ke database, dan tidak
+         ditampilkan ke pengguna lain. Bila izin ditolak atau
+         lokasi tidak tersedia, daftar ojek tetap tampil
+         seperti biasa dan tombolnya bisa diketuk untuk
+         mencoba lagi. Belum ada data status aktif/online
+         tukang ojek, jadi urutannya murni jarak terdekat. */
+      (function () {
+        var tombol = document.getElementById("tombolCariOjekSekitar");
+        var status = document.getElementById("statusOjekSekitar");
+        if (!tombol || !status) return;
+        var lokasiPengguna = null;
+        var sedangMencari = false;
+        var otomatisSudahDicoba = false;
+
+        function aturStatus(pesan) { status.textContent = pesan; }
+
+        function jarakKm(lat1, lng1, lat2, lng2) {
+          var R = 6371;
+          var dLat = (lat2 - lat1) * Math.PI / 180;
+          var dLng = (lng2 - lng1) * Math.PI / 180;
+          var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(lat1 * Math.PI / 180) *
+            Math.cos(lat2 * Math.PI / 180) *
+            Math.sin(dLng / 2) * Math.sin(dLng / 2);
+          return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+        function formatJarak(km) {
+          if (km < 1) {
+            return "\u00b1" + Math.max(50, Math.round(km * 1000 / 50) * 50) +
+              " m dari kamu";
+          }
+          return "\u00b1" + km.toFixed(1).replace(".", ",") + " km dari kamu";
+        }
+
+        /* Urutkan kartu ojek (darat & laut) dari yang terdekat;
+           kelompok kecamatan ikut urutan ojek terdekatnya. */
+        window.aturUrutOjekSekitar = function () {
+          if (!lokasiPengguna) return;
+          ["gridOjekDarat", "gridOjekLaut"].forEach(function (idGrid) {
+            var grid = document.getElementById(idGrid);
+            if (!grid) return;
+            var kelompok = Array.prototype.slice.call(
+              grid.querySelectorAll(":scope > .ojek-daerah"));
+            kelompok.forEach(function (daerah) {
+              var kartu = Array.prototype.slice.call(
+                daerah.querySelectorAll(":scope > .ojek-sopir"));
+              kartu.forEach(function (k) {
+                var lat = parseFloat(k.getAttribute("data-lat"));
+                var lng = parseFloat(k.getAttribute("data-lng"));
+                var label = k.querySelector(".ojek-jarak");
+                if (isFinite(lat) && isFinite(lng)) {
+                  k._jarakOjek = jarakKm(lokasiPengguna.lat,
+                    lokasiPengguna.lng, lat, lng);
+                  if (label) {
+                    label.textContent = formatJarak(k._jarakOjek);
+                    label.hidden = false;
+                  }
+                } else {
+                  k._jarakOjek = Infinity;
+                  if (label) label.hidden = true;
+                }
+              });
+              kartu.sort(function (a, b) {
+                return a._jarakOjek - b._jarakOjek;
+              });
+              kartu.forEach(function (k) { daerah.appendChild(k); });
+              daerah._jarakOjek = kartu.length
+                ? kartu[0]._jarakOjek : Infinity;
+            });
+            kelompok.sort(function (a, b) {
+              return a._jarakOjek - b._jarakOjek;
+            });
+            kelompok.forEach(function (d) { grid.appendChild(d); });
+          });
+        };
+
+        function cariOjekSekitar() {
+          if (sedangMencari) return;
+          if (!navigator.geolocation) {
+            aturStatus("HP/browser ini tidak bisa membaca lokasi, " +
+              "jadi daftar ojek tampil seperti biasa di bawah.");
+            return;
+          }
+          sedangMencari = true;
+          tombol.disabled = true;
+          aturStatus("Mencari lokasimu\u2026 izinkan akses lokasi " +
+            "bila HP bertanya.");
+          navigator.geolocation.getCurrentPosition(
+            function (posisi) {
+              sedangMencari = false;
+              tombol.disabled = false;
+              lokasiPengguna = {
+                lat: posisi.coords.latitude,
+                lng: posisi.coords.longitude
+              };
+              window.aturUrutOjekSekitar();
+              aturStatus("Ojek terdekat dari lokasimu tampil paling " +
+                "atas. Jaraknya perkiraan dari daerah ojek.");
+            },
+            function () {
+              sedangMencari = false;
+              tombol.disabled = false;
+              aturStatus("Izin lokasi belum diberikan, jadi daftar " +
+                "ojek tampil seperti biasa. Ketuk tombol " +
+                "\u201cCari ojek di sekitarku\u201d untuk mencoba lagi.");
+            },
+            { enableHighAccuracy: false, timeout: 12000,
+              maximumAge: 60000 });
+        }
+        tombol.addEventListener("click", cariOjekSekitar);
+
+        function diHalamanOjek() {
+          var hash = window.location.hash;
+          return hash === "#pesan-ojek" ||
+            hash === "#pesan-ojek-laut" ||
+            hash.indexOf("#ojek-") === 0 ||
+            hash.indexOf("#laut-") === 0;
+        }
+        function otomatisCari() {
+          if (otomatisSudahDicoba || !diHalamanOjek()) return;
+          otomatisSudahDicoba = true;
+          cariOjekSekitar();
+        }
+        window.addEventListener("hashchange", otomatisCari);
+        otomatisCari();
       })();
     </script>
   </body>
