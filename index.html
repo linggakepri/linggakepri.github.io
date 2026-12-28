@@ -3163,7 +3163,7 @@
          Bangunan (Jasa Tukang Bangunan tetap ada di grid menu
          utama). Halaman #login berisi form Masuk/Daftar yang
          tersambung ke Supabase Auth (database Firdaus); setelah
-         masuk halaman ini menjadi Profil (nama, email, tombol
+         masuk halaman ini menjadi Profil (nama, nomor telepon, tombol
          Keluar) dan label menu bawah/bar atas menjadi Profil. */
       .nav-login{
         text-decoration:none;font-weight:800;font-size:13.5px;flex:none;
@@ -3213,6 +3213,7 @@
       .login-form{margin-top:20px;display:grid;gap:16px}
       .login-field{display:grid;gap:7px}
       .login-field label{font-weight:700;font-size:14.5px}
+      .login-bantuan{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
       .login-field input{
         font:inherit;font-size:16px;color:var(--ink);width:100%;
         background:var(--surface-2);border:2px solid var(--line);
@@ -3253,14 +3254,14 @@
       .login-status.gagal{background:rgba(248,113,113,.13);border-color:rgba(248,113,113,.5);color:#fecaca}
       .login-submit:disabled{opacity:.65;cursor:wait;filter:none}
       .login-lupa{margin:-4px 0 0;text-align:right}
-      .login-lupa button{
+      .login-lupa a{
         font:inherit;font-weight:700;font-size:14px;cursor:pointer;
         background:none;border:0;color:var(--sea-deep);padding:6px 2px;min-height:36px;
+        text-decoration:none;display:inline-flex;align-items:center;
       }
-      .login-lupa button:hover{text-decoration:underline;text-underline-offset:3px}
-      .login-lupa button:focus-visible{outline:3px solid var(--sand);outline-offset:1px;border-radius:8px}
-      .login-lupa button:disabled{opacity:.6;cursor:wait}
-      /* Profil setelah masuk */
+      .login-lupa a:hover{text-decoration:underline;text-underline-offset:3px}
+      .login-lupa a:focus-visible{outline:3px solid var(--sand);outline-offset:1px;border-radius:8px}
+            /* Profil setelah masuk */
       .login-profil{margin-top:22px;display:grid;gap:16px}
       .login-profil-atas{display:flex;align-items:center;gap:15px}
       .login-avatar{
@@ -3268,7 +3269,7 @@
         background:var(--sea);color:#04222b;font-size:27px;font-weight:900;
       }
       .login-profil-nama{margin:0;font-size:21px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
-      .login-profil-email{margin:3px 0 0;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+      .login-profil-nomor{margin:3px 0 0;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
       .login-keluar{
         font:inherit;font-weight:800;font-size:16px;cursor:pointer;width:100%;
         background:transparent;color:#fca5a5;border:2px solid rgba(248,113,113,.65);
@@ -5382,8 +5383,8 @@
         <div class="login-kartu">
           <span class="login-ikon" aria-hidden="true"><svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="8"/><path d="M7 42c2.5-8 8.5-12 17-12s14.5 4 17 12"/></svg></span>
           <h1 id="loginJudul" tabindex="-1">Login</h1>
-          <p class="login-sub" id="loginSub">Masuk ke akunmu di website Kabupaten
-          Lingga Kepulauan Riau.</p>
+          <p class="login-sub" id="loginSub">Masuk cukup pakai nomor telepon
+          dan kata sandi — tanpa email.</p>
           <div id="loginFormWrap">
             <div class="login-tab" role="group" aria-label="Pilih Masuk atau Daftar">
               <button type="button" id="tabMasuk" aria-pressed="true">Masuk</button>
@@ -5396,11 +5397,14 @@
                        placeholder="Nama kamu" autocomplete="name" />
               </div>
               <div class="login-field">
-                <label for="inputAkun">Email</label>
-                <input id="inputAkun" name="email" type="email"
-                       placeholder="contoh@email.com"
-                       autocomplete="email" autocapitalize="none"
-                       spellcheck="false" inputmode="email" />
+                <label for="inputAkun">Nomor telepon</label>
+                <input id="inputAkun" name="nomor-telepon" type="tel"
+                       placeholder="0812-3456-7890"
+                       autocomplete="tel" autocapitalize="none"
+                       spellcheck="false" inputmode="tel"
+                       aria-describedby="bantuanNomor" />
+                <p class="login-bantuan" id="bantuanNomor">Cukup nomor
+                telepon saja, tanpa email. Boleh ditulis 08… atau +62…</p>
               </div>
               <div class="login-field">
                 <label for="inputSandi">Kata sandi</label>
@@ -5414,7 +5418,7 @@
                 </div>
               </div>
               <p class="login-lupa" id="lupaWrap">
-                <button type="button" id="lupaSandi">Lupa kata sandi?</button>
+                <a id="lupaSandi" href="https://wa.me/6282169886856?text=Halo%20admin%2C%20saya%20lupa%20kata%20sandi%20akun%20website%20Kabupaten%20Lingga.%0ANama%3A%20%0ANomor%20telepon%20akun%20saya%3A%20" target="_blank" rel="noopener">Lupa kata sandi? Hubungi admin</a>
               </p>
               <p class="login-status" id="statusLogin" role="status"
                  aria-live="polite" hidden></p>
@@ -5428,7 +5432,7 @@
               <span class="login-avatar" id="profilAvatar" aria-hidden="true">?</span>
               <div>
                 <p class="login-profil-nama" id="profilNama"></p>
-                <p class="login-profil-email" id="profilEmail"></p>
+                <p class="login-profil-nomor" id="profilNomor"></p>
               </div>
             </div>
             <p class="login-status sukses" id="statusProfil" role="status"
@@ -6796,18 +6800,24 @@
       /* Login/Profil tersambung ke Supabase Auth (database Firdaus)
          lewat REST Auth: daftar POST /auth/v1/signup, masuk POST
          /auth/v1/token?grant_type=password, keluar POST
-         /auth/v1/logout, lupa kata sandi POST /auth/v1/recover.
-         Kunci yang dipakai publishable key (aman publik); secret
-         key tidak pernah dipakai di website. Email + kata sandi;
-         nama disimpan di user_metadata (full_name). Sesi
-         (access_token, refresh_token, dan data pengguna) disimpan
-         di localStorage supaya tetap masuk setelah halaman dimuat
-         ulang; selama masuk label menu bawah dan bar atas menjadi
-         Profil, dan halaman #login menampilkan nama, email, dan
-         tombol Keluar. Tautan konfirmasi email dari Supabase
-         kembali ke website dengan token di alamat (#access_token=
-         ...): token itu ditangkap di sini, disimpan sebagai sesi,
-         lalu alamat diganti menjadi #login. */
+         /auth/v1/logout. Kunci yang dipakai publishable key (aman
+         publik); secret key tidak pernah dipakai di website.
+         Pengguna cukup memakai nomor telepon + kata sandi, tanpa
+         email yang terlihat/diminta: nomor dinormalisasi
+         (08xx -> 628xx, +62xx -> 628xx) lalu dipetakan internal
+         ke email sintetis <nomor>@linggakepri.app untuk Supabase
+         Auth yang sama. Nama dan nomor telepon disimpan di
+         user_metadata (full_name, nama, nomor_telepon, phone);
+         profil menampilkan nomor telepon, bukan email sintetis.
+         PENTING: di Supabase (Authentication > Providers > Email)
+         "Confirm email" harus DIMATIKAN, supaya akun nomor telepon
+         langsung aktif setelah daftar — email sintetis itu tidak
+         bisa menerima tautan konfirmasi. Lupa kata sandi diarahkan
+         ke WhatsApp admin. Sesi (access_token, refresh_token, dan
+         data pengguna) disimpan di localStorage supaya tetap masuk
+         setelah halaman dimuat ulang; selama masuk label menu
+         bawah dan bar atas menjadi Profil, dan halaman #login
+         menampilkan nama, nomor telepon, dan tombol Keluar. */
       (function () {
         var form = document.getElementById("formLogin");
         if (!form) return;
@@ -6826,14 +6836,13 @@
         var gantiTeks = document.getElementById("gantiTeks");
         var gantiMode = document.getElementById("gantiMode");
         var lupaWrap = document.getElementById("lupaWrap");
-        var lupaSandi = document.getElementById("lupaSandi");
         var judul = document.getElementById("loginJudul");
         var sub = document.getElementById("loginSub");
         var formWrap = document.getElementById("loginFormWrap");
         var profil = document.getElementById("loginProfil");
         var profilAvatar = document.getElementById("profilAvatar");
         var profilNama = document.getElementById("profilNama");
-        var profilEmail = document.getElementById("profilEmail");
+        var profilNomor = document.getElementById("profilNomor");
         var statusProfil = document.getElementById("statusProfil");
         var tombolKeluar = document.getElementById("tombolKeluar");
         var labelBawah = document.getElementById("labelLoginBawah");
@@ -6863,8 +6872,45 @@
         }
         function namaPengguna(user) {
           var meta = (user && user.user_metadata) || {};
-          return meta.full_name || meta.nama || meta.name ||
-            ((user && user.email) ? user.email.split("@")[0] : "");
+          return meta.full_name || meta.nama || meta.name || "Pengguna Lingga";
+        }
+        /* Nomor telepon dinormalisasi ke format 628xx: tulisan
+           08xx, 8xx, 62xx, +62xx, dan 0062xx (dengan spasi, titik,
+           strip, atau kurung) semuanya menjadi nomor yang sama,
+           supaya daftar dan masuk selalu cocok. Mengembalikan ""
+           bila nomornya tidak masuk akal sebagai nomor HP. */
+        function normalkanNomor(mentah) {
+          var teks = (mentah || "").toString().trim();
+          if (!teks || /[^0-9+\s.\-()]/.test(teks)) return "";
+          var n = teks.replace(/[\s.\-()]/g, "");
+          if (n.indexOf("+62") === 0) n = "62" + n.slice(3);
+          else if (n.indexOf("0062") === 0) n = "62" + n.slice(4);
+          else if (n.indexOf("62") === 0) { /* sudah 628xx */ }
+          else if (n.indexOf("08") === 0) n = "62" + n.slice(1);
+          else if (n.indexOf("8") === 0) n = "62" + n;
+          else return "";
+          return /^628\d{7,12}$/.test(n) ? n : "";
+        }
+        /* Tampilan nomor untuk pengguna: format 08xx berkelompok,
+           contoh 0812-3456-7890 (bukan email sintetis). */
+        function formatNomor(nomor) {
+          if (!nomor) return "";
+          var lokal = "0" + nomor.slice(2);
+          return lokal.replace(/(\d{4})(?=\d)/g, "$1-");
+        }
+        function nomorPengguna(user) {
+          var meta = (user && user.user_metadata) || {};
+          var dariMeta = normalkanNomor(
+            meta.nomor_telepon || meta.phone || meta.telepon || "");
+          if (dariMeta) return dariMeta;
+          var email = (user && user.email) || "";
+          if (/@linggakepri\.app$/i.test(email)) {
+            return normalkanNomor(email.split("@")[0]);
+          }
+          return "";
+        }
+        function emailSintetis(nomor) {
+          return nomor + "@linggakepri.app";
         }
         function tampilkan() {
           var masuk = !!(sesi && sesi.user);
@@ -6882,7 +6928,8 @@
             sub.textContent = "Kamu sudah masuk ke akunmu di website " +
               "Kabupaten Lingga Kepulauan Riau.";
             profilNama.textContent = nama;
-            profilEmail.textContent = sesi.user.email || "";
+            profilNomor.textContent = formatNomor(nomorPengguna(sesi.user)) ||
+              "Nomor telepon belum tercatat";
             profilAvatar.textContent = (nama.trim().charAt(0) || "?").toUpperCase();
             if (window.location.hash === "#login" ||
                 window.location.hash === "#masuk" ||
@@ -6891,8 +6938,11 @@
             }
           } else {
             judul.textContent = mode === "daftar" ? "Daftar" : "Login";
-            sub.textContent = "Masuk ke akunmu di website Kabupaten " +
-              "Lingga Kepulauan Riau.";
+            sub.textContent = mode === "daftar"
+              ? "Daftar cukup pakai nama, nomor telepon, dan kata " +
+                "sandi — tanpa email."
+              : "Masuk cukup pakai nomor telepon dan kata sandi — " +
+                "tanpa email.";
           }
         }
         function pesanStatus(teks, jenis) {
@@ -6903,7 +6953,6 @@
         function aturSibuk(nilai, teksSubmit) {
           sibuk = nilai;
           submit.disabled = nilai;
-          lupaSandi.disabled = nilai;
           if (teksSubmit) submit.textContent = teksSubmit;
           else if (!nilai) submit.textContent = mode === "daftar" ? "Daftar" : "Masuk";
         }
@@ -6916,6 +6965,11 @@
           namaWrap.hidden = !daftar;
           lupaWrap.hidden = daftar;
           judul.textContent = daftar ? "Daftar" : "Login";
+          sub.textContent = daftar
+            ? "Daftar cukup pakai nama, nomor telepon, dan kata " +
+              "sandi — tanpa email."
+            : "Masuk cukup pakai nomor telepon dan kata sandi — " +
+              "tanpa email.";
           submit.textContent = daftar ? "Daftar" : "Masuk";
           gantiTeks.textContent = daftar ? "Sudah punya akun?" : "Belum punya akun?";
           gantiMode.textContent = daftar ? "Masuk" : "Daftar";
@@ -6966,18 +7020,18 @@
             .toString().toLowerCase();
           if (kode === "invalid_credentials" ||
               msg.indexOf("invalid login credentials") !== -1) {
-            return "Email atau kata sandi salah. Periksa lagi, lalu coba masuk kembali.";
+            return "Nomor telepon atau kata sandi salah. Periksa lagi, lalu coba masuk kembali.";
           }
           if (kode === "email_not_confirmed" ||
               msg.indexOf("email not confirmed") !== -1) {
-            return "Email kamu belum dikonfirmasi. Buka kotak masuk emailmu, " +
-              "klik tautan konfirmasi dari Supabase, lalu masuk lagi di sini.";
+            return "Akun nomor telepon ini belum aktif. Hubungi admin " +
+              "lewat WhatsApp untuk mengaktifkan akunmu, lalu coba masuk lagi.";
           }
           if (kode === "user_already_exists" || kode === "email_exists" ||
               msg.indexOf("already registered") !== -1 ||
               msg.indexOf("already exists") !== -1) {
-            return "Email ini sudah terdaftar. Silakan masuk, atau pakai " +
-              "Lupa kata sandi kalau lupa kata sandinya.";
+            return "Nomor telepon ini sudah terdaftar. Silakan masuk, " +
+              "atau hubungi admin lewat WhatsApp kalau lupa kata sandinya.";
           }
           if (kode === "weak_password" || msg.indexOf("password should be") !== -1 ||
               msg.indexOf("at least 6") !== -1) {
@@ -6985,7 +7039,7 @@
           }
           if (kode === "validation_failed" || msg.indexOf("invalid email") !== -1 ||
               msg.indexOf("unable to validate email") !== -1) {
-            return "Alamat email tidak valid. Periksa lagi email yang kamu ketik.";
+            return "Nomor telepon tidak valid. Periksa lagi nomor yang kamu ketik, contoh 0812-3456-7890.";
           }
           if (hasil.status === 429 || kode === "over_email_send_rate_limit" ||
               kode === "over_request_rate_limit") {
@@ -6995,8 +7049,8 @@
             return "Pendaftaran sedang ditutup. Hubungi admin lewat WhatsApp.";
           }
           return konteks === "daftar"
-            ? "Pendaftaran gagal. Periksa email dan kata sandimu, lalu coba lagi."
-            : "Gagal masuk. Periksa email dan kata sandimu, lalu coba lagi.";
+            ? "Pendaftaran gagal. Periksa nomor telepon dan kata sandimu, lalu coba lagi."
+            : "Gagal masuk. Periksa nomor telepon dan kata sandimu, lalu coba lagi.";
         }
         var pesanJaringan = "Tidak bisa tersambung ke database. Periksa " +
           "koneksi internetmu, lalu coba lagi.";
@@ -7005,18 +7059,19 @@
           e.preventDefault();
           if (sibuk || sesi) return;
           var nama = inputNama.value.trim();
-          var email = inputAkun.value.trim().toLowerCase();
+          var nomor = normalkanNomor(inputAkun.value);
           var sandi = inputSandi.value;
           if (mode === "daftar" && !nama) {
             pesanStatus("Isi dulu nama lengkap kamu.", "gagal");
             inputNama.focus();
             return;
           }
-          if (!email || email.indexOf("@") === -1 || email.indexOf(".") === -1) {
-            pesanStatus("Isi alamat email yang benar, contoh: nama@email.com.", "gagal");
+          if (!nomor) {
+            pesanStatus("Isi nomor telepon yang benar, contoh: 0812-3456-7890.", "gagal");
             inputAkun.focus();
             return;
           }
+          inputAkun.value = formatNomor(nomor);
           if (!sandi) {
             pesanStatus("Isi dulu kata sandi kamu.", "gagal");
             inputSandi.focus();
@@ -7032,11 +7087,14 @@
           pesanStatus("");
           var janji = daftar
             ? panggilAuth("/auth/v1/signup", {
-                email: email, password: sandi,
-                data: { full_name: nama, nama: nama }
+                email: emailSintetis(nomor), password: sandi,
+                data: {
+                  full_name: nama, nama: nama,
+                  nomor_telepon: nomor, phone: nomor
+                }
               })
             : panggilAuth("/auth/v1/token?grant_type=password", {
-                email: email, password: sandi
+                email: emailSintetis(nomor), password: sandi
               });
           janji.then(function (hasil) {
             inputSandi.value = "";
@@ -7060,21 +7118,23 @@
               statusProfil.hidden = false;
               return;
             }
-            /* Daftar tanpa sesi = konfirmasi email aktif. Bila
-               identities kosong, email itu sebenarnya sudah
+            /* Daftar tanpa sesi = akun belum langsung aktif
+               (Confirm email di Supabase masih menyala). Bila
+               identities kosong, nomor itu sebenarnya sudah
                terdaftar (Supabase menyamarkannya demi keamanan). */
             aturSibuk(false);
             var identities = d.user && d.user.identities;
             if (daftar && identities && identities.length === 0) {
-              pesanStatus("Email ini sudah terdaftar. Silakan masuk, atau " +
-                "pakai Lupa kata sandi kalau lupa kata sandinya.", "gagal");
+              pesanStatus("Nomor telepon ini sudah terdaftar. Silakan " +
+                "masuk, atau hubungi admin lewat WhatsApp kalau lupa " +
+                "kata sandinya.", "gagal");
               aturModeTanpaHapusStatus("masuk");
               return;
             }
-            pesanStatus("Pendaftaran diterima! Kami mengirim tautan " +
-              "konfirmasi ke " + email + ". Buka email itu dan klik " +
-              "tautannya untuk mengaktifkan akunmu, lalu masuk di sini. " +
-              "Kalau tidak ketemu, periksa folder Spam/Promosi.", "sukses");
+            pesanStatus("Pendaftaran diterima untuk nomor " +
+              formatNomor(nomor) + ", tapi akunmu belum aktif. " +
+              "Hubungi admin lewat WhatsApp supaya akunmu " +
+              "diaktifkan, lalu masuk lagi di sini.", "sukses");
           }).catch(function () {
             inputSandi.value = "";
             aturSibuk(false);
@@ -7090,30 +7150,6 @@
           status.hidden = !teks;
         }
 
-        lupaSandi.addEventListener("click", function () {
-          if (sibuk || sesi) return;
-          var email = inputAkun.value.trim().toLowerCase();
-          if (!email || email.indexOf("@") === -1) {
-            pesanStatus("Isi dulu email akunmu di atas, lalu ketuk " +
-              "Lupa kata sandi lagi.", "gagal");
-            inputAkun.focus();
-            return;
-          }
-          aturSibuk(true);
-          panggilAuth("/auth/v1/recover", { email: email }).then(function (hasil) {
-            aturSibuk(false);
-            if (hasil.ok) {
-              pesanStatus("Kalau email " + email + " terdaftar, tautan " +
-                "untuk membuat kata sandi baru sudah dikirim ke email " +
-                "itu. Buka emailnya dan ikuti tautannya.", "sukses");
-            } else {
-              pesanStatus(pesanError(hasil, "masuk"), "gagal");
-            }
-          }).catch(function () {
-            aturSibuk(false);
-            pesanStatus(pesanJaringan, "gagal");
-          });
-        });
 
         tombolKeluar.addEventListener("click", function () {
           if (sibuk) return;
@@ -7133,9 +7169,9 @@
             .then(selesai, selesai);
         });
 
-        /* Tangkap kembali dari tautan konfirmasi / atur ulang kata
-           sandi Supabase: token datang di alamat (#access_token=…)
-           atau pesan gagal (#error=…). */
+        /* Tangkap kembali dari tautan Supabase (mis. tautan lama):
+           token datang di alamat (#access_token=…) atau pesan
+           gagal (#error=…). */
         function tangkapDariAlamat() {
           var hash = window.location.hash || "";
           if (hash.indexOf("access_token=") === -1 &&
@@ -7163,8 +7199,8 @@
                 simpanSesi({
                   access_token: token, refresh_token: refresh, user: user
                 });
-                statusProfil.textContent = "Email terkonfirmasi — " +
-                  "selamat datang, " + namaPengguna(user) + "!";
+                statusProfil.textContent = "Selamat datang, " +
+                  namaPengguna(user) + "!";
                 statusProfil.hidden = false;
               }
               window.location.hash = "#login";
@@ -7176,9 +7212,9 @@
           if (params.error || params.error_description) {
             window.location.hash = "#login";
             window.setTimeout(function () {
-              pesanStatus("Tautan konfirmasi tidak berlaku atau sudah " +
-                "kedaluwarsa. Coba masuk — kalau email belum terkonfirmasi, " +
-                "daftar lagi dengan email yang sama untuk menerima tautan baru.",
+              pesanStatus("Tautan itu tidak berlaku atau sudah " +
+                "kedaluwarsa. Coba masuk dengan nomor telepon dan " +
+                "kata sandimu, atau hubungi admin lewat WhatsApp.",
                 "gagal");
             }, 60);
             return true;
