@@ -1049,7 +1049,7 @@
       }
       .ojek-kosong p{margin:0;color:var(--muted);font-size:15.5px}
       .ojek-kosong p strong{color:var(--ink)}
-      .btn-daftar-ojek{
+      .btn-daftar-ojek-utama{
         width:100%;justify-content:center;margin-top:16px;padding:14px 20px;font-size:15.5px;
         background:transparent;color:#ffe08a;border:2px solid #ffc61a;
       }
@@ -4383,6 +4383,48 @@
       @media (max-width:380px){
         .scan-kartu-foto{width:88px;height:76px}
       }
+      /* Daftar Menjadi Ojek: tombol besar + formulir ringkas
+         di halaman Pesan Ojek; tersimpan ke database Supabase
+         (pendaftaran_ojek), tampil setelah disetujui admin. */
+      .daftar-ojek-bungkus{margin-top:16px}
+      .btn-daftar-ojek{
+        display:flex;align-items:center;justify-content:center;gap:10px;
+        width:100%;min-height:58px;border:0;cursor:pointer;
+        border-radius:18px;padding:14px 18px;font:inherit;
+        font-size:17px;font-weight:800;
+        background:#ffc61a;color:#4a3200;
+      }
+      .form-daftar-ojek{
+        margin-top:14px;background:var(--surface);
+        border:1px solid var(--line);border-radius:20px;
+        padding:18px;display:grid;gap:13px;
+      }
+      .form-daftar-ojek[hidden]{display:none}
+      .form-daftar-ojek h2{margin:0;font-size:19px}
+      .form-daftar-ojek label{display:grid;gap:6px;font-size:14px;font-weight:700}
+      .form-daftar-ojek input[type="text"],
+      .form-daftar-ojek input[type="tel"],
+      .form-daftar-ojek select{
+        width:100%;box-sizing:border-box;font:inherit;font-size:16px;
+        padding:12px 14px;border-radius:12px;
+        border:1px solid var(--line);
+        background:var(--surface-2);color:var(--ink);
+      }
+      .daftar-ojek-jenis{display:flex;gap:10px}
+      .daftar-ojek-jenis label{
+        flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+        padding:12px;border:1px solid var(--line);border-radius:12px;
+        background:var(--surface-2);cursor:pointer;
+      }
+      .btn-kirim-daftar-ojek{
+        min-height:54px;border:0;cursor:pointer;border-radius:14px;
+        font:inherit;font-size:16px;font-weight:800;
+        background:var(--sea-deep,#0b6e7a);color:#fff;padding:13px 18px;
+      }
+      .btn-kirim-daftar-ojek[disabled]{opacity:.6}
+      .status-daftar-ojek{margin:0;font-size:14.5px;line-height:1.55}
+      .status-daftar-ojek.sukses{color:var(--sea-deep);font-weight:700}
+      .status-daftar-ojek.gagal{color:#c0392b;font-weight:700}
       @media (max-width:640px){
         /* Ruang atas cukup supaya judul + bingkai kamera tidak
            tertutup panel menu mengambang HP. */
@@ -5119,16 +5161,50 @@
           </a>
         </nav>
 
+        <div class="daftar-ojek-bungkus">
+          <button type="button" class="btn-daftar-ojek-utama" id="tombolDaftarOjek" aria-expanded="false" aria-controls="formDaftarOjek">Daftar Menjadi Ojek</button>
+          <form class="form-daftar-ojek" id="formDaftarOjek" hidden>
+            <h2>Daftar Menjadi Ojek</h2>
+            <label>Nama
+              <input type="text" id="daftarOjekNama" name="nama" autocomplete="name" placeholder="Nama kamu" required />
+            </label>
+            <label>Nomor WhatsApp
+              <input type="tel" id="daftarOjekWa" name="nomor_whatsapp" autocomplete="tel" inputmode="tel" placeholder="Contoh: 0812-3456-7890" required />
+            </label>
+            <div class="daftar-ojek-jenis" role="radiogroup" aria-label="Pilih jenis ojek">
+              <label><input type="radio" name="daftarOjekJenis" value="darat" checked /> Ojek Darat</label>
+              <label><input type="radio" name="daftarOjekJenis" value="laut" /> Ojek Laut</label>
+            </div>
+            <label>Kecamatan
+              <select id="daftarOjekKecamatan" name="kecamatan">
+                <option value="Singkep">Singkep</option>
+                <option value="Singkep Barat">Singkep Barat</option>
+                <option value="Lingga">Lingga</option>
+                <option value="Lingga Timur">Lingga Timur</option>
+                <option value="Lingga Utara">Lingga Utara</option>
+                <option value="Senayang">Senayang</option>
+                <option value="Selayar">Selayar</option>
+                <option value="Bakung Serumpun">Bakung Serumpun</option>
+                <option value="Kepulauan Posek">Kepulauan Posek</option>
+              </select>
+            </label>
+            <label>Desa / alamat
+              <input type="text" id="daftarOjekDesa" name="desa_alamat" placeholder="Contoh: Desa Batu Berdaun" />
+            </label>
+            <label>Kendaraan / perahu
+              <input type="text" id="daftarOjekKendaraan" name="kendaraan" placeholder="Contoh: motor Beat, atau pompong" />
+            </label>
+            <button type="submit" class="btn-kirim-daftar-ojek" id="tombolKirimDaftarOjek">Kirim Pendaftaran</button>
+            <p class="status-daftar-ojek" id="statusDaftarOjek" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+
         <div id="panelOjekDarat" aria-label="Pesan Ojek Darat per kecamatan">
         <nav class="ojek-daerah-nav" aria-label="Loncat ke kecamatan">
           <a href="#ojek-singkep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg> Singkep</a>
         </nav>
 
-        <div class="ojek-grid">
-        <!-- Kecamatan yang belum ada tukang ojeknya tidak ditampilkan
-             (permintaan Firdaus). Bila ada tukang ojek baru terdaftar di
-             kecamatan lain, tambahkan section ojek-daerah-ada baru di sini
-             beserta chip navigasinya. -->
+        <div class="ojek-grid" id="gridOjekDarat">
         <section class="ojek-daerah ojek-daerah-ada" id="ojek-singkep" aria-label="Tukang ojek Kecamatan Singkep">
           <div class="ojek-daerah-head">
             <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg></span>
@@ -5160,15 +5236,16 @@
             <h2>Kamu tukang ojek di Kabupaten Lingga?</h2>
             <p>
               Daftarkan nama dan nomor WhatsApp-mu di halaman ini, gratis —
-              seperti Pasang Iklan Gratis. Kirim nama, kecamatan/desa, dan
-              nomor WhatsApp-mu ke admin, nanti saya tampilkan di daerahmu
-              supaya penumpang bisa menghubungimu langsung.
+              ketuk tombol Daftar Menjadi Ojek, isi formulirnya, dan
+              pendaftaranmu tersimpan di database. Setelah disetujui admin,
+              namamu tampil di daerahmu supaya penumpang bisa
+              menghubungimu langsung.
             </p>
           </div>
-          <a class="btn btn-ojek-cta" href="https://wa.me/6282169886856?text=Halo%20admin%2C%20saya%20tukang%20ojek%20di%20Kabupaten%20Lingga%20dan%20mau%20daftar%20gratis%20di%20halaman%20Pesan%20Ojek.%0ANama%3A%20%0AKecamatan/desa%20saya%3A%20%0ANomor%20WhatsApp%20saya%3A%20" target="_blank" rel="noopener">
+          <button type="button" class="btn btn-ojek-cta" data-buka-daftar-ojek>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
-            Daftar gratis via WhatsApp
-          </a>
+            Daftar Menjadi Ojek
+          </button>
         </div>
         </div>
 
@@ -5195,8 +5272,7 @@
           </ol>
         </div>
 
-
-        <div class="ojek-grid">
+        <div class="ojek-grid" id="gridOjekLaut">
         </div>
 
         <div class="ojek-cta laut-cta">
@@ -5204,16 +5280,16 @@
             <h2>Kamu punya perahu/pompong antar pulau di Kabupaten Lingga?</h2>
             <p>
               Daftarkan nama dan nomor WhatsApp-mu di halaman ini, gratis —
-              seperti Pasang Iklan Gratis. Kirim nama, kecamatan/desa dan
-              dermagamu, rute pulau yang kamu layani, dan nomor
-              WhatsApp-mu ke admin, nanti saya tampilkan di daerahmu supaya
-              penumpang bisa menghubungimu langsung.
+              ketuk tombol Daftar Menjadi Ojek, isi formulirnya, dan
+              pendaftaranmu tersimpan di database. Setelah disetujui admin,
+              namamu tampil di daerahmu supaya penumpang bisa
+              menghubungimu langsung.
             </p>
           </div>
-          <a class="btn btn-ojek-cta btn-laut-cta" href="https://wa.me/6282169886856?text=Halo%20admin%2C%20saya%20punya%20perahu/pompong%20antar%20pulau%20di%20Kabupaten%20Lingga%20dan%20mau%20daftar%20gratis%20di%20halaman%20Pesan%20Ojek%20Laut.%0ANama%3A%20%0AKecamatan/desa%20%26%20dermaga%20saya%3A%20%0ARute%20pulau%20yang%20saya%20layani%3A%20%0ANomor%20WhatsApp%20saya%3A%20" target="_blank" rel="noopener">
+          <button type="button" class="btn btn-ojek-cta btn-laut-cta" data-buka-daftar-ojek>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
-            Daftar gratis via WhatsApp
-          </a>
+            Daftar Menjadi Ojek
+          </button>
         </div>
         </div>
       </div>
@@ -14304,6 +14380,218 @@
             }]);
           }
         };
+      })();
+    </script>
+    <script>
+      /* Daftar Menjadi Ojek (halaman Pesan Ojek):
+         formulir tersimpan ke database Supabase tabel
+         pendaftaran_ojek (BUKAN WhatsApp admin), status awal
+         "menunggu". Pendaftar yang statusnya diubah admin
+         menjadi "disetujui" (langsung di Supabase Table
+         Editor) dimuat dan digabung ke daftar ojek yang ada,
+         dikelompokkan ojek darat/laut per kecamatan, dengan
+         tombol WhatsApp ke nomor driver tersebut. Kunci yang
+         dipakai publishable key (aman untuk browser, dibatasi
+         RLS); tidak ada secret key di website. Bila tabel
+         belum dibuat / database error, formulir menampilkan
+         pesan jujur belum bisa menyimpan. */
+      (function () {
+        var tombol = document.getElementById("tombolDaftarOjek");
+        var form = document.getElementById("formDaftarOjek");
+        if (!tombol || !form) return;
+        var status = document.getElementById("statusDaftarOjek");
+        var tombolKirim = document.getElementById("tombolKirimDaftarOjek");
+        var SUPABASE_URL_OJEK = "https://smxfuaaztwbrimvradex.supabase.co";
+        var SUPABASE_KEY_OJEK = "sb_publishable_BhnWG2HAPsK7n3bxXise_g_9Ieo0Mz7";
+
+        function aturStatusDaftar(pesan, jenis) {
+          status.textContent = pesan || "";
+          status.hidden = !pesan;
+          status.className = "status-daftar-ojek" + (jenis ? " " + jenis : "");
+        }
+        function bukaFormDaftarOjek() {
+          form.hidden = false;
+          tombol.setAttribute("aria-expanded", "true");
+          form.scrollIntoView({ behavior: "smooth", block: "start" });
+          var nama = document.getElementById("daftarOjekNama");
+          if (nama) window.setTimeout(function () { nama.focus(); }, 250);
+        }
+        tombol.addEventListener("click", function () {
+          if (form.hidden) {
+            bukaFormDaftarOjek();
+          } else {
+            form.hidden = true;
+            tombol.setAttribute("aria-expanded", "false");
+          }
+        });
+        Array.prototype.forEach.call(
+          document.querySelectorAll("[data-buka-daftar-ojek]"),
+          function (btn) {
+            btn.addEventListener("click", bukaFormDaftarOjek);
+          });
+
+        function normalisasiWa(nomor) {
+          var angka = String(nomor || "").replace(/\D/g, "");
+          if (angka.indexOf("08") === 0) angka = "628" + angka.slice(2);
+          else if (angka.indexOf("8") === 0) angka = "62" + angka;
+          return angka;
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var nama = document.getElementById("daftarOjekNama").value.trim();
+          var nomorWa = document.getElementById("daftarOjekWa").value.trim();
+          var jenisEl = form.querySelector(
+            'input[name="daftarOjekJenis"]:checked');
+          var jenis = jenisEl ? jenisEl.value : "darat";
+          var kecamatan = document.getElementById("daftarOjekKecamatan").value;
+          var desa = document.getElementById("daftarOjekDesa").value.trim();
+          var kendaraan = document.getElementById("daftarOjekKendaraan").value.trim();
+          if (!nama) {
+            aturStatusDaftar("Isi nama dulu ya.", "gagal");
+            document.getElementById("daftarOjekNama").focus();
+            return;
+          }
+          if (normalisasiWa(nomorWa).length < 10) {
+            aturStatusDaftar("Isi nomor WhatsApp yang benar dulu ya, contoh 0812-3456-7890.", "gagal");
+            document.getElementById("daftarOjekWa").focus();
+            return;
+          }
+          tombolKirim.disabled = true;
+          tombolKirim.textContent = "Menyimpan…";
+          aturStatusDaftar("Menyimpan pendaftaran…");
+          fetch(SUPABASE_URL_OJEK + "/rest/v1/pendaftaran_ojek", {
+            method: "POST",
+            headers: {
+              "apikey": SUPABASE_KEY_OJEK,
+              "Authorization": "Bearer " + SUPABASE_KEY_OJEK,
+              "Content-Type": "application/json",
+              "Prefer": "return=minimal"
+            },
+            body: JSON.stringify({
+              nama: nama,
+              nomor_whatsapp: nomorWa,
+              jenis: jenis,
+              kecamatan: kecamatan,
+              desa_alamat: desa || null,
+              kendaraan: kendaraan || null,
+              status: "menunggu"
+            })
+          }).then(function (res) {
+            if (!res.ok) throw new Error("pendaftaran_ojek " + res.status);
+            form.reset();
+            aturStatusDaftar("Pendaftaran berhasil tersimpan. Menunggu persetujuan admin — namamu tampil di daftar ojek setelah disetujui.", "sukses");
+          }).catch(function () {
+            aturStatusDaftar("Pendaftaran belum bisa disimpan. Coba lagi nanti ya.", "gagal");
+          }).then(function () {
+            tombolKirim.disabled = false;
+            tombolKirim.textContent = "Kirim Pendaftaran";
+          });
+        });
+
+        /* Muat pendaftar yang sudah disetujui admin, gabung ke
+           daftar yang ada per jenis + kecamatan. Gagal muat
+           (tabel belum ada/koneksi) diamkan: daftar yang ada
+           tetap tampil seperti biasa. */
+        function slugKecamatan(nama) {
+          return String(nama || "").toLowerCase()
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .replace(/^kecamatan\s+/, "")
+            .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        }
+        function tampilkanOjekDisetujui(orang) {
+          if (!orang || !orang.nama) return;
+          var jenis = orang.jenis === "laut" ? "laut" : "darat";
+          var idDaerah = (jenis === "laut" ? "laut-" : "ojek-") +
+            slugKecamatan(orang.kecamatan);
+          var daerah = document.getElementById(idDaerah);
+          if (!daerah) {
+            /* Kotak kecamatan kosong tidak ditampilkan; kelompok
+               kecamatan dibuat saat ada pendaftar disetujui. */
+            var grid = document.getElementById(
+              jenis === "laut" ? "gridOjekLaut" : "gridOjekDarat");
+            if (!grid) return;
+            daerah = document.createElement("section");
+            daerah.className = "ojek-daerah ojek-daerah-ada";
+            daerah.id = idDaerah;
+            var kepala = document.createElement("div");
+            kepala.className = "ojek-daerah-head";
+            var kepalaIsi = document.createElement("div");
+            var judulDaerah = document.createElement("h2");
+            judulDaerah.textContent = "Kecamatan " + (orang.kecamatan || "");
+            kepalaIsi.appendChild(judulDaerah);
+            kepala.appendChild(kepalaIsi);
+            var tagBaru = document.createElement("span");
+            tagBaru.className = "ojek-tag";
+            kepala.appendChild(tagBaru);
+            daerah.appendChild(kepala);
+            grid.appendChild(daerah);
+          }
+          var nomor = normalisasiWa(orang.nomor_whatsapp);
+          if (nomor && daerah.querySelector(
+              'a[href*="wa.me/' + nomor + '"]')) return; /* sudah ada */
+          var kosong = daerah.querySelector(".ojek-kosong");
+          if (kosong) kosong.hidden = true;
+          daerah.classList.add("ojek-daerah-ada");
+          var kartu = document.createElement("article");
+          kartu.className = "ojek-sopir";
+          var atas = document.createElement("div");
+          atas.className = "ojek-sopir-atas";
+          var isiKartu = document.createElement("div");
+          var judul = document.createElement("h3");
+          judul.textContent = orang.nama;
+          isiKartu.appendChild(judul);
+          var daerahTeks = document.createElement("p");
+          daerahTeks.className = "ojek-sopir-daerah";
+          daerahTeks.textContent = [orang.desa_alamat,
+            orang.kecamatan ? "Kecamatan " + orang.kecamatan : ""]
+            .filter(Boolean).join(", ");
+          isiKartu.appendChild(daerahTeks);
+          if (orang.kendaraan) {
+            var kendaraanTeks = document.createElement("p");
+            kendaraanTeks.className = "ojek-nomor";
+            kendaraanTeks.textContent = orang.kendaraan;
+            isiKartu.appendChild(kendaraanTeks);
+          }
+          atas.appendChild(isiKartu);
+          kartu.appendChild(atas);
+          if (nomor) {
+            var pesanWa = jenis === "laut"
+              ? "Halo " + orang.nama + ", saya mau pesan ojek laut/pompong di Kecamatan " + (orang.kecamatan || "") + ".\nDermaga jemput: \nPulau tujuan: "
+              : "Halo " + orang.nama + ", saya mau pesan ojek di Kecamatan " + (orang.kecamatan || "") + ".\nLokasi jemput: \nTujuan: ";
+            var btnWa = document.createElement("a");
+            btnWa.className = "btn btn-wa ojek-wa-btn";
+            btnWa.href = "https://wa.me/" + nomor + "?text=" +
+              encodeURIComponent(pesanWa);
+            btnWa.target = "_blank";
+            btnWa.rel = "noopener";
+            btnWa.setAttribute("aria-label",
+              "Pesan ojek ke " + orang.nama + " lewat WhatsApp");
+            btnWa.textContent = "Pesan via WhatsApp";
+            kartu.appendChild(btnWa);
+          }
+          daerah.appendChild(kartu);
+          var tag = daerah.querySelector(".ojek-tag");
+          if (tag) {
+            var jumlah = daerah.querySelectorAll(".ojek-sopir").length;
+            tag.textContent = jumlah + (jenis === "laut"
+              ? " perahu/pompong" : " tukang ojek");
+            tag.classList.remove("ojek-tag-kosong");
+          }
+        }
+        fetch(SUPABASE_URL_OJEK + "/rest/v1/pendaftaran_ojek" +
+          "?select=nama,nomor_whatsapp,jenis,kecamatan,desa_alamat,kendaraan" +
+          "&status=eq.disetujui&order=dibuat.asc", {
+          headers: {
+            "apikey": SUPABASE_KEY_OJEK,
+            "Authorization": "Bearer " + SUPABASE_KEY_OJEK
+          }
+        }).then(function (res) {
+          if (!res.ok) throw new Error("pendaftaran_ojek " + res.status);
+          return res.json();
+        }).then(function (daftar) {
+          if (Array.isArray(daftar)) daftar.forEach(tampilkanOjekDisetujui);
+        }).catch(function () { /* daftar yang ada tetap tampil */ });
       })();
     </script>
   </body>
