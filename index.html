@@ -4185,6 +4185,40 @@
       .scan-kosong p{margin:0}
       .scan-aksi{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
       .scan-aksi .btn{flex:1;justify-content:center;padding:13px 16px;font-size:15px;white-space:nowrap}
+      .scan-bingkai[hidden]{display:none}
+      /* Tombol Tangkap: besar, tepat di bawah layar kamera,
+         tampil hanya saat kamera menyala. Kliknya menangkap
+         satu bingkai kamera menjadi foto hasil tangkapan. */
+      .scan-aksi .btn-tangkap{
+        flex:2;background:var(--sand);color:#3a2403;
+        font-size:17px;font-weight:800;padding:16px 20px;min-height:58px;
+      }
+      .btn-tangkap svg{width:24px;height:24px;flex:none}
+      .btn-tangkap:hover{filter:brightness(1.07)}
+      .btn-tangkap:active{transform:scale(.98)}
+      /* Foto hasil tangkapan + pilihan nama barang */
+      .scan-tangkap{
+        margin-top:14px;background:var(--surface);border:1px solid var(--line);
+        border-radius:20px;padding:16px 18px;
+      }
+      .scan-tangkap[hidden]{display:none}
+      .scan-tangkap-label{margin:0 0 10px;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--sea-deep)}
+      .scan-tangkap img{
+        width:100%;max-height:340px;object-fit:contain;background:#000;
+        border-radius:14px;border:1px solid var(--line);
+      }
+      .scan-tangkap-judul{margin:16px 0 0;font-size:17px;font-weight:800;line-height:1.4}
+      .scan-tangkap-catatan{margin:6px 0 0;font-size:14px;color:var(--muted);line-height:1.55}
+      .scan-chip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+      .scan-chip button{
+        font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;
+        color:var(--ink);background:var(--surface-2);
+        border:1px solid var(--line);border-radius:999px;
+        padding:10px 16px;min-height:44px;
+      }
+      .scan-chip button:hover{border-color:var(--sea);color:var(--sea-deep)}
+      .scan-chip button[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:#04222b}
+      .scan-tangkap .scan-manual{margin-top:14px}
       .btn-scan-mulai{background:var(--sea);color:#04222b}
       .btn-scan-mulai:hover{filter:brightness(1.08)}
       .btn-scan-mulai[disabled]{opacity:.6;cursor:wait}
@@ -4453,7 +4487,7 @@
         <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="11" r="6"/><path d="M24 17v13"/><path d="M9 43l5-13h20l5 13z"/><circle cx="18" cy="37" r="1.7" fill="currentColor" stroke="none"/><circle cx="30" cy="37" r="1.7" fill="currentColor" stroke="none"/></svg>
         <span>Game</span>
       </a>
-      <a class="bilah-bawah-item bilah-bawah-scan" id="scanBawah" href="#scan" aria-label="Scan QR: langsung buka kamera untuk scan kode QR">
+      <a class="bilah-bawah-item bilah-bawah-scan" id="scanBawah" href="#scan" aria-label="Scan: langsung buka kamera untuk scan kode QR atau tangkap foto barang">
         <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V9a3 3 0 0 1 3-3h7M32 6h7a3 3 0 0 1 3 3v7M42 32v7a3 3 0 0 1-3 3h-7M16 42H9a3 3 0 0 1-3-3v-7"/><path d="M14 14h8v8h-8zM26 14h8v8h-8zM14 26h8v8h-8z"/><path d="M27 27h3v3h-3zM33 33h2v2h-2zM27 34h2v2h-2z"/></svg>
         <span>Scan</span>
       </a>
@@ -6824,16 +6858,41 @@
     <div class="scan-page" id="halamanScan" hidden>
       <div class="wrap">
         <div class="scan-kartu">
-          <h1 id="scanJudul" tabindex="-1">Scan <span class="accent">QR</span></h1>
+          <h1 id="scanJudul" tabindex="-1">Scan <span class="accent">QR &amp; Barang</span></h1>
           <div class="scan-bingkai" id="bingkaiScan">
             <div class="scan-kosong" id="kosongScan">
               <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V9a3 3 0 0 1 3-3h7M32 6h7a3 3 0 0 1 3 3v7M42 32v7a3 3 0 0 1-3 3h-7M16 42H9a3 3 0 0 1-3-3v-7"/><path d="M14 14h8v8h-8zM26 14h8v8h-8zM14 26h8v8h-8z"/><path d="M27 27h3v3h-3zM33 33h2v2h-2z"/></svg>
               <p id="teksKosongScan">Membuka kamera…<br />Izinkan kamera supaya scan bisa jalan.</p>
             </div>
-            <video id="videoScan" playsinline muted hidden aria-label="Pratinjau kamera untuk scan QR"></video>
+            <video id="videoScan" playsinline muted hidden aria-label="Pratinjau kamera untuk scan QR dan menangkap foto barang"></video>
             <span class="scan-garis" aria-hidden="true"></span>
           </div>
+          <div class="scan-tangkap" id="panelTangkap" hidden>
+            <p class="scan-tangkap-label">Foto hasil tangkapan</p>
+            <img id="fotoTangkap" alt="Foto hasil tangkapan dari kamera" />
+            <p class="scan-tangkap-judul">Barang apa ini? Pilih atau ketik namanya, nanti dicarikan yang cocok di website.</p>
+            <p class="scan-tangkap-catatan">Browser ini tidak punya AI vision, jadi foto tidak dikenali otomatis — nama barang dipilih atau diketik olehmu, lalu kata itu yang dicari di website dan database profil pengguna. Foto ini hanya tampil di perangkatmu, tidak dikirim dan tidak disimpan.</p>
+            <div class="scan-chip" id="chipBarang" role="group" aria-label="Pilihan kata kunci cepat nama barang">
+              <button type="button" data-kata="kipas angin" aria-pressed="false">Kipas angin</button>
+              <button type="button" data-kata="motor" aria-pressed="false">Motor</button>
+              <button type="button" data-kata="kendaraan" aria-pressed="false">Kendaraan</button>
+              <button type="button" data-kata="oleh-oleh" aria-pressed="false">Oleh-oleh</button>
+              <button type="button" data-kata="penginapan" aria-pressed="false">Penginapan</button>
+              <button type="button" data-kata="ojek" aria-pressed="false">Ojek</button>
+            </div>
+            <form class="scan-manual" id="formBarangTangkap" role="search">
+              <input id="inputBarangTangkap" type="search" name="nama-barang-tangkap"
+                     placeholder="Ketik nama barang, mis. kipas angin"
+                     aria-label="Ketik nama barang dari foto untuk dicari kecocokannya di website"
+                     autocomplete="off" enterkeyhint="search" />
+              <button class="btn btn-scan-mulai" type="submit">Cari Barang</button>
+            </form>
+          </div>
           <div class="scan-aksi">
+            <button class="btn btn-tangkap" id="tombolTangkap" type="button" hidden aria-label="Tangkap foto dari kamera untuk dicari barang yang cocok di website">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              Tangkap
+            </button>
             <button class="btn btn-scan-mulai" id="tombolScanLagi" type="button" hidden>Scan Lagi</button>
             <button class="btn btn-ghost" id="tombolBerhentiScan" type="button" hidden>Berhenti</button>
           </div>
@@ -6845,7 +6904,7 @@
                    autocomplete="off" enterkeyhint="search" />
             <button class="btn btn-scan-mulai" type="submit">Cari</button>
           </form>
-          <p class="scan-catatan">Scan membaca kode QR dari kamera. Mengenali isi gambar langsung tanpa QR terbatas di browser, jadi tidak dijanjikan — untuk mencari barang atau tempat, ketik kata kuncinya di kolom atas. Hasil scan tidak disimpan ke database.</p>
+          <p class="scan-catatan">Arahkan kamera ke kode QR untuk membacanya, atau ke barang (misalnya kipas angin) lalu ketuk Tangkap di bawah kamera. Browser ini tidak punya AI vision, jadi setelah foto tertangkap nama barangnya dipilih atau diketik dulu, baru dicarikan yang cocok di website. Hasil scan dan foto tangkapan tidak disimpan ke database.</p>
           <div class="scan-hasil" id="hasilScan" hidden>
             <p class="scan-hasil-label" id="labelHasilScan">Hasil scan</p>
             <p class="scan-hasil-teks" id="teksHasilScan"></p>
@@ -12836,6 +12895,12 @@
         var video = document.getElementById("videoScan");
         var tombolScanLagi = document.getElementById("tombolScanLagi");
         var tombolBerhenti = document.getElementById("tombolBerhentiScan");
+        var tombolTangkap = document.getElementById("tombolTangkap");
+        var panelTangkap = document.getElementById("panelTangkap");
+        var fotoTangkap = document.getElementById("fotoTangkap");
+        var chipBarang = document.getElementById("chipBarang");
+        var formBarang = document.getElementById("formBarangTangkap");
+        var inputBarang = document.getElementById("inputBarangTangkap");
         var scanBawah = document.getElementById("scanBawah");
         var status = document.getElementById("statusScan");
         var formManual = document.getElementById("formKataKunciScan");
@@ -12880,6 +12945,7 @@
            tombol Coba Lagi (bukan tampilan awal). */
         function tampilkanGagalKamera(pesan) {
           matikanKamera();
+          bingkai.hidden = false;
           aturTeksKosong("Kamera belum bisa dibuka.");
           tombolScanLagi.textContent = "Coba Lagi";
           tombolScanLagi.hidden = false;
@@ -12958,6 +13024,7 @@
           bingkai.classList.remove("menyala");
           tombolBerhenti.hidden = true;
           tombolScanLagi.hidden = true;
+          if (tombolTangkap) tombolTangkap.hidden = true;
         }
 
         function putaranScan(waktu) {
@@ -13002,8 +13069,11 @@
           }
           var nomor = ++nomorPermintaan;
           memintaKamera = true;
+          bingkai.hidden = false;
+          if (panelTangkap) panelTangkap.hidden = true;
           tombolScanLagi.hidden = true;
           tombolBerhenti.hidden = true;
+          if (tombolTangkap) tombolTangkap.hidden = true;
           aturTeksKosong("Membuka kamera… izinkan kamera supaya scan bisa jalan.");
           aturStatus("Meminta izin kamera… izinkan kamera supaya scan bisa jalan.");
           navigator.mediaDevices.getUserMedia({
@@ -13029,7 +13099,8 @@
             bingkai.classList.add("menyala");
             tombolScanLagi.hidden = true;
             tombolBerhenti.hidden = false;
-            aturStatus("Arahkan kamera ke kode QR, tahan sebentar sampai terbaca.");
+            if (tombolTangkap) tombolTangkap.hidden = false;
+            aturStatus("Arahkan kamera ke kode QR sampai terbaca, atau ke barang lalu ketuk Tangkap di bawah kamera.");
             terakhirDibaca = 0;
             idBingkai = requestAnimationFrame(putaranScan);
           }).catch(function (galat) {
@@ -13232,8 +13303,8 @@
               daftarProfil.appendChild(li);
             });
             profilScan.hidden = false;
-            if (sumber === "manual" && !adaHasilLain) {
-              aturStatus("Ditemukan profil pengguna terkait di bawah.", "sukses");
+            if ((sumber === "manual" || sumber === "tangkap") && !adaHasilLain) {
+              aturStatus("Tidak ada barang yang cocok di website, tapi ditemukan profil pengguna terkait di database — lihat di bawah.", "sukses");
             }
           }).catch(function () {
             /* Profil belum bisa dimuat (mis. tabel belum ada /
@@ -13260,7 +13331,8 @@
           var skemaLain = /^(tel|sms|mailto|geo):/i.test(teks) ? teks : null;
           var qris = /^000201/.test(teks) && teks.length > 50;
 
-          labelHasil.textContent = sumber === "manual" ? "Kata kunci"
+          labelHasil.textContent = sumber === "tangkap" ? "Barang dicari dari foto"
+            : sumber === "manual" ? "Kata kunci"
             : qris ? "Hasil scan — kode QRIS / QR pembayaran"
             : url || skemaLain ? "Hasil scan — link"
             : "Hasil scan";
@@ -13313,7 +13385,7 @@
           var btnSalin = document.createElement("button");
           btnSalin.type = "button";
           btnSalin.className = "btn btn-ghost";
-          btnSalin.textContent = "Salin Hasil";
+          btnSalin.textContent = sumber === "tangkap" ? "Salin Nama Barang" : "Salin Hasil";
           btnSalin.addEventListener("click", function () {
             if (navigator.clipboard && navigator.clipboard.writeText) {
               navigator.clipboard.writeText(teks).then(function () {
@@ -13366,7 +13438,18 @@
             daftarTerkait.appendChild(li);
           });
 
-          if (sumber === "manual") {
+          if (sumber === "tangkap") {
+            if (menu.length || daftar.length) {
+              aturStatus("Ini yang cocok untuk \u201c" + teks + "\u201d di website. Profil pengguna terkait juga dicari di database.", "sukses");
+            } else {
+              aturStatus("Belum ada barang \u201c" + teks + "\u201d yang cocok di website saat ini. Coba kata lain, atau pasang iklan gratis kalau kamu yang menjualnya.", "gagal");
+              var btnIklan = document.createElement("a");
+              btnIklan.className = "btn btn-scan-menu";
+              btnIklan.href = "#pasang-iklan";
+              btnIklan.textContent = "Pasang Iklan Gratis";
+              aksiHasil.appendChild(btnIklan);
+            }
+          } else if (sumber === "manual") {
             aturStatus(menu.length || daftar.length
               ? "Ini hasil untuk kata kunci itu di website."
               : "Tidak ditemukan di website. Coba kata lain, misalnya motor, ojek, penginapan, atau oleh-oleh.",
@@ -13388,6 +13471,83 @@
           hasil.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
 
+        /* ---------- Tangkap foto barang ----------
+           Klik Tangkap di bawah layar kamera menangkap satu
+           bingkai video menjadi foto, menampilkannya, lalu
+           nama barang dipilih dari kata kunci cepat atau
+           diketik (browser tanpa AI vision, jadi foto tidak
+           dikenali otomatis dan tidak dikirim ke mana pun).
+           Kata itu dicari lewat jalur hasil yang sama: isi
+           website + profil_publik Supabase. */
+        function tandaiChip(kata) {
+          if (!chipBarang) return;
+          chipBarang.querySelectorAll("button[data-kata]").forEach(function (chip) {
+            chip.setAttribute("aria-pressed",
+              chip.getAttribute("data-kata") === kata ? "true" : "false");
+          });
+        }
+
+        function tangkapFoto() {
+          if (!sedangScan || !video.videoWidth || !video.videoHeight) {
+            aturStatus("Kamera belum siap. Tunggu gambar kamera tampil, lalu ketuk Tangkap lagi.", "gagal");
+            return;
+          }
+          var maks = 1280;
+          var skala = Math.min(1, maks / Math.max(video.videoWidth, video.videoHeight));
+          var kanvasFoto = document.createElement("canvas");
+          kanvasFoto.width = Math.max(1, Math.round(video.videoWidth * skala));
+          kanvasFoto.height = Math.max(1, Math.round(video.videoHeight * skala));
+          var ctxFoto = kanvasFoto.getContext("2d");
+          ctxFoto.drawImage(video, 0, 0, kanvasFoto.width, kanvasFoto.height);
+          var dataFoto;
+          try {
+            dataFoto = kanvasFoto.toDataURL("image/jpeg", 0.88);
+          } catch (e) {
+            aturStatus("Foto belum bisa ditangkap di browser ini. Coba lagi ya.", "gagal");
+            return;
+          }
+          if (navigator.vibrate) navigator.vibrate(60);
+          matikanKamera();
+          if (fotoTangkap) fotoTangkap.src = dataFoto;
+          if (panelTangkap) panelTangkap.hidden = false;
+          bingkai.hidden = true;
+          tandaiChip("");
+          if (inputBarang) inputBarang.value = "";
+          tombolScanLagi.textContent = "Scan Lagi";
+          tombolScanLagi.hidden = false;
+          aturStatus("Foto tertangkap. Pilih nama barangnya di bawah foto, atau ketik sendiri, nanti dicarikan yang cocok di website.", "sukses");
+          if (panelTangkap) {
+            panelTangkap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        }
+
+        if (tombolTangkap) tombolTangkap.addEventListener("click", tangkapFoto);
+
+        if (chipBarang) {
+          chipBarang.addEventListener("click", function (e) {
+            var chip = e.target.closest ? e.target.closest("button[data-kata]") : null;
+            if (!chip) return;
+            var kata = chip.getAttribute("data-kata");
+            tandaiChip(kata);
+            if (inputBarang) inputBarang.value = kata;
+            prosesHasil(kata, "tangkap");
+          });
+        }
+
+        if (formBarang) {
+          formBarang.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var namaBarang = inputBarang.value.trim();
+            if (!namaBarang) {
+              aturStatus("Pilih atau ketik dulu nama barangnya, misalnya kipas angin.", "gagal");
+              inputBarang.focus();
+              return;
+            }
+            tandaiChip(namaBarang.toLowerCase());
+            prosesHasil(namaBarang, "tangkap");
+          });
+        }
+
         /* ---------- kata kunci manual ---------- */
         formManual.addEventListener("submit", function (e) {
           e.preventDefault();
@@ -13403,6 +13563,7 @@
         tombolScanLagi.addEventListener("click", mulaiScan);
         tombolBerhenti.addEventListener("click", function () {
           matikanKamera();
+          bingkai.hidden = false;
           aturTeksKosong("Kamera mati. Ketuk Scan Lagi untuk membuka kamera lagi.");
           tombolScanLagi.textContent = "Scan Lagi";
           tombolScanLagi.hidden = false;
