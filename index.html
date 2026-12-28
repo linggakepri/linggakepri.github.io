@@ -1292,6 +1292,21 @@
         .tukang-avatar{width:64px;height:64px}
         .tukang-hero-aksi .btn,.tukang-tanya .btn{width:100%;justify-content:center;text-align:center}
       }
+      /* Kartu daftar tukang dibuat kecil/ringkas (permintaan
+         Firdaus) supaya tidak memakan banyak ruang: padding,
+         avatar, rincian, dan tombolnya lebih ramping. */
+      .tukang-page .tukang-list{align-items:start;gap:14px}
+      .tukang-page .tukang-card{padding:18px}
+      .tukang-page .tukang-avatar{width:56px;height:56px}
+      .tukang-page .tukang-card h3{font-size:18px}
+      .tukang-page .tukang-rating{margin-top:12px;padding:10px 12px}
+      .tukang-page .tukang-bintang svg{width:20px;height:20px}
+      .tukang-page .tukang-detail{margin-top:12px;gap:9px}
+      .tukang-page .tukang-detail .ic{width:32px;height:32px;border-radius:10px}
+      .tukang-page .tukang-detail b{font-size:14.5px}
+      .tukang-page .tukang-aksi{padding-top:14px}
+      .tukang-page .tukang-aksi .btn{padding:11px 10px;min-height:48px;font-size:15px}
+      .tukang-page .tukang-daftar-card p{font-size:14.5px}
       .tukang-cta{background:#ff8a3d;color:#4a1e00}
       .tukang-cta p{color:#6b3405}
       .btn-tukang-cta{background:#4a1e00;color:#ffe8d6}
@@ -2092,6 +2107,289 @@
       @media (prefers-reduced-motion: reduce){
         .telepon-mengambang:active{transform:none}
         .telepon-mengambang svg{animation:none}
+      }
+
+      /* ---------- tampilan mini seperti aplikasi ----------
+         Permintaan Firdaus: tampilan dibuat mini/kompak seperti
+         aplikasi (grid ikon menu kecil rapi ala Maxim/Gojek/Grab/
+         DANA), tidak memakan ruang, terasa instan dan mudah
+         dipakai — tetapi warna, logo, dan identitasnya tetap
+         tampilan kita yang sekarang. Isi tidak dikurangi, hanya
+         ukuran, jarak, dan bantalan (padding) yang dirapatkan;
+         tombol tetap cukup besar untuk diketuk jempol. */
+      :root{--radius:16px}
+      body{line-height:1.5}
+      .wrap{width:min(1120px,100% - 28px)}
+      section{padding:36px 0}
+      .sec-head{margin-bottom:20px}
+      .sec-head h2{font-size:clamp(24px,3.4vw,32px)}
+      .sec-head p{margin-top:8px;font-size:15.5px}
+      .btn{padding:11px 18px;font-size:15px;gap:8px}
+      .btn svg{width:18px;height:18px}
+      .card{padding:20px}
+      .card p{font-size:15.5px;margin-bottom:10px}
+
+      /* Bar atas layar lebar ikut mini */
+      .nav-in{padding:8px 0;gap:10px}
+      .nav-beranda{font-size:16px;padding:6px 14px 6px 8px;gap:8px}
+      .nav-beranda .logo-beranda-ikon{width:28px;height:28px}
+      .nav-cari{min-height:34px;font-size:13.5px;padding:6px 14px}
+      .nav-links{gap:4px}
+      .nav-links a{min-height:30px}
+
+      /* Judul & banner iklan beranda ringkas */
+      .pasang-iklan-sec{padding:18px 0 32px}
+      .banner-iklan-gratis{border-radius:20px;padding:clamp(18px,3vw,28px);gap:18px}
+      .banner-iklan-gratis .megaphone{width:54px;height:54px;border-radius:16px}
+      .banner-iklan-gratis .megaphone svg{width:29px;height:29px}
+      .banner-iklan-gratis h2{margin-top:10px;font-size:clamp(24px,3.6vw,34px)}
+      .banner-iklan-gratis p{margin-top:8px;font-size:15.5px}
+      .banner-iklan-detail{margin-top:12px;gap:6px}
+      .banner-iklan-detail li{padding:6px 11px;font-size:13px}
+      .banner-iklan-aksi{margin-top:14px;gap:10px 14px}
+      .banner-iklan-gratis .btn-banner{padding:12px 20px;font-size:15px;min-height:46px}
+      .banner-iklan-nomor{font-size:14.5px}
+
+      /* Kepala halaman-halaman menu ringkas */
+      .oleh-page,.ojek-page{padding:20px 0 44px}
+      .oleh-back{padding:8px 14px;font-size:14px}
+      .oleh-hero{margin-top:14px;min-height:300px;border-radius:20px}
+      .oleh-hero-body{padding:clamp(18px,3.5vw,30px)}
+      .oleh-hero h1{margin-top:10px;font-size:clamp(32px,5vw,48px)}
+      .oleh-hero p{margin-top:10px;font-size:15.5px}
+      .ojek-hero{margin-top:14px;border-radius:20px;padding:clamp(18px,3.5vw,28px)}
+      .ojek-hero h1{font-size:clamp(28px,4.6vw,44px)}
+      .ojek-hero p{margin-top:10px;font-size:15.5px}
+      .ojek-hero-judul{gap:14px}
+      .logo-ojek-besar{width:64px;height:64px}
+      .ojek-langkah{gap:7px;margin-top:16px}
+      .ojek-langkah li{padding:7px 12px 7px 7px;font-size:13.5px;gap:8px}
+      .ojek-langkah b{width:24px;height:24px;font-size:13px}
+      .ojek-mode{gap:9px;margin-top:16px}
+      .ojek-mode-btn{min-height:60px;padding:10px 12px;gap:10px;border-radius:16px}
+      .ojek-mode-ikon{width:40px;height:40px;border-radius:12px}
+      .ojek-mode-ikon svg{width:23px;height:23px}
+      .ojek-mode-btn b{font-size:16px}
+      .ojek-mode-btn small{font-size:12px;margin-top:2px}
+
+      /* Pilihan daerah/kecamatan: chip kecil rapi seperti aplikasi */
+      .ojek-daerah-nav{gap:7px;margin:18px 0 2px}
+      .ojek-daerah-nav a{min-height:40px;padding:8px 13px;font-size:13.5px}
+      .penginapan-pilih{margin-top:20px}
+      .penginapan-pilih h2{font-size:clamp(21px,3vw,27px)}
+      .penginapan-pilih p{font-size:15px;margin-top:6px}
+
+      /* Kartu-kartu ringkas */
+      .ojek-grid{gap:14px;margin-top:14px}
+      .ojek-daerah{padding:18px}
+      .ojek-daerah-head{gap:10px}
+      .ojek-daerah-head .ic{width:40px;height:40px;border-radius:12px}
+      .ojek-daerah-head .ic svg{width:20px;height:20px}
+      .ojek-daerah-head h2{font-size:19px}
+      .ojek-daerah-head small{font-size:12.5px}
+      .ojek-sopir,.ojek-kosong{margin-top:12px;padding:14px;border-radius:14px}
+      .ojek-sopir-atas{gap:12px}
+      .ojek-sopir-atas img{width:56px;height:56px}
+      .ojek-sopir h3{font-size:17px}
+      .ojek-sopir .ojek-sopir-daerah{font-size:13.5px}
+      .ojek-sopir .ojek-nomor{font-size:14px}
+      .ojek-wa-btn{margin-top:12px;padding:11px 16px;font-size:15px;min-height:46px}
+      .ojek-kosong p{font-size:14.5px}
+      .btn-daftar-ojek{margin-top:12px;padding:11px 16px;font-size:14.5px;min-height:46px}
+      .ojek-cta,.oleh-cta{margin-top:18px;border-radius:18px;padding:20px;gap:14px}
+      .ojek-cta h2,.oleh-cta h2{font-size:clamp(20px,2.8vw,26px)}
+      .ojek-cta p,.oleh-cta p{font-size:15px;margin-top:6px}
+      .oleh-filters{gap:7px;margin:20px 0 4px}
+      .oleh-filter{padding:8px 13px;font-size:13.5px;min-height:40px}
+      .oleh-filter svg{width:16px;height:16px}
+      .oleh-count{margin-top:8px;font-size:13.5px}
+      .oleh-grid{gap:14px;margin-top:14px}
+      .oleh-photo img{height:150px}
+      .oleh-card-top{padding:14px 16px 0}
+      .oleh-card h2,.oleh-card p{padding-inline:16px}
+      .oleh-card h2{margin-top:10px;font-size:18px}
+      .oleh-card p{margin-top:6px;font-size:14.5px}
+      .oleh-card .oleh-tip{padding-top:12px;padding-bottom:16px;font-size:13.5px}
+      .oleh-ic{width:40px;height:40px;border-radius:12px}
+      .oleh-ic svg{width:21px;height:21px}
+      .oleh-note{margin-top:18px;padding:18px;gap:12px}
+      .oleh-note .ic{width:40px;height:40px;border-radius:12px}
+      .oleh-note h2{font-size:18px}
+      .oleh-note ul{font-size:14.5px}
+      .oleh-sumber{margin-top:16px;font-size:12.5px}
+
+      /* Kartu tukang & angkutan makin ringkas */
+      .tukang-daftar{margin-top:22px}
+      .tukang-daftar h2{font-size:clamp(21px,3vw,27px)}
+      .tukang-daftar>p{margin-top:7px;font-size:15px}
+      .tukang-jangkauan{margin-top:14px;padding:12px 14px;gap:10px}
+      .tukang-jangkauan p{font-size:14.5px}
+      .tukang-hero-aksi{margin-top:14px;gap:9px}
+      .tukang-hero-aksi .btn{padding:11px 18px;font-size:14.5px;min-height:46px}
+      .tukang-page .tukang-list,.angkutan-page .tukang-list{gap:12px;margin-top:14px}
+      .tukang-page .tukang-card,.angkutan-page .tukang-card{padding:15px;border-radius:16px}
+      .tukang-page .tukang-avatar,.angkutan-page .tukang-avatar{width:48px;height:48px}
+      .tukang-atas{gap:12px}
+      .tukang-page .tukang-card h3,.angkutan-page .tukang-card h3{font-size:17px}
+      .tukang-keahlian-singkat{font-size:13.5px}
+      .tukang-page .tukang-rating,.angkutan-page .tukang-rating{margin-top:10px;padding:9px 11px}
+      .tukang-bintang svg{width:18px;height:18px}
+      .tukang-rating-nilai{font-size:15px}
+      .tukang-level-teks{font-size:13px;margin-top:6px}
+      .tukang-page .tukang-detail,.angkutan-page .tukang-detail{margin-top:10px;gap:8px}
+      .tukang-detail .ic{width:30px;height:30px;border-radius:9px}
+      .tukang-detail .ic svg{width:16px;height:16px}
+      .tukang-detail b{font-size:14px}
+      .tukang-page .tukang-aksi,.angkutan-page .tukang-aksi{padding-top:12px;gap:8px}
+      .tukang-page .tukang-aksi .btn,.angkutan-page .tukang-aksi .btn{padding:10px 8px;min-height:46px;font-size:14.5px}
+      .tukang-daftar-card h3{font-size:clamp(20px,2.8vw,24px)}
+      .tukang-daftar-card .btn{margin-top:14px;padding:12px 18px;font-size:15px;min-height:48px}
+      .tukang-tanya{margin-top:16px;padding:18px;gap:14px}
+      .tukang-tanya h3{font-size:clamp(19px,2.6vw,23px)}
+      .tukang-tanya p{font-size:14.5px}
+      .tukang-tanya .btn{padding:12px 20px;font-size:15px;min-height:48px}
+
+      /* Kartu penginapan ringkas */
+      .penginapan-foto{aspect-ratio:21/9}
+      .penginapan-isi{padding:16px}
+      .penginapan-item h3{font-size:20px}
+      .penginapan-alamat{font-size:14.5px}
+      .penginapan-koordinat{font-size:13.5px;margin-top:6px}
+      .penginapan-aksi{gap:8px;margin-top:12px}
+      .penginapan-aksi .btn{padding:11px 10px;font-size:14.5px;min-height:48px}
+
+      /* Tombol mengambang kanan jadi pil mini seperti aplikasi */
+      .mengambang-kanan{right:12px;gap:7px;
+        bottom:calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+      .wa-mengambang{font-size:13.5px;padding:10px 15px 10px 12px;gap:7px;min-height:44px}
+      .wa-mengambang svg{width:19px;height:19px}
+      .telepon-mengambang{font-size:14px;padding:5px 14px 5px 6px;gap:8px;min-height:44px}
+      .telepon-mengambang .telepon-lencana{width:32px;height:32px}
+      .telepon-mengambang svg{width:17px;height:17px}
+      .apk-mengambang{font-size:13.5px;padding:5px 15px 5px 6px;gap:7px;min-height:44px}
+      .apk-mengambang .robot-lencana{width:30px;height:30px}
+      .apk-mengambang .robot-lencana .robot-android{width:26px;height:26px}
+      .apk-status{bottom:calc(156px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+      footer{padding:24px 0 168px;font-size:13.5px}
+      .profil-bawah-wrap{margin-top:18px}
+      .profil-bawah{padding:11px 18px;font-size:15px;gap:9px}
+      .profil-bawah img{width:26px;height:26px}
+
+      /* Pencarian ringkas */
+      .cari-panel{padding:12px;border-radius:18px}
+      .cari-ikon{width:42px;height:42px;border-radius:12px}
+      .cari-input{min-height:44px;padding:10px 12px;font-size:16px}
+      .cari-tutup{width:42px;height:44px}
+      .cari-chip{min-height:38px;padding:7px 12px;font-size:13.5px}
+      .cari-hasil-item{min-height:50px;padding:10px 12px;border-radius:14px}
+      .cari-hasil-judul{font-size:15px}
+      .cari-hasil-ringkas{font-size:13.5px}
+
+      @media (max-width:640px){
+        /* Panel menu HP: bar aplikasi mini — Beranda + kolom cari
+           di atas, di bawahnya grid ikon menu 4 kolom seperti
+           aplikasi. Warna/logo/latar panorama tetap yang sekarang. */
+        .menu-mengambang{
+          left:6px;right:6px;top:6px;gap:4px;padding:6px;border-radius:18px;
+        }
+        .menu-mengambang-atas{gap:6px}
+        .menu-mengambang-item.beranda-mengambang{font-size:15px;padding:4px 2px;gap:6px}
+        .menu-mengambang-item.beranda-mengambang img{width:26px;height:26px}
+        .menu-mengambang-cari{min-height:34px;font-size:12.5px;padding:5px 11px;gap:6px}
+        .menu-mengambang-cari svg{width:15px;height:15px}
+        .menu-mengambang-baris{
+          grid-template-columns:repeat(4,1fr);gap:3px;
+          border-top:0;padding-top:0;
+        }
+        .menu-mengambang-baris .menu-mengambang-item{
+          flex-direction:column;justify-content:center;gap:2px;
+          min-height:58px;padding:5px 1px 4px;
+          font-size:10.5px;line-height:1.12;text-align:center;
+          white-space:normal;border-radius:14px;
+          background:rgba(4,34,43,.45);
+          border:1px solid rgba(255,255,255,.14);
+        }
+        .menu-mengambang-baris .menu-mengambang-item img{
+          width:27px;height:27px;border-radius:9px;
+          box-shadow:0 0 0 1.5px rgba(255,255,255,.7);
+        }
+        /* Saat halaman digulir, panel menyusut jadi bar ikon mini
+           satu baris (6 ikon saja) supaya isi halaman lega;
+           kembali ke atas, grid menu tampil lagi. */
+        .menu-mengambang.panel-mini .menu-mengambang-baris{grid-template-columns:repeat(6,1fr)}
+        .menu-mengambang.panel-mini .menu-mengambang-baris .menu-mengambang-item{
+          min-height:42px;padding:4px 0;font-size:0;gap:0;border-radius:12px;
+        }
+        .menu-mengambang.panel-mini .menu-mengambang-baris .menu-mengambang-item img{width:26px;height:26px}
+        .laut,.profil-page,.oleh-page,.ojek-page{padding-top:198px}
+        section{scroll-margin-top:210px}
+        .ojek-daerah{scroll-margin-top:214px}
+        .cari-panel{top:206px}
+        .banner-iklan-gratis,.oleh-card,.ojek-sopir,.shot,.pay-card{scroll-margin-top:218px}
+        .site-title{font-size:clamp(24px,6.4vw,30px);margin-bottom:10px;line-height:1.15}
+        .laut{padding-bottom:0}
+        .pasang-iklan-sec{padding:12px 0 26px}
+        .banner-iklan-gratis{
+          display:block;position:relative;padding:16px;border-radius:18px;
+        }
+        .banner-iklan-gratis .megaphone{
+          position:absolute;top:14px;right:14px;
+          width:42px;height:42px;border-radius:13px;
+        }
+        .banner-iklan-gratis .megaphone svg{width:23px;height:23px}
+        .banner-iklan-gratis .gratis-badge{font-size:11.5px;padding:5px 11px}
+        .banner-iklan-gratis h2{font-size:23px;margin-top:9px;padding-right:48px}
+        .banner-iklan-gratis p{font-size:14.5px;line-height:1.5}
+        .banner-iklan-detail li{font-size:12.5px;padding:5px 10px}
+        .banner-iklan-aksi{margin-top:12px}
+        .banner-iklan-gratis .btn-banner{width:100%;justify-content:center;padding:12px 14px;font-size:14.5px;min-height:48px;text-align:center}
+        .oleh-page,.ojek-page{padding-bottom:36px}
+        .oleh-hero{min-height:240px;border-radius:18px}
+        .oleh-hero h1{font-size:26px;line-height:1.15}
+        .oleh-hero p{font-size:14.5px}
+        .ojek-hero{padding:16px;border-radius:18px}
+        .ojek-hero h1{font-size:24px;line-height:1.15}
+        .ojek-hero p{font-size:14.5px;margin-top:8px}
+        .logo-ojek-besar{width:48px;height:48px}
+        .ojek-hero-judul{gap:11px}
+        .ojek-langkah li{width:auto;font-size:12.5px;padding:6px 11px 6px 6px}
+        .ojek-langkah b{width:22px;height:22px;font-size:12px}
+        .ojek-mode-btn{min-height:56px;padding:9px 10px;gap:8px}
+        .ojek-mode-ikon{width:36px;height:36px}
+        .ojek-mode-btn b{font-size:15px}
+        .ojek-mode-btn small{font-size:11.5px}
+        .ojek-grid{grid-template-columns:1fr;gap:12px}
+        .ojek-daerah{padding:14px;border-radius:16px}
+        .ojek-daerah-head h2{font-size:17.5px}
+        .penginapan-page .ojek-daerah-nav a{min-height:48px;font-size:13.5px}
+        .penginapan-isi{padding:14px}
+        .penginapan-aksi{grid-template-columns:1fr 1fr}
+        .penginapan-aksi .btn{font-size:13.5px;padding:10px 6px;min-height:46px}
+        /* Oleh-oleh jadi grid produk 2 kolom seperti aplikasi */
+        .oleh-grid{grid-template-columns:1fr 1fr;gap:10px}
+        .oleh-photo img{height:96px}
+        .oleh-card-top{padding:10px 12px 0}
+        .oleh-card h2,.oleh-card p{padding-inline:12px}
+        .oleh-card h2{font-size:15.5px;margin-top:8px}
+        .oleh-card p{font-size:13px;line-height:1.45}
+        .oleh-card .oleh-tip{font-size:12.5px;padding-bottom:12px}
+        .oleh-ic{width:34px;height:34px;border-radius:10px}
+        .oleh-tag{font-size:10px;padding:4px 8px}
+        .oleh-filter{font-size:12.5px;padding:7px 11px;min-height:38px}
+        .tukang-hero-aksi .btn,.tukang-tanya .btn{width:100%;justify-content:center;text-align:center}
+        .mengambang-kanan{right:10px;gap:6px;
+          bottom:calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+        .apk-status{right:10px;bottom:calc(148px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+        footer{padding-bottom:158px}
+      }
+      @media (max-width:380px){
+        .menu-mengambang-baris .menu-mengambang-item{font-size:10px;min-height:56px}
+        .menu-mengambang-baris .menu-mengambang-item img{width:25px;height:25px}
+        .laut,.profil-page,.oleh-page,.ojek-page{padding-top:192px}
+        .cari-panel{top:200px}
+      }
+      @media (prefers-reduced-motion: reduce){
+        .menu-mengambang-baris .menu-mengambang-item{transition:none}
       }
     </style>
   </head>
@@ -3574,11 +3872,6 @@
             cukup pilih tukangnya, lalu sepakati lokasi dan
             pekerjaannya langsung dengan pak tukang.</p>
           </div>
-          <ol class="ojek-langkah">
-            <li><b>1</b> Lihat daftar tukang</li>
-            <li><b>2</b> Cek bintang kepuasannya</li>
-            <li><b>3</b> Telepon / WhatsApp tukangnya</li>
-          </ol>
           <div class="tukang-hero-aksi">
             <a class="btn btn-wa" href="https://wa.me/6282169886856?text=Halo%20admin%2C%20saya%20mau%20tanya%20jasa%20tukang%20bangunan%20di%20Kabupaten%20Lingga.%0ANama%3A%20%0AKecamatan%2Fdesa%20lokasi%20bangunan%3A%20%0APekerjaan%20yang%20dibutuhkan%20%28bangun%20baru%2Frenovasi%2Fperbaikan%2Fplafon%2Fcat%29%3A%20%0ARencana%20mulai%3A%20%0AMohon%20info%20tukang%20bangunan%20yang%20tersedia.%20Terima%20kasih." target="_blank" rel="noopener" aria-label="Tanya jasa tukang bangunan lewat WhatsApp admin">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
@@ -3594,23 +3887,21 @@
         <div class="tukang-daftar">
           <div class="tukang-daftar-head">
             <h2>Daftar <span class="accent">tukang bangunan</span></h2>
-            <span class="ojek-tag ojek-tag-kosong">Belum ada terdaftar</span>
+            <span class="ojek-tag">1 tukang terdaftar</span>
           </div>
           <p>Di sinilah daftar tukang bangunan tampil, lengkap dengan
           <strong>bintang dan level kepuasan pengguna</strong> di tiap
-          kartu tukang. Saat ini <strong>belum ada tukang yang
-          terdaftar</strong>, jadi kartunya masih kosong seperti di
-          bawah ini. Butuh tukang sekarang? Ketuk tombol WhatsApp
-          hijau <strong>“Tanya jasa via WhatsApp”</strong> — pesanmu masuk
-          ke admin dan dibantu dicarikan info tukangnya.</p>
+          kartu tukang. Ketuk tombol <strong>Telepon</strong> atau
+          <strong>WhatsApp</strong> di kartu tukang untuk menghubungi
+          pak tukangnya langsung.</p>
 
           <div class="tukang-list">
-            <article class="tukang-card tukang-card-kosong" aria-label="Tempat kosong daftar tukang bangunan, belum ada tukang terdaftar">
+            <article class="tukang-card tukang-item" aria-label="Kartu tukang bangunan Ripandi Pirdaus">
               <div class="tukang-atas">
-                <span class="tukang-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1Z"/><path d="M10 5V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1a8 8 0 0 1 4 7.2V15H6v-2.8A8 8 0 0 1 10 5Z"/></svg></span>
+                <img class="tukang-avatar" src="data:image/webp;base64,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" alt="Foto Ripandi Pirdaus, tukang bangunan di Dabo Singkep" loading="lazy" width="56" height="56" />
                 <div>
-                  <h3>Belum ada tukang terdaftar</h3>
-                  <p class="tukang-keahlian-singkat">Nama dan foto pak tukang akan tampil di sini</p>
+                  <h3>Ripandi Pirdaus</h3>
+                  <p class="tukang-keahlian-singkat">Mengecat, pasang plafon, dan lain-lain</p>
                 </div>
               </div>
               <div class="tukang-rating">
@@ -3625,35 +3916,34 @@
               <ul class="tukang-detail">
                 <li>
                   <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-                  <div><small>Alamat kediaman</small><b class="kosong">— alamat rumah pak tukang tampil di sini</b></div>
+                  <div><small>Alamat kediaman</small><b class="tukang-alamat">Dabo Singkep, Desa Batu Berdaun, Kecamatan Singkep</b></div>
                 </li>
                 <li>
                   <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg></span>
-                  <div><small>Keahlian</small><b class="kosong">— bangun rumah, renovasi, plafon, cat, dan lain-lain</b></div>
+                  <div><small>Keahlian</small><b>Mengecat, pasang plafon, dan lain-lain</b></div>
                 </li>
                 <li>
                   <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-                  <div><small>Wilayah kerja</small><b>Seluruh kecamatan di Kabupaten Lingga, tergantung kesepakatan/lobi dengan konsumen</b></div>
+                  <div><small>Wilayah kerja</small><b>Seluruh kecamatan di Kabupaten Lingga, tergantung kesepakatan dengan konsumen</b></div>
                 </li>
                 <li>
                   <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-                  <div><small>Nomor telepon</small><b class="kosong">— nomor telepon pak tukang tampil di sini</b></div>
+                  <div><small>Nomor telepon</small><b><a href="tel:+6285923697881">0859-2369-7881</a></b></div>
                 </li>
                 <li>
                   <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg></span>
-                  <div><small>WhatsApp</small><b class="kosong">— nomor WhatsApp pak tukang tampil di sini</b></div>
+                  <div><small>WhatsApp</small><b><a href="https://wa.me/6282169886856?text=Halo%20Pak%20Ripandi%2C%20saya%20mau%20tanya%20jasa%20tukang%20bangunan%20%28mengecat%2Fpasang%20plafon%2Fdll%29." target="_blank" rel="noopener">0821-6988-6856</a></b></div>
                 </li>
               </ul>
               <div class="tukang-aksi">
-                <span class="btn btn-mati" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Telepon</span>
-                <span class="btn btn-mati" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg> WhatsApp</span>
+                <a class="btn btn-telepon-tukang" href="tel:+6285923697881" aria-label="Telepon Ripandi Pirdaus di nomor 0859-2369-7881"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Telepon</a>
+                <a class="btn btn-wa" href="https://wa.me/6282169886856?text=Halo%20Pak%20Ripandi%2C%20saya%20mau%20tanya%20jasa%20tukang%20bangunan%20%28mengecat%2Fpasang%20plafon%2Fdll%29." target="_blank" rel="noopener" aria-label="WhatsApp Ripandi Pirdaus di nomor 0821-6988-6856"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg> WhatsApp</a>
               </div>
-              <p class="tukang-aksi-catatan">Tombol telepon dan WhatsApp aktif setelah tukang terdaftar di daftar ini.</p>
             </article>
 
             <article class="tukang-card tukang-daftar-card">
               <h3>Kamu tukang bangunan di Kabupaten Lingga?</h3>
-              <p>Isi tempat kosong di daftar ini — daftarnya
+              <p>Gabung di daftar ini — daftarnya
               <strong>gratis</strong>, seperti Pasang Iklan Gratis.
               Kirim nama, alamat kediaman, keahlian, foto, nomor
               telepon, dan nomor WhatsApp-mu ke admin, nanti kamu
@@ -3780,18 +4070,18 @@
                 </li>
                 <li>
                   <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-                  <div><small>Nomor telepon</small><b class="kosong">— nomor telepon penyedia angkutan tampil di sini</b></div>
+                  <div><small>Nomor telepon</small><b><a href="tel:+6285923697881">0859-2369-7881</a></b></div>
                 </li>
                 <li>
                   <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg></span>
-                  <div><small>WhatsApp</small><b class="kosong">— nomor WhatsApp penyedia angkutan tampil di sini</b></div>
+                  <div><small>WhatsApp</small><b><a href="https://wa.me/6282169886856?text=Halo%2C%20saya%20mau%20tanya%20jasa%20angkutan%20di%20Kabupaten%20Lingga." target="_blank" rel="noopener">0821-6988-6856</a></b></div>
                 </li>
               </ul>
               <div class="tukang-aksi">
-                <span class="btn btn-mati" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Telepon</span>
-                <span class="btn btn-mati" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg> WhatsApp</span>
+                <a class="btn btn-telepon-tukang" href="tel:+6285923697881" aria-label="Telepon nomor 0859-2369-7881 untuk tanya jasa angkutan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Telepon</a>
+                <a class="btn btn-wa" href="https://wa.me/6282169886856?text=Halo%2C%20saya%20mau%20tanya%20jasa%20angkutan%20di%20Kabupaten%20Lingga." target="_blank" rel="noopener" aria-label="WhatsApp nomor 0821-6988-6856 untuk tanya jasa angkutan"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg> WhatsApp</a>
               </div>
-              <p class="tukang-aksi-catatan">Tombol telepon dan WhatsApp aktif setelah penyedia angkutan terdaftar di daftar ini.</p>
+              <p class="tukang-aksi-catatan">Belum ada penyedia terdaftar — telepon atau WhatsApp nomor di atas untuk tanya jasa angkutan.</p>
             </article>
 
             <article class="tukang-card tukang-daftar-card">
@@ -4490,6 +4780,28 @@
         tombolApk.forEach(function (tombol) {
           tombol.addEventListener("click", unduhApk);
         });
+      })();
+    </script>
+    <script>
+      /* Panel menu HP menyusut jadi bar ikon mini saat halaman
+         digulir ke bawah (kelas "panel-mini"), supaya isi halaman
+         lega seperti aplikasi; kembali ke atas, grid ikon menu
+         tampil lagi. */
+      (function () {
+        var panel = document.querySelector(".menu-mengambang");
+        if (!panel) return;
+        var terjadwal = false;
+        function perbarui() {
+          terjadwal = false;
+          panel.classList.toggle("panel-mini", window.scrollY > 90);
+        }
+        window.addEventListener("scroll", function () {
+          if (!terjadwal) {
+            terjadwal = true;
+            window.requestAnimationFrame(perbarui);
+          }
+        }, { passive: true });
+        perbarui();
       })();
     </script>
   </body>
