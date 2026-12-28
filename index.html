@@ -20,6 +20,17 @@
           if (dariAplikasi) {
             document.documentElement.classList.add("di-aplikasi");
           }
+          /* Halaman Login/Daftar (#login/#masuk/#daftar) tampil
+             tanpa menu atas — termasuk Beranda, kolom pencarian,
+             dan ikon Pesan — jadi tandai sejak awal supaya menu
+             atasnya tidak sempat berkedip tampil. Skrip rute di
+             bawah memperbarui tanda ini setiap alamat berubah;
+             menu bawah tetap tampil untuk kembali. */
+          var hashAwal = window.location.hash;
+          if (hashAwal === "#login" || hashAwal === "#masuk" ||
+              hashAwal === "#daftar") {
+            document.documentElement.classList.add("halaman-login-aktif");
+          }
         } catch (e) {
           /* Bila deteksi gagal, tombol Download APK tetap tampil
              seperti biasa. */
@@ -3190,12 +3201,19 @@
       }
       .login-ikon{
         width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
-        background:var(--sea-soft);color:var(--sea-deep);margin-bottom:16px;
+        background:var(--sea-soft);color:var(--sea-deep);
+        margin:0 auto 14px;
       }
       .login-ikon .ikon-minimal{width:32px;height:32px}
-      .login-kartu h1{margin:0;font-size:30px;line-height:1.15}
+      /* Judul halaman Login/Daftar dibuat besar di tengah kartu
+         (permintaan Firdaus): tulisannya "Login" saat mode Masuk
+         dan "Daftar" saat mode Daftar, diganti skrip aturMode. */
+      .login-kartu h1{
+        margin:0;font-size:clamp(44px,10vw,58px);line-height:1.05;
+        font-weight:900;letter-spacing:-.02em;text-align:center;
+      }
       .login-kartu h1:focus{outline:none}
-      .login-sub{margin:8px 0 0;color:var(--muted);font-size:15.5px}
+      .login-sub{margin:10px 0 0;color:var(--muted);font-size:15.5px;text-align:center}
       .login-catatan{
         margin:18px 0 0;padding:13px 15px;border-radius:14px;
         background:rgba(240,179,87,.12);border:1px solid rgba(240,179,87,.45);
@@ -4036,6 +4054,27 @@
         }
         .cari-panel{top:186px}
         .apk-status{top:194px}
+      }
+
+      /* ---------- halaman Login/Daftar tanpa menu atas ----------
+         Saat halaman Login/Daftar terbuka (alamat #login, #masuk,
+         atau #daftar; kelas halaman-login-aktif dipasang skrip
+         awal di <head> dan diperbarui skrip rute), seluruh menu
+         atas disembunyikan: bar atas layar besar (.nav) dan panel
+         menu mengambang HP (.menu-mengambang) — termasuk tombol
+         Beranda, kolom pencarian, ikon Pesan, dan semua tombol
+         menu di dalamnya. Yang tampil hanya judul besar
+         Login/Daftar dan formnya; menu bawah (.bilah-bawah)
+         tetap tampil supaya pengguna bisa kembali. Karena panel
+         atas hilang, ruang kosong di atas kartu login di HP
+         dikurangi, dan panel pencarian (bila dibuka lewat menu
+         bawah) naik ke dekat tepi atas layar. */
+      html.halaman-login-aktif .nav,
+      html.halaman-login-aktif .menu-mengambang{display:none !important}
+      html.halaman-login-aktif .login-page{padding-top:36px}
+      html.halaman-login-aktif .cari-panel{top:16px}
+      @media (max-width:640px){
+        html.halaman-login-aktif .login-page{padding:28px 0 44px}
       }
     </style>
   </head>
@@ -7111,6 +7150,27 @@
           halamanPenggunaSekitar.hidden = !kePenggunaSekitar;
           halamanPesan.hidden = !kePesan;
           halamanLogin.hidden = !keLogin;
+          /* Halaman Login/Daftar tampil tanpa menu atas (Beranda,
+             pencarian, ikon Pesan, dan tombol menu lain ikut
+             hilang; menu bawah tetap tampil untuk kembali).
+             Panel pencarian yang sedang terbuka ikut ditutup
+             supaya tidak melayang di atas form Login/Daftar. */
+          document.documentElement.classList.toggle(
+            "halaman-login-aktif", keLogin);
+          if (keLogin) {
+            var panelCariLogin = document.getElementById("panelCari");
+            var latarCariLogin = document.getElementById("latarCari");
+            if (panelCariLogin) panelCariLogin.hidden = true;
+            if (latarCariLogin) latarCariLogin.hidden = true;
+            ["cariBtnAtas", "cariBtnHp", "cariBtnBawah"].forEach(
+              function (idTombolCari) {
+                var tombolCariLogin =
+                  document.getElementById(idTombolCari);
+                if (tombolCariLogin) {
+                  tombolCariLogin.setAttribute("aria-expanded", "false");
+                }
+              });
+          }
           beranda.hidden = keOleh || keOjek || kePenginapan || keRental || keTukang || keAngkutan || keJualBeli || keKafeResto || keCariTeman || kePenggunaSekitar || kePesan || keLogin;
           navOleh.toggleAttribute("aria-current", keOleh);
           if (keOleh) navOleh.setAttribute("aria-current", "page");
