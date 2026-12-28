@@ -3157,14 +3157,14 @@
         .cuaca-gagal p{font-size:12.5px;line-height:1.35}
         .cuaca-gagal button{flex:none;padding:7px 13px;min-height:36px;font-size:13px}
       }
-      /* ---------- menu & halaman Login (tampilan saja) ----------
+      /* ---------- menu & halaman Login/Profil ----------
          Tombol Login kecil di bar atas (layar besar) dan menu
          Login/Profil di bilah menu bawah menggantikan Jasa
          Bangunan (Jasa Tukang Bangunan tetap ada di grid menu
-         utama). Halaman #login berisi form Masuk/Daftar; login
-         sungguhan baru aktif setelah database terhubung, jadi
-         form ini tidak menyimpan kata sandi dan tidak pura-pura
-         berhasil. */
+         utama). Halaman #login berisi form Masuk/Daftar yang
+         tersambung ke Supabase Auth (database Firdaus); setelah
+         masuk halaman ini menjadi Profil (nama, email, tombol
+         Keluar) dan label menu bawah/bar atas menjadi Profil. */
       .nav-login{
         text-decoration:none;font-weight:800;font-size:13.5px;flex:none;
         color:var(--sea-deep);border:2px solid var(--sea);
@@ -3249,6 +3249,34 @@
       }
       .login-ganti button:hover{text-decoration:underline;text-underline-offset:3px}
       .login-ganti button:focus-visible{outline:3px solid var(--sand);outline-offset:1px;border-radius:8px}
+      .login-status.sukses{background:rgba(74,222,128,.14);border-color:rgba(74,222,128,.5);color:#bbf7d0}
+      .login-status.gagal{background:rgba(248,113,113,.13);border-color:rgba(248,113,113,.5);color:#fecaca}
+      .login-submit:disabled{opacity:.65;cursor:wait;filter:none}
+      .login-lupa{margin:-4px 0 0;text-align:right}
+      .login-lupa button{
+        font:inherit;font-weight:700;font-size:14px;cursor:pointer;
+        background:none;border:0;color:var(--sea-deep);padding:6px 2px;min-height:36px;
+      }
+      .login-lupa button:hover{text-decoration:underline;text-underline-offset:3px}
+      .login-lupa button:focus-visible{outline:3px solid var(--sand);outline-offset:1px;border-radius:8px}
+      .login-lupa button:disabled{opacity:.6;cursor:wait}
+      /* Profil setelah masuk */
+      .login-profil{margin-top:22px;display:grid;gap:16px}
+      .login-profil-atas{display:flex;align-items:center;gap:15px}
+      .login-avatar{
+        width:62px;height:62px;flex:none;border-radius:50%;display:grid;place-items:center;
+        background:var(--sea);color:#04222b;font-size:27px;font-weight:900;
+      }
+      .login-profil-nama{margin:0;font-size:21px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+      .login-profil-email{margin:3px 0 0;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+      .login-keluar{
+        font:inherit;font-weight:800;font-size:16px;cursor:pointer;width:100%;
+        background:transparent;color:#fca5a5;border:2px solid rgba(248,113,113,.65);
+        border-radius:999px;padding:13px 20px;min-height:52px;
+      }
+      .login-keluar:hover{background:rgba(248,113,113,.14)}
+      .login-keluar:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+      .login-keluar:disabled{opacity:.65;cursor:wait}
       @media (max-width:640px){
         .login-page{padding:198px 0 44px}
         .login-kartu{padding:24px 20px;border-radius:22px}
@@ -3270,7 +3298,7 @@
           </button>
           <a class="nav-login" id="navLogin" href="#login" aria-label="Buka halaman Login">
             <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="8"/><path d="M7 42c2.5-8 8.5-12 17-12s14.5 4 17 12"/></svg>
-            Login
+            <span id="labelNavLogin">Login</span>
           </a>
           <a class="brand-name" href="#atas">Kabupaten Lingga Kepulauan Riau<small>Pesan ojek · tukang bangunan · rental · jasa angkutan · jual beli kendaraan · kafe and resto · penginapan · oleh-oleh</small></a>
         </div>
@@ -3431,7 +3459,7 @@
       </a>
       <a class="bilah-bawah-item bilah-bawah-login" id="loginBawah" href="#login" aria-label="Login / Profil: buka halaman login">
         <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="8"/><path d="M7 42c2.5-8 8.5-12 17-12s14.5 4 17 12"/></svg>
-        <span>Login</span>
+        <span id="labelLoginBawah">Login</span>
       </a>
     </nav>
 
@@ -5354,46 +5382,59 @@
         <div class="login-kartu">
           <span class="login-ikon" aria-hidden="true"><svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="8"/><path d="M7 42c2.5-8 8.5-12 17-12s14.5 4 17 12"/></svg></span>
           <h1 id="loginJudul" tabindex="-1">Login</h1>
-          <p class="login-sub">Masuk ke akunmu di website Kabupaten
+          <p class="login-sub" id="loginSub">Masuk ke akunmu di website Kabupaten
           Lingga Kepulauan Riau.</p>
-          <p class="login-catatan"><strong>Login belum aktif.</strong>
-          Tampilan ini baru dibuat — login dan pendaftaran akan aktif
-          setelah database terhubung. Untuk sekarang akun belum bisa
-          dibuat, dan kata sandi yang kamu ketik tidak disimpan.</p>
-          <div class="login-tab" role="group" aria-label="Pilih Masuk atau Daftar">
-            <button type="button" id="tabMasuk" aria-pressed="true">Masuk</button>
-            <button type="button" id="tabDaftar" aria-pressed="false">Daftar</button>
+          <div id="loginFormWrap">
+            <div class="login-tab" role="group" aria-label="Pilih Masuk atau Daftar">
+              <button type="button" id="tabMasuk" aria-pressed="true">Masuk</button>
+              <button type="button" id="tabDaftar" aria-pressed="false">Daftar</button>
+            </div>
+            <form class="login-form" id="formLogin" novalidate>
+              <div class="login-field" id="namaWrap" hidden>
+                <label for="inputNama">Nama lengkap</label>
+                <input id="inputNama" name="nama" type="text"
+                       placeholder="Nama kamu" autocomplete="name" />
+              </div>
+              <div class="login-field">
+                <label for="inputAkun">Email</label>
+                <input id="inputAkun" name="email" type="email"
+                       placeholder="contoh@email.com"
+                       autocomplete="email" autocapitalize="none"
+                       spellcheck="false" inputmode="email" />
+              </div>
+              <div class="login-field">
+                <label for="inputSandi">Kata sandi</label>
+                <div class="login-sandi">
+                  <input id="inputSandi" name="kata-sandi" type="password"
+                         placeholder="Kata sandi kamu"
+                         autocomplete="current-password" />
+                  <button type="button" class="login-lihat" id="lihatSandi"
+                          aria-pressed="false"
+                          aria-label="Lihat kata sandi yang diketik">Lihat</button>
+                </div>
+              </div>
+              <p class="login-lupa" id="lupaWrap">
+                <button type="button" id="lupaSandi">Lupa kata sandi?</button>
+              </p>
+              <p class="login-status" id="statusLogin" role="status"
+                 aria-live="polite" hidden></p>
+              <button type="submit" class="login-submit" id="tombolLoginSubmit">Masuk</button>
+              <p class="login-ganti"><span id="gantiTeks">Belum punya akun?</span>
+                <button type="button" id="gantiMode">Daftar</button></p>
+            </form>
           </div>
-          <form class="login-form" id="formLogin" novalidate>
-            <div class="login-field" id="namaWrap" hidden>
-              <label for="inputNama">Nama lengkap</label>
-              <input id="inputNama" name="nama" type="text"
-                     placeholder="Nama kamu" autocomplete="name" />
-            </div>
-            <div class="login-field">
-              <label for="inputAkun">Email atau nomor HP</label>
-              <input id="inputAkun" name="akun" type="text"
-                     placeholder="contoh@email.com atau 08xxxxxxxxxx"
-                     autocomplete="username" autocapitalize="none"
-                     spellcheck="false" />
-            </div>
-            <div class="login-field">
-              <label for="inputSandi">Kata sandi</label>
-              <div class="login-sandi">
-                <input id="inputSandi" name="kata-sandi" type="password"
-                       placeholder="Kata sandi kamu"
-                       autocomplete="current-password" />
-                <button type="button" class="login-lihat" id="lihatSandi"
-                        aria-pressed="false"
-                        aria-label="Lihat kata sandi yang diketik">Lihat</button>
+          <div class="login-profil" id="loginProfil" hidden>
+            <div class="login-profil-atas">
+              <span class="login-avatar" id="profilAvatar" aria-hidden="true">?</span>
+              <div>
+                <p class="login-profil-nama" id="profilNama"></p>
+                <p class="login-profil-email" id="profilEmail"></p>
               </div>
             </div>
-            <p class="login-status" id="statusLogin" role="status"
+            <p class="login-status sukses" id="statusProfil" role="status"
                aria-live="polite" hidden></p>
-            <button type="submit" class="login-submit" id="tombolLoginSubmit">Masuk</button>
-            <p class="login-ganti"><span id="gantiTeks">Belum punya akun?</span>
-              <button type="button" id="gantiMode">Daftar</button></p>
-          </form>
+            <button type="button" class="login-keluar" id="tombolKeluar">Keluar</button>
+          </div>
         </div>
       </div>
     </div>
@@ -6752,13 +6793,27 @@
       })();
     </script>
     <script>
-      /* Form Login/Daftar: tampilan saja sampai database
-         terhubung. Tidak mengirim dan tidak menyimpan apa pun;
-         tombol Masuk/Daftar hanya menampilkan keterangan bahwa
-         login belum aktif, lalu kolom kata sandi dikosongkan. */
+      /* Login/Profil tersambung ke Supabase Auth (database Firdaus)
+         lewat REST Auth: daftar POST /auth/v1/signup, masuk POST
+         /auth/v1/token?grant_type=password, keluar POST
+         /auth/v1/logout, lupa kata sandi POST /auth/v1/recover.
+         Kunci yang dipakai publishable key (aman publik); secret
+         key tidak pernah dipakai di website. Email + kata sandi;
+         nama disimpan di user_metadata (full_name). Sesi
+         (access_token, refresh_token, dan data pengguna) disimpan
+         di localStorage supaya tetap masuk setelah halaman dimuat
+         ulang; selama masuk label menu bawah dan bar atas menjadi
+         Profil, dan halaman #login menampilkan nama, email, dan
+         tombol Keluar. Tautan konfirmasi email dari Supabase
+         kembali ke website dengan token di alamat (#access_token=
+         ...): token itu ditangkap di sini, disimpan sebagai sesi,
+         lalu alamat diganti menjadi #login. */
       (function () {
         var form = document.getElementById("formLogin");
         if (!form) return;
+        var SUPABASE_URL = "https://smxfuaaztwbrimvradex.supabase.co";
+        var SUPABASE_KEY = "sb_publishable_BhnWG2HAPsK7n3bxXise_g_9Ieo0Mz7";
+        var KUNCI_SESI = "linggakepri-sesi";
         var tabMasuk = document.getElementById("tabMasuk");
         var tabDaftar = document.getElementById("tabDaftar");
         var namaWrap = document.getElementById("namaWrap");
@@ -6770,22 +6825,103 @@
         var submit = document.getElementById("tombolLoginSubmit");
         var gantiTeks = document.getElementById("gantiTeks");
         var gantiMode = document.getElementById("gantiMode");
+        var lupaWrap = document.getElementById("lupaWrap");
+        var lupaSandi = document.getElementById("lupaSandi");
         var judul = document.getElementById("loginJudul");
+        var sub = document.getElementById("loginSub");
+        var formWrap = document.getElementById("loginFormWrap");
+        var profil = document.getElementById("loginProfil");
+        var profilAvatar = document.getElementById("profilAvatar");
+        var profilNama = document.getElementById("profilNama");
+        var profilEmail = document.getElementById("profilEmail");
+        var statusProfil = document.getElementById("statusProfil");
+        var tombolKeluar = document.getElementById("tombolKeluar");
+        var labelBawah = document.getElementById("labelLoginBawah");
+        var labelNav = document.getElementById("labelNavLogin");
+        var loginBawah = document.getElementById("loginBawah");
+        var navLogin = document.getElementById("navLogin");
         var mode = "masuk";
+        var sesi = null;
+        var sibuk = false;
+
+        function bacaSesi() {
+          try {
+            var mentah = window.localStorage.getItem(KUNCI_SESI);
+            if (!mentah) return null;
+            var data = JSON.parse(mentah);
+            if (!data || !data.access_token || !data.user) return null;
+            return data;
+          } catch (e) { return null; }
+        }
+        function simpanSesi(data) {
+          sesi = data;
+          try {
+            if (data) window.localStorage.setItem(KUNCI_SESI, JSON.stringify(data));
+            else window.localStorage.removeItem(KUNCI_SESI);
+          } catch (e) { /* penyimpanan penuh/diblokir: sesi tetap di memori */ }
+          tampilkan();
+        }
+        function namaPengguna(user) {
+          var meta = (user && user.user_metadata) || {};
+          return meta.full_name || meta.nama || meta.name ||
+            ((user && user.email) ? user.email.split("@")[0] : "");
+        }
+        function tampilkan() {
+          var masuk = !!(sesi && sesi.user);
+          formWrap.hidden = masuk;
+          profil.hidden = !masuk;
+          if (labelBawah) labelBawah.textContent = masuk ? "Profil" : "Login";
+          if (labelNav) labelNav.textContent = masuk ? "Profil" : "Login";
+          if (loginBawah) loginBawah.setAttribute("aria-label", masuk
+            ? "Profil: buka profil akunmu" : "Login / Profil: buka halaman login");
+          if (navLogin) navLogin.setAttribute("aria-label", masuk
+            ? "Buka halaman Profil" : "Buka halaman Login");
+          if (masuk) {
+            var nama = namaPengguna(sesi.user);
+            judul.textContent = "Profil";
+            sub.textContent = "Kamu sudah masuk ke akunmu di website " +
+              "Kabupaten Lingga Kepulauan Riau.";
+            profilNama.textContent = nama;
+            profilEmail.textContent = sesi.user.email || "";
+            profilAvatar.textContent = (nama.trim().charAt(0) || "?").toUpperCase();
+            if (window.location.hash === "#login" ||
+                window.location.hash === "#masuk" ||
+                window.location.hash === "#daftar") {
+              document.title = "Profil — Kabupaten Lingga Kepulauan Riau";
+            }
+          } else {
+            judul.textContent = mode === "daftar" ? "Daftar" : "Login";
+            sub.textContent = "Masuk ke akunmu di website Kabupaten " +
+              "Lingga Kepulauan Riau.";
+          }
+        }
+        function pesanStatus(teks, jenis) {
+          status.textContent = teks;
+          status.className = "login-status" + (jenis ? " " + jenis : "");
+          status.hidden = !teks;
+        }
+        function aturSibuk(nilai, teksSubmit) {
+          sibuk = nilai;
+          submit.disabled = nilai;
+          lupaSandi.disabled = nilai;
+          if (teksSubmit) submit.textContent = teksSubmit;
+          else if (!nilai) submit.textContent = mode === "daftar" ? "Daftar" : "Masuk";
+        }
         function aturMode(baru) {
           mode = baru === "daftar" ? "daftar" : "masuk";
+          if (sesi) { tampilkan(); return; }
           var daftar = mode === "daftar";
           tabMasuk.setAttribute("aria-pressed", daftar ? "false" : "true");
           tabDaftar.setAttribute("aria-pressed", daftar ? "true" : "false");
           namaWrap.hidden = !daftar;
+          lupaWrap.hidden = daftar;
           judul.textContent = daftar ? "Daftar" : "Login";
           submit.textContent = daftar ? "Daftar" : "Masuk";
           gantiTeks.textContent = daftar ? "Sudah punya akun?" : "Belum punya akun?";
           gantiMode.textContent = daftar ? "Masuk" : "Daftar";
           inputSandi.setAttribute("autocomplete",
             daftar ? "new-password" : "current-password");
-          status.hidden = true;
-          status.textContent = "";
+          pesanStatus("");
         }
         tabMasuk.addEventListener("click", function () { aturMode("masuk"); });
         tabDaftar.addEventListener("click", function () { aturMode("daftar"); });
@@ -6794,6 +6930,7 @@
         });
         document.addEventListener("halaman-login", function (e) {
           aturMode(e.detail && e.detail.mode);
+          tampilkan();
         });
         lihatSandi.addEventListener("click", function () {
           var tampil = inputSandi.type === "password";
@@ -6804,27 +6941,299 @@
             ? "Sembunyikan kata sandi" : "Lihat kata sandi yang diketik");
           inputSandi.focus();
         });
+
+        function panggilAuth(jalur, isi, token) {
+          return fetch(SUPABASE_URL + jalur, {
+            method: "POST",
+            headers: {
+              "apikey": SUPABASE_KEY,
+              "Authorization": "Bearer " + (token || SUPABASE_KEY),
+              "Content-Type": "application/json"
+            },
+            body: isi ? JSON.stringify(isi) : undefined
+          }).then(function (res) {
+            return res.text().then(function (teks) {
+              var data = null;
+              try { data = teks ? JSON.parse(teks) : null; } catch (e) { data = null; }
+              return { ok: res.ok, status: res.status, data: data };
+            });
+          });
+        }
+        function pesanError(hasil, konteks) {
+          var d = hasil.data || {};
+          var kode = d.error_code || d.code || "";
+          var msg = (d.msg || d.message || d.error_description || d.error || "")
+            .toString().toLowerCase();
+          if (kode === "invalid_credentials" ||
+              msg.indexOf("invalid login credentials") !== -1) {
+            return "Email atau kata sandi salah. Periksa lagi, lalu coba masuk kembali.";
+          }
+          if (kode === "email_not_confirmed" ||
+              msg.indexOf("email not confirmed") !== -1) {
+            return "Email kamu belum dikonfirmasi. Buka kotak masuk emailmu, " +
+              "klik tautan konfirmasi dari Supabase, lalu masuk lagi di sini.";
+          }
+          if (kode === "user_already_exists" || kode === "email_exists" ||
+              msg.indexOf("already registered") !== -1 ||
+              msg.indexOf("already exists") !== -1) {
+            return "Email ini sudah terdaftar. Silakan masuk, atau pakai " +
+              "Lupa kata sandi kalau lupa kata sandinya.";
+          }
+          if (kode === "weak_password" || msg.indexOf("password should be") !== -1 ||
+              msg.indexOf("at least 6") !== -1) {
+            return "Kata sandi terlalu pendek — pakai minimal 6 karakter.";
+          }
+          if (kode === "validation_failed" || msg.indexOf("invalid email") !== -1 ||
+              msg.indexOf("unable to validate email") !== -1) {
+            return "Alamat email tidak valid. Periksa lagi email yang kamu ketik.";
+          }
+          if (hasil.status === 429 || kode === "over_email_send_rate_limit" ||
+              kode === "over_request_rate_limit") {
+            return "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.";
+          }
+          if (msg.indexOf("signup") !== -1 && msg.indexOf("disabled") !== -1) {
+            return "Pendaftaran sedang ditutup. Hubungi admin lewat WhatsApp.";
+          }
+          return konteks === "daftar"
+            ? "Pendaftaran gagal. Periksa email dan kata sandimu, lalu coba lagi."
+            : "Gagal masuk. Periksa email dan kata sandimu, lalu coba lagi.";
+        }
+        var pesanJaringan = "Tidak bisa tersambung ke database. Periksa " +
+          "koneksi internetmu, lalu coba lagi.";
+
         form.addEventListener("submit", function (e) {
           e.preventDefault();
-          var akun = inputAkun.value.trim();
+          if (sibuk || sesi) return;
+          var nama = inputNama.value.trim();
+          var email = inputAkun.value.trim().toLowerCase();
           var sandi = inputSandi.value;
-          inputSandi.value = "";
-          status.hidden = false;
-          if (mode === "daftar" && !inputNama.value.trim()) {
-            status.textContent = "Isi dulu nama lengkap kamu.";
+          if (mode === "daftar" && !nama) {
+            pesanStatus("Isi dulu nama lengkap kamu.", "gagal");
             inputNama.focus();
             return;
           }
-          if (!akun || !sandi) {
-            status.textContent = "Isi dulu email atau nomor HP dan kata sandi kamu.";
-            (akun ? inputSandi : inputAkun).focus();
+          if (!email || email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+            pesanStatus("Isi alamat email yang benar, contoh: nama@email.com.", "gagal");
+            inputAkun.focus();
             return;
           }
-          status.textContent = mode === "daftar"
-            ? "Pendaftaran belum aktif — akun belum bisa dibuat sampai database terhubung. Kata sandi yang kamu ketik tidak disimpan."
-            : "Login belum aktif — kamu belum bisa masuk sampai database terhubung. Kata sandi yang kamu ketik tidak disimpan.";
+          if (!sandi) {
+            pesanStatus("Isi dulu kata sandi kamu.", "gagal");
+            inputSandi.focus();
+            return;
+          }
+          if (mode === "daftar" && sandi.length < 6) {
+            pesanStatus("Kata sandi minimal 6 karakter.", "gagal");
+            inputSandi.focus();
+            return;
+          }
+          var daftar = mode === "daftar";
+          aturSibuk(true, daftar ? "Mendaftarkan…" : "Masuk…");
+          pesanStatus("");
+          var janji = daftar
+            ? panggilAuth("/auth/v1/signup", {
+                email: email, password: sandi,
+                data: { full_name: nama, nama: nama }
+              })
+            : panggilAuth("/auth/v1/token?grant_type=password", {
+                email: email, password: sandi
+              });
+          janji.then(function (hasil) {
+            inputSandi.value = "";
+            if (!hasil.ok) {
+              aturSibuk(false);
+              pesanStatus(pesanError(hasil, daftar ? "daftar" : "masuk"), "gagal");
+              return;
+            }
+            var d = hasil.data || {};
+            if (d.access_token && d.user) {
+              aturSibuk(false);
+              simpanSesi({
+                access_token: d.access_token,
+                refresh_token: d.refresh_token || "",
+                user: d.user
+              });
+              statusProfil.textContent = daftar
+                ? "Pendaftaran berhasil — selamat datang, " +
+                  namaPengguna(d.user) + "!"
+                : "Selamat datang kembali, " + namaPengguna(d.user) + "!";
+              statusProfil.hidden = false;
+              return;
+            }
+            /* Daftar tanpa sesi = konfirmasi email aktif. Bila
+               identities kosong, email itu sebenarnya sudah
+               terdaftar (Supabase menyamarkannya demi keamanan). */
+            aturSibuk(false);
+            var identities = d.user && d.user.identities;
+            if (daftar && identities && identities.length === 0) {
+              pesanStatus("Email ini sudah terdaftar. Silakan masuk, atau " +
+                "pakai Lupa kata sandi kalau lupa kata sandinya.", "gagal");
+              aturModeTanpaHapusStatus("masuk");
+              return;
+            }
+            pesanStatus("Pendaftaran diterima! Kami mengirim tautan " +
+              "konfirmasi ke " + email + ". Buka email itu dan klik " +
+              "tautannya untuk mengaktifkan akunmu, lalu masuk di sini. " +
+              "Kalau tidak ketemu, periksa folder Spam/Promosi.", "sukses");
+          }).catch(function () {
+            inputSandi.value = "";
+            aturSibuk(false);
+            pesanStatus(pesanJaringan, "gagal");
+          });
         });
+        function aturModeTanpaHapusStatus(baru) {
+          var teks = status.textContent;
+          var kelas = status.className;
+          aturMode(baru);
+          status.textContent = teks;
+          status.className = kelas;
+          status.hidden = !teks;
+        }
+
+        lupaSandi.addEventListener("click", function () {
+          if (sibuk || sesi) return;
+          var email = inputAkun.value.trim().toLowerCase();
+          if (!email || email.indexOf("@") === -1) {
+            pesanStatus("Isi dulu email akunmu di atas, lalu ketuk " +
+              "Lupa kata sandi lagi.", "gagal");
+            inputAkun.focus();
+            return;
+          }
+          aturSibuk(true);
+          panggilAuth("/auth/v1/recover", { email: email }).then(function (hasil) {
+            aturSibuk(false);
+            if (hasil.ok) {
+              pesanStatus("Kalau email " + email + " terdaftar, tautan " +
+                "untuk membuat kata sandi baru sudah dikirim ke email " +
+                "itu. Buka emailnya dan ikuti tautannya.", "sukses");
+            } else {
+              pesanStatus(pesanError(hasil, "masuk"), "gagal");
+            }
+          }).catch(function () {
+            aturSibuk(false);
+            pesanStatus(pesanJaringan, "gagal");
+          });
+        });
+
+        tombolKeluar.addEventListener("click", function () {
+          if (sibuk) return;
+          var token = sesi && sesi.access_token;
+          tombolKeluar.disabled = true;
+          tombolKeluar.textContent = "Keluar…";
+          function selesai() {
+            tombolKeluar.disabled = false;
+            tombolKeluar.textContent = "Keluar";
+            statusProfil.hidden = true;
+            simpanSesi(null);
+            aturMode("masuk");
+            pesanStatus("Kamu sudah keluar. Sampai jumpa lagi!", "sukses");
+          }
+          if (!token) { selesai(); return; }
+          panggilAuth("/auth/v1/logout", null, token)
+            .then(selesai, selesai);
+        });
+
+        /* Tangkap kembali dari tautan konfirmasi / atur ulang kata
+           sandi Supabase: token datang di alamat (#access_token=…)
+           atau pesan gagal (#error=…). */
+        function tangkapDariAlamat() {
+          var hash = window.location.hash || "";
+          if (hash.indexOf("access_token=") === -1 &&
+              hash.indexOf("error=") === -1) return false;
+          var params = {};
+          hash.replace(/^#/, "").split("&").forEach(function (bagian) {
+            var i = bagian.indexOf("=");
+            if (i > 0) {
+              params[decodeURIComponent(bagian.slice(0, i))] =
+                decodeURIComponent(bagian.slice(i + 1).replace(/\+/g, " "));
+            }
+          });
+          if (params.access_token) {
+            var token = params.access_token;
+            var refresh = params.refresh_token || "";
+            fetch(SUPABASE_URL + "/auth/v1/user", {
+              headers: {
+                "apikey": SUPABASE_KEY,
+                "Authorization": "Bearer " + token
+              }
+            }).then(function (res) {
+              return res.ok ? res.json() : null;
+            }).then(function (user) {
+              if (user && user.id) {
+                simpanSesi({
+                  access_token: token, refresh_token: refresh, user: user
+                });
+                statusProfil.textContent = "Email terkonfirmasi — " +
+                  "selamat datang, " + namaPengguna(user) + "!";
+                statusProfil.hidden = false;
+              }
+              window.location.hash = "#login";
+            }).catch(function () {
+              window.location.hash = "#login";
+            });
+            return true;
+          }
+          if (params.error || params.error_description) {
+            window.location.hash = "#login";
+            window.setTimeout(function () {
+              pesanStatus("Tautan konfirmasi tidak berlaku atau sudah " +
+                "kedaluwarsa. Coba masuk — kalau email belum terkonfirmasi, " +
+                "daftar lagi dengan email yang sama untuk menerima tautan baru.",
+                "gagal");
+            }, 60);
+            return true;
+          }
+          return false;
+        }
+
+        /* Periksa sesi tersimpan: tanya Supabase siapa penggunanya;
+           bila access_token kedaluwarsa, tukar refresh_token;
+           bila tetap gagal, sesi dibersihkan. Kegagalan jaringan
+           tidak mengeluarkan pengguna. */
+        function periksaSesi() {
+          if (!sesi) return;
+          fetch(SUPABASE_URL + "/auth/v1/user", {
+            headers: {
+              "apikey": SUPABASE_KEY,
+              "Authorization": "Bearer " + sesi.access_token
+            }
+          }).then(function (res) {
+            if (res.ok) {
+              return res.json().then(function (user) {
+                if (user && user.id && sesi) {
+                  sesi.user = user;
+                  simpanSesi(sesi);
+                }
+              });
+            }
+            if ((res.status === 401 || res.status === 403) &&
+                sesi && sesi.refresh_token) {
+              return panggilAuth("/auth/v1/token?grant_type=refresh_token", {
+                refresh_token: sesi.refresh_token
+              }).then(function (hasil) {
+                if (hasil.ok && hasil.data && hasil.data.access_token) {
+                  simpanSesi({
+                    access_token: hasil.data.access_token,
+                    refresh_token: hasil.data.refresh_token || sesi.refresh_token,
+                    user: hasil.data.user || sesi.user
+                  });
+                } else {
+                  simpanSesi(null);
+                  aturMode("masuk");
+                }
+              });
+            }
+            if (res.status === 401 || res.status === 403) {
+              simpanSesi(null);
+              aturMode("masuk");
+            }
+          }).catch(function () { /* offline: biarkan sesi apa adanya */ });
+        }
+
+        sesi = bacaSesi();
         aturMode(window.location.hash === "#daftar" ? "daftar" : "masuk");
+        tampilkan();
+        if (!tangkapDariAlamat()) periksaSesi();
       })();
     </script>
   </body>
