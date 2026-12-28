@@ -1674,6 +1674,24 @@
       .jual-beli-page .tukang-daftar{margin-top:14px}
       .jual-beli-page .tukang-list.mp-grid{margin-top:0}
       .jual-beli-page .mp-daftar-iklan{margin-top:16px;max-width:960px}
+      /* Kartu pasang iklan gratis: latar gelap dengan tulisan
+         kuning terang tebal + putih supaya jelas dibaca di HP
+         (sebelumnya tulisan merah gelap di latar gelap, kurang
+         jelas — permintaan Firdaus). */
+      .jual-beli-page .tukang-card.mp-kartu.mp-daftar-iklan{
+        background:linear-gradient(135deg,#831843,#500724);
+        border:1.5px solid #f472b6;color:#ffffff;
+      }
+      .jual-beli-page .mp-daftar-iklan h3{
+        color:#fde047;font-weight:800;
+      }
+      .jual-beli-page .tukang-daftar-card.mp-daftar-iklan p{
+        color:#ffffff;font-weight:600;
+      }
+      .jual-beli-page .mp-daftar-iklan p strong{color:#fde047}
+      .jual-beli-page .mp-daftar-iklan .btn-jual-beli-cta{
+        background:#25d366;color:#052e16;font-weight:800;
+      }
       .jual-beli-page .tukang-daftar-head{margin-top:32px}
       .jual-beli-page .tukang-jangkauan{margin-top:18px}
       @media (max-width:560px){
