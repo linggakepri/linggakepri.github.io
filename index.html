@@ -6366,7 +6366,9 @@
                        enterkeyhint="next"
                        aria-describedby="bantuanNomor" />
                 <p class="login-bantuan" id="bantuanNomor">Cukup nomor
-                telepon saja, tanpa email. Boleh ditulis 08… atau +62…</p>
+                telepon saja, tanpa email. Boleh ditulis 08… atau +62…
+                Nomor ini tersimpan di perangkat ini, jadi terisi
+                otomatis saat kamu membuka Login lagi.</p>
               </div>
               <div class="login-field">
                 <label for="password">Kata sandi</label>
@@ -7990,15 +7992,30 @@
          bisa menerima tautan konfirmasi. Lupa kata sandi diarahkan
          ke WhatsApp admin. Sesi (access_token, refresh_token, dan
          data pengguna) disimpan di localStorage supaya tetap masuk
-         setelah halaman dimuat ulang; selama masuk label menu
+         setelah halaman/aplikasi ditutup dan dibuka lagi, sampai
+         tombol Keluar ditekan; selama masuk label menu
          bawah dan bar atas menjadi Profil, dan halaman #login
-         menampilkan nama, nomor telepon, dan tombol Keluar. */
+         menampilkan nama, nomor telepon, dan tombol Keluar.
+         Nomor telepon login juga disimpan tersendiri di
+         localStorage (kunci linggakepri-nomor-login): nomor yang
+         diketik di form maupun nomor akun yang sedang masuk
+         tersimpan, jadi setelah Keluar — atau setelah aplikasi
+         ditutup saat form baru terisi — kolom nomor telepon di
+         form Login terisi otomatis lagi. Kata sandi TIDAK pernah
+         disimpan di localStorage; kata sandi hanya diandalkan ke
+         pengelola kata sandi Chrome/Google (lihat
+         tawarkanSimpanSandi). */
       (function () {
         var form = document.getElementById("formLogin");
         if (!form) return;
         var SUPABASE_URL = "https://smxfuaaztwbrimvradex.supabase.co";
         var SUPABASE_KEY = "sb_publishable_BhnWG2HAPsK7n3bxXise_g_9Ieo0Mz7";
         var KUNCI_SESI = "linggakepri-sesi";
+        /* Nomor telepon login terakhir, disimpan terpisah dari
+           sesi supaya tetap terisi otomatis di form Login setelah
+           Keluar ditekan atau aplikasi ditutup. Hanya nomor
+           telepon — kata sandi tidak disimpan di sini. */
+        var KUNCI_NOMOR_LOGIN = "linggakepri-nomor-login";
         var tabMasuk = document.getElementById("tabMasuk");
         var tabDaftar = document.getElementById("tabDaftar");
         var namaWrap = document.getElementById("namaWrap");
@@ -8264,12 +8281,49 @@
             return data;
           } catch (e) { return null; }
         }
+        /* Simpan nomor telepon login di perangkat ini (hanya
+           nomor, bukan kata sandi). Mengosongkan kolom nomor
+           menghapus simpanannya, jadi pengguna yang sengaja
+           menghapus nomornya tidak diisi ulang. */
+        function simpanNomorLogin(nilai) {
+          try {
+            var teks = (nilai || "").toString().trim().slice(0, 24);
+            if (teks) {
+              window.localStorage.setItem(KUNCI_NOMOR_LOGIN, teks);
+            } else {
+              window.localStorage.removeItem(KUNCI_NOMOR_LOGIN);
+            }
+          } catch (e) { /* penyimpanan diblokir: abaikan */ }
+        }
+        function bacaNomorLogin() {
+          try {
+            var teks = (window.localStorage
+              .getItem(KUNCI_NOMOR_LOGIN) || "").trim().slice(0, 24);
+            return /^[0-9+\s.\-()]+$/.test(teks) ? teks : "";
+          } catch (e) { return ""; }
+        }
+        /* Isi kolom nomor telepon dari simpanan, hanya saat
+           belum masuk dan kolomnya masih kosong — isian yang
+           sedang diketik pengguna tidak pernah ditimpa. */
+        function isiNomorLoginTersimpan() {
+          if (sesi || inputAkun.value.trim()) return;
+          var tersimpan = bacaNomorLogin();
+          if (tersimpan) inputAkun.value = tersimpan;
+        }
         function simpanSesi(data) {
           sesi = data;
           try {
             if (data) window.localStorage.setItem(KUNCI_SESI, JSON.stringify(data));
             else window.localStorage.removeItem(KUNCI_SESI);
           } catch (e) { /* penyimpanan penuh/diblokir: sesi tetap di memori */ }
+          /* Selama masuk, nomor akun ikut tersimpan sebagai nomor
+             login terakhir. Saat Keluar (data kosong) simpanan
+             nomor sengaja TIDAK dihapus, supaya form Login
+             langsung terisi nomor itu lagi. */
+          if (data && data.user) {
+            var nomorAkun = nomorPengguna(data.user);
+            if (nomorAkun) simpanNomorLogin(formatNomor(nomorAkun));
+          }
           tampilkan();
           /* Beri tahu skrip Pesan supaya titik merah notif pesan
              masuk langsung dicek saat pengguna masuk (dan
@@ -8358,6 +8412,10 @@
           } else {
             profilUserIdTampil = null;
             aturModeEditProfil(false);
+            /* Form Login tampil lagi (baru dibuka, setelah
+               Keluar, atau sesi berakhir): nomor telepon
+               terakhir terisi otomatis dari simpanan. */
+            isiNomorLoginTersimpan();
             judul.textContent = mode === "daftar" ? "Daftar" : "Login";
             sub.hidden = false;
             sub.textContent = mode === "daftar"
@@ -8405,6 +8463,17 @@
           inputNama.required = daftar;
           pesanStatus("");
         }
+        /* Nomor yang diketik di form Login langsung tersimpan di
+           perangkat ini, jadi tetap ada saat pengguna keluar dari
+           halaman/aplikasi lalu kembali — walaupun belum sempat
+           menekan Masuk. Hanya nomor telepon yang disimpan;
+           kata sandi tidak pernah disimpan di localStorage. */
+        inputAkun.addEventListener("input", function () {
+          simpanNomorLogin(inputAkun.value);
+        });
+        inputAkun.addEventListener("change", function () {
+          simpanNomorLogin(inputAkun.value);
+        });
         tabMasuk.addEventListener("click", function () { aturMode("masuk"); });
         tabDaftar.addEventListener("click", function () { aturMode("daftar"); });
         gantiMode.addEventListener("click", function () {
@@ -8528,6 +8597,9 @@
             return;
           }
           inputAkun.value = formatNomor(nomor);
+          /* Nomor yang dipakai masuk/daftar tersimpan rapi dalam
+             format 08xx, supaya terisi otomatis berikutnya. */
+          simpanNomorLogin(inputAkun.value);
           if (!sandi) {
             pesanStatus("Isi dulu kata sandi kamu.", "gagal");
             inputSandi.focus();
@@ -9062,8 +9134,17 @@
             lihatSandi.setAttribute("aria-pressed", "false");
             lihatSandi.setAttribute("aria-label",
               "Lihat kata sandi yang diketik");
+            /* Keluar hanya menghapus sesi, bukan nomor login:
+               nomor akun yang baru keluar tetap tersimpan dan
+               langsung terisi lagi di form Login, jadi masuk
+               berikutnya cukup mengisi kata sandi. */
+            var nomorKeluar = formatNomor(
+              nomorPengguna(sesi && sesi.user)) ||
+              bacaNomorLogin() || inputAkun.value.trim();
+            if (nomorKeluar) simpanNomorLogin(nomorKeluar);
             simpanSesi(null);
             aturMode("masuk");
+            if (nomorKeluar) inputAkun.value = nomorKeluar;
             pesanStatus("Kamu sudah keluar. Sampai jumpa lagi!", "sukses");
           }
           if (!token) { selesai(); return; }
@@ -9154,10 +9235,17 @@
                     refresh_token: hasil.data.refresh_token || sesi.refresh_token,
                     user: hasil.data.user || sesi.user
                   });
-                } else {
+                } else if (hasil.status === 400 ||
+                    hasil.status === 401 || hasil.status === 403) {
+                  /* Refresh token memang sudah tidak berlaku:
+                     sesi berakhir dan form Login tampil lagi
+                     dengan nomor telepon terisi otomatis. */
                   simpanSesi(null);
                   aturMode("masuk");
                 }
+                /* Gangguan jaringan/server sesaat (429/5xx):
+                   sesi dipertahankan apa adanya, pengguna tetap
+                   masuk sampai ia sendiri menekan Keluar. */
               });
             }
             if (res.status === 401 || res.status === 403) {
