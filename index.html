@@ -3575,6 +3575,24 @@
         display:inline-flex;margin-top:7px;padding:3px 10px;border-radius:999px;
         background:#243a08;color:#bef264;font-size:12px;font-weight:800;line-height:1.4;
       }
+      /* Panel status saya di Pengguna di Sekitar: saklar
+         hidup/mati, lokasi tersimpan/belum, dan tombol
+         Hidupkan Saklar — supaya jelas kenapa akun lain
+         belum muncul (saklar akun itu harus hidup dan
+         lokasinya tersimpan dulu). */
+      .sekitar-status-saya{
+        margin-top:18px;background:var(--surface);
+        border:1px solid #3f6212;border-radius:18px;
+        padding:18px 20px;display:grid;gap:8px;justify-items:start;
+      }
+      .sekitar-status-saya h3{
+        margin:0;font-size:16px;font-weight:800;line-height:1.35;
+      }
+      .sekitar-status-saya p{
+        margin:0;color:var(--muted);font-size:15px;line-height:1.6;
+      }
+      .sekitar-status-saya p strong{color:var(--ink)}
+      .sekitar-status-saya .btn{padding:13px 20px;font-size:15px;margin-top:6px}
       .btn-sekitar{background:#a3e635;color:#1a2e05}
       .btn-sekitar:hover{filter:brightness(1.07)}
       /* Foto dan nama di kartu bisa diketuk: masuk ke halaman
@@ -6204,6 +6222,21 @@
           <div class="tukang-daftar-head">
             <h2>Di sekitarmu <span class="accent">(1 km)</span></h2>
             <span class="ojek-tag ojek-tag-kosong" id="sekitarTag">Menunggu lokasi</span>
+          </div>
+          <div class="sekitar-status-saya" id="statusSayaSekitar">
+            <h3>Status saya di Pengguna di Sekitar</h3>
+            <p id="statusSaklarSayaSekitar" role="status"
+               aria-live="polite">Saklar saya: memeriksa…</p>
+            <p id="statusLokasiSayaSekitar" role="status"
+               aria-live="polite">Lokasi saya: memeriksa…</p>
+            <p>Supaya akun lain muncul di sini, akun itu harus
+               <strong>masuk dulu, menghidupkan saklar Pengguna
+               di Sekitar di Profilnya, dan lokasinya
+               tersimpan</strong> — baru setelah itu ganti akun
+               dan cari di sini dalam radius 1 km.</p>
+            <button type="button" class="btn btn-sekitar"
+                    id="hidupkanSaklarSekitar" hidden>
+              Hidupkan Saklar</button>
           </div>
           <p class="teman-status" id="statusSekitar" role="status"
              aria-live="polite">Menunggu izin lokasi…</p>
@@ -9180,6 +9213,18 @@
           document.getElementById("sekitarCobaLagi");
         var aktifkanLokasi =
           document.getElementById("sekitarAktifkanLokasi");
+        var statusSaklarSayaSekitar =
+          document.getElementById("statusSaklarSayaSekitar");
+        var statusLokasiSayaSekitar =
+          document.getElementById("statusLokasiSayaSekitar");
+        var hidupkanSaklarSekitar =
+          document.getElementById("hidupkanSaklarSekitar");
+        /* null = belum diketahui/menunggu GPS, true = lat/lng
+           berhasil tersimpan di server, false = belum/tidak
+           tersimpan. Ditampilkan di panel Status saya. */
+        var lokasiSayaTersimpan = null;
+        var idLokasiSayaTersimpan = "";
+        var muatUlangSekitar = false;
         /* Halaman profil satu orang di tiap daftar: mengetuk
            foto/nama kartu membuka profil orang itu saja (foto
            besar, nama, kecamatan, kabupaten, bio, tanpa nomor
@@ -9703,18 +9748,55 @@
             lat: lat,
             lng: lng
           };
+          /* Simpan HANYA kolom lat/lng lewat PATCH
+             (return=minimal, tanpa select lat/lng dan tanpa
+             return=representation): setelah grant kolom di
+             Supabase, lat/lng hanya boleh ditulis, tidak
+             boleh dibaca — upsert baris penuh
+             (merge-duplicates) bisa gagal karena itu.
+             count=exact memberi tahu berapa baris terubah;
+             bila baris profilnya belum ada (0 baris), baru
+             insert baris penuh sekali. */
           function cobaSimpan(token) {
-            return fetch(SUPABASE_URL + "/rest/v1/profil_publik", {
-              method: "POST",
+            return fetch(SUPABASE_URL + "/rest/v1/profil_publik" +
+                "?id=eq." + encodeURIComponent(sesi.user.id), {
+              method: "PATCH",
               headers: {
                 "apikey": SUPABASE_KEY,
                 "Authorization": "Bearer " + token,
                 "Content-Type": "application/json",
-                "Prefer": "resolution=merge-duplicates,return=minimal"
+                "Prefer": "return=minimal,count=exact"
               },
-              body: JSON.stringify(baris)
+              body: JSON.stringify({ lat: lat, lng: lng })
             }).then(function (res) {
-              return { ok: res.ok, status: res.status };
+              if (!res.ok) {
+                return { ok: false, status: res.status };
+              }
+              var rentang = res.headers.get("content-range") || "";
+              var total = parseInt(
+                rentang.split("/").pop(), 10);
+              if (isFinite(total) && total > 0) {
+                return { ok: true, status: res.status };
+              }
+              if (isFinite(total) && total === 0) {
+                return fetch(SUPABASE_URL +
+                    "/rest/v1/profil_publik", {
+                  method: "POST",
+                  headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": "Bearer " + token,
+                    "Content-Type": "application/json",
+                    "Prefer": "return=minimal"
+                  },
+                  body: JSON.stringify(baris)
+                }).then(function (resInsert) {
+                  return { ok: resInsert.ok,
+                    status: resInsert.status };
+                });
+              }
+              /* Tanpa Content-Range yang terbaca, PATCH yang
+                 berhasil dianggap tersimpan. */
+              return { ok: true, status: res.status };
             });
           }
           return cobaSimpan(sesi.access_token)
@@ -9726,41 +9808,56 @@
                  penyimpanan yang sama. */
               if ((hasil.status !== 401 && hasil.status !== 403) ||
                   !sesi.refresh_token) return false;
-              return fetch(SUPABASE_URL +
-                  "/auth/v1/token?grant_type=refresh_token", {
-                method: "POST",
-                headers: {
-                  "apikey": SUPABASE_KEY,
-                  "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                  refresh_token: sesi.refresh_token
-                })
-              }).then(function (res) {
-                return res.text().then(function (isi) {
-                  var data = null;
-                  try { data = isi ? JSON.parse(isi) : null; }
-                  catch (e) { data = null; }
-                  if (!res.ok || !data || !data.access_token) {
-                    return false;
-                  }
-                  sesi.access_token = data.access_token;
-                  sesi.refresh_token = data.refresh_token ||
-                    sesi.refresh_token;
-                  if (data.user) sesi.user = data.user;
-                  try {
-                    var tersimpan = sesiPengguna();
-                    if (tersimpan && tersimpan.user &&
-                        tersimpan.user.id === sesi.user.id) {
-                      window.localStorage.setItem(
-                        "linggakepri-sesi", JSON.stringify(sesi));
-                    }
-                  } catch (e) { /* sesi tetap dipakai di sini */ }
-                  return cobaSimpan(sesi.access_token)
-                    .then(function (ulang) { return ulang.ok; });
-                });
-              }).catch(function () { return false; });
+              return segarkanTokenSesi(sesi).then(function (ok) {
+                return ok
+                  ? cobaSimpan(sesi.access_token)
+                      .then(function (ulang) { return ulang.ok; })
+                  : false;
+              });
             }).catch(function () { return false; });
+        }
+        /* Segarkan access_token sesi memakai refresh_token dan
+           simpan sesi barunya (bila akun yang masuk masih sama).
+           Dipakai penyimpanan lokasi dan RPC pengguna_sekitar
+           supaya keduanya selalu memakai token login yang
+           masih berlaku. */
+        function segarkanTokenSesi(sesi) {
+          if (!sesi || !sesi.refresh_token) {
+            return Promise.resolve(false);
+          }
+          return fetch(SUPABASE_URL +
+              "/auth/v1/token?grant_type=refresh_token", {
+            method: "POST",
+            headers: {
+              "apikey": SUPABASE_KEY,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              refresh_token: sesi.refresh_token
+            })
+          }).then(function (res) {
+            return res.text().then(function (isi) {
+              var data = null;
+              try { data = isi ? JSON.parse(isi) : null; }
+              catch (e) { data = null; }
+              if (!res.ok || !data || !data.access_token) {
+                return false;
+              }
+              sesi.access_token = data.access_token;
+              sesi.refresh_token = data.refresh_token ||
+                sesi.refresh_token;
+              if (data.user) sesi.user = data.user;
+              try {
+                var tersimpan = sesiPengguna();
+                if (tersimpan && tersimpan.user &&
+                    tersimpan.user.id === sesi.user.id) {
+                  window.localStorage.setItem(
+                    "linggakepri-sesi", JSON.stringify(sesi));
+                }
+              } catch (e) { /* sesi tetap dipakai di sini */ }
+              return true;
+            });
+          }).catch(function () { return false; });
         }
         /* ---------- saklar "Pengguna di Sekitar" (Profil) ---
            Hidup = orang lain bisa menemukan pengguna ini di
@@ -9845,6 +9942,65 @@
           } catch (e) { /* abaikan: penghapusan di server
                            tetap yang menentukan */ }
         }
+        /* Panel Status saya di halaman Pengguna di Sekitar:
+           saklar saya hidup/mati, lokasi saya tersimpan atau
+           belum, dan tombol Hidupkan Saklar bila masih mati.
+           Saklar tetap pilihan pengguna (tidak otomatis
+           hidup saat pertama masuk). */
+        function perbaruiStatusSayaSekitar() {
+          if (!statusSaklarSayaSekitar ||
+              !statusLokasiSayaSekitar) return;
+          var sesi = sesiPengguna();
+          if (!sesi || !sesi.user || !sesi.user.id) {
+            statusSaklarSayaSekitar.innerHTML =
+              "Saklar saya: <strong>belum masuk</strong> — " +
+              "masuk dulu, lalu hidupkan saklar Pengguna di " +
+              "Sekitar di Profil.";
+            statusLokasiSayaSekitar.innerHTML =
+              "Lokasi saya: <strong>belum tersimpan</strong>.";
+            if (hidupkanSaklarSekitar) {
+              hidupkanSaklarSekitar.hidden = false;
+              hidupkanSaklarSekitar.textContent =
+                "Masuk dulu, lalu Hidupkan Saklar";
+            }
+            return;
+          }
+          var hidup = lokasiAktifTersimpan(sesi.user.id);
+          var tersimpan = idLokasiSayaTersimpan === sesi.user.id
+            ? lokasiSayaTersimpan : null;
+          statusSaklarSayaSekitar.innerHTML = hidup
+            ? "Saklar saya: <strong>hidup</strong> — orang " +
+              "lain dalam radius 1 km bisa menemukan saya di " +
+              "menu ini."
+            : "Saklar saya: <strong>mati</strong> — orang " +
+              "lain tidak bisa menemukan saya di menu ini " +
+              "(saya tetap bisa dicari lewat nama di " +
+              "Cari Teman).";
+          statusLokasiSayaSekitar.innerHTML = !hidup
+            ? "Lokasi saya: <strong>tidak tersimpan</strong> " +
+              "(dihapus saat saklar mati)."
+            : tersimpan === true
+            ? "Lokasi saya: <strong>tersimpan</strong> — " +
+              "pengguna lain yang saklarnya hidup dalam " +
+              "1 km bisa menemukan saya."
+            : tersimpan === false
+            ? "Lokasi saya: <strong>belum tersimpan</strong> " +
+              "— periksa izin GPS dan koneksi internet, " +
+              "lalu ketuk Cari lagi di sekitarku."
+            : "Lokasi saya: <strong>belum tersimpan</strong> " +
+              "— menunggu izin/GPS, ketuk Izinkan/Allow bila " +
+              "diminta di HP-mu.";
+          if (hidupkanSaklarSekitar) {
+            hidupkanSaklarSekitar.hidden = hidup;
+            hidupkanSaklarSekitar.textContent =
+              "Hidupkan Saklar";
+          }
+        }
+        function tandaiLokasiSayaTersimpan(id, tersimpan) {
+          idLokasiSayaTersimpan = id;
+          lokasiSayaTersimpan = tersimpan;
+          perbaruiStatusSayaSekitar();
+        }
         function tampilSaklarLokasi(aktif, teksStatus, jenis) {
           if (saklarLokasiSaya) {
             saklarLokasiSaya.setAttribute("aria-checked",
@@ -9855,6 +10011,7 @@
             statusLokasiSaya.className = "lokasi-saya-status" +
               (jenis ? " " + jenis : "");
           }
+          perbaruiStatusSayaSekitar();
         }
         function jarakMeterDari(a, b) {
           var rad = Math.PI / 180;
@@ -9918,6 +10075,7 @@
               barisSaya);
           }).then(function (tersimpan) {
             sedangKirimLokasi = false;
+            tandaiLokasiSayaTersimpan(sesi.user.id, tersimpan);
             if (idWatchLokasi === null) return;
             if (tersimpan) {
               tandaiLokasiTerhapus(sesi.user.id, false);
@@ -10020,6 +10178,7 @@
             return;
           }
           idPenggunaWatch = sesi.user.id;
+          tandaiLokasiSayaTersimpan(sesi.user.id, null);
           posisiTerakhirDiketahui = null;
           posisiTerakhirTerkirim = null;
           posisiMenungguKirim = null;
@@ -10097,6 +10256,7 @@
               janjiHapusLokasi = null;
               if (terhapus) {
                 tandaiLokasiTerhapus(sesi.user.id, true);
+                tandaiLokasiSayaTersimpan(sesi.user.id, false);
               }
               return terhapus;
             }).catch(function () {
@@ -10202,8 +10362,20 @@
         window.addEventListener("pageshow", sinkronSaklarLokasi);
         sinkronSaklarLokasi();
 
+        function selesaiMuatSekitar() {
+          sedangMemuatSekitar = false;
+          if (muatUlangSekitar) {
+            muatUlangSekitar = false;
+            muatSekitar();
+          }
+        }
         function muatSekitar() {
-          if (!daftarSekitar || sedangMemuatSekitar) return;
+          if (!daftarSekitar) return;
+          perbaruiStatusSayaSekitar();
+          if (sedangMemuatSekitar) {
+            muatUlangSekitar = true;
+            return;
+          }
           var sesi = sesiPengguna();
           var idSaya = (sesi && sesi.user && sesi.user.id) || "";
           if (!idSaya) {
@@ -10276,32 +10448,56 @@
                     })
                 : Promise.resolve(false);
               janjiSimpan.then(function (tersimpan) {
-                return fetch(SUPABASE_URL +
-                    "/rest/v1/rpc/pengguna_sekitar", {
-                  method: "POST",
-                  headers: {
-                    "apikey": SUPABASE_KEY,
-                    "Authorization": "Bearer " +
-                      sesi.access_token,
-                    "Content-Type": "application/json"
-                  },
-                  body: JSON.stringify({
-                    lat_saya: latSaya,
-                    lng_saya: lngSaya,
-                    radius_meter: 1000
-                  })
-                }).then(function (res) {
-                  return res.text().then(function (isi) {
-                    var data = null;
-                    try { data = isi ? JSON.parse(isi) : null; }
-                    catch (e) { data = null; }
-                    return { ok: res.ok, status: res.status,
-                      data: data, tersimpan: tersimpan,
-                      saklarMati: !saklarHidup };
+                tandaiLokasiSayaTersimpan(idSaya,
+                  saklarHidup ? tersimpan : false);
+                /* RPC selalu dipanggil dengan token login
+                   (Authorization Bearer access_token sesi);
+                   bila token kedaluwarsa, segarkan sekali
+                   lalu ulangi panggilan yang sama. */
+                function panggilRpcSekitar(token) {
+                  return fetch(SUPABASE_URL +
+                      "/rest/v1/rpc/pengguna_sekitar", {
+                    method: "POST",
+                    headers: {
+                      "apikey": SUPABASE_KEY,
+                      "Authorization": "Bearer " + token,
+                      "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                      lat_saya: latSaya,
+                      lng_saya: lngSaya,
+                      radius_meter: 1000
+                    })
+                  }).then(function (res) {
+                    return res.text().then(function (isi) {
+                      var data = null;
+                      try { data = isi ? JSON.parse(isi) : null; }
+                      catch (e) { data = null; }
+                      return { ok: res.ok, status: res.status,
+                        data: data };
+                    });
                   });
-                });
+                }
+                return panggilRpcSekitar(sesi.access_token)
+                  .then(function (hasilRpc) {
+                    if (hasilRpc.ok ||
+                        (hasilRpc.status !== 401 &&
+                         hasilRpc.status !== 403)) {
+                      return hasilRpc;
+                    }
+                    return segarkanTokenSesi(sesi)
+                      .then(function (ok) {
+                        return ok
+                          ? panggilRpcSekitar(sesi.access_token)
+                          : hasilRpc;
+                      });
+                  }).then(function (hasilRpc) {
+                    hasilRpc.tersimpan = tersimpan;
+                    hasilRpc.saklarMati = !saklarHidup;
+                    return hasilRpc;
+                  });
               }).then(function (hasil) {
-                sedangMemuatSekitar = false;
+                selesaiMuatSekitar();
                 var catatanSimpan = hasil.saklarMati
                   ? " Saklar Pengguna di Sekitar di Profilmu " +
                     "mati, jadi lokasimu tidak disimpan dan " +
@@ -10371,18 +10567,23 @@
                   tagSekitar.classList.add("ojek-tag-kosong");
                   statusSekitar.hidden = true;
                   tampilKosongSekitar("<strong>Belum ada " +
-                    "pengguna terdaftar dalam radius 1 km " +
-                    "darimu.</strong> Pengguna lain baru " +
-                    "tampil di sini setelah mereka " +
-                    "menghidupkan saklar Pengguna di Sekitar " +
-                    "di Profil mereka dan mengizinkan lokasi. " +
-                    "Sementara ini, lihat semua pengguna " +
-                    "di Cari Teman." + catatanSimpan,
+                    "pengguna lain yang saklarnya hidup " +
+                    "dalam 1 km darimu.</strong> Pengguna lain " +
+                    "baru tampil di sini setelah akunnya masuk, " +
+                    "saklar Pengguna di Sekitar di Profilnya " +
+                    "hidup, izin lokasinya diberikan, dan " +
+                    "lokasinya tersimpan. Bila kamu punya dua " +
+                    "akun: masuk ke akun satunya dulu, " +
+                    "hidupkan saklarnya sampai statusnya " +
+                    "lokasi tersimpan, lalu kembali ke akun " +
+                    "ini dan cari lagi. Sementara ini, lihat " +
+                    "semua pengguna di Cari Teman." +
+                    catatanSimpan,
                     null, null, true, "Cari lagi di sekitarku",
                     true);
                 }
               }).catch(function () {
-                sedangMemuatSekitar = false;
+                selesaiMuatSekitar();
                 tagSekitar.textContent = "Belum bisa dimuat";
                 tagSekitar.classList.add("ojek-tag-kosong");
                 statusSekitar.hidden = true;
@@ -10393,7 +10594,7 @@
               });
             },
             function (galat) {
-              sedangMemuatSekitar = false;
+              selesaiMuatSekitar();
               tagSekitar.textContent = "Lokasi belum diizinkan";
               tagSekitar.classList.add("ojek-tag-kosong");
               statusSekitar.hidden = true;
@@ -10423,6 +10624,24 @@
         if (aktifkanLokasi) {
           aktifkanLokasi.addEventListener("click", muatSekitar);
         }
+        if (hidupkanSaklarSekitar) {
+          hidupkanSaklarSekitar.addEventListener("click",
+            function () {
+              var sesi = sesiPengguna();
+              if (!sesi || !sesi.user || !sesi.user.id) {
+                window.location.hash = "#login";
+                return;
+              }
+              simpanPilihanLokasi(sesi.user.id, true);
+              mulaiWatchLokasi();
+              perbaruiStatusSayaSekitar();
+              /* Langsung simpan lokasi + cari lagi, supaya
+                 status berubah jadi tersimpan tanpa menunggu
+                 berpindah tempat. */
+              muatSekitar();
+            });
+        }
+        perbaruiStatusSayaSekitar();
         document.addEventListener("halaman-pengguna-sekitar",
           function () {
             /* Masuk lagi lewat menu: tampilkan daftarnya,
