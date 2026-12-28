@@ -1677,6 +1677,96 @@
       @media (prefers-reduced-motion: reduce){
         .menu-mengambang-apk:active{transform:none}
       }
+
+      /* ---------- robot Android hijau bergerak hidup ----------
+         Ikon panah unduh pada kedua tombol Download APK (bar atas
+         dan tombol kecil panel mengambang HP) diganti robot Android
+         berwarna hijau yang bergerak hidup: badannya memantul
+         kecil sambil bergoyang, tangan kanannya melambai,
+         antenanya bergoyang, kakinya melangkah bergantian, dan
+         matanya berkedip. Robotnya ditaruh di dalam lingkaran
+         hijau gelap supaya warna hijaunya menonjol di atas tombol
+         yang juga hijau terang. Saat tombol disentuh/dihover,
+         lambaian tangannya jadi lebih cepat. */
+      .robot-lencana{
+        display:inline-grid;place-items:center;flex:none;
+        width:27px;height:27px;border-radius:50%;
+        background:#04331a;
+        box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);
+      }
+      .apk-btn .robot-lencana .robot-android{
+        width:23px;height:23px;flex:none;overflow:visible;
+      }
+      .nav-apk{padding:3px 14px 3px 5px;gap:7px}
+      @media (max-width:1380px){
+        .nav-apk{padding:3px 12px 3px 5px}
+      }
+      .robot-android .robot-seluruh{
+        transform-origin:24px 44px;
+        animation:robot-mantul 1.6s ease-in-out infinite;
+      }
+      .robot-android .robot-lengan-kanan{
+        transform-origin:38.5px 27px;
+        animation:robot-melambai 1.2s ease-in-out infinite;
+      }
+      .apk-btn:hover .robot-lengan-kanan,
+      .apk-btn:focus-visible .robot-lengan-kanan{animation-duration:.45s}
+      .robot-android .robot-antena-kiri{
+        transform-origin:16px 12px;
+        animation:robot-antena-goyang 1.6s ease-in-out infinite;
+      }
+      .robot-android .robot-antena-kanan{
+        transform-origin:32px 12px;
+        animation:robot-antena-goyang 1.6s ease-in-out -.8s infinite reverse;
+      }
+      .robot-android .robot-mata{
+        transform-box:fill-box;transform-origin:center;
+        animation:robot-berkedip 3.4s ease-in-out infinite;
+      }
+      .robot-android .robot-kaki-kiri{animation:robot-melangkah 1.6s ease-in-out infinite}
+      .robot-android .robot-kaki-kanan{animation:robot-melangkah 1.6s ease-in-out -.8s infinite}
+      @keyframes robot-mantul{
+        0%,100%{transform:translateY(0) rotate(-1.6deg)}
+        50%{transform:translateY(-2.4px) rotate(1.6deg)}
+      }
+      @keyframes robot-melambai{
+        0%,100%{transform:rotate(14deg)}
+        50%{transform:rotate(-20deg)}
+      }
+      @keyframes robot-antena-goyang{
+        0%,100%{transform:rotate(-7deg)}
+        50%{transform:rotate(7deg)}
+      }
+      @keyframes robot-berkedip{
+        0%,91%,100%{transform:scaleY(1)}
+        94%,97%{transform:scaleY(.12)}
+      }
+      @keyframes robot-melangkah{
+        0%,100%{transform:translateY(0)}
+        25%{transform:translateY(-1.6px)}
+        50%{transform:translateY(0)}
+      }
+      @media (max-width:640px){
+        /* Tombol kecil HP sedikit dilebarkan supaya robot dan
+           tulisan APK muat sejajar; kolom pencarian di sampingnya
+           menyusut sedikit saja dan tetap panjang membentang. */
+        .menu-mengambang-apk{width:66px}
+        .menu-mengambang-apk .robot-lencana{width:21px;height:21px}
+        .menu-mengambang-apk .robot-lencana .robot-android{width:18px;height:18px}
+        .menu-mengambang-apk .apk-besar{gap:4px}
+      }
+      @media (max-width:360px){
+        .menu-mengambang-apk{width:64px}
+      }
+      @media (prefers-reduced-motion: reduce){
+        .robot-android .robot-seluruh,
+        .robot-android .robot-lengan-kanan,
+        .robot-android .robot-antena-kiri,
+        .robot-android .robot-antena-kanan,
+        .robot-android .robot-mata,
+        .robot-android .robot-kaki-kiri,
+        .robot-android .robot-kaki-kanan{animation:none}
+      }
     </style>
   </head>
   <body>
@@ -1720,7 +1810,7 @@
           </a>
           <a class="nav-cv" href="#cv" aria-label="Lihat CV Ripandi Pirdaus">CV</a>
           <button class="nav-apk apk-btn" type="button" aria-label="Download APK Lingga Kepri untuk Android, ukuran 141 KB">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+            <span class="robot-lencana" aria-hidden="true"><svg class="robot-android" viewBox="0 0 48 48" aria-hidden="true"><g class="robot-seluruh"><path class="robot-antena-kiri" d="M16 12 12.5 5.5" fill="none" stroke="#3ddc84" stroke-width="3" stroke-linecap="round"/><path class="robot-antena-kanan" d="M32 12l3.5-6.5" fill="none" stroke="#3ddc84" stroke-width="3" stroke-linecap="round"/><path d="M11 21.5a13 11 0 0 1 26 0Z" fill="#3ddc84"/><circle class="robot-mata" cx="18.5" cy="17" r="2.1" fill="#04331a"/><circle class="robot-mata" cx="29.5" cy="17" r="2.1" fill="#04331a"/><path d="M9.5 26v9" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/><path class="robot-lengan-kanan" d="M38.5 27 43 19" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/><rect x="13" y="24" width="22" height="14" rx="3" fill="#3ddc84"/><path class="robot-kaki-kiri" d="M19 39v4.5" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/><path class="robot-kaki-kanan" d="M29 39v4.5" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/></g></svg></span>
             Download APK
           </button>
         </nav>
@@ -1742,7 +1832,7 @@
       </button>
         <button class="menu-mengambang-apk apk-btn" type="button" aria-label="Download APK Lingga Kepri untuk Android, ukuran 141 KB">
           <span class="apk-kecil">Download</span>
-          <span class="apk-besar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>APK</span>
+          <span class="apk-besar"><span class="robot-lencana" aria-hidden="true"><svg class="robot-android" viewBox="0 0 48 48" aria-hidden="true"><g class="robot-seluruh"><path class="robot-antena-kiri" d="M16 12 12.5 5.5" fill="none" stroke="#3ddc84" stroke-width="3" stroke-linecap="round"/><path class="robot-antena-kanan" d="M32 12l3.5-6.5" fill="none" stroke="#3ddc84" stroke-width="3" stroke-linecap="round"/><path d="M11 21.5a13 11 0 0 1 26 0Z" fill="#3ddc84"/><circle class="robot-mata" cx="18.5" cy="17" r="2.1" fill="#04331a"/><circle class="robot-mata" cx="29.5" cy="17" r="2.1" fill="#04331a"/><path d="M9.5 26v9" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/><path class="robot-lengan-kanan" d="M38.5 27 43 19" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/><rect x="13" y="24" width="22" height="14" rx="3" fill="#3ddc84"/><path class="robot-kaki-kiri" d="M19 39v4.5" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/><path class="robot-kaki-kanan" d="M29 39v4.5" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/></g></svg></span>APK</span>
         </button>
       </div>
       <div class="menu-mengambang-baris">
