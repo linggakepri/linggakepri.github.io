@@ -3353,6 +3353,58 @@
       .login-keluar:hover{background:rgba(248,113,113,.14)}
       .login-keluar:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
       .login-keluar:disabled{opacity:.65;cursor:wait}
+      /* Ringkasan profil setelah masuk: data profil tampil dulu
+         sebagai ringkasan; form foto + data profil disembunyikan
+         di balik tombol/menu Edit Profil yang jelas di bawah
+         ringkasan. Ketuk Edit Profil membuka panel edit yang
+         berisi panel foto dan form data yang sudah ada, lengkap
+         dengan tombol Batal untuk kembali ke ringkasan tanpa
+         menyimpan perubahan data. */
+      .profil-ringkasan{display:grid;gap:16px}
+      .profil-ringkasan-daftar{
+        margin:0;background:var(--surface-2);
+        border:1px solid var(--line);border-radius:18px;padding:6px 16px;
+      }
+      .profil-ringkasan-daftar>div{
+        display:grid;gap:2px;padding:12px 0;
+        border-bottom:1px solid var(--line);
+      }
+      .profil-ringkasan-daftar>div:last-child{border-bottom:0}
+      .profil-ringkasan-daftar dt{
+        color:var(--muted);font-weight:700;font-size:12.5px;
+        letter-spacing:.05em;text-transform:uppercase;
+      }
+      .profil-ringkasan-daftar dd{
+        margin:0;font-size:16px;font-weight:600;line-height:1.5;
+        overflow-wrap:anywhere;
+      }
+      .profil-ringkasan-daftar dd.kosong{
+        color:var(--muted);font-weight:500;font-style:italic;
+      }
+      .tombol-edit-profil{
+        font:inherit;font-weight:800;font-size:16.5px;cursor:pointer;
+        width:100%;min-height:54px;border:0;border-radius:999px;
+        background:#c4a8ff;color:#2a1660;padding:14px 20px;
+        display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      }
+      .tombol-edit-profil svg{width:20px;height:20px;flex:none}
+      .tombol-edit-profil:hover{filter:brightness(1.07)}
+      .tombol-edit-profil:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+      .tombol-edit-profil:disabled{opacity:.65;cursor:wait}
+      .panel-edit-profil{display:grid;gap:16px}
+      .panel-edit-judul{margin:0;font-size:20px;font-weight:800;line-height:1.25}
+      .panel-edit-judul:focus{outline:none}
+      .profil-form-aksi{display:flex;flex-wrap:wrap;gap:10px}
+      .profil-form-aksi .login-submit{flex:1.4 1 180px;width:auto}
+      .tombol-batal-edit{
+        flex:1 1 130px;font:inherit;font-weight:800;font-size:16px;
+        cursor:pointer;background:transparent;color:var(--ink);
+        border:2px solid var(--line);border-radius:999px;
+        padding:13px 20px;min-height:54px;
+      }
+      .tombol-batal-edit:hover{border-color:var(--sea);color:var(--sea-deep)}
+      .tombol-batal-edit:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+      .tombol-batal-edit:disabled{opacity:.65;cursor:wait}
 
       /* ---------- menu & halaman Cari Teman ----------
          Menu baru di baris ketiga kolom pertama grid menu, tepat
@@ -3425,6 +3477,156 @@
         .login-kartu{padding:24px 20px;border-radius:22px}
       }
       @media (max-width:380px){.login-page{padding-top:256px}}
+
+      /* ---------- ikon Pesan/Inbox & halaman Pesan (#pesan) ----------
+         Ikon amplop Pesan di bar atas tepat di samping kolom
+         pencarian (di HP di samping kolom pencarian panel
+         mengambang). Ketuk membuka halaman #pesan: daftar
+         percakapan pengguna yang masuk dari tabel Supabase
+         pesan, bisa dibalas langsung. Di kartu Cari Teman ada
+         tombol Kirim Pesan yang membuka kotak tulis pesan ke
+         pengguna itu — tanpa menampilkan nomor WhatsApp. */
+      /* Ikon saja (bulat) supaya bar atas desktop tidak penuh:
+         Pencarian, Pesan, dan Login semuanya terlihat penuh
+         tanpa tumpang tindih dengan grid menu di kanannya. */
+      .nav-pesan{
+        text-decoration:none;flex:none;width:38px;height:38px;
+        color:#fda4af;border:2px solid #fb7185;
+        padding:0;border-radius:50%;
+        display:inline-flex;align-items:center;justify-content:center;
+      }
+      .nav-pesan span{display:none}
+      .nav-pesan .ikon-minimal{width:19px;height:19px}
+      @media (min-width:641px){
+        .brand-group{gap:8px}
+        .nav-beranda{font-size:18px;padding:9px 14px 9px 10px;gap:8px}
+        .nav-cari{min-width:150px}
+        .nav-login{padding:6px 11px 6px 9px}
+      }
+      .nav-pesan:hover{background:#fb7185;color:#4c0519}
+      .nav-pesan:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+      .nav-pesan[aria-current="page"]{background:#fb7185;color:#4c0519}
+      @media (max-width:640px){.nav-pesan{display:none}}
+      .pesan-mengambang{
+        flex:none;width:38px;height:38px;border-radius:50%;
+        display:grid;place-items:center;text-decoration:none;
+        background:rgba(4,34,43,.55);color:#fda4af;
+        border:2px solid rgba(251,113,133,.9);
+        box-shadow:0 10px 24px rgba(4,34,43,.35);
+      }
+      .pesan-mengambang .ikon-minimal{width:20px;height:20px}
+      .pesan-mengambang:active{background:#fb7185;color:#4c0519}
+      .pesan-mengambang:focus-visible{outline:3px solid var(--sand);outline-offset:1px}
+      .pesan-mengambang[aria-current="page"]{background:#fb7185;color:#4c0519}
+      .pesan-page .ojek-hero{
+        border-color:#7f1d3a;
+        background:linear-gradient(135deg,#3d0a1c,var(--surface) 64%);
+      }
+      .pesan-page .ojek-hero h1 .accent{color:#fb7185}
+      .pesan-page .ojek-tag{background:#3d0a1c;color:#fda4af}
+      .pesan-page .ojek-tag-kosong{background:var(--sea-soft);color:var(--sea-deep)}
+      .pesan-isi{max-width:760px;margin-inline:auto}
+      .pesan-page .tukang-daftar-head{margin-top:30px}
+      .pesan-page .tukang-daftar-head h2{margin:0}
+      .pesan-page .tukang-daftar-head h2 .accent{color:#fb7185}
+      .pesan-status{margin:18px 2px 0;color:var(--muted);font-size:15px;font-weight:600}
+      .pesan-status.sukses{color:#8fe6b0}
+      .pesan-status.gagal{color:#fecaca}
+      .percakapan-daftar{display:grid;gap:18px;margin-top:20px}
+      .percakapan-card{
+        background:var(--surface);border:1px solid var(--line);
+        border-radius:var(--radius);padding:20px;display:grid;gap:14px;
+      }
+      .percakapan-kepala{display:flex;align-items:center;gap:13px;min-width:0}
+      .percakapan-foto{
+        width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;
+        display:grid;place-items:center;background:#fb7185;color:#4c0519;
+        font-size:22px;font-weight:900;line-height:1;
+      }
+      .percakapan-foto img{width:100%;height:100%;object-fit:cover}
+      .percakapan-foto svg{width:27px;height:27px}
+      .percakapan-nama{margin:0;font-size:18px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+      .percakapan-terakhir{margin:2px 0 0;color:var(--muted);font-size:13.5px;font-weight:600}
+      .percakapan-utas{display:grid;gap:9px}
+      .gelembung-pesan{
+        max-width:86%;padding:10px 14px;border-radius:18px;
+        font-size:15.5px;line-height:1.55;overflow-wrap:anywhere;
+        white-space:pre-wrap;
+      }
+      .gelembung-pesan small{
+        display:block;margin-top:5px;font-size:12px;font-weight:600;opacity:.75;
+      }
+      .gelembung-masuk{
+        justify-self:start;background:var(--surface-2);
+        border:1px solid var(--line);border-bottom-left-radius:6px;
+      }
+      .gelembung-keluar{
+        justify-self:end;background:var(--sea);color:#04222b;
+        border-bottom-right-radius:6px;
+      }
+      .balas-pesan-form{display:grid;gap:10px}
+      .balas-pesan-form label{font-weight:700;font-size:14.5px}
+      .balas-pesan-form textarea,.tulis-pesan-form textarea{
+        font:inherit;font-size:16px;color:var(--ink);width:100%;
+        background:var(--surface-2);border:2px solid var(--line);
+        border-radius:14px;padding:12px 14px;min-height:76px;
+        resize:vertical;line-height:1.55;
+      }
+      .balas-pesan-form textarea::placeholder,
+      .tulis-pesan-form textarea::placeholder{color:#7d9aa0}
+      .balas-pesan-form textarea:focus,
+      .tulis-pesan-form textarea:focus{outline:none;border-color:#fb7185}
+      .balas-pesan-form textarea:disabled,
+      .tulis-pesan-form textarea:disabled{opacity:.65}
+      .tombol-kirim-pesan{
+        font:inherit;font-weight:800;font-size:15.5px;cursor:pointer;
+        background:#fb7185;color:#4c0519;border:0;border-radius:999px;
+        padding:13px 20px;min-height:50px;width:100%;
+        display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      }
+      .tombol-kirim-pesan svg{width:19px;height:19px;flex:none}
+      .tombol-kirim-pesan:hover{filter:brightness(1.07)}
+      .tombol-kirim-pesan:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+      .tombol-kirim-pesan:disabled{opacity:.65;cursor:wait}
+      .pesan-kosong{
+        margin-top:20px;border:1.5px dashed #7f1d3a;background:var(--surface-2);
+        border-radius:18px;padding:22px;display:grid;gap:14px;justify-items:start;
+      }
+      .pesan-kosong p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
+      .pesan-kosong p strong{color:var(--ink)}
+      .pesan-kosong .btn{padding:13px 20px;font-size:15px}
+      /* Tombol Kirim Pesan di kartu Cari Teman */
+      .teman-kirim-pesan{margin-top:2px}
+      .teman-kirim-pesan:disabled{opacity:.75;cursor:default;filter:none}
+      /* Kotak tulis pesan (dari kartu Cari Teman) */
+      .tulis-pesan-latar{
+        position:fixed;inset:0;z-index:60;background:rgba(2,12,16,.68);
+        display:grid;place-items:end center;padding:16px;
+        padding-bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      @media (min-width:641px){.tulis-pesan-latar{place-items:center}}
+      .tulis-pesan-kotak{
+        width:min(480px,100%);background:var(--surface);
+        border:1px solid var(--line);border-radius:24px;
+        padding:24px 22px;box-shadow:var(--shadow);
+        max-height:calc(100dvh - 40px);overflow-y:auto;
+      }
+      .tulis-pesan-kotak h2{margin:0;font-size:21px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+      .tulis-pesan-kotak h2:focus{outline:none}
+      .tulis-pesan-sub{margin:7px 0 0;color:var(--muted);font-size:14.5px;line-height:1.55}
+      .tulis-pesan-form{margin-top:16px;display:grid;gap:12px}
+      .tulis-pesan-form label{font-weight:700;font-size:14.5px}
+      .tulis-pesan-aksi{display:flex;flex-wrap:wrap;gap:10px}
+      .tulis-pesan-aksi .tombol-kirim-pesan{flex:1.4 1 180px;width:auto}
+      .tombol-batal-pesan{
+        flex:1 1 120px;font:inherit;font-weight:800;font-size:15.5px;
+        cursor:pointer;background:transparent;color:var(--ink);
+        border:2px solid var(--line);border-radius:999px;
+        padding:12px 18px;min-height:50px;
+      }
+      .tombol-batal-pesan:hover{border-color:#fb7185;color:#fda4af}
+      .tombol-batal-pesan:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+      .tombol-batal-pesan:disabled{opacity:.65;cursor:wait}
     </style>
   </head>
   <body>
@@ -3439,6 +3641,11 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
             <span>Cari apa aja di sini</span>
           </button>
+          
+          <a class="nav-pesan" id="navPesan" href="#pesan" title="Pesan" aria-label="Pesan: buka halaman Pesan (inbox) berisi percakapanmu dengan pengguna lain">
+            <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="38" height="27" rx="4"/><path d="m6 14 18 14L42 14"/></svg>
+            <span>Pesan</span>
+          </a>
           <a class="nav-login" id="navLogin" href="#login" aria-label="Buka halaman Login">
             <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="8"/><path d="M7 42c2.5-8 8.5-12 17-12s14.5 4 17 12"/></svg>
             <span id="labelNavLogin">Login</span>
@@ -3501,6 +3708,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         <span>Cari apa aja di sini</span>
       </button>
+      
+      <a class="pesan-mengambang" id="pesanMengambang" href="#pesan" title="Pesan" aria-label="Pesan: buka halaman Pesan (inbox) berisi percakapanmu dengan pengguna lain">
+        <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="38" height="27" rx="4"/><path d="m6 14 18 14L42 14"/></svg>
+      </a>
       </div>
       <div class="menu-mengambang-baris">
         <a class="menu-mengambang-item ojek-mengambang" id="ojekMengambang" href="#pesan-ojek" aria-label="Buka halaman Pesan Ojek: ojek darat per kecamatan dan ojek laut perahu pompong antar pulau di Kabupaten Lingga">
@@ -5544,12 +5755,14 @@
             menyimpan profilnya — ada <strong>foto, nama,
             kecamatan, kabupaten, dan bio singkat</strong>. Demi
             privasi, <strong>nomor WhatsApp dan alamat lengkap
-            tidak ditampilkan</strong> di sini.
+            tidak ditampilkan</strong> di sini — untuk menyapa
+            teman, ketuk tombol <strong>Kirim Pesan</strong> di
+            kartunya.
           </p>
           <ol class="ojek-langkah">
             <li><b>1</b> Lihat profil teman</li>
             <li><b>2</b> Baca kecamatan &amp; bionya</li>
-            <li><b>3</b> Kenali teman sekecamatanmu</li>
+            <li><b>3</b> Ketuk Kirim Pesan untuk menyapa</li>
           </ol>
           <div class="tukang-hero-aksi">
             <a class="btn btn-cari-teman" href="#login">
@@ -5575,6 +5788,74 @@
                     id="temanCobaLagi" hidden>Coba lagi</button>
           </div>
         </div>
+      </div>
+    </div>
+
+    
+    <div class="ojek-page pesan-page" id="halamanPesan" hidden>
+      <div class="wrap">
+        <div class="ojek-hero">
+          <div class="ojek-hero-judul">
+            <span class="logo-ojek-besar ikon-besar-wrap" aria-hidden="true"><svg class="ikon-minimal ikon-besar" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="38" height="27" rx="4"/><path d="m6 14 18 14L42 14"/></svg></span>
+            <h1 id="pesanJudul" tabindex="-1">Pesan <span class="accent">Saya</span></h1>
+          </div>
+          <p>
+            Ini <strong>kotak pesanmu</strong> dengan pengguna
+            website Kabupaten Lingga lainnya. Pesan yang masuk
+            dan yang kamu kirim tampil di sini per percakapan,
+            dan bisa kamu <strong>balas langsung</strong> —
+            tanpa perlu saling tahu nomor WhatsApp.
+          </p>
+          <div class="tukang-hero-aksi">
+            <a class="btn btn-cari-teman" href="#cari-teman">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.9-3.3 3.3-5 6.5-5s5.6 1.7 6.5 5"/><circle cx="17" cy="9" r="2.8"/><path d="M18 15.3c2.3.4 3.7 1.9 4.3 4.2"/></svg>
+              Cari teman untuk dikirimi pesan
+            </a>
+          </div>
+        </div>
+        <div class="pesan-isi">
+          <div class="tukang-daftar-head">
+            <h2>Daftar <span class="accent">percakapan</span></h2>
+            <span class="ojek-tag ojek-tag-kosong" id="pesanTag">Memuat…</span>
+          </div>
+          <p class="pesan-status" id="statusPesan" role="status"
+             aria-live="polite">Memuat percakapanmu…</p>
+          <div class="percakapan-daftar" id="daftarPercakapan"></div>
+          <div class="pesan-kosong" id="pesanKosong" hidden>
+            <p id="pesanKosongTeks"></p>
+            <a class="btn btn-cari-teman" id="pesanKosongTeman"
+               href="#cari-teman">Lihat daftar teman</a>
+            <button type="button" class="btn btn-ghost"
+                    id="pesanCobaLagi" hidden>Coba lagi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="tulis-pesan-latar" id="latarTulisPesan" hidden>
+      <div class="tulis-pesan-kotak" role="dialog" aria-modal="true"
+           aria-labelledby="judulTulisPesan">
+        <h2 id="judulTulisPesan" tabindex="-1">Kirim Pesan</h2>
+        <p class="tulis-pesan-sub" id="subTulisPesan">Tulis pesanmu
+        di bawah ini. Pesan ini masuk ke kotak Pesan penerima di
+        website ini.</p>
+        <form class="tulis-pesan-form" id="formTulisPesan">
+          <label for="isiTulisPesan">Isi pesan</label>
+          <textarea id="isiTulisPesan" rows="4" maxlength="1000"
+                    placeholder="Halo, salam kenal…"></textarea>
+          <p class="login-status" id="statusTulisPesan" role="status"
+             aria-live="polite" hidden></p>
+          <div class="tulis-pesan-aksi">
+            <button type="button" class="tombol-batal-pesan"
+                    id="tombolBatalTulisPesan">Batal</button>
+            <button type="submit" class="tombol-kirim-pesan"
+                    id="tombolKirimTulisPesan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              Kirim Pesan
+            </button>
+          </div>
+        </form>
       </div>
     </div>
 
@@ -5649,6 +5930,43 @@
                 <p class="login-profil-nomor" id="profilNomor"></p>
               </div>
             </div>
+            
+            <div class="profil-ringkasan" id="profilRingkasan">
+              <dl class="profil-ringkasan-daftar">
+                <div>
+                  <dt>Alamat tempat tinggal</dt>
+                  <dd id="ringkasanAlamat">Belum diisi</dd>
+                </div>
+                <div>
+                  <dt>Kecamatan &amp; kabupaten</dt>
+                  <dd id="ringkasanWilayah">Belum diisi</dd>
+                </div>
+                <div>
+                  <dt>Nomor telepon WhatsApp</dt>
+                  <dd id="ringkasanWhatsapp">Belum diisi</dd>
+                </div>
+                <div>
+                  <dt>Pekerjaan</dt>
+                  <dd id="ringkasanPekerjaan">Belum diisi</dd>
+                </div>
+                <div>
+                  <dt>Bio / catatan singkat</dt>
+                  <dd id="ringkasanBio">Belum diisi</dd>
+                </div>
+              </dl>
+              <button type="button" class="tombol-edit-profil"
+                      id="tombolEditProfil" aria-expanded="false"
+                      aria-controls="panelEditProfil">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                Edit Profil
+              </button>
+            </div>
+            <p class="login-status sukses" id="statusProfil" role="status"
+               aria-live="polite" hidden></p>
+            
+            <div class="panel-edit-profil" id="panelEditProfil" hidden>
+            <h2 class="panel-edit-judul" id="judulEditProfil"
+                tabindex="-1">Edit Profil</h2>
             <div class="foto-profil-kontrol">
               <p class="foto-profil-judul">Foto profil</p>
               <p class="foto-profil-bantuan">Ketuk foto bulat di atas
@@ -5665,8 +5983,6 @@
                 <button type="button" class="foto-profil-hapus" id="tombolHapusFoto" hidden>Hapus foto</button>
               </div>
             </div>
-            <p class="login-status sukses" id="statusProfil" role="status"
-               aria-live="polite" hidden></p>
             
             <form class="profil-data-form" id="formProfilData">
               <p class="foto-profil-judul">Data profil pribadi</p>
@@ -5735,8 +6051,13 @@
               </div>
               <p class="login-status" id="statusProfilData" role="status"
                  aria-live="polite" hidden></p>
-              <button type="submit" class="login-submit" id="tombolSimpanProfil">Simpan profil</button>
+              <div class="profil-form-aksi">
+                <button type="button" class="tombol-batal-edit"
+                        id="tombolBatalEditProfil">Batal</button>
+                <button type="submit" class="login-submit" id="tombolSimpanProfil">Simpan profil</button>
+              </div>
             </form>
+            </div>
             <button type="button" class="login-keluar" id="tombolKeluar">Keluar</button>
           </div>
         </div>
@@ -6148,7 +6469,12 @@
         // - Cari Teman: alamat #cari-teman; daftar profil publik
         //   pengguna dari tabel Supabase profil_publik, kartu
         //   foto/nama/kecamatan/kabupaten/bio saja (tanpa nomor
-        //   WhatsApp/kontak/alamat lengkap, demi privasi).
+        //   WhatsApp/kontak/alamat lengkap, demi privasi), plus
+        //   tombol Kirim Pesan di tiap kartu.
+        // - Pesan: alamat #pesan (ikon Pesan/Inbox di samping
+        //   kolom pencarian); daftar percakapan pengguna yang
+        //   masuk dari tabel Supabase pesan, bisa dibalas.
+        //   Belum masuk diarahkan ke Login oleh skrip Pesan.
         // - Rental Kendaraan: alamat #rental-kendaraan membuka
         //   pilihan Mobil (tautan daerah #rental-mobil-<kecamatan>)
         //   dan #rental-kendaraan-motor membuka pilihan Motor
@@ -6166,6 +6492,7 @@
         var halamanJualBeli = document.getElementById("halamanJualBeli");
         var halamanKafeResto = document.getElementById("halamanKafeResto");
         var halamanCariTeman = document.getElementById("halamanCariTeman");
+        var halamanPesan = document.getElementById("halamanPesan");
         var halamanLogin = document.getElementById("halamanLogin");
         var navOleh = document.getElementById("navOleh");
         var navOjek = document.getElementById("navOjek");
@@ -6176,6 +6503,7 @@
         var navJualBeli = document.getElementById("navJualBeli");
         var navKafeResto = document.getElementById("navKafeResto");
         var navCariTeman = document.getElementById("navCariTeman");
+        var navPesan = document.getElementById("navPesan");
         var navLogin = document.getElementById("navLogin");
         var olehMengambang = document.getElementById("olehMengambang");
         var ojekMengambang = document.getElementById("ojekMengambang");
@@ -6186,6 +6514,7 @@
         var jualBeliMengambang = document.getElementById("jualBeliMengambang");
         var kafeRestoMengambang = document.getElementById("kafeRestoMengambang");
         var cariTemanMengambang = document.getElementById("cariTemanMengambang");
+        var pesanMengambang = document.getElementById("pesanMengambang");
         var panelOjekDarat = document.getElementById("panelOjekDarat");
         var panelOjekLaut = document.getElementById("panelOjekLaut");
         var modeDarat = document.getElementById("modeDarat");
@@ -6216,6 +6545,7 @@
           var keKafeResto = hash === "#kafe-and-resto" || hash === "#kafe-resto" ||
             hash === "#cafe-and-resto" || hash.indexOf("#kafe-and-resto-") === 0;
           var keCariTeman = hash === "#cari-teman";
+          var kePesan = hash === "#pesan" || hash === "#inbox";
           var keLogin = hash === "#login" || hash === "#masuk" || hash === "#daftar";
           panelOjekDarat.hidden = keLaut;
           panelOjekLaut.hidden = !keLaut;
@@ -6234,8 +6564,9 @@
           halamanJualBeli.hidden = !keJualBeli;
           halamanKafeResto.hidden = !keKafeResto;
           halamanCariTeman.hidden = !keCariTeman;
+          halamanPesan.hidden = !kePesan;
           halamanLogin.hidden = !keLogin;
-          beranda.hidden = keOleh || keOjek || kePenginapan || keRental || keTukang || keAngkutan || keJualBeli || keKafeResto || keCariTeman || keLogin;
+          beranda.hidden = keOleh || keOjek || kePenginapan || keRental || keTukang || keAngkutan || keJualBeli || keKafeResto || keCariTeman || kePesan || keLogin;
           navOleh.toggleAttribute("aria-current", keOleh);
           if (keOleh) navOleh.setAttribute("aria-current", "page");
           olehMengambang.toggleAttribute("aria-current", keOleh);
@@ -6272,6 +6603,10 @@
           if (keCariTeman) navCariTeman.setAttribute("aria-current", "page");
           cariTemanMengambang.toggleAttribute("aria-current", keCariTeman);
           if (keCariTeman) cariTemanMengambang.setAttribute("aria-current", "page");
+          navPesan.toggleAttribute("aria-current", kePesan);
+          if (kePesan) navPesan.setAttribute("aria-current", "page");
+          pesanMengambang.toggleAttribute("aria-current", kePesan);
+          if (kePesan) pesanMengambang.setAttribute("aria-current", "page");
           navLogin.toggleAttribute("aria-current", keLogin);
           if (keLogin) navLogin.setAttribute("aria-current", "page");
           if (keOjek) {
@@ -6361,6 +6696,11 @@
             document.dispatchEvent(new CustomEvent("halaman-cari-teman"));
             window.scrollTo(0, 0);
             if (!pertamaKali) document.getElementById("cariTemanJudul").focus({ preventScroll: true });
+          } else if (kePesan) {
+            document.title = "Pesan — Kabupaten Lingga Kepulauan Riau";
+            document.dispatchEvent(new CustomEvent("halaman-pesan"));
+            window.scrollTo(0, 0);
+            if (!pertamaKali) document.getElementById("pesanJudul").focus({ preventScroll: true });
           } else if (keLogin) {
             document.title = hash === "#daftar"
               ? "Daftar — Kabupaten Lingga Kepulauan Riau"
@@ -7190,6 +7530,22 @@
         var profilFormBio = document.getElementById("profilFormBio");
         var statusProfilData = document.getElementById("statusProfilData");
         var tombolSimpanProfil = document.getElementById("tombolSimpanProfil");
+        var profilRingkasan = document.getElementById("profilRingkasan");
+        var ringkasanAlamat = document.getElementById("ringkasanAlamat");
+        var ringkasanWilayah = document.getElementById("ringkasanWilayah");
+        var ringkasanWhatsapp = document.getElementById("ringkasanWhatsapp");
+        var ringkasanPekerjaan = document.getElementById("ringkasanPekerjaan");
+        var ringkasanBio = document.getElementById("ringkasanBio");
+        var tombolEditProfil = document.getElementById("tombolEditProfil");
+        var panelEditProfil = document.getElementById("panelEditProfil");
+        var judulEditProfil = document.getElementById("judulEditProfil");
+        var tombolBatalEditProfil =
+          document.getElementById("tombolBatalEditProfil");
+        /* Panel Edit Profil tertutup secara bawaan: setelah masuk
+           yang tampil ringkasan profil dulu, form foto + data
+           baru terbuka setelah tombol Edit Profil diketuk. */
+        var modeEditProfil = false;
+        var profilUserIdTampil = null;
         var mode = "masuk";
         var sesi = null;
         var sibuk = false;
@@ -7340,6 +7696,55 @@
           profilFormKotor = false;
           profilFormUserId = user.id;
         }
+        /* Ringkasan profil yang tampil dulu setelah masuk: data
+           yang sama dengan form edit, ditampilkan sebagai teks.
+           Kolom yang belum diisi ditandai "Belum diisi". */
+        function isiRingkasanProfil(user) {
+          if (!user) return;
+          var meta = user.user_metadata || {};
+          function tampilkanNilai(elemen, nilai) {
+            if (!elemen) return;
+            var teks = (nilai || "").toString().trim();
+            elemen.textContent = teks || "Belum diisi";
+            elemen.classList.toggle("kosong", !teks);
+          }
+          tampilkanNilai(ringkasanAlamat,
+            meta.alamat_tempat_tinggal || meta.alamat_desa ||
+            meta.alamat || meta.desa || "");
+          var kecamatan = (meta.kecamatan || "")
+            .replace(/^kecamatan\s+/i, "").trim();
+          var kabupaten = (meta.kabupaten || "")
+            .replace(/^kabupaten\s+/i, "").trim();
+          var wilayah = [];
+          if (kecamatan) wilayah.push("Kecamatan " + kecamatan);
+          if (kabupaten) wilayah.push("Kabupaten " + kabupaten);
+          tampilkanNilai(ringkasanWilayah, wilayah.join(", "));
+          var nomorWa = normalkanNomor(meta.nomor_whatsapp ||
+            meta.whatsapp || meta.nomor_wa || "");
+          tampilkanNilai(ringkasanWhatsapp,
+            formatNomor(nomorWa || nomorPengguna(user)));
+          tampilkanNilai(ringkasanPekerjaan, meta.pekerjaan || "");
+          tampilkanNilai(ringkasanBio, meta.bio || meta.catatan || "");
+        }
+        /* Buka/tutup panel Edit Profil: ringkasan dan tombol
+           Edit Profil tampil saat panel tertutup, panel foto +
+           form data tampil saat panel terbuka. Foto bulat di
+           ringkasan membuka panel edit; di dalam panel, foto
+           bulat itu membuka pemilih gambar dari HP. */
+        function aturModeEditProfil(terbuka) {
+          modeEditProfil = !!terbuka;
+          if (profilRingkasan) profilRingkasan.hidden = modeEditProfil;
+          if (panelEditProfil) panelEditProfil.hidden = !modeEditProfil;
+          if (tombolEditProfil) {
+            tombolEditProfil.setAttribute("aria-expanded",
+              modeEditProfil ? "true" : "false");
+          }
+          if (profilAvatarBtn) {
+            profilAvatarBtn.setAttribute("aria-label", modeEditProfil
+              ? "Ubah foto profil: upload gambar dari HP"
+              : "Edit Profil: ubah foto dan data profilmu");
+          }
+        }
 
         function bacaSesi() {
           try {
@@ -7420,12 +7825,24 @@
               "Nomor telepon belum tercatat";
             gambarAvatarProfil(nama);
             isiFormProfilData(sesi.user);
+            isiRingkasanProfil(sesi.user);
+            /* Pengguna yang baru masuk (atau berganti akun) selalu
+               mulai dari ringkasan profil; panel Edit Profil hanya
+               tetap terbuka selama pengguna yang sama sedang
+               mengedit (mis. setelah mengganti foto). */
+            if (profilUserIdTampil !== sesi.user.id) {
+              profilUserIdTampil = sesi.user.id;
+              modeEditProfil = false;
+            }
+            aturModeEditProfil(modeEditProfil);
             if (window.location.hash === "#login" ||
                 window.location.hash === "#masuk" ||
                 window.location.hash === "#daftar") {
               document.title = "Profil — Kabupaten Lingga Kepulauan Riau";
             }
           } else {
+            profilUserIdTampil = null;
+            aturModeEditProfil(false);
             judul.textContent = mode === "daftar" ? "Daftar" : "Login";
             sub.textContent = mode === "daftar"
               ? "Daftar cukup pakai nama, nomor telepon, dan kata " +
@@ -7699,6 +8116,7 @@
         function aturSibukFoto(nilai) {
           sibukFoto = nilai;
           if (profilAvatarBtn) profilAvatarBtn.disabled = nilai;
+          if (tombolEditProfil) tombolEditProfil.disabled = nilai;
           if (tombolUploadFoto) tombolUploadFoto.disabled = nilai;
           if (tombolHapusFoto) tombolHapusFoto.disabled = nilai;
           tombolKeluar.disabled = nilai;
@@ -7910,8 +8328,49 @@
         function bukaPemilihFoto() {
           if (!sibukFoto && inputFotoProfil) inputFotoProfil.click();
         }
+        /* Menu Edit Profil di dalam halaman Profil: tombol Edit
+           Profil di bawah ringkasan membuka panel foto + form
+           data; tombol Batal menutup panel dan mengembalikan
+           isian form ke data akun (perubahan data yang belum
+           disimpan dibuang). Foto/ikon yang diganti di panel
+           tetap langsung tersimpan ke akun seperti sebelumnya. */
+        function bukaEditProfil() {
+          if (sibukFoto || !sesi || !sesi.user) return;
+          pesanProfil("");
+          pesanProfilData("");
+          aturModeEditProfil(true);
+          if (judulEditProfil) {
+            judulEditProfil.focus({ preventScroll: true });
+          }
+          if (panelEditProfil) {
+            panelEditProfil.scrollIntoView({ block: "start" });
+          }
+        }
+        function tutupEditProfil() {
+          aturModeEditProfil(false);
+          if (tombolEditProfil) {
+            tombolEditProfil.focus({ preventScroll: true });
+          }
+        }
+        if (tombolEditProfil) {
+          tombolEditProfil.addEventListener("click", bukaEditProfil);
+        }
+        if (tombolBatalEditProfil) {
+          tombolBatalEditProfil.addEventListener("click", function () {
+            if (sibukFoto) return;
+            profilFormKotor = false;
+            if (sesi && sesi.user) isiFormProfilData(sesi.user);
+            pesanProfilData("");
+            tutupEditProfil();
+          });
+        }
         if (profilAvatarBtn) {
-          profilAvatarBtn.addEventListener("click", bukaPemilihFoto);
+          /* Di ringkasan, ketuk foto membuka Edit Profil; di
+             dalam panel edit, ketuk foto membuka pemilih gambar. */
+          profilAvatarBtn.addEventListener("click", function () {
+            if (modeEditProfil) bukaPemilihFoto();
+            else bukaEditProfil();
+          });
         }
         if (tombolUploadFoto) {
           tombolUploadFoto.addEventListener("click", bukaPemilihFoto);
@@ -8044,7 +8503,20 @@
               "Menyimpan profil…",
               function (berhasil) {
                 if (berhasil) profilFormKotor = false;
-              }, pesanProfilData);
+              }, function (teks, jenis) {
+                /* Simpan tetap seperti sebelumnya (ke user_metadata
+                   + profil_publik). Bila berhasil, panel edit
+                   ditutup dan ringkasan profil yang sudah
+                   diperbarui tampil lagi, dengan pesan suksesnya
+                   di atas ringkasan; proses/gagal tetap tampil
+                   di dalam form. */
+                if (jenis === "sukses") {
+                  tutupEditProfil();
+                  pesanProfil(teks, jenis);
+                } else {
+                  pesanProfilData(teks, jenis);
+                }
+              });
           });
         }
 
@@ -8060,6 +8532,8 @@
             pesanProfilData("");
             profilFormKotor = false;
             profilFormUserId = null;
+            profilUserIdTampil = null;
+            aturModeEditProfil(false);
             pratinjauProfil = null;
             /* Bersihkan kata sandi yang tadi sengaja dibiarkan
                terisi supaya Chrome sempat menawarkan
@@ -8189,8 +8663,10 @@
          key. Kartu hanya menampilkan foto, nama, kecamatan,
          kabupaten, dan bio — nomor WhatsApp/kontak pribadi dan
          alamat lengkap tidak ada di tabel ini dan tidak pernah
-         ditampilkan (privasi). Bila tabelnya belum dibuat,
-         tampil pesan ramah bahwa menu ini segera aktif. */
+         ditampilkan (privasi) — plus tombol Kirim Pesan yang
+         membuka kotak tulis pesan ke pengguna itu (skrip Pesan).
+         Bila tabelnya belum dibuat, tampil pesan ramah bahwa
+         menu ini segera aktif. */
       (function () {
         var daftar = document.getElementById("daftarTeman");
         if (!daftar) return;
@@ -8230,6 +8706,15 @@
         }
         function teks(nilai) {
           return typeof nilai === "string" ? nilai.trim() : "";
+        }
+        /* Id pengguna yang sedang masuk (dari sesi Login yang
+           sama), untuk menandai kartu profil sendiri. */
+        function idPenggunaMasuk() {
+          try {
+            var sesi = JSON.parse(
+              window.localStorage.getItem("linggakepri-sesi") || "null");
+            return (sesi && sesi.user && sesi.user.id) || "";
+          } catch (e) { return ""; }
         }
         function buatKartu(baris) {
           var nama = teks(baris.nama) || "Pengguna Lingga";
@@ -8286,6 +8771,33 @@
             bioEl.textContent = bio;
             kartu.appendChild(bioEl);
           }
+          /* Tombol Kirim Pesan: membuka kotak tulis pesan ke
+             pengguna ini (dikerjakan skrip Pesan lewat kejadian
+             "kirim-pesan-ke"). Nomor WhatsApp tidak ditampilkan.
+             Belum masuk diarahkan ke Login oleh skrip Pesan;
+             kartu profil sendiri tidak bisa dikirimi pesan. */
+          var tombolPesan = document.createElement("button");
+          tombolPesan.type = "button";
+          tombolPesan.className =
+            "tombol-kirim-pesan teman-kirim-pesan";
+          var idTeman = teks(baris.id);
+          if (idTeman && idTeman === idPenggunaMasuk()) {
+            tombolPesan.textContent = "Ini profil kamu";
+            tombolPesan.disabled = true;
+          } else {
+            tombolPesan.innerHTML =
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>' +
+              "Kirim Pesan";
+            tombolPesan.setAttribute("aria-label",
+              "Kirim pesan ke " + nama);
+            tombolPesan.addEventListener("click", function () {
+              document.dispatchEvent(new CustomEvent(
+                "kirim-pesan-ke",
+                { detail: { id: idTeman, nama: nama,
+                    tombol: tombolPesan } }));
+            });
+          }
+          kartu.appendChild(tombolPesan);
           return kartu;
         }
         function tampilKosong(pesanHtml, adaCobaLagi, adaLogin) {
@@ -8381,6 +8893,582 @@
         cobaLagi.addEventListener("click", muatTeman);
         document.addEventListener("halaman-cari-teman", muatTeman);
         if (window.location.hash === "#cari-teman") muatTeman();
+      })();
+    </script>
+    <script>
+      /* Pesan/Inbox (#pesan) dan kotak tulis pesan dari kartu
+         Cari Teman, tersambung ke tabel Supabase pesan (kolom
+         id, dari_id, dari_nama, ke_id, isi, dibuat) lewat REST
+         memakai access_token sesi Login yang sama:
+         - Halaman #pesan memuat pesan dari/ke pengguna yang
+           masuk, dikelompokkan per lawan bicara, dan tiap
+           percakapan bisa dibalas langsung.
+         - Tombol Kirim Pesan di kartu Cari Teman membuka kotak
+           tulis pesan ke pengguna itu; kirim = insert baris
+           baru ke tabel pesan. Nomor WhatsApp tidak pernah
+           ditampilkan.
+         Belum masuk diarahkan ke Login. Bila tabel pesan belum
+         dibuat di Supabase, tampil pesan ramah bahwa menu ini
+         segera aktif (SQL tabelnya menyusul dipandu ke Firdaus). */
+      (function () {
+        var daftar = document.getElementById("daftarPercakapan");
+        var latarTulis = document.getElementById("latarTulisPesan");
+        if (!daftar || !latarTulis) return;
+        var SUPABASE_URL = "https://smxfuaaztwbrimvradex.supabase.co";
+        var SUPABASE_KEY = "sb_publishable_BhnWG2HAPsK7n3bxXise_g_9Ieo0Mz7";
+        var KUNCI_SESI = "linggakepri-sesi";
+        var status = document.getElementById("statusPesan");
+        var tag = document.getElementById("pesanTag");
+        var kosong = document.getElementById("pesanKosong");
+        var kosongTeks = document.getElementById("pesanKosongTeks");
+        var kosongTeman = document.getElementById("pesanKosongTeman");
+        var cobaLagi = document.getElementById("pesanCobaLagi");
+        var judulTulis = document.getElementById("judulTulisPesan");
+        var subTulis = document.getElementById("subTulisPesan");
+        var formTulis = document.getElementById("formTulisPesan");
+        var isiTulis = document.getElementById("isiTulisPesan");
+        var statusTulis = document.getElementById("statusTulisPesan");
+        var tombolBatalTulis =
+          document.getElementById("tombolBatalTulisPesan");
+        var tombolKirimTulis =
+          document.getElementById("tombolKirimTulisPesan");
+        var sedangMemuat = false;
+        var sedangMengirim = false;
+        var tujuanPesan = null;
+        var pembukaTulis = null;
+
+        function bacaSesi() {
+          try {
+            var data = JSON.parse(
+              window.localStorage.getItem(KUNCI_SESI) || "null");
+            if (!data || !data.access_token || !data.user ||
+                !data.user.id) return null;
+            return data;
+          } catch (e) { return null; }
+        }
+        function namaSaya(sesi) {
+          var meta = (sesi && sesi.user &&
+            sesi.user.user_metadata) || {};
+          return meta.full_name || meta.nama || meta.name ||
+            "Pengguna Lingga";
+        }
+        function teks(nilai) {
+          return typeof nilai === "string" ? nilai.trim() : "";
+        }
+        function fotoSah(nilai) {
+          return typeof nilai === "string" && nilai.length < 200000 &&
+            /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/
+              .test(nilai);
+        }
+        function tabelBelumAda(hasil) {
+          var kode = hasil.data &&
+            (hasil.data.code || hasil.data.error_code || "");
+          var pesan = hasil.data &&
+            (hasil.data.message || hasil.data.msg || "");
+          return hasil.status === 404 || kode === "PGRST205" ||
+            kode === "42P01" ||
+            /pesan/.test(pesan) &&
+              /(does not exist|not find|schema cache)/i.test(pesan);
+        }
+        function panggilRest(jalur, pilihan, token) {
+          var kepala = {
+            "apikey": SUPABASE_KEY,
+            "Authorization": "Bearer " + token
+          };
+          if (pilihan && pilihan.kepala) {
+            Object.keys(pilihan.kepala).forEach(function (kunci) {
+              kepala[kunci] = pilihan.kepala[kunci];
+            });
+          }
+          return fetch(SUPABASE_URL + jalur, {
+            method: (pilihan && pilihan.method) || "GET",
+            headers: kepala,
+            body: pilihan && pilihan.body
+              ? JSON.stringify(pilihan.body) : undefined
+          }).then(function (res) {
+            return res.text().then(function (isi) {
+              var data = null;
+              try { data = isi ? JSON.parse(isi) : null; }
+              catch (e) { data = null; }
+              return { ok: res.ok, status: res.status, data: data };
+            });
+          });
+        }
+        /* Jalankan permintaan REST dengan access_token sesi;
+           bila token kedaluwarsa (401/403), segarkan sekali
+           memakai refresh_token lalu ulangi permintaan yang sama. */
+        function denganToken(permintaan) {
+          var sesi = bacaSesi();
+          if (!sesi) return Promise.resolve(null);
+          return permintaan(sesi).then(function (hasil) {
+            if (!hasil || (hasil.status !== 401 &&
+                hasil.status !== 403) || !sesi.refresh_token) {
+              return hasil;
+            }
+            return fetch(SUPABASE_URL +
+              "/auth/v1/token?grant_type=refresh_token", {
+              method: "POST",
+              headers: {
+                "apikey": SUPABASE_KEY,
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify({
+                refresh_token: sesi.refresh_token
+              })
+            }).then(function (res) {
+              return res.text().then(function (isi) {
+                var data = null;
+                try { data = isi ? JSON.parse(isi) : null; }
+                catch (e) { data = null; }
+                if (!res.ok || !data || !data.access_token) {
+                  return hasil;
+                }
+                sesi.access_token = data.access_token;
+                sesi.refresh_token = data.refresh_token ||
+                  sesi.refresh_token;
+                if (data.user) sesi.user = data.user;
+                try {
+                  window.localStorage.setItem(KUNCI_SESI,
+                    JSON.stringify(sesi));
+                } catch (e) { /* sesi tetap dipakai di memori */ }
+                return permintaan(sesi);
+              });
+            }).catch(function () { return hasil; });
+          });
+        }
+        /* Kirim pesan baru: insert ke tabel pesan memakai
+           access_token. dari_nama diisi nama pengirim supaya
+           penerima tahu siapa yang mengirim. */
+        function kirimPesan(keId, isi) {
+          return denganToken(function (sesi) {
+            return panggilRest("/rest/v1/pesan", {
+              method: "POST",
+              kepala: {
+                "Content-Type": "application/json",
+                "Prefer": "return=representation"
+              },
+              body: {
+                dari_id: sesi.user.id,
+                dari_nama: namaSaya(sesi),
+                ke_id: keId,
+                isi: isi
+              }
+            }, sesi.access_token);
+          });
+        }
+        function formatWaktu(dibuat) {
+          var tanggal = new Date(dibuat);
+          if (isNaN(tanggal.getTime())) return "";
+          try {
+            return tanggal.toLocaleString("id-ID", {
+              day: "numeric", month: "short", year: "numeric",
+              hour: "2-digit", minute: "2-digit"
+            });
+          } catch (e) { return tanggal.toLocaleString(); }
+        }
+        function pesanStatus(teksPesan, jenis) {
+          status.textContent = teksPesan;
+          status.className = "pesan-status" +
+            (jenis ? " " + jenis : "");
+          status.hidden = !teksPesan;
+        }
+        function tampilKosong(pesanHtml, adaCobaLagi, adaTeman) {
+          daftar.textContent = "";
+          kosongTeks.innerHTML = pesanHtml;
+          kosong.hidden = false;
+          cobaLagi.hidden = !adaCobaLagi;
+          kosongTeman.hidden = !adaTeman;
+        }
+        function buatGelembung(baris, idSaya) {
+          var keluar = baris.dari_id === idSaya;
+          var gelembung = document.createElement("div");
+          gelembung.className = "gelembung-pesan " +
+            (keluar ? "gelembung-keluar" : "gelembung-masuk");
+          gelembung.appendChild(
+            document.createTextNode(teks(baris.isi)));
+          var waktu = formatWaktu(baris.dibuat);
+          if (waktu) {
+            var kecil = document.createElement("small");
+            kecil.textContent = (keluar ? "Kamu" :
+              (teks(baris.dari_nama) || "Teman")) + " · " + waktu;
+            gelembung.appendChild(kecil);
+          }
+          return gelembung;
+        }
+        function buatKartuPercakapan(percakapan, idSaya) {
+          var kartu = document.createElement("article");
+          kartu.className = "percakapan-card";
+          var kepala = document.createElement("div");
+          kepala.className = "percakapan-kepala";
+          var foto = document.createElement("span");
+          foto.className = "percakapan-foto";
+          foto.setAttribute("aria-hidden", "true");
+          if (fotoSah(percakapan.foto)) {
+            var img = document.createElement("img");
+            img.src = percakapan.foto;
+            img.alt = "";
+            img.loading = "lazy";
+            foto.appendChild(img);
+          } else {
+            foto.textContent =
+              (percakapan.nama.charAt(0) || "?").toUpperCase();
+          }
+          kepala.appendChild(foto);
+          var kepalaTeks = document.createElement("div");
+          var nama = document.createElement("h3");
+          nama.className = "percakapan-nama";
+          nama.textContent = percakapan.nama;
+          kepalaTeks.appendChild(nama);
+          var terakhir = percakapan.pesan[percakapan.pesan.length - 1];
+          var waktuTerakhir = terakhir &&
+            formatWaktu(terakhir.dibuat);
+          if (waktuTerakhir) {
+            var sub = document.createElement("p");
+            sub.className = "percakapan-terakhir";
+            sub.textContent = "Pesan terakhir " + waktuTerakhir;
+            kepalaTeks.appendChild(sub);
+          }
+          kepala.appendChild(kepalaTeks);
+          kartu.appendChild(kepala);
+          var utas = document.createElement("div");
+          utas.className = "percakapan-utas";
+          percakapan.pesan.forEach(function (baris) {
+            utas.appendChild(buatGelembung(baris, idSaya));
+          });
+          kartu.appendChild(utas);
+          /* Form balas: insert baris baru ke tabel pesan. */
+          var form = document.createElement("form");
+          form.className = "balas-pesan-form";
+          var label = document.createElement("label");
+          var idKolom = "balas-" + percakapan.id;
+          label.setAttribute("for", idKolom);
+          label.textContent = "Balas pesan " + percakapan.nama;
+          form.appendChild(label);
+          var kolom = document.createElement("textarea");
+          kolom.id = idKolom;
+          kolom.rows = 3;
+          kolom.maxLength = 1000;
+          kolom.placeholder = "Tulis balasanmu…";
+          form.appendChild(kolom);
+          var tombol = document.createElement("button");
+          tombol.type = "submit";
+          tombol.className = "tombol-kirim-pesan";
+          tombol.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>' +
+            "Kirim Balasan";
+          tombol.setAttribute("aria-label",
+            "Kirim balasan ke " + percakapan.nama);
+          form.appendChild(tombol);
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (sedangMengirim) return;
+            var isi = kolom.value.trim().slice(0, 1000);
+            if (!isi) {
+              pesanStatus("Tulis dulu balasanmu untuk " +
+                percakapan.nama + ".", "gagal");
+              kolom.focus();
+              return;
+            }
+            if (!bacaSesi()) {
+              window.location.hash = "#login";
+              return;
+            }
+            sedangMengirim = true;
+            kolom.disabled = true;
+            tombol.disabled = true;
+            tombol.textContent = "Mengirim…";
+            pesanStatus("Mengirim balasan ke " +
+              percakapan.nama + "…");
+            kirimPesan(percakapan.id, isi).then(function (hasil) {
+              sedangMengirim = false;
+              kolom.disabled = false;
+              tombol.disabled = false;
+              tombol.innerHTML =
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>' +
+                "Kirim Balasan";
+              if (hasil && hasil.ok) {
+                var barisBaru = Array.isArray(hasil.data) &&
+                  hasil.data[0] ? hasil.data[0] : {
+                    dari_id: idSaya,
+                    dari_nama: namaSaya(bacaSesi()),
+                    ke_id: percakapan.id,
+                    isi: isi,
+                    dibuat: new Date().toISOString()
+                  };
+                utas.appendChild(buatGelembung(barisBaru, idSaya));
+                kolom.value = "";
+                pesanStatus("Balasan terkirim ke " +
+                  percakapan.nama + ".", "sukses");
+              } else if (hasil && tabelBelumAda(hasil)) {
+                pesanStatus("Menu Pesan segera aktif. " +
+                  "Balasanmu belum bisa dikirim sekarang, " +
+                  "coba lagi nanti ya.", "gagal");
+              } else if (hasil && (hasil.status === 401 ||
+                  hasil.status === 403)) {
+                pesanStatus("Sesi masukmu sudah berakhir. " +
+                  "Masuk lagi dulu, lalu kirim balasannya.",
+                  "gagal");
+              } else {
+                pesanStatus("Balasan belum bisa dikirim. " +
+                  "Periksa koneksi internetmu, lalu coba lagi.",
+                  "gagal");
+              }
+            }).catch(function () {
+              sedangMengirim = false;
+              kolom.disabled = false;
+              tombol.disabled = false;
+              tombol.innerHTML =
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>' +
+                "Kirim Balasan";
+              pesanStatus("Balasan belum bisa dikirim. " +
+                "Periksa koneksi internetmu, lalu coba lagi.",
+                "gagal");
+            });
+          });
+          kartu.appendChild(form);
+          return kartu;
+        }
+        function muatPesan() {
+          var sesi = bacaSesi();
+          if (!sesi) {
+            /* Belum masuk: arahkan ke Login. */
+            window.location.hash = "#login";
+            return;
+          }
+          if (sedangMemuat) return;
+          sedangMemuat = true;
+          tag.textContent = "Memuat…";
+          tag.classList.add("ojek-tag-kosong");
+          kosong.hidden = true;
+          pesanStatus("Memuat percakapanmu…");
+          var idSaya = sesi.user.id;
+          var saring = encodeURIComponent(
+            "(dari_id.eq." + idSaya + ",ke_id.eq." + idSaya + ")");
+          var ambilPesan = denganToken(function (sesiAktif) {
+            return panggilRest("/rest/v1/pesan?select=" +
+              "id,dari_id,dari_nama,ke_id,isi,dibuat&or=" + saring +
+              "&order=dibuat.asc&limit=500",
+              null, sesiAktif.access_token);
+          });
+          /* Nama + foto lawan bicara dari profil publik (tabel
+             pesan hanya menyimpan dari_nama pengirim). */
+          var ambilProfil = denganToken(function (sesiAktif) {
+            return panggilRest("/rest/v1/profil_publik?select=" +
+              "id,nama,foto_profil", null, sesiAktif.access_token);
+          }).catch(function () { return null; });
+          Promise.all([ambilPesan, ambilProfil])
+            .then(function (semua) {
+              sedangMemuat = false;
+              var hasil = semua[0];
+              var profilPerId = {};
+              if (semua[1] && semua[1].ok &&
+                  Array.isArray(semua[1].data)) {
+                semua[1].data.forEach(function (baris) {
+                  if (baris && baris.id) profilPerId[baris.id] = baris;
+                });
+              }
+              if (hasil && hasil.ok && Array.isArray(hasil.data)) {
+                var perLawan = {};
+                var urutan = [];
+                hasil.data.forEach(function (baris) {
+                  if (!baris || typeof baris !== "object") return;
+                  var lawan = baris.dari_id === idSaya
+                    ? baris.ke_id : baris.dari_id;
+                  if (!lawan || lawan === idSaya) return;
+                  if (!perLawan[lawan]) {
+                    perLawan[lawan] = {
+                      id: lawan, nama: "", foto: null, pesan: []
+                    };
+                    urutan.push(lawan);
+                  }
+                  perLawan[lawan].pesan.push(baris);
+                  if (baris.dari_id === lawan &&
+                      teks(baris.dari_nama)) {
+                    perLawan[lawan].nama = teks(baris.dari_nama);
+                  }
+                });
+                var percakapan = urutan.map(function (lawan) {
+                  var item = perLawan[lawan];
+                  var profil = profilPerId[lawan];
+                  if (profil) {
+                    if (teks(profil.nama)) {
+                      item.nama = teks(profil.nama);
+                    }
+                    item.foto = profil.foto_profil;
+                  }
+                  if (!item.nama) item.nama = "Pengguna Lingga";
+                  return item;
+                }).sort(function (a, b) {
+                  var akhirA = a.pesan[a.pesan.length - 1];
+                  var akhirB = b.pesan[b.pesan.length - 1];
+                  return String(akhirB.dibuat || "")
+                    .localeCompare(String(akhirA.dibuat || ""));
+                });
+                daftar.textContent = "";
+                percakapan.forEach(function (item) {
+                  daftar.appendChild(
+                    buatKartuPercakapan(item, idSaya));
+                });
+                if (percakapan.length) {
+                  tag.textContent = percakapan.length + " percakapan";
+                  tag.classList.remove("ojek-tag-kosong");
+                  kosong.hidden = true;
+                  pesanStatus("Menampilkan " + percakapan.length +
+                    " percakapanmu. Ketuk kolom balasan di bawah " +
+                    "percakapan untuk membalas.");
+                } else {
+                  tag.textContent = "Belum ada percakapan";
+                  tag.classList.add("ojek-tag-kosong");
+                  pesanStatus("");
+                  tampilKosong("<strong>Belum ada pesan.</strong> " +
+                    "Sapa teman pertamamu lewat tombol " +
+                    "<strong>Kirim Pesan</strong> di kartu " +
+                    "Cari Teman — balasannya nanti tampil di sini.",
+                    false, true);
+                }
+                return;
+              }
+              if (hasil && tabelBelumAda(hasil)) {
+                tag.textContent = "Segera aktif";
+                tag.classList.add("ojek-tag-kosong");
+                pesanStatus("");
+                tampilKosong("<strong>Menu Pesan segera " +
+                  "aktif.</strong> Kotak pesan antar pengguna " +
+                  "sedang disiapkan. Sementara ini, kamu bisa " +
+                  "melihat daftar teman di menu Cari Teman.",
+                  true, true);
+              } else if (hasil && (hasil.status === 401 ||
+                  hasil.status === 403)) {
+                window.location.hash = "#login";
+              } else {
+                tag.textContent = "Belum bisa dimuat";
+                tag.classList.add("ojek-tag-kosong");
+                pesanStatus("");
+                tampilKosong("<strong>Percakapanmu belum bisa " +
+                  "dimuat.</strong> Periksa koneksi internetmu, " +
+                  "lalu coba lagi.", true, false);
+              }
+            }).catch(function () {
+              sedangMemuat = false;
+              tag.textContent = "Belum bisa dimuat";
+              tag.classList.add("ojek-tag-kosong");
+              pesanStatus("");
+              tampilKosong("<strong>Percakapanmu belum bisa " +
+                "dimuat.</strong> Periksa koneksi internetmu, " +
+                "lalu coba lagi.", true, false);
+            });
+        }
+        cobaLagi.addEventListener("click", muatPesan);
+        document.addEventListener("halaman-pesan", muatPesan);
+
+        /* ---------- kotak tulis pesan (Kirim Pesan) ---------- */
+        function pesanTulis(teksPesan, jenis) {
+          statusTulis.textContent = teksPesan;
+          statusTulis.className = "login-status" +
+            (jenis ? " " + jenis : "");
+          statusTulis.hidden = !teksPesan;
+        }
+        function aturSibukTulis(nilai) {
+          sedangMengirim = nilai;
+          isiTulis.disabled = nilai;
+          tombolBatalTulis.disabled = nilai;
+          tombolKirimTulis.disabled = nilai;
+          tombolKirimTulis.innerHTML = nilai ? "Mengirim…" :
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>' +
+            "Kirim Pesan";
+        }
+        function bukaTulisPesan(id, nama, pembuka) {
+          var sesi = bacaSesi();
+          if (!sesi) {
+            /* Belum masuk: arahkan ke Login. */
+            window.location.hash = "#login";
+            return;
+          }
+          if (!id || id === sesi.user.id) return;
+          if (!tujuanPesan || tujuanPesan.id !== id) {
+            isiTulis.value = "";
+          }
+          tujuanPesan = { id: id, nama: nama || "Pengguna Lingga" };
+          pembukaTulis = pembuka || null;
+          judulTulis.textContent =
+            "Kirim Pesan ke " + tujuanPesan.nama;
+          subTulis.textContent = "Tulis pesanmu untuk " +
+            tujuanPesan.nama + " di bawah ini. Pesan ini masuk " +
+            "ke kotak Pesan penerima di website ini, tanpa " +
+            "menampilkan nomor WhatsApp siapa pun.";
+          pesanTulis("");
+          tombolBatalTulis.textContent = "Batal";
+          latarTulis.hidden = false;
+          judulTulis.focus({ preventScroll: true });
+        }
+        function tutupTulisPesan() {
+          if (sedangMengirim) return;
+          latarTulis.hidden = true;
+          if (pembukaTulis) {
+            pembukaTulis.focus({ preventScroll: true });
+          }
+        }
+        document.addEventListener("kirim-pesan-ke", function (e) {
+          var detail = e.detail || {};
+          bukaTulisPesan(detail.id, detail.nama, detail.tombol);
+        });
+        tombolBatalTulis.addEventListener("click", tutupTulisPesan);
+        latarTulis.addEventListener("click", function (e) {
+          if (e.target === latarTulis) tutupTulisPesan();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !latarTulis.hidden) {
+            tutupTulisPesan();
+          }
+        });
+        formTulis.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (sedangMengirim || !tujuanPesan) return;
+          var isi = isiTulis.value.trim().slice(0, 1000);
+          if (!isi) {
+            pesanTulis("Tulis dulu isi pesanmu untuk " +
+              tujuanPesan.nama + ".", "gagal");
+            isiTulis.focus();
+            return;
+          }
+          if (!bacaSesi()) {
+            latarTulis.hidden = true;
+            window.location.hash = "#login";
+            return;
+          }
+          aturSibukTulis(true);
+          pesanTulis("Mengirim pesan ke " + tujuanPesan.nama + "…");
+          kirimPesan(tujuanPesan.id, isi).then(function (hasil) {
+            aturSibukTulis(false);
+            if (hasil && hasil.ok) {
+              isiTulis.value = "";
+              tombolBatalTulis.textContent = "Tutup";
+              pesanTulis("Pesan terkirim ke " + tujuanPesan.nama +
+                ". Balasannya nanti bisa kamu lihat di menu " +
+                "Pesan (ikon amplop di samping pencarian).",
+                "sukses");
+            } else if (hasil && tabelBelumAda(hasil)) {
+              pesanTulis("Menu Pesan segera aktif. Pesanmu " +
+                "belum bisa dikirim sekarang, coba lagi nanti " +
+                "ya.", "gagal");
+            } else if (hasil && (hasil.status === 401 ||
+                hasil.status === 403)) {
+              pesanTulis("Sesi masukmu sudah berakhir. Tutup " +
+                "kotak ini, masuk lagi, lalu kirim pesannya.",
+                "gagal");
+            } else {
+              pesanTulis("Pesan belum bisa dikirim. Periksa " +
+                "koneksi internetmu, lalu coba lagi.", "gagal");
+            }
+          }).catch(function () {
+            aturSibukTulis(false);
+            pesanTulis("Pesan belum bisa dikirim. Periksa " +
+              "koneksi internetmu, lalu coba lagi.", "gagal");
+          });
+        });
+
+        if (window.location.hash === "#pesan" ||
+            window.location.hash === "#inbox") muatPesan();
       })();
     </script>
   </body>
