@@ -3496,8 +3496,8 @@
       .tombol-batal-edit:disabled{opacity:.65;cursor:wait}
       /* Saklar "Pengguna di Sekitar" di halaman Profil,
          tepat di bawah nama profil: tampilannya cukup satu
-         tulisan — "Aktifkan fitur Pengguna di Sekitar" saat
-         mati, "Nonaktifkan fitur Pengguna di Sekitar" saat
+         tulisan — "Fitur pengguna sekitar di matikan" saat
+         mati, "Fitur Pengguna Sekitar sudah aktif" saat
          hidup — tanpa penjelasan panjang. Baris status di
          bawahnya hanya muncul sesaat saat proses berjalan
          atau bila ada masalah (mis. izin lokasi ditolak). */
@@ -6664,7 +6664,7 @@
             <div class="lokasi-saya">
               <div class="lokasi-saya-teks">
                 <p class="lokasi-saya-judul"
-                   id="judulLokasiSaya">Aktifkan fitur Pengguna di Sekitar</p>
+                   id="judulLokasiSaya">Fitur pengguna sekitar di matikan</p>
                 <p class="lokasi-saya-status" id="statusLokasiSaya"
                    role="status" aria-live="polite" hidden>Mati.</p>
               </div>
@@ -11131,12 +11131,13 @@
             saklarLokasiSaya.setAttribute("aria-checked",
               aktif ? "true" : "false");
           }
-          /* Tulisan di samping saklar: cukup Aktifkan saat
-             mati / Nonaktifkan saat hidup. */
+          /* Tulisan di samping saklar sesuai permintaan Firdaus:
+             "Fitur pengguna sekitar di matikan" saat mati,
+             "Fitur Pengguna Sekitar sudah aktif" saat hidup. */
           if (judulLokasiSaya) {
             judulLokasiSaya.textContent = aktif
-              ? "Nonaktifkan fitur Pengguna di Sekitar"
-              : "Aktifkan fitur Pengguna di Sekitar";
+              ? "Fitur Pengguna Sekitar sudah aktif"
+              : "Fitur pengguna sekitar di matikan";
           }
           if (statusLokasiSaya && teksStatus) {
             statusLokasiSaya.textContent = teksStatus;
