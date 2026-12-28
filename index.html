@@ -816,7 +816,7 @@
         .gallery.filtered{grid-template-columns:1fr 1fr;grid-template-rows:190px;grid-auto-rows:190px}
         .folder{padding:10px 15px;font-size:14.5px}
         section{padding:48px 0}
-        .nav-links a:not(.nav-galeri):not(.nav-oleh):not(.nav-cv):not(.nav-profil):not(.nav-ojek):not(.nav-penginapan):not(.nav-rental):not(.nav-tukang):not(.nav-angkutan):not(.nav-jual-beli):not(.nav-kafe-resto):not(.nav-cari-teman){display:none}
+        .nav-links a:not(.nav-galeri):not(.nav-oleh):not(.nav-cv):not(.nav-profil):not(.nav-ojek):not(.nav-penginapan):not(.nav-rental):not(.nav-tukang):not(.nav-angkutan):not(.nav-jual-beli):not(.nav-kafe-resto):not(.nav-cari-teman):not(.nav-pengguna-sekitar){display:none}
         .brand-name small{display:none}
       }
       @media (max-width:920px){
@@ -1911,7 +1911,7 @@
          dan Beranda, Profil, serta Oleh-Oleh tetap di bar atas. */
       .menu-mengambang{display:none}
       @media (max-width:640px){
-        .nav-links a.nav-profil,.nav-links a.nav-oleh,.nav-links a.nav-ojek,.nav-links a.nav-penginapan,.nav-links a.nav-rental,.nav-links a.nav-tukang,.nav-links a.nav-angkutan,.nav-links a.nav-jual-beli,.nav-links a.nav-kafe-resto,.nav-links a.nav-cari-teman{display:none}
+        .nav-links a.nav-profil,.nav-links a.nav-oleh,.nav-links a.nav-ojek,.nav-links a.nav-penginapan,.nav-links a.nav-rental,.nav-links a.nav-tukang,.nav-links a.nav-angkutan,.nav-links a.nav-jual-beli,.nav-links a.nav-kafe-resto,.nav-links a.nav-cari-teman,.nav-links a.nav-pengguna-sekitar{display:none}
         .brand-group .nav-beranda{display:none}
         .menu-mengambang{
           position:fixed;left:8px;right:8px;top:8px;z-index:21;width:auto;
@@ -2426,7 +2426,7 @@
          kolom sisanya ruang kosong untuk menu berikutnya. */
       .nav-links{display:grid;grid-template-columns:repeat(4,auto);gap:4px;justify-content:end}
       .nav-links a{font-size:12px;min-height:30px;padding:5px 9px;justify-content:center}
-      .nav-oleh,.nav-ojek,.nav-penginapan,.nav-rental,.nav-tukang,.nav-angkutan,.nav-jual-beli,.nav-kafe-resto,.nav-cari-teman{
+      .nav-oleh,.nav-ojek,.nav-penginapan,.nav-rental,.nav-tukang,.nav-angkutan,.nav-jual-beli,.nav-kafe-resto,.nav-cari-teman,.nav-pengguna-sekitar{
         font-size:12px;padding:4px 10px 4px 6px;gap:5px;
       }
       .nav-oleh .logo-oleh-ikon,.nav-ojek .logo-ojek-ikon,
@@ -2832,7 +2832,7 @@
         /* Saat halaman digulir, panel menyusut jadi bar ikon mini
            satu baris (8 ikon saja) supaya isi halaman lega;
            kembali ke atas, grid menu tampil lagi. */
-        .menu-mengambang.panel-mini .menu-mengambang-baris{grid-template-columns:repeat(9,1fr)}
+        .menu-mengambang.panel-mini .menu-mengambang-baris{grid-template-columns:repeat(10,1fr)}
         .menu-mengambang.panel-mini .menu-mengambang-baris .menu-mengambang-item{
           min-height:42px;padding:4px 0;font-size:0;gap:0;border-radius:12px;
         }
@@ -3083,6 +3083,7 @@
       .jual-beli-mengambang .ikon-minimal{color:#f9a8d4}
       .kafe-resto-mengambang .ikon-minimal{color:#e7c39a}
       .cari-teman-mengambang .ikon-minimal{color:#fb7185}
+      .pengguna-sekitar-mengambang .ikon-minimal{color:#a3e635}
       /* Bilah bawah: ikon garis minimalis yang sama */
       .bilah-bawah-item .ikon-minimal{width:26px;height:26px}
       .bilah-bawah-game .ikon-minimal{width:28px;height:28px;animation:joystick-goyang 2.6s ease-in-out infinite;transform-origin:50% 85%}
@@ -3111,6 +3112,7 @@
       .jual-beli-page .ikon-besar-wrap{color:#f9a8d4}
       .kafe-resto-page .ikon-besar-wrap{color:#e7c39a}
       .cari-teman-page .ikon-besar-wrap{color:#fb7185}
+      .pengguna-sekitar-page .ikon-besar-wrap{color:#a3e635}
       .laut-hero .ikon-besar-wrap{color:var(--sea)}
 
       /* ---------- widget cuaca kecil satu baris ringkas ----------
@@ -3431,8 +3433,39 @@
       .cari-teman-page .ojek-tag-kosong{background:var(--sea-soft);color:var(--sea-deep)}
       .cari-teman-page .tukang-daftar h2 .accent{color:#fb7185}
       .teman-status{margin:14px 2px 0;color:var(--muted);font-size:15px;font-weight:600}
+      /* Form pencarian Cari Teman (permintaan Firdaus): di atas
+         daftar teman, mengetik nama/kecamatan/kabupaten/bio
+         langsung menyaring daftar pengguna terdaftar; kartu
+         hasil tetap menampilkan foto profil dan nama. */
+      .cari-teman-form{margin:16px 0 0}
+      .cari-teman-kotak{
+        display:flex;align-items:center;gap:10px;
+        background:var(--surface-2);border:1.5px solid #9f1239;
+        border-radius:999px;padding:5px 8px 5px 17px;
+      }
+      .cari-teman-kotak:focus-within{outline:3px solid rgba(251,113,133,.45);outline-offset:1px}
+      .cari-teman-kotak svg{width:20px;height:20px;flex:none;color:#fb7185}
+      .cari-teman-input{
+        flex:1;min-width:0;border:0;background:transparent;color:var(--ink);
+        font:inherit;font-size:16px;font-weight:600;min-height:42px;outline:none;
+      }
+      .cari-teman-input::placeholder{color:var(--muted);font-weight:600}
+      .cari-teman-hapus{
+        flex:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:13px;
+        background:#3d0a1c;color:#fda4af;padding:9px 15px;border-radius:999px;min-height:38px;
+      }
+      .cari-teman-hapus:hover{filter:brightness(1.5)}
+      .teman-tidak-ditemukan{
+        margin-top:20px;border:1.5px dashed #7f1d3a;background:var(--surface-2);
+        border-radius:18px;padding:22px;display:grid;gap:14px;justify-items:start;
+      }
+      .teman-tidak-ditemukan[hidden]{display:none}
+      .teman-tidak-ditemukan p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
+      .teman-tidak-ditemukan p strong{color:var(--ink)}
+      .teman-tidak-ditemukan .btn{padding:13px 20px;font-size:15px}
       .teman-grid{
-        display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+        display:grid;
+        grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));
         gap:16px;margin-top:20px;align-items:start;
       }
       .teman-card{
@@ -3440,14 +3473,17 @@
         border-radius:var(--radius);padding:20px;
         display:grid;gap:12px;align-content:start;
       }
-      .teman-atas{display:flex;align-items:center;gap:14px;min-width:0}
+      /* Baris atas kartu: foto profil, nama akun (+lokasi),
+         lalu tombol Pesan jelas terlihat di samping nama. */
+      .teman-atas{display:flex;align-items:center;gap:12px;min-width:0}
+      .teman-kepala{flex:1;min-width:0}
       .teman-foto{
-        width:64px;height:64px;flex:none;border-radius:50%;overflow:hidden;
+        width:56px;height:56px;flex:none;border-radius:50%;overflow:hidden;
         display:grid;place-items:center;background:var(--sea);color:#04222b;
-        font-size:26px;font-weight:900;line-height:1;
+        font-size:23px;font-weight:900;line-height:1;
       }
       .teman-foto img{width:100%;height:100%;object-fit:cover}
-      .teman-foto svg{width:32px;height:32px}
+      .teman-foto svg{width:28px;height:28px}
       .teman-nama{margin:0;font-size:19px;line-height:1.3;font-weight:800;overflow-wrap:anywhere}
       .teman-lokasi{margin:3px 0 0;color:var(--muted);font-size:14.5px;font-weight:600;line-height:1.45}
       .teman-bio{margin:0;color:var(--muted);font-size:15px;line-height:1.6;overflow-wrap:anywhere}
@@ -3460,6 +3496,44 @@
       .teman-kosong .btn{padding:13px 20px;font-size:15px}
       .btn-cari-teman{background:#fb7185;color:#4c0519}
       .btn-cari-teman:hover{filter:brightness(1.07)}
+      /* ---------- menu & halaman Pengguna di Sekitar ----------
+         Menu baru di baris ketiga kolom kedua grid menu, tepat
+         di samping Cari Teman dan di bawah Jasa Angkutan.
+         Halaman #pengguna-sekitar menampilkan pengguna
+         terdaftar (tabel Supabase profil_publik) yang berada
+         dalam radius 1 kilometer dari lokasi GPS HP pengguna
+         (jarak dihitung dari lat/lng tersimpan). Kartunya
+         sama seperti Cari Teman: foto, nama, lokasi, bio,
+         tombol Pesan di samping nama, tanpa nomor WhatsApp. */
+      .nav-pengguna-sekitar{
+        text-decoration:none;font-weight:800;font-size:13px;
+        background:#a3e635;color:#1a2e05;padding:6px 13px 6px 8px;border-radius:999px;
+        display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+      }
+      .nav-links a.nav-pengguna-sekitar{color:#1a2e05}
+      .nav-links a.nav-pengguna-sekitar:hover{background:#a3e635;filter:brightness(1.07)}
+      .nav-pengguna-sekitar[aria-current="page"]{outline:3px solid rgba(163,230,53,.5);outline-offset:2px}
+      .pengguna-sekitar-page .ojek-hero{
+        border-color:#3f6212;
+        background:linear-gradient(135deg,#1a2e05,var(--surface) 64%);
+      }
+      .pengguna-sekitar-page .ojek-hero h1 .accent{color:#a3e635}
+      .pengguna-sekitar-page .ojek-langkah li{border-color:rgba(163,230,53,.45)}
+      .pengguna-sekitar-page .ojek-langkah b{background:#a3e635;color:#1a2e05}
+      .pengguna-sekitar-page .ojek-tag{background:#243a08;color:#bef264}
+      .pengguna-sekitar-page .ojek-tag-kosong{background:var(--sea-soft);color:var(--sea-deep)}
+      .pengguna-sekitar-page .tukang-daftar h2 .accent{color:#a3e635}
+      .pengguna-sekitar-page .teman-kosong{border-color:#3f6212}
+      .pengguna-sekitar-page .teman-kirim-pesan{
+        background:#a3e635;color:#1a2e05;
+        box-shadow:0 6px 16px rgba(163,230,53,.35);
+      }
+      .sekitar-label{
+        display:inline-flex;margin-top:7px;padding:3px 10px;border-radius:999px;
+        background:#243a08;color:#bef264;font-size:12px;font-weight:800;line-height:1.4;
+      }
+      .btn-sekitar{background:#a3e635;color:#1a2e05}
+      .btn-sekitar:hover{filter:brightness(1.07)}
       /* Grid menu HP kini tiga baris (Cari Teman di baris ketiga),
          jadi ruang di atas isi halaman ditambah supaya judul
          tidak tertutup panel menu mengambang. */
@@ -3595,8 +3669,17 @@
       .pesan-kosong p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
       .pesan-kosong p strong{color:var(--ink)}
       .pesan-kosong .btn{padding:13px 20px;font-size:15px}
-      /* Tombol Kirim Pesan di kartu Cari Teman */
-      .teman-kirim-pesan{margin-top:2px}
+      /* Tombol Pesan di kartu Cari Teman: ringkas dan jelas
+         terlihat di samping nama akun (bukan lagi selebar
+         kartu di bawah), membuka kotak tulis pesan yang
+         ditujukan ke profil pengguna pada kartu itu. */
+      .teman-kirim-pesan{
+        width:auto;flex:none;align-self:center;margin-left:auto;
+        padding:10px 15px;min-height:44px;font-size:14.5px;
+        white-space:nowrap;gap:7px;
+        box-shadow:0 6px 16px rgba(251,113,133,.35);
+      }
+      .teman-kirim-pesan svg{width:17px;height:17px}
       .teman-kirim-pesan:disabled{opacity:.75;cursor:default;filter:none}
       /* Kotak tulis pesan (dari kartu Cari Teman) */
       .tulis-pesan-latar{
@@ -3691,12 +3774,17 @@
             <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="16" r="7"/><path d="M4 40c1.8-6.5 6.5-10 13-10s11.2 3.5 13 10"/><circle cx="34" cy="18" r="5.5"/><path d="M36 30.5c4.5.7 7.3 3.7 8.5 8.5"/></svg>
             Cari Teman
           </a>
+          
+          <a class="nav-pengguna-sekitar" id="navPenggunaSekitar" href="#pengguna-sekitar" aria-label="Buka halaman Pengguna di Sekitar: pengguna terdaftar dalam radius 1 kilometer dari lokasimu">
+            <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 43s-13-10.6-13-21a13 13 0 0 1 26 0c0 10.4-13 21-13 21z"/><circle cx="24" cy="18" r="4.5"/><path d="M17.5 30c1.6-2.8 3.8-4.2 6.5-4.2s4.9 1.4 6.5 4.2"/></svg>
+            Pengguna di Sekitar
+          </a>
         </nav>
       </div>
     </header>
 
     
-    <nav class="menu-mengambang" aria-label="Menu Beranda, Cari, Pesan Ojek, Rental Kendaraan, Penginapan, Oleh-Oleh, Jasa Tukang Bangunan, Jasa Angkutan, Jual Beli Kendaraan, Kafe and Resto, dan Cari Teman">
+    <nav class="menu-mengambang" aria-label="Menu Beranda, Cari, Pesan Ojek, Rental Kendaraan, Penginapan, Oleh-Oleh, Jasa Tukang Bangunan, Jasa Angkutan, Jual Beli Kendaraan, Kafe and Resto, Cari Teman, dan Pengguna di Sekitar">
       <div class="menu-mengambang-atas">
         <div class="beranda-bidang">
           <a class="menu-mengambang-item beranda-mengambang" href="#atas" aria-label="Kembali ke beranda (bagian atas halaman)">
@@ -3750,6 +3838,10 @@
           <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="16" r="7"/><path d="M4 40c1.8-6.5 6.5-10 13-10s11.2 3.5 13 10"/><circle cx="34" cy="18" r="5.5"/><path d="M36 30.5c4.5.7 7.3 3.7 8.5 8.5"/></svg>
           Cari Teman
         </a>
+        <a class="menu-mengambang-item pengguna-sekitar-mengambang" id="penggunaSekitarMengambang" href="#pengguna-sekitar" aria-label="Buka halaman Pengguna di Sekitar: pengguna terdaftar dalam radius 1 kilometer dari lokasimu">
+          <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 43s-13-10.6-13-21a13 13 0 0 1 26 0c0 10.4-13 21-13 21z"/><circle cx="24" cy="18" r="4.5"/><path d="M17.5 30c1.6-2.8 3.8-4.2 6.5-4.2s4.9 1.4 6.5 4.2"/></svg>
+          Pengguna di Sekitar
+        </a>
       </div>
     </nav>
 
@@ -3780,6 +3872,7 @@
         <button class="cari-chip" type="button" data-cari="oleh-oleh">Oleh-oleh</button>
         <button class="cari-chip" type="button" data-cari="pasang iklan">Pasang iklan</button>
         <button class="cari-chip" type="button" data-cari="cari teman">Cari teman</button>
+        <button class="cari-chip" type="button" data-cari="pengguna di sekitar">Pengguna di sekitar</button>
       </div>
       <ul class="cari-hasil" id="hasilCari"></ul>
     </div>
@@ -5756,13 +5849,13 @@
             kecamatan, kabupaten, dan bio singkat</strong>. Demi
             privasi, <strong>nomor WhatsApp dan alamat lengkap
             tidak ditampilkan</strong> di sini — untuk menyapa
-            teman, ketuk tombol <strong>Kirim Pesan</strong> di
-            kartunya.
+            teman, ketuk tombol <strong>Pesan</strong> di
+            samping nama akun pada kartunya.
           </p>
           <ol class="ojek-langkah">
             <li><b>1</b> Lihat profil teman</li>
             <li><b>2</b> Baca kecamatan &amp; bionya</li>
-            <li><b>3</b> Ketuk Kirim Pesan untuk menyapa</li>
+            <li><b>3</b> Ketuk Pesan di samping nama untuk menyapa</li>
           </ol>
           <div class="tukang-hero-aksi">
             <a class="btn btn-cari-teman" href="#login">
@@ -5777,15 +5870,86 @@
             <h2>Daftar <span class="accent">teman</span></h2>
             <span class="ojek-tag ojek-tag-kosong" id="temanTag">Memuat…</span>
           </div>
+          
+          <form class="cari-teman-form" id="formCariTeman" role="search">
+            <div class="cari-teman-kotak">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <input class="cari-teman-input" id="inputCariTeman" type="search" name="cari-teman"
+                     placeholder="Ketik nama, kecamatan, kabupaten, atau bio…"
+                     aria-label="Cari teman terdaftar berdasarkan nama, kecamatan, kabupaten, atau bio"
+                     autocomplete="off" enterkeyhint="search" />
+              <button class="cari-teman-hapus" id="hapusCariTeman" type="button" hidden>Hapus</button>
+            </div>
+          </form>
           <p class="teman-status" id="statusCariTeman" role="status"
              aria-live="polite">Memuat daftar teman…</p>
           <div class="teman-grid" id="daftarTeman"></div>
+          <div class="teman-tidak-ditemukan" id="temanTidakDitemukan" hidden>
+            <p id="temanTidakDitemukanTeks"></p>
+            <button type="button" class="btn btn-cari-teman"
+                    id="temanHapusPencarian">Hapus pencarian</button>
+          </div>
           <div class="teman-kosong" id="temanKosong" hidden>
             <p id="temanKosongTeks"></p>
             <a class="btn btn-cari-teman" id="temanKosongLogin"
                href="#login">Masuk &amp; isi profilku</a>
             <button type="button" class="btn btn-ghost"
                     id="temanCobaLagi" hidden>Coba lagi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="ojek-page pengguna-sekitar-page" id="halamanPenggunaSekitar" hidden>
+      <div class="wrap">
+        <div class="ojek-hero">
+          <div class="ojek-hero-judul">
+            <span class="logo-ojek-besar ikon-besar-wrap" aria-hidden="true"><svg class="ikon-minimal ikon-besar" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 43s-13-10.6-13-21a13 13 0 0 1 26 0c0 10.4-13 21-13 21z"/><circle cx="24" cy="18" r="4.5"/><path d="M17.5 30c1.6-2.8 3.8-4.2 6.5-4.2s4.9 1.4 6.5 4.2"/></svg></span>
+            <h1 id="penggunaSekitarJudul" tabindex="-1">Pengguna di <span class="accent">Sekitarmu</span></h1>
+          </div>
+          <p>
+            Lihat <strong>pengguna terdaftar</strong> yang berada
+            dalam radius <strong>1 kilometer</strong> dari lokasi
+            GPS HP-mu. Saat halaman ini dibuka, HP akan
+            <strong>meminta izin lokasi</strong> — lokasimu
+            dipakai untuk menghitung jarak dan disimpan ke
+            profilmu supaya pengguna lain di dekatmu juga bisa
+            menemukanmu. Yang ditampilkan hanya
+            <strong>foto, nama, bio, dan jaraknya</strong>;
+            <strong>nomor WhatsApp dan titik lokasi persis tidak
+            ditampilkan</strong> — untuk menyapa, ketuk tombol
+            <strong>Pesan</strong> di samping nama akunnya.
+          </p>
+          <ol class="ojek-langkah">
+            <li><b>1</b> Izinkan lokasi GPS</li>
+            <li><b>2</b> Lihat pengguna dalam 1 km</li>
+            <li><b>3</b> Ketuk Pesan di samping nama</li>
+          </ol>
+          <div class="tukang-hero-aksi">
+            <button type="button" class="btn btn-sekitar" id="sekitarAktifkanLokasi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              Aktifkan lokasi &amp; cari di sekitarku
+            </button>
+          </div>
+        </div>
+
+        <div class="tukang-daftar">
+          <div class="tukang-daftar-head">
+            <h2>Di sekitarmu <span class="accent">(1 km)</span></h2>
+            <span class="ojek-tag ojek-tag-kosong" id="sekitarTag">Menunggu lokasi</span>
+          </div>
+          <p class="teman-status" id="statusSekitar" role="status"
+             aria-live="polite">Menunggu izin lokasi…</p>
+          <div class="teman-grid" id="daftarSekitar"></div>
+          <div class="teman-kosong" id="sekitarKosong" hidden>
+            <p id="sekitarKosongTeks"></p>
+            <a class="btn btn-sekitar" id="sekitarKosongAksi"
+               href="#login">Masuk dulu</a>
+            <button type="button" class="btn btn-sekitar"
+                    id="sekitarCobaLagi" hidden>Coba lagi</button>
+            <a class="btn btn-ghost" id="sekitarKosongTeman"
+               href="#cari-teman" hidden>Lihat semua di Cari Teman</a>
           </div>
         </div>
       </div>
@@ -6471,6 +6635,9 @@
         //   foto/nama/kecamatan/kabupaten/bio saja (tanpa nomor
         //   WhatsApp/kontak/alamat lengkap, demi privasi), plus
         //   tombol Kirim Pesan di tiap kartu.
+        // - Pengguna di Sekitar: alamat #pengguna-sekitar;
+        //   pengguna terdaftar dalam radius 1 km dari lokasi
+        //   GPS HP (geolocation + lat/lng profil_publik).
         // - Pesan: alamat #pesan (ikon Pesan/Inbox di samping
         //   kolom pencarian); daftar percakapan pengguna yang
         //   masuk dari tabel Supabase pesan, bisa dibalas.
@@ -6492,6 +6659,7 @@
         var halamanJualBeli = document.getElementById("halamanJualBeli");
         var halamanKafeResto = document.getElementById("halamanKafeResto");
         var halamanCariTeman = document.getElementById("halamanCariTeman");
+        var halamanPenggunaSekitar = document.getElementById("halamanPenggunaSekitar");
         var halamanPesan = document.getElementById("halamanPesan");
         var halamanLogin = document.getElementById("halamanLogin");
         var navOleh = document.getElementById("navOleh");
@@ -6503,6 +6671,7 @@
         var navJualBeli = document.getElementById("navJualBeli");
         var navKafeResto = document.getElementById("navKafeResto");
         var navCariTeman = document.getElementById("navCariTeman");
+        var navPenggunaSekitar = document.getElementById("navPenggunaSekitar");
         var navPesan = document.getElementById("navPesan");
         var navLogin = document.getElementById("navLogin");
         var olehMengambang = document.getElementById("olehMengambang");
@@ -6514,6 +6683,7 @@
         var jualBeliMengambang = document.getElementById("jualBeliMengambang");
         var kafeRestoMengambang = document.getElementById("kafeRestoMengambang");
         var cariTemanMengambang = document.getElementById("cariTemanMengambang");
+        var penggunaSekitarMengambang = document.getElementById("penggunaSekitarMengambang");
         var pesanMengambang = document.getElementById("pesanMengambang");
         var panelOjekDarat = document.getElementById("panelOjekDarat");
         var panelOjekLaut = document.getElementById("panelOjekLaut");
@@ -6545,6 +6715,7 @@
           var keKafeResto = hash === "#kafe-and-resto" || hash === "#kafe-resto" ||
             hash === "#cafe-and-resto" || hash.indexOf("#kafe-and-resto-") === 0;
           var keCariTeman = hash === "#cari-teman";
+          var kePenggunaSekitar = hash === "#pengguna-sekitar";
           var kePesan = hash === "#pesan" || hash === "#inbox";
           var keLogin = hash === "#login" || hash === "#masuk" || hash === "#daftar";
           panelOjekDarat.hidden = keLaut;
@@ -6564,9 +6735,10 @@
           halamanJualBeli.hidden = !keJualBeli;
           halamanKafeResto.hidden = !keKafeResto;
           halamanCariTeman.hidden = !keCariTeman;
+          halamanPenggunaSekitar.hidden = !kePenggunaSekitar;
           halamanPesan.hidden = !kePesan;
           halamanLogin.hidden = !keLogin;
-          beranda.hidden = keOleh || keOjek || kePenginapan || keRental || keTukang || keAngkutan || keJualBeli || keKafeResto || keCariTeman || kePesan || keLogin;
+          beranda.hidden = keOleh || keOjek || kePenginapan || keRental || keTukang || keAngkutan || keJualBeli || keKafeResto || keCariTeman || kePenggunaSekitar || kePesan || keLogin;
           navOleh.toggleAttribute("aria-current", keOleh);
           if (keOleh) navOleh.setAttribute("aria-current", "page");
           olehMengambang.toggleAttribute("aria-current", keOleh);
@@ -6603,6 +6775,10 @@
           if (keCariTeman) navCariTeman.setAttribute("aria-current", "page");
           cariTemanMengambang.toggleAttribute("aria-current", keCariTeman);
           if (keCariTeman) cariTemanMengambang.setAttribute("aria-current", "page");
+          navPenggunaSekitar.toggleAttribute("aria-current", kePenggunaSekitar);
+          if (kePenggunaSekitar) navPenggunaSekitar.setAttribute("aria-current", "page");
+          penggunaSekitarMengambang.toggleAttribute("aria-current", kePenggunaSekitar);
+          if (kePenggunaSekitar) penggunaSekitarMengambang.setAttribute("aria-current", "page");
           navPesan.toggleAttribute("aria-current", kePesan);
           if (kePesan) navPesan.setAttribute("aria-current", "page");
           pesanMengambang.toggleAttribute("aria-current", kePesan);
@@ -6696,6 +6872,11 @@
             document.dispatchEvent(new CustomEvent("halaman-cari-teman"));
             window.scrollTo(0, 0);
             if (!pertamaKali) document.getElementById("cariTemanJudul").focus({ preventScroll: true });
+          } else if (kePenggunaSekitar) {
+            document.title = "Pengguna di Sekitar (1 km) — Kabupaten Lingga Kepulauan Riau";
+            document.dispatchEvent(new CustomEvent("halaman-pengguna-sekitar"));
+            window.scrollTo(0, 0);
+            if (!pertamaKali) document.getElementById("penggunaSekitarJudul").focus({ preventScroll: true });
           } else if (kePesan) {
             document.title = "Pesan — Kabupaten Lingga Kepulauan Riau";
             document.dispatchEvent(new CustomEvent("halaman-pesan"));
@@ -8659,7 +8840,7 @@
     <script>
       /* Halaman Cari Teman (#cari-teman): daftar profil publik
          dari tabel Supabase profil_publik lewat REST
-         GET /rest/v1/profil_publik?select=* memakai publishable
+         GET /rest/v1/profil_publik kolom publik saja (tanpa lat/lng)
          key. Kartu hanya menampilkan foto, nama, kecamatan,
          kabupaten, dan bio — nomor WhatsApp/kontak pribadi dan
          alamat lengkap tidak ada di tabel ini dan tidak pernah
@@ -8678,7 +8859,37 @@
         var kosongTeks = document.getElementById("temanKosongTeks");
         var kosongLogin = document.getElementById("temanKosongLogin");
         var cobaLagi = document.getElementById("temanCobaLagi");
+        var formCari = document.getElementById("formCariTeman");
+        var inputCari = document.getElementById("inputCariTeman");
+        var hapusCari = document.getElementById("hapusCariTeman");
+        var tidakDitemukan =
+          document.getElementById("temanTidakDitemukan");
+        var tidakDitemukanTeks =
+          document.getElementById("temanTidakDitemukanTeks");
+        var hapusPencarian =
+          document.getElementById("temanHapusPencarian");
+        var daftarSekitar = document.getElementById("daftarSekitar");
+        var statusSekitar = document.getElementById("statusSekitar");
+        var tagSekitar = document.getElementById("sekitarTag");
+        var kosongSekitar = document.getElementById("sekitarKosong");
+        var kosongSekitarTeks =
+          document.getElementById("sekitarKosongTeks");
+        var kosongSekitarAksi =
+          document.getElementById("sekitarKosongAksi");
+        var kosongSekitarTeman =
+          document.getElementById("sekitarKosongTeman");
+        var cobaLagiSekitar =
+          document.getElementById("sekitarCobaLagi");
+        var aktifkanLokasi =
+          document.getElementById("sekitarAktifkanLokasi");
+        var sedangMemuatSekitar = false;
         var sedangMemuat = false;
+        /* Daftar pengguna terdaftar yang sudah dimuat dari
+           Supabase; null berarti belum berhasil dimuat, jadi
+           mengetik di form pencarian tidak menimpa pesan
+           memuat/gagal. Pencarian menyaring daftar ini
+           langsung di halaman, tanpa memuat ulang. */
+        var semuaTeman = null;
 
         /* Ikon bawaan yang mungkin tersimpan di foto_profil
            (id ikon pilihan pengguna di halaman Profil). */
@@ -8716,7 +8927,7 @@
             return (sesi && sesi.user && sesi.user.id) || "";
           } catch (e) { return ""; }
         }
-        function buatKartu(baris) {
+        function buatKartu(baris, labelTambahan) {
           var nama = teks(baris.nama) || "Pengguna Lingga";
           var kartu = document.createElement("article");
           kartu.className = "teman-card";
@@ -8745,6 +8956,7 @@
           }
           atas.appendChild(foto);
           var kepala = document.createElement("div");
+          kepala.className = "teman-kepala";
           var judul = document.createElement("h3");
           judul.className = "teman-nama";
           judul.textContent = nama;
@@ -8762,6 +8974,12 @@
             lokasiEl.textContent = lokasi.join(", ");
             kepala.appendChild(lokasiEl);
           }
+          if (labelTambahan) {
+            var labelEl = document.createElement("span");
+            labelEl.className = "sekitar-label";
+            labelEl.textContent = labelTambahan;
+            kepala.appendChild(labelEl);
+          }
           atas.appendChild(kepala);
           kartu.appendChild(atas);
           var bio = teks(baris.bio);
@@ -8771,25 +8989,31 @@
             bioEl.textContent = bio;
             kartu.appendChild(bioEl);
           }
-          /* Tombol Kirim Pesan: membuka kotak tulis pesan ke
-             pengguna ini (dikerjakan skrip Pesan lewat kejadian
-             "kirim-pesan-ke"). Nomor WhatsApp tidak ditampilkan.
-             Belum masuk diarahkan ke Login oleh skrip Pesan;
-             kartu profil sendiri tidak bisa dikirimi pesan. */
+          /* Tombol Pesan di samping nama akun: membuka kotak
+             tulis pesan yang ditujukan ke profil pengguna pada
+             kartu ini (id + nama kartu ini diteruskan ke skrip
+             Pesan lewat kejadian "kirim-pesan-ke", jadi pesan
+             terkirim ke pengguna tersebut). Nomor WhatsApp
+             tidak ditampilkan. Belum masuk diarahkan ke Login
+             oleh skrip Pesan; kartu profil sendiri tidak bisa
+             dikirimi pesan. */
           var tombolPesan = document.createElement("button");
           tombolPesan.type = "button";
           tombolPesan.className =
             "tombol-kirim-pesan teman-kirim-pesan";
           var idTeman = teks(baris.id);
           if (idTeman && idTeman === idPenggunaMasuk()) {
-            tombolPesan.textContent = "Ini profil kamu";
+            tombolPesan.textContent = "Profil kamu";
             tombolPesan.disabled = true;
+            tombolPesan.setAttribute("aria-label",
+              "Ini profil kamu");
           } else {
             tombolPesan.innerHTML =
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>' +
-              "Kirim Pesan";
+              "Pesan";
             tombolPesan.setAttribute("aria-label",
               "Kirim pesan ke " + nama);
+            tombolPesan.title = "Kirim pesan ke " + nama;
             tombolPesan.addEventListener("click", function () {
               document.dispatchEvent(new CustomEvent(
                 "kirim-pesan-ke",
@@ -8797,13 +9021,104 @@
                     tombol: tombolPesan } }));
             });
           }
-          kartu.appendChild(tombolPesan);
+          atas.appendChild(tombolPesan);
           return kartu;
+        }
+        /* Pencarian teman: kata yang diketik dicocokkan dengan
+           nama, kecamatan, kabupaten, dan bio pengguna
+           terdaftar. Huruf besar/kecil dan tanda diakritik
+           diabaikan; bila mengetik beberapa kata, semuanya
+           harus cocok (mis. "singkep tukang"). */
+        function normalisasi(nilai) {
+          return teks(nilai).toLowerCase()
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .replace(/\s+/g, " ");
+        }
+        function cocokPencarian(baris, kataKata) {
+          if (!kataKata.length) return true;
+          var kecamatan = teks(baris.kecamatan)
+            .replace(/^kecamatan\s+/i, "");
+          var kabupaten = teks(baris.kabupaten)
+            .replace(/^kabupaten\s+/i, "");
+          var isi = normalisasi([
+            teks(baris.nama) || "Pengguna Lingga",
+            kecamatan ? "Kecamatan " + kecamatan : "",
+            kabupaten ? "Kabupaten " + kabupaten : "",
+            teks(baris.bio)
+          ].join(" "));
+          return kataKata.every(function (kata) {
+            return isi.indexOf(kata) !== -1;
+          });
+        }
+        /* Tampilkan daftar teman sesuai isi form pencarian.
+           Kartunya tetap kartu yang sama: foto profil, nama,
+           kecamatan/kabupaten, bio, dan tombol Kirim Pesan. */
+        function renderTeman() {
+          if (hapusCari) hapusCari.hidden = !(inputCari &&
+            inputCari.value);
+          if (!semuaTeman) return;
+          var kataKata = normalisasi(inputCari ?
+            inputCari.value : "").split(" ")
+            .filter(function (kata) { return kata; });
+          var hasil = semuaTeman.filter(function (b) {
+            return cocokPencarian(b, kataKata);
+          });
+          daftar.textContent = "";
+          hasil.forEach(function (b) {
+            daftar.appendChild(buatKartu(b));
+          });
+          if (!semuaTeman.length) {
+            tag.textContent = "Belum ada yang terdaftar";
+            tag.classList.add("ojek-tag-kosong");
+            status.hidden = true;
+            tidakDitemukan.hidden = true;
+            tampilKosong("<strong>Belum ada teman yang " +
+              "terdaftar.</strong> Jadilah yang pertama: masuk " +
+              "ke akunmu, isi data profilmu, lalu ketuk " +
+              "<strong>Simpan profil</strong> — profilmu akan " +
+              "tampil di sini.", false, true);
+            return;
+          }
+          kosong.hidden = true;
+          status.hidden = false;
+          if (kataKata.length) {
+            tag.textContent = hasil.length + " dari " +
+              semuaTeman.length + " teman";
+            tag.classList.toggle("ojek-tag-kosong", !hasil.length);
+            status.textContent = hasil.length
+              ? "Menampilkan " + hasil.length + " dari " +
+                semuaTeman.length +
+                " teman terdaftar yang cocok dengan pencarianmu."
+              : "Tidak ada teman terdaftar yang cocok dengan " +
+                "pencarianmu.";
+          } else {
+            tag.textContent = semuaTeman.length +
+              " teman terdaftar";
+            tag.classList.remove("ojek-tag-kosong");
+            status.textContent = "Menampilkan " +
+              semuaTeman.length +
+              " profil teman di Kabupaten Lingga.";
+          }
+          tidakDitemukan.hidden = hasil.length !== 0;
+          if (!hasil.length) {
+            tidakDitemukanTeks.textContent = "";
+            var kuat = document.createElement("strong");
+            kuat.textContent = "Tidak ditemukan.";
+            tidakDitemukanTeks.appendChild(kuat);
+            tidakDitemukanTeks.appendChild(document
+              .createTextNode(" Belum ada pengguna terdaftar " +
+                "dengan nama, kecamatan, kabupaten, atau bio " +
+                "yang cocok dengan “" +
+                teks(inputCari ? inputCari.value : "") +
+                "”. Coba kata lain, atau hapus pencarian " +
+                "untuk melihat semua teman terdaftar."));
+          }
         }
         function tampilKosong(pesanHtml, adaCobaLagi, adaLogin) {
           daftar.textContent = "";
           kosongTeks.innerHTML = pesanHtml;
           kosong.hidden = false;
+          tidakDitemukan.hidden = true;
           cobaLagi.hidden = !adaCobaLagi;
           kosongLogin.hidden = !adaLogin;
         }
@@ -8813,7 +9128,9 @@
           status.textContent = "Memuat daftar teman…";
           status.hidden = false;
           kosong.hidden = true;
-          fetch(SUPABASE_URL + "/rest/v1/profil_publik?select=*", {
+          tidakDitemukan.hidden = true;
+          fetch(SUPABASE_URL + "/rest/v1/profil_publik?select=" +
+              "id,nama,foto_profil,kecamatan,kabupaten,bio", {
             headers: {
               "apikey": SUPABASE_KEY,
               "Authorization": "Bearer " + SUPABASE_KEY
@@ -8833,26 +9150,11 @@
               }).sort(function (a, b) {
                 return teks(a.nama).localeCompare(teks(b.nama), "id");
               });
-              daftar.textContent = "";
-              baris.forEach(function (b) {
-                daftar.appendChild(buatKartu(b));
-              });
-              if (baris.length) {
-                tag.textContent = baris.length + " teman terdaftar";
-                tag.classList.remove("ojek-tag-kosong");
-                status.textContent = "Menampilkan " + baris.length +
-                  " profil teman di Kabupaten Lingga.";
-                kosong.hidden = true;
-              } else {
-                tag.textContent = "Belum ada yang terdaftar";
-                tag.classList.add("ojek-tag-kosong");
-                status.hidden = true;
-                tampilKosong("<strong>Belum ada teman yang " +
-                  "terdaftar.</strong> Jadilah yang pertama: masuk " +
-                  "ke akunmu, isi data profilmu, lalu ketuk " +
-                  "<strong>Simpan profil</strong> — profilmu akan " +
-                  "tampil di sini.", false, true);
-              }
+              /* Simpan daftar terdaftarnya, lalu tampilkan
+                 lewat renderTeman supaya isi form pencarian
+                 (bila sudah diketik) langsung diterapkan. */
+              semuaTeman = baris;
+              renderTeman();
               return;
             }
             /* Tabel profil_publik belum dibuat di Supabase
@@ -8865,6 +9167,7 @@
               kode === "PGRST205" || kode === "42P01" ||
               /profil_publik/.test(pesan) &&
                 /(does not exist|not find|schema cache)/i.test(pesan);
+            semuaTeman = null;
             tag.textContent = tabelBelumAda
               ? "Segera aktif" : "Belum bisa dimuat";
             tag.classList.add("ojek-tag-kosong");
@@ -8882,6 +9185,7 @@
             }
           }).catch(function () {
             sedangMemuat = false;
+            semuaTeman = null;
             tag.textContent = "Belum bisa dimuat";
             tag.classList.add("ojek-tag-kosong");
             status.hidden = true;
@@ -8889,6 +9193,332 @@
               "dimuat.</strong> Periksa koneksi internetmu, " +
               "lalu coba lagi.", true, false);
           });
+        }
+        /* ---------- Pengguna di Sekitar (#pengguna-sekitar) ----------
+           BUKAN sekecamatan: radius hanya 1 kilometer dari
+           lokasi GPS HP pengguna. Saat halaman dibuka, minta
+           izin lokasi (geolocation), simpan lat/lng sendiri ke
+           profil_publik (kolom lat, lng), lalu server (RPC
+           pengguna_sekitar) menghitung jarak haversine dan
+           hanya mengembalikan yang <= 1 km beserta jaraknya —
+           koordinat pengguna lain tidak diambil ke browser —
+           foto, nama, bio, tombol Pesan di samping nama,
+           tanpa nomor WhatsApp dan tanpa titik persis.
+           Lat/lng dibulatkan 3 angka desimal (sekitar 100 m)
+           sebelum disimpan/dihitung, jadi jaraknya perkiraan
+           (ditulis ±) dan titik persis rumah tidak tersimpan.
+           Tanpa izin lokasi tampil penjelasan; belum login
+           diarahkan masuk dulu karena lokasi disimpan ke
+           profilnya. Bila kolom lat/lng belum dibuat di
+           Supabase, penyimpanan gagal diam-diam dan daftar
+           tetap ditampilkan dari data yang ada. */
+        function sesiPengguna() {
+          try {
+            return JSON.parse(window.localStorage
+              .getItem("linggakepri-sesi") || "null");
+          } catch (e) { return null; }
+        }
+        function koordinatSah(lat, lng) {
+          lat = Number(lat); lng = Number(lng);
+          return isFinite(lat) && isFinite(lng) &&
+            lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180 &&
+            !(lat === 0 && lng === 0);
+        }
+        function formatJarak(meter) {
+          if (meter < 1000) {
+            return "±" + Math.max(10,
+              Math.round(meter / 10) * 10) + " m dari kamu";
+          }
+          return "±" + (meter / 1000).toFixed(1)
+            .replace(".", ",") + " km dari kamu";
+        }
+        function tampilKosongSekitar(pesanHtml, aksiHref, aksiTeks,
+                                     adaCobaLagi, teksCobaLagi,
+                                     adaTeman) {
+          daftarSekitar.textContent = "";
+          kosongSekitarTeks.innerHTML = pesanHtml;
+          kosongSekitar.hidden = false;
+          kosongSekitarAksi.hidden = !aksiHref;
+          if (aksiHref) {
+            kosongSekitarAksi.href = aksiHref;
+            kosongSekitarAksi.textContent = aksiTeks;
+          }
+          cobaLagiSekitar.hidden = !adaCobaLagi;
+          if (teksCobaLagi) {
+            cobaLagiSekitar.textContent = teksCobaLagi;
+          }
+          kosongSekitarTeman.hidden = !adaTeman;
+        }
+        function simpanLokasiSaya(sesi, lat, lng, barisSaya) {
+          if (!sesi || !sesi.user || !sesi.user.id ||
+              !sesi.access_token) return Promise.resolve(false);
+          var meta = sesi.user.user_metadata || {};
+          barisSaya = barisSaya || {};
+          var baris = {
+            id: sesi.user.id,
+            nama: meta.full_name || meta.nama || meta.name ||
+              barisSaya.nama || "",
+            foto_profil: meta.foto_profil || meta.ikon_profil ||
+              barisSaya.foto_profil || null,
+            kabupaten: meta.kabupaten || barisSaya.kabupaten || "",
+            kecamatan: meta.kecamatan || barisSaya.kecamatan || "",
+            bio: meta.bio || barisSaya.bio || "",
+            lat: lat,
+            lng: lng
+          };
+          return fetch(SUPABASE_URL + "/rest/v1/profil_publik", {
+            method: "POST",
+            headers: {
+              "apikey": SUPABASE_KEY,
+              "Authorization": "Bearer " + sesi.access_token,
+              "Content-Type": "application/json",
+              "Prefer": "resolution=merge-duplicates,return=minimal"
+            },
+            body: JSON.stringify(baris)
+          }).then(function (res) { return res.ok; })
+            .catch(function () { return false; });
+        }
+        function muatSekitar() {
+          if (!daftarSekitar || sedangMemuatSekitar) return;
+          var sesi = sesiPengguna();
+          var idSaya = (sesi && sesi.user && sesi.user.id) || "";
+          if (!idSaya) {
+            tagSekitar.textContent = "Masuk dulu";
+            tagSekitar.classList.add("ojek-tag-kosong");
+            statusSekitar.hidden = true;
+            tampilKosongSekitar("<strong>Masuk dulu untuk " +
+              "melihat pengguna di sekitarmu.</strong> Lokasimu " +
+              "disimpan ke profilmu supaya jarak ke pengguna " +
+              "lain dalam radius 1 km bisa dihitung. Belum " +
+              "punya akun? Ketuk Masuk dulu, lalu pilih Daftar.",
+              "#login", "Masuk dulu", false, null, true);
+            return;
+          }
+          if (!navigator.geolocation) {
+            tagSekitar.textContent = "Lokasi tidak tersedia";
+            tagSekitar.classList.add("ojek-tag-kosong");
+            statusSekitar.hidden = true;
+            tampilKosongSekitar("<strong>HP/browser ini tidak " +
+              "mendukung lokasi GPS.</strong> Menu Pengguna di " +
+              "Sekitar butuh lokasi untuk menghitung siapa saja " +
+              "yang berada dalam radius 1 km darimu. Sementara " +
+              "ini, lihat semua pengguna di Cari Teman.",
+              null, null, false, null, true);
+            return;
+          }
+          sedangMemuatSekitar = true;
+          tagSekitar.textContent = "Menunggu lokasi";
+          tagSekitar.classList.add("ojek-tag-kosong");
+          statusSekitar.textContent = "Meminta izin lokasi " +
+            "GPS… ketuk Izinkan/Allow pada permintaan yang " +
+            "muncul di HP-mu.";
+          statusSekitar.hidden = false;
+          kosongSekitar.hidden = true;
+          navigator.geolocation.getCurrentPosition(
+            function (posisi) {
+              var latSaya = Math.round(
+                posisi.coords.latitude * 1000) / 1000;
+              var lngSaya = Math.round(
+                posisi.coords.longitude * 1000) / 1000;
+              statusSekitar.textContent = "Lokasi didapat. " +
+                "Mencari pengguna dalam radius 1 km…";
+              /* Ambil baris profil sendiri (tanpa lat/lng)
+                 untuk menjaga nama/foto/bio saat menyimpan
+                 lokasi, simpan lat/lng sendiri, lalu minta
+                 daftar terdekat ke RPC pengguna_sekitar di
+                 Supabase. Koordinat pengguna lain TIDAK pernah
+                 diambil ke browser: server yang menghitung
+                 jarak haversine dan hanya mengembalikan
+                 pengguna <= 1 km beserta jaraknya, supaya
+                 lat/lng tidak bisa diunduh publik dari
+                 profil_publik. */
+              fetch(SUPABASE_URL + "/rest/v1/profil_publik" +
+                  "?select=id,nama,foto_profil,kecamatan," +
+                  "kabupaten,bio&id=eq." +
+                  encodeURIComponent(idSaya), {
+                headers: {
+                  "apikey": SUPABASE_KEY,
+                  "Authorization": "Bearer " +
+                    (sesi.access_token || SUPABASE_KEY)
+                }
+              }).then(function (res) {
+                return res.ok ? res.json().catch(function () {
+                  return [];
+                }) : [];
+              }).catch(function () { return []; })
+              .then(function (baris) {
+                var barisSaya = Array.isArray(baris) &&
+                  baris.length ? baris[0] : null;
+                return simpanLokasiSaya(sesi, latSaya, lngSaya,
+                  barisSaya);
+              }).then(function (tersimpan) {
+                return fetch(SUPABASE_URL +
+                    "/rest/v1/rpc/pengguna_sekitar", {
+                  method: "POST",
+                  headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": "Bearer " +
+                      sesi.access_token,
+                    "Content-Type": "application/json"
+                  },
+                  body: JSON.stringify({
+                    lat_saya: latSaya,
+                    lng_saya: lngSaya,
+                    radius_meter: 1000
+                  })
+                }).then(function (res) {
+                  return res.text().then(function (isi) {
+                    var data = null;
+                    try { data = isi ? JSON.parse(isi) : null; }
+                    catch (e) { data = null; }
+                    return { ok: res.ok, status: res.status,
+                      data: data, tersimpan: tersimpan };
+                  });
+                });
+              }).then(function (hasil) {
+                sedangMemuatSekitar = false;
+                var catatanSimpan = hasil.tersimpan ? "" :
+                  " Lokasimu belum tersimpan ke profil " +
+                  "(kolom lokasi mungkin belum aktif), jadi " +
+                  "pengguna lain mungkin belum bisa " +
+                  "menemukanmu di menu ini.";
+                if (!hasil.ok || !Array.isArray(hasil.data)) {
+                  var kode = hasil.data &&
+                    (hasil.data.code || "");
+                  var rpcBelumAda = hasil.status === 404 ||
+                    kode === "PGRST202" || kode === "42883";
+                  tagSekitar.textContent = rpcBelumAda
+                    ? "Segera aktif" : "Belum bisa dimuat";
+                  tagSekitar.classList.add("ojek-tag-kosong");
+                  statusSekitar.hidden = true;
+                  tampilKosongSekitar(rpcBelumAda
+                    ? "<strong>Menu Pengguna di Sekitar " +
+                      "segera aktif.</strong> Izin lokasimu " +
+                      "sudah diterima" +
+                      (hasil.tersimpan
+                        ? " dan lokasimu sudah tersimpan" : "") +
+                      ", tinggal menunggu pengaktifan " +
+                      "pencarian radius 1 km di server. " +
+                      "Sementara ini, lihat semua pengguna " +
+                      "di Cari Teman."
+                    : "<strong>Daftar pengguna di sekitar " +
+                      "belum bisa dimuat.</strong> Periksa " +
+                      "koneksi internetmu, lalu coba lagi." +
+                      catatanSimpan,
+                    null, null, true, "Coba lagi", true);
+                  return;
+                }
+                var dekat = hasil.data.filter(function (b) {
+                  return b && typeof b === "object" &&
+                    teks(b.id) !== idSaya &&
+                    isFinite(Number(b.jarak_meter)) &&
+                    Number(b.jarak_meter) <= 1000;
+                }).sort(function (a, b) {
+                  return Number(a.jarak_meter) -
+                    Number(b.jarak_meter);
+                });
+                daftarSekitar.textContent = "";
+                dekat.forEach(function (b) {
+                  daftarSekitar.appendChild(buatKartu(b,
+                    formatJarak(Number(b.jarak_meter))));
+                });
+                if (dekat.length) {
+                  tagSekitar.textContent = dekat.length +
+                    " pengguna dalam 1 km";
+                  tagSekitar.classList.remove("ojek-tag-kosong");
+                  statusSekitar.hidden = false;
+                  statusSekitar.textContent = "Menampilkan " +
+                    dekat.length + " pengguna terdaftar " +
+                    "dalam radius 1 km dari lokasimu, " +
+                    "terdekat di atas." + catatanSimpan;
+                  kosongSekitar.hidden = true;
+                } else {
+                  tagSekitar.textContent = "Belum ada dalam 1 km";
+                  tagSekitar.classList.add("ojek-tag-kosong");
+                  statusSekitar.hidden = true;
+                  tampilKosongSekitar("<strong>Belum ada " +
+                    "pengguna terdaftar dalam radius 1 km " +
+                    "darimu.</strong> Pengguna lain baru " +
+                    "tampil di sini setelah mereka membuka " +
+                    "menu ini dan mengizinkan lokasi. " +
+                    "Sementara ini, lihat semua pengguna " +
+                    "di Cari Teman." + catatanSimpan,
+                    null, null, true, "Cari lagi di sekitarku",
+                    true);
+                }
+              }).catch(function () {
+                sedangMemuatSekitar = false;
+                tagSekitar.textContent = "Belum bisa dimuat";
+                tagSekitar.classList.add("ojek-tag-kosong");
+                statusSekitar.hidden = true;
+                tampilKosongSekitar("<strong>Daftar pengguna " +
+                  "di sekitar belum bisa dimuat.</strong> " +
+                  "Periksa koneksi internetmu, lalu coba lagi.",
+                  null, null, true, "Coba lagi", true);
+              });
+            },
+            function (galat) {
+              sedangMemuatSekitar = false;
+              tagSekitar.textContent = "Lokasi belum diizinkan";
+              tagSekitar.classList.add("ojek-tag-kosong");
+              statusSekitar.hidden = true;
+              var pesan = galat &&
+                galat.code === galat.PERMISSION_DENIED
+                ? "<strong>Izin lokasi belum diberikan.</strong> " +
+                  "Menu ini hanya menampilkan pengguna dalam " +
+                  "radius 1 km, jadi tanpa lokasi GPS jaraknya " +
+                  "tidak bisa dihitung. Ketuk tombol di bawah, " +
+                  "lalu pilih Izinkan/Allow. Bila permintaan " +
+                  "tidak muncul lagi, aktifkan izin lokasi " +
+                  "untuk browser/aplikasi ini di pengaturan HP, " +
+                  "lalu coba lagi."
+                : "<strong>Lokasi GPS belum berhasil " +
+                  "didapat.</strong> Pastikan GPS/lokasi HP " +
+                  "menyala dan kamu tidak sedang di dalam " +
+                  "ruangan tertutup, lalu coba lagi.";
+              tampilKosongSekitar(pesan, null, null, true,
+                "Izinkan lokasi & coba lagi", true);
+            },
+            { enableHighAccuracy: true, timeout: 15000,
+              maximumAge: 60000 });
+        }
+        if (cobaLagiSekitar) {
+          cobaLagiSekitar.addEventListener("click", muatSekitar);
+        }
+        if (aktifkanLokasi) {
+          aktifkanLokasi.addEventListener("click", muatSekitar);
+        }
+        document.addEventListener("halaman-pengguna-sekitar",
+          muatSekitar);
+        if (window.location.hash === "#pengguna-sekitar") {
+          muatSekitar();
+        }
+
+        /* Form pencarian: mengetik langsung menyaring daftar
+           teman terdaftar; Enter tidak memuat ulang halaman;
+           tombol Hapus mengosongkan pencarian dan menampilkan
+           semua teman lagi. */
+        function hapusIsiPencarian() {
+          if (inputCari) inputCari.value = "";
+          renderTeman();
+          if (inputCari) inputCari.focus();
+        }
+        if (formCari) {
+          formCari.addEventListener("submit", function (e) {
+            e.preventDefault();
+            renderTeman();
+          });
+        }
+        if (inputCari) {
+          inputCari.addEventListener("input", renderTeman);
+          inputCari.addEventListener("search", renderTeman);
+        }
+        if (hapusCari) {
+          hapusCari.addEventListener("click", hapusIsiPencarian);
+        }
+        if (hapusPencarian) {
+          hapusPencarian.addEventListener("click",
+            hapusIsiPencarian);
         }
         cobaLagi.addEventListener("click", muatTeman);
         document.addEventListener("halaman-cari-teman", muatTeman);
