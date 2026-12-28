@@ -5,6 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     
+    <script>
+      (function () {
+        try {
+          var ua = navigator.userAgent || "";
+          var params = new URLSearchParams(window.location.search);
+          var dariAplikasi =
+            /;\s*wv[;)]/.test(ua) ||
+            /LinggaKepri/i.test(ua) ||
+            params.get("app") === "1" ||
+            params.get("apk") === "1" ||
+            params.get("sumber") === "apk" ||
+            params.get("sumber") === "app";
+          if (dariAplikasi) {
+            document.documentElement.classList.add("di-aplikasi");
+          }
+        } catch (e) {
+          /* Bila deteksi gagal, tombol Download APK tetap tampil
+             seperti biasa. */
+        }
+      })();
+    </script>
+    
     <title>Kabupaten Lingga Kepulauan Riau — Kabar Terbaru, Profil, Oleh-Oleh, Pesan Ojek &amp; Penginapan Lingga</title>
     <meta name="description" content="Kabupaten Lingga Kepulauan Riau — kabar terbaru, pesan ojek darat per kecamatan, ojek laut perahu pompong antar pulau, penginapan dan hotel per kecamatan, oleh-oleh khas Lingga, galeri, serta profil dan CV Ripandi Pirdaus dari Desa Batu Berdaun, Kecamatan Singkep. Siap bekerja di bidang bangunan, pasang plafon, mengecat, editing, pelayan rumah makan, pertambangan, sopir pikap, dan ojek." />
     <meta name="author" content="Ripandi Pirdaus" />
@@ -1432,6 +1454,12 @@
         box-shadow:0 10px 24px rgba(61,220,132,.30);
       }
       .nav-apk svg{width:16px;height:16px;flex:none}
+      /* Di dalam aplikasi APK (kelas "di-aplikasi" dari skrip deteksi
+         di awal halaman) kedua tombol Download APK — bar atas dan
+         panel mengambang HP — disembunyikan, karena aplikasinya
+         sudah terpasang. Di browser biasa tetap tampil. */
+      html.di-aplikasi .apk-btn,
+      html.di-aplikasi .apk-status{display:none !important}
       .nav-apk:hover{filter:brightness(1.07)}
       .nav-apk:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
       .apk-btn:disabled{opacity:.65;cursor:wait}
