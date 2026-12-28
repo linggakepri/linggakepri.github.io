@@ -4158,10 +4158,13 @@
       }
 
       /* ---------- halaman Scan QR (#scan) ----------
-         Ringkas: judul kecil, bingkai kamera, tombol Mulai
-         Scan/Berhenti/Unggah Foto, kolom kata kunci manual,
-         lalu hasil + tombol menu terkait. Kamera hanya menyala
-         setelah tombol Mulai Scan diketuk dan izin diberikan. */
+         Ringkas: judul kecil, bingkai kamera, kolom kata kunci
+         manual, lalu hasil + tombol menu terkait. Klik menu
+         Scan di bilah bawah langsung meminta izin dan membuka
+         kamera — tidak ada tombol mulai/unggah di tampilan
+         awal; tombol Berhenti tampil saat kamera aktif, dan
+         Scan Lagi/Coba Lagi hanya setelah hasil, berhenti,
+         atau kamera gagal dibuka. */
       .scan-page{padding:22px 0 44px}
       .scan-kartu{max-width:480px;margin-inline:auto}
       .scan-kartu h1{margin:0;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
@@ -4189,8 +4192,6 @@
       .scan-status.gagal{color:#fda4af}
       .scan-status.sukses{color:#57d977}
       .scan-catatan{margin:10px 2px 0;font-size:13px;color:var(--muted);line-height:1.55}
-      .scan-foto-pratinjau{margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-      .scan-foto-pratinjau img{width:100%;max-height:260px;object-fit:contain;background:var(--surface-2)}
       .scan-manual{display:flex;gap:10px;margin-top:16px}
       .scan-manual input{
         flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);
@@ -4420,7 +4421,7 @@
         <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="11" r="6"/><path d="M24 17v13"/><path d="M9 43l5-13h20l5 13z"/><circle cx="18" cy="37" r="1.7" fill="currentColor" stroke="none"/><circle cx="30" cy="37" r="1.7" fill="currentColor" stroke="none"/></svg>
         <span>Game</span>
       </a>
-      <a class="bilah-bawah-item bilah-bawah-scan" id="scanBawah" href="#scan" aria-label="Scan QR: buka halaman scan kode QR pakai kamera">
+      <a class="bilah-bawah-item bilah-bawah-scan" id="scanBawah" href="#scan" aria-label="Scan QR: langsung buka kamera untuk scan kode QR">
         <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V9a3 3 0 0 1 3-3h7M32 6h7a3 3 0 0 1 3 3v7M42 32v7a3 3 0 0 1-3 3h-7M16 42H9a3 3 0 0 1-3-3v-7"/><path d="M14 14h8v8h-8zM26 14h8v8h-8zM14 26h8v8h-8z"/><path d="M27 27h3v3h-3zM33 33h2v2h-2zM27 34h2v2h-2z"/></svg>
         <span>Scan</span>
       </a>
@@ -6795,21 +6796,16 @@
           <div class="scan-bingkai" id="bingkaiScan">
             <div class="scan-kosong" id="kosongScan">
               <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V9a3 3 0 0 1 3-3h7M32 6h7a3 3 0 0 1 3 3v7M42 32v7a3 3 0 0 1-3 3h-7M16 42H9a3 3 0 0 1-3-3v-7"/><path d="M14 14h8v8h-8zM26 14h8v8h-8zM14 26h8v8h-8z"/><path d="M27 27h3v3h-3zM33 33h2v2h-2z"/></svg>
-              <p>Kamera belum menyala.<br />Ketuk Mulai Scan, lalu izinkan kamera.</p>
+              <p id="teksKosongScan">Membuka kamera…<br />Izinkan kamera supaya scan bisa jalan.</p>
             </div>
             <video id="videoScan" playsinline muted hidden aria-label="Pratinjau kamera untuk scan QR"></video>
             <span class="scan-garis" aria-hidden="true"></span>
           </div>
           <div class="scan-aksi">
-            <button class="btn btn-scan-mulai" id="tombolMulaiScan" type="button">Mulai Scan</button>
+            <button class="btn btn-scan-mulai" id="tombolScanLagi" type="button" hidden>Scan Lagi</button>
             <button class="btn btn-ghost" id="tombolBerhentiScan" type="button" hidden>Berhenti</button>
-            <button class="btn btn-ghost" id="tombolUnggahFoto" type="button">Unggah Foto</button>
-            <input id="inputFotoScan" type="file" accept="image/*" hidden aria-label="Unggah foto berisi kode QR" />
           </div>
           <p class="scan-status" id="statusScan" role="status" aria-live="polite" hidden></p>
-          <div class="scan-foto-pratinjau" id="pratinjauFotoScan" hidden>
-            <img id="imgFotoScan" alt="Foto yang diunggah untuk dibaca kode QR-nya" />
-          </div>
           <form class="scan-manual" id="formKataKunciScan" role="search">
             <input id="inputKataKunciScan" type="search" name="kata-kunci-scan"
                    placeholder="Ketik kata kunci, mis. motor"
@@ -6817,7 +6813,7 @@
                    autocomplete="off" enterkeyhint="search" />
             <button class="btn btn-scan-mulai" type="submit">Cari</button>
           </form>
-          <p class="scan-catatan">Scan membaca kode QR dari kamera/foto. Mengenali isi gambar langsung tanpa QR terbatas di browser, jadi tidak dijanjikan — untuk mencari barang atau tempat, ketik kata kuncinya di kolom atas. Hasil scan tidak disimpan ke database.</p>
+          <p class="scan-catatan">Scan membaca kode QR dari kamera. Mengenali isi gambar langsung tanpa QR terbatas di browser, jadi tidak dijanjikan — untuk mencari barang atau tempat, ketik kata kuncinya di kolom atas. Hasil scan tidak disimpan ke database.</p>
           <div class="scan-hasil" id="hasilScan" hidden>
             <p class="scan-hasil-label" id="labelHasilScan">Hasil scan</p>
             <p class="scan-hasil-teks" id="teksHasilScan"></p>
@@ -7788,8 +7784,8 @@
 
 
         tambahIndeks("Scan QR", "Halaman", "",
-          "Scan kode QR pakai kamera, unggah foto berisi QR, atau ketik kata kunci untuk dicari di website.",
-          "scan qr qris kamera barcode unggah foto kata kunci",
+          "Klik Scan langsung membuka kamera untuk scan kode QR, atau ketik kata kunci untuk dicari di website.",
+          "scan qr qris kamera barcode kata kunci",
           "#scan", null);
         /* Indeks yang sama dipakai halaman Scan untuk mencari
            hasil QR/kata kunci di isi website. */
@@ -12783,32 +12779,32 @@
     </script>
 
     <script>
-      /* Halaman Scan QR (#scan): kamera browser hanya menyala
-         setelah tombol Mulai Scan diketuk dan izin kamera
-         diberikan. Pembacaan QR memakai BarcodeDetector bawaan
+      /* Halaman Scan QR (#scan): klik menu Scan di bilah bawah
+         (atau masuk ke #scan) langsung meminta izin dan membuka
+         kamera — tidak ada tombol mulai/unggah foto di tampilan
+         awal. Pembacaan QR memakai BarcodeDetector bawaan
          browser bila tersedia; bila tidak, pustaka jsQR dimuat
-         saat dibutuhkan untuk membaca gambar kamera/foto.
+         saat dibutuhkan untuk membaca gambar kamera.
          Hasil QR/QRIS/teks/link ditampilkan, lalu dicari di isi
-         website (indeks pencarian yang sama dengan kolom Cari):
-         kata kunci menu seperti motor/kendaraan memunculkan
-         tombol ke halaman terkait (motor/kendaraan -> Jual Beli
-         Kendaraan, daftarnya langsung tersaring kata itu),
-         URL memunculkan tombol Buka Link. Unggah foto dan kolom
-         kata kunci manual memakai jalur hasil yang sama.
-         Mengenali isi gambar langsung tanpa QR tidak dijanjikan:
-         kemampuan itu terbatas di browser. Kamera dimatikan
-         saat berhenti, hasil terbaca, pindah halaman, atau tab
-         disembunyikan. */
+         website (indeks pencarian yang sama dengan kolom Cari)
+         dan di profil_publik Supabase: kata kunci menu seperti
+         motor/kendaraan memunculkan tombol ke halaman terkait
+         (motor/kendaraan -> Jual Beli Kendaraan, daftarnya
+         langsung tersaring kata itu), URL memunculkan tombol
+         Buka Link. Kolom kata kunci manual memakai jalur hasil
+         yang sama. Mengenali isi gambar langsung tanpa QR tidak
+         dijanjikan: kemampuan itu terbatas di browser. Kamera
+         dimatikan saat berhenti, hasil terbaca, pindah halaman,
+         atau tab disembunyikan; setelah itu tombol Scan Lagi
+         (atau Coba Lagi bila kamera gagal/izin ditolak) tampil. */
       (function () {
         var bingkai = document.getElementById("bingkaiScan");
         var kosong = document.getElementById("kosongScan");
+        var teksKosong = document.getElementById("teksKosongScan");
         var video = document.getElementById("videoScan");
-        var tombolMulai = document.getElementById("tombolMulaiScan");
+        var tombolScanLagi = document.getElementById("tombolScanLagi");
         var tombolBerhenti = document.getElementById("tombolBerhentiScan");
-        var tombolUnggah = document.getElementById("tombolUnggahFoto");
-        var inputFoto = document.getElementById("inputFotoScan");
-        var pratinjauFoto = document.getElementById("pratinjauFotoScan");
-        var imgFoto = document.getElementById("imgFotoScan");
+        var scanBawah = document.getElementById("scanBawah");
         var status = document.getElementById("statusScan");
         var formManual = document.getElementById("formKataKunciScan");
         var inputManual = document.getElementById("inputKataKunciScan");
@@ -12821,10 +12817,12 @@
         var daftarTerkait = document.getElementById("daftarTerkaitScan");
         var profilScan = document.getElementById("profilScan");
         var daftarProfil = document.getElementById("daftarProfilScan");
-        if (!bingkai || !video || !tombolMulai) return;
+        if (!bingkai || !video || !tombolScanLagi) return;
 
         var aliran = null;       /* MediaStream kamera yang menyala */
         var sedangScan = false;
+        var memintaKamera = false; /* izin kamera sedang diminta */
+        var nomorPermintaan = 0;   /* membatalkan permintaan lama */
         var idBingkai = 0;
         var terakhirDibaca = 0;
         var detektor = null;
@@ -12835,6 +12833,25 @@
           status.textContent = pesan || "";
           status.hidden = !pesan;
           status.className = "scan-status" + (jenis ? " " + jenis : "");
+        }
+
+        function diHalamanScan() {
+          var hash = window.location.hash;
+          return hash === "#scan" || hash === "#scan-qr";
+        }
+
+        function aturTeksKosong(pesan) {
+          if (teksKosong) teksKosong.textContent = pesan;
+        }
+
+        /* Kamera gagal dibuka / izin ditolak: pesan jelas +
+           tombol Coba Lagi (bukan tampilan awal). */
+        function tampilkanGagalKamera(pesan) {
+          matikanKamera();
+          aturTeksKosong("Kamera belum bisa dibuka.");
+          tombolScanLagi.textContent = "Coba Lagi";
+          tombolScanLagi.hidden = false;
+          aturStatus(pesan, "gagal");
         }
 
         /* jsQR dimuat hanya saat dibutuhkan (browser tanpa
@@ -12871,7 +12888,7 @@
           return null;
         }
 
-        /* Baca satu gambar (video/foto) -> teks QR atau null. */
+        /* Baca satu bingkai video kamera -> teks QR atau null. */
         function bacaQrDariGambar(sumber, lebar, tinggi) {
           var det = buatDetektor();
           if (det) {
@@ -12894,6 +12911,8 @@
         }
 
         function matikanKamera() {
+          nomorPermintaan++; /* permintaan izin lama dibatalkan */
+          memintaKamera = false;
           sedangScan = false;
           if (idBingkai) cancelAnimationFrame(idBingkai);
           idBingkai = 0;
@@ -12906,8 +12925,7 @@
           kosong.hidden = false;
           bingkai.classList.remove("menyala");
           tombolBerhenti.hidden = true;
-          tombolMulai.hidden = false;
-          tombolMulai.disabled = false;
+          tombolScanLagi.hidden = true;
         }
 
         function putaranScan(waktu) {
@@ -12929,50 +12947,62 @@
         function pesanGalatKamera(galat) {
           var nama = galat && galat.name;
           if (nama === "NotAllowedError" || nama === "SecurityError") {
-            return "Izin kamera ditolak. Izinkan kamera untuk website ini di pengaturan browser, lalu ketuk Mulai Scan lagi.";
+            return "Izin kamera ditolak, jadi scan belum bisa jalan. Izinkan kamera untuk website ini di pengaturan browser (ketuk ikon gembok atau kamera di kolom alamat), lalu ketuk Coba Lagi.";
           }
           if (nama === "NotFoundError" || nama === "OverconstrainedError") {
-            return "Kamera tidak ditemukan di perangkat ini. Kamu tetap bisa unggah foto berisi QR atau ketik kata kunci di bawah.";
+            return "Kamera tidak ditemukan di perangkat ini. Kamu tetap bisa ketik kata kunci di bawah untuk dicari di website.";
           }
           if (nama === "NotReadableError" || nama === "AbortError") {
-            return "Kamera sedang dipakai aplikasi lain atau tidak bisa dibuka. Tutup aplikasi kamera lain, lalu coba lagi.";
+            return "Kamera sedang dipakai aplikasi lain atau tidak bisa dibuka. Tutup aplikasi kamera lain, lalu ketuk Coba Lagi.";
           }
-          return "Kamera tidak bisa dibuka di browser ini. Kamu tetap bisa unggah foto berisi QR atau ketik kata kunci di bawah.";
+          return "Kamera tidak bisa dibuka di browser ini. Coba browser Chrome di HP, atau ketik kata kunci di bawah untuk dicari di website.";
         }
 
         function mulaiScan() {
-          if (sedangScan) return;
+          if (sedangScan || memintaKamera) return;
           if (!window.isSecureContext) {
-            aturStatus("Scan kamera butuh alamat aman (HTTPS). Buka website ini lewat alamat resminya, atau unggah foto berisi QR / ketik kata kunci di bawah.", "gagal");
+            tampilkanGagalKamera("Scan kamera butuh alamat aman (HTTPS). Buka website ini lewat alamat resminya, atau ketik kata kunci di bawah untuk dicari di website.");
             return;
           }
           if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            aturStatus("Browser ini tidak mendukung kamera untuk scan. Coba browser Chrome di HP, atau unggah foto berisi QR / ketik kata kunci di bawah.", "gagal");
+            tampilkanGagalKamera("Browser ini tidak mendukung kamera untuk scan. Coba browser Chrome di HP, atau ketik kata kunci di bawah untuk dicari di website.");
             return;
           }
-          tombolMulai.disabled = true;
+          var nomor = ++nomorPermintaan;
+          memintaKamera = true;
+          tombolScanLagi.hidden = true;
+          tombolBerhenti.hidden = true;
+          aturTeksKosong("Membuka kamera… izinkan kamera supaya scan bisa jalan.");
           aturStatus("Meminta izin kamera… izinkan kamera supaya scan bisa jalan.");
           navigator.mediaDevices.getUserMedia({
             video: { facingMode: { ideal: "environment" } },
             audio: false
           }).then(function (aliranBaru) {
+            if (nomor !== nomorPermintaan || !diHalamanScan()) {
+              /* Sudah pindah halaman / dibatalkan selagi izin
+                 diminta: kamera yang baru terbuka langsung
+                 dimatikan lagi, tidak dibiarkan menyala. */
+              aliranBaru.getTracks().forEach(function (trek) { trek.stop(); });
+              return null;
+            }
             aliran = aliranBaru;
             video.srcObject = aliran;
-            return video.play();
-          }).then(function () {
+            return video.play().then(function () { return true; });
+          }).then(function (berhasil) {
+            if (!berhasil) return;
+            memintaKamera = false;
             sedangScan = true;
             video.hidden = false;
             kosong.hidden = true;
             bingkai.classList.add("menyala");
-            tombolMulai.hidden = true;
-            tombolMulai.disabled = false;
+            tombolScanLagi.hidden = true;
             tombolBerhenti.hidden = false;
             aturStatus("Arahkan kamera ke kode QR, tahan sebentar sampai terbaca.");
             terakhirDibaca = 0;
             idBingkai = requestAnimationFrame(putaranScan);
           }).catch(function (galat) {
-            matikanKamera();
-            aturStatus(pesanGalatKamera(galat), "gagal");
+            if (nomor !== nomorPermintaan) return;
+            tampilkanGagalKamera(pesanGalatKamera(galat));
           });
         }
 
@@ -13184,7 +13214,8 @@
           var teks = (teksMentah || "").trim();
           if (!teks) return;
           matikanKamera();
-          tombolMulai.textContent = sumber === "manual" ? "Mulai Scan" : "Scan Lagi";
+          tombolScanLagi.textContent = "Scan Lagi";
+          tombolScanLagi.hidden = false;
           hasil.hidden = false;
           aksiHasil.innerHTML = "";
           daftarTerkait.innerHTML = "";
@@ -13325,37 +13356,7 @@
           hasil.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
 
-        /* ---------- unggah foto & kata kunci manual ---------- */
-        tombolUnggah.addEventListener("click", function () { inputFoto.click(); });
-        inputFoto.addEventListener("change", function () {
-          var berkas = inputFoto.files && inputFoto.files[0];
-          inputFoto.value = "";
-          if (!berkas) return;
-          matikanKamera();
-          var urlFoto = URL.createObjectURL(berkas);
-          imgFoto.src = urlFoto;
-          pratinjauFoto.hidden = false;
-          aturStatus("Membaca kode QR dari foto…");
-          var gambar = new Image();
-          gambar.onload = function () {
-            bacaQrDariGambar(gambar, gambar.naturalWidth, gambar.naturalHeight)
-              .then(function (teks) {
-                URL.revokeObjectURL(urlFoto);
-                if (teks) prosesHasil(teks, "foto");
-                else aturStatus("Kode QR tidak ditemukan di foto itu. Coba foto yang lebih jelas dan dekat ke QR-nya, atau ketik kata kuncinya di kolom bawah.", "gagal");
-              })
-              .catch(function () {
-                URL.revokeObjectURL(urlFoto);
-                aturStatus("Foto itu belum bisa dibaca di browser ini. Coba foto lain, atau ketik kata kuncinya di kolom bawah.", "gagal");
-              });
-          };
-          gambar.onerror = function () {
-            URL.revokeObjectURL(urlFoto);
-            aturStatus("Berkas itu bukan foto yang bisa dibuka. Pilih foto lain ya.", "gagal");
-          };
-          gambar.src = urlFoto;
-        });
-
+        /* ---------- kata kunci manual ---------- */
         formManual.addEventListener("submit", function (e) {
           e.preventDefault();
           var kataKunci = inputManual.value.trim();
@@ -13367,23 +13368,44 @@
           prosesHasil(kataKunci, "manual");
         });
 
-        tombolMulai.addEventListener("click", mulaiScan);
+        tombolScanLagi.addEventListener("click", mulaiScan);
         tombolBerhenti.addEventListener("click", function () {
           matikanKamera();
+          aturTeksKosong("Kamera mati. Ketuk Scan Lagi untuk membuka kamera lagi.");
+          tombolScanLagi.textContent = "Scan Lagi";
+          tombolScanLagi.hidden = false;
           aturStatus("Scan dihentikan, kamera mati.");
         });
 
+        /* Klik Scan di menu bawah langsung membuka kamera:
+           getUserMedia dipanggil di klik itu juga (izin kamera
+           diminta saat itu), sebelum halaman #scan tampil.
+           Klik lagi selagi sudah di #scan (setelah berhenti /
+           hasil / izin ditolak) juga langsung membuka kamera. */
+        if (scanBawah) {
+          scanBawah.addEventListener("click", function () {
+            if (diHalamanScan()) window.scrollTo(0, 0);
+            mulaiScan();
+          });
+        }
+        /* Masuk ke #scan lewat jalan lain (link, tombol kembali,
+           hasil pencarian) juga langsung membuka kamera. */
+        document.addEventListener("halaman-scan", mulaiScan);
+        if (diHalamanScan()) mulaiScan();
+
         /* Kamera mati saat pindah halaman / tab disembunyikan. */
         window.addEventListener("hashchange", function () {
-          var hash = window.location.hash;
-          if (hash !== "#scan" && hash !== "#scan-qr" && sedangScan) {
+          if (!diHalamanScan() && (sedangScan || memintaKamera)) {
             matikanKamera();
             aturStatus("");
           }
         });
         document.addEventListener("visibilitychange", function () {
-          if (document.hidden && sedangScan) {
+          if (document.hidden && (sedangScan || memintaKamera)) {
             matikanKamera();
+            aturTeksKosong("Kamera mati. Ketuk Scan Lagi untuk membuka kamera lagi.");
+            tombolScanLagi.textContent = "Scan Lagi";
+            tombolScanLagi.hidden = false;
             aturStatus("Scan dihentikan, kamera mati.");
           }
         });
