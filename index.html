@@ -691,9 +691,6 @@
       .banner-iklan-gratis .btn-banner:hover{filter:brightness(1.35)}
       .banner-iklan-gratis .btn-banner:focus-visible{outline:3px solid #04222b;outline-offset:3px}
       .banner-iklan-gratis .btn-banner svg{width:21px;height:21px;flex:none}
-      .banner-iklan-nomor{font-weight:800;font-size:15.5px;color:#0a3d47}
-      .banner-iklan-nomor a{color:#04222b;text-decoration:none;white-space:nowrap}
-      .banner-iklan-nomor a:hover{text-decoration:underline;text-underline-offset:3px}
       @media (max-width:640px){
         .pasang-iklan-sec{padding:24px 0 48px}
         .banner-iklan-gratis{flex-direction:column;align-items:flex-start;gap:18px;padding:24px 22px;border-radius:24px}
@@ -2665,7 +2662,6 @@
       .banner-iklan-detail li{padding:6px 11px;font-size:13px}
       .banner-iklan-aksi{margin-top:14px;gap:10px 14px}
       .banner-iklan-gratis .btn-banner{padding:12px 20px;font-size:15px;min-height:46px}
-      .banner-iklan-nomor{font-size:14.5px}
 
       /* Kepala halaman-halaman menu ringkas */
       .oleh-page,.ojek-page{padding:20px 0 44px}
@@ -3433,11 +3429,12 @@
       .cari-teman-page .ojek-tag-kosong{background:var(--sea-soft);color:var(--sea-deep)}
       .cari-teman-page .tukang-daftar h2 .accent{color:#fb7185}
       .teman-status{margin:14px 2px 0;color:var(--muted);font-size:15px;font-weight:600}
-      /* Form pencarian Cari Teman (permintaan Firdaus): di atas
-         daftar teman, mengetik nama/kecamatan/kabupaten/bio
-         langsung menyaring daftar pengguna terdaftar; kartu
-         hasil tetap menampilkan foto profil dan nama. */
-      .cari-teman-form{margin:16px 0 0}
+      /* Form pencarian Cari Teman (permintaan Firdaus): PALING
+         ATAS halaman, di atas judul/penjelasan dan daftar
+         teman; mengetik nama/kecamatan/kabupaten/bio langsung
+         menyaring daftar pengguna terdaftar; kartu hasil tetap
+         menampilkan foto profil dan nama. */
+      .cari-teman-form{margin:0 0 18px}
       .cari-teman-kotak{
         display:flex;align-items:center;gap:10px;
         background:var(--surface-2);border:1.5px solid #9f1239;
@@ -5835,6 +5832,17 @@
     
     <div class="ojek-page cari-teman-page" id="halamanCariTeman" hidden>
       <div class="wrap">
+        
+        <form class="cari-teman-form" id="formCariTeman" role="search">
+          <div class="cari-teman-kotak">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input class="cari-teman-input" id="inputCariTeman" type="search" name="cari-teman"
+                   placeholder="Ketik nama, kecamatan, kabupaten, atau bio…"
+                   aria-label="Cari teman terdaftar berdasarkan nama, kecamatan, kabupaten, atau bio"
+                   autocomplete="off" enterkeyhint="search" />
+            <button class="cari-teman-hapus" id="hapusCariTeman" type="button" hidden>Hapus</button>
+          </div>
+        </form>
         <div class="ojek-hero">
           <div class="ojek-hero-judul">
             <span class="logo-ojek-besar ikon-besar-wrap" aria-hidden="true"><svg class="ikon-minimal ikon-besar" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="16" r="7"/><path d="M4 40c1.8-6.5 6.5-10 13-10s11.2 3.5 13 10"/><circle cx="34" cy="18" r="5.5"/><path d="M36 30.5c4.5.7 7.3 3.7 8.5 8.5"/></svg></span>
@@ -5869,17 +5877,6 @@
             <h2>Daftar <span class="accent">teman</span></h2>
             <span class="ojek-tag ojek-tag-kosong" id="temanTag">Memuat…</span>
           </div>
-          
-          <form class="cari-teman-form" id="formCariTeman" role="search">
-            <div class="cari-teman-kotak">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-              <input class="cari-teman-input" id="inputCariTeman" type="search" name="cari-teman"
-                     placeholder="Ketik nama, kecamatan, kabupaten, atau bio…"
-                     aria-label="Cari teman terdaftar berdasarkan nama, kecamatan, kabupaten, atau bio"
-                     autocomplete="off" enterkeyhint="search" />
-              <button class="cari-teman-hapus" id="hapusCariTeman" type="button" hidden>Hapus</button>
-            </div>
-          </form>
           <p class="teman-status" id="statusCariTeman" role="status"
              aria-live="polite">Memuat daftar teman…</p>
           <div class="teman-grid" id="daftarTeman"></div>
