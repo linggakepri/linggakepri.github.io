@@ -3407,29 +3407,27 @@
       .tombol-batal-edit:hover{border-color:var(--sea);color:var(--sea-deep)}
       .tombol-batal-edit:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
       .tombol-batal-edit:disabled{opacity:.65;cursor:wait}
-      /* Saklar "Pengguna di Sekitar" di halaman Profil:
-         hidup = orang lain bisa menemukan pengguna ini di
-         Pengguna di Sekitar radius 1 km (lokasinya diperbarui
-         mengikuti perpindahan selama aplikasi terbuka);
-         mati = lokasinya dihapus, tidak tampil di sana. */
+      /* Saklar "Pengguna di Sekitar" di halaman Profil,
+         tepat di bawah nama profil: tampilannya cukup satu
+         tulisan — "Aktifkan fitur Pengguna di Sekitar" saat
+         mati, "Nonaktifkan fitur Pengguna di Sekitar" saat
+         hidup — tanpa penjelasan panjang. Baris status di
+         bawahnya hanya muncul sesaat saat proses berjalan
+         atau bila ada masalah (mis. izin lokasi ditolak). */
       .lokasi-saya{
-        display:flex;align-items:flex-start;gap:16px;
+        display:flex;align-items:center;gap:16px;
         background:var(--surface-2);border:1px solid var(--line);
-        border-radius:18px;padding:16px;
+        border-radius:18px;padding:12px 16px;
       }
       .lokasi-saya-teks{flex:1 1 auto;min-width:0}
       .lokasi-saya-judul{
-        margin:0;font-size:16.5px;font-weight:800;line-height:1.35;
-        display:flex;align-items:center;gap:8px;
-      }
-      .lokasi-saya-judul svg{width:20px;height:20px;flex:none;color:var(--sea)}
-      .lokasi-saya-bantuan{
-        margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.55;
+        margin:0;font-size:16px;font-weight:800;line-height:1.35;
       }
       .lokasi-saya-status{
-        margin:8px 0 0;font-size:13.5px;font-weight:700;line-height:1.5;
+        margin:6px 0 0;font-size:13.5px;font-weight:700;line-height:1.5;
         color:var(--muted);
       }
+      .lokasi-saya-status[hidden]{display:none}
       .lokasi-saya-status.aktif{color:#8fe6b0}
       .lokasi-saya-status.gagal{color:#fecaca}
       .saklar-lokasi{
@@ -6321,6 +6319,22 @@
               </div>
             </div>
             
+            <div class="lokasi-saya">
+              <div class="lokasi-saya-teks">
+                <p class="lokasi-saya-judul"
+                   id="judulLokasiSaya">Aktifkan fitur Pengguna di Sekitar</p>
+                <p class="lokasi-saya-status" id="statusLokasiSaya"
+                   role="status" aria-live="polite" hidden>Mati.</p>
+              </div>
+              <button type="button" class="saklar-lokasi"
+                      id="saklarLokasiSaya" role="switch"
+                      aria-checked="false"
+                      aria-labelledby="judulLokasiSaya"
+                      aria-describedby="statusLokasiSaya">
+                <span class="saklar-lokasi-knop" aria-hidden="true"></span>
+              </button>
+            </div>
+            
             <div class="profil-ringkasan" id="profilRingkasan">
               <dl class="profil-ringkasan-daftar">
                 <div>
@@ -6349,32 +6363,6 @@
                       aria-controls="panelEditProfil">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
                 Edit Profil
-              </button>
-            </div>
-            
-            <div class="lokasi-saya">
-              <div class="lokasi-saya-teks">
-                <p class="lokasi-saya-judul" id="judulLokasiSaya">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                  Pengguna di Sekitar
-                </p>
-                <p class="lokasi-saya-bantuan">Hidup: orang lain bisa
-                menemukanmu di menu Pengguna di Sekitar radius 1 km,
-                dan selama website/aplikasi ini terbuka lokasimu
-                diperbarui mengikuti perpindahanmu. Hanya saat
-                aplikasi terbuka — berhenti sendiri saat ditutup.
-                Mati: lokasimu dihapus, kamu tidak tampil di
-                Pengguna di Sekitar, tapi tetap bisa dicari lewat
-                nama di Cari Teman.</p>
-                <p class="lokasi-saya-status" id="statusLokasiSaya"
-                   role="status" aria-live="polite">Mati.</p>
-              </div>
-              <button type="button" class="saklar-lokasi"
-                      id="saklarLokasiSaya" role="switch"
-                      aria-checked="false"
-                      aria-labelledby="judulLokasiSaya"
-                      aria-describedby="statusLokasiSaya">
-                <span class="saklar-lokasi-knop" aria-hidden="true"></span>
               </button>
             </div>
             <p class="login-status sukses" id="statusProfil" role="status"
@@ -9810,6 +9798,8 @@
            penjelasan. */
         var saklarLokasiSaya =
           document.getElementById("saklarLokasiSaya");
+        var judulLokasiSaya =
+          document.getElementById("judulLokasiSaya");
         var statusLokasiSaya =
           document.getElementById("statusLokasiSaya");
         var KUNCI_LOKASI_AKTIF = "linggakepri-lokasi-aktif-";
@@ -9818,13 +9808,14 @@
            halaman dibuka; dibersihkan lagi begitu lokasi
            tersimpan kembali saat saklar hidup. */
         var KUNCI_LOKASI_TERHAPUS = "linggakepri-lokasi-terhapus-";
-        var TEKS_SAKLAR_MATI = "Mati — lokasimu dihapus dan " +
-          "kamu tidak tampil di Pengguna di Sekitar. Kamu " +
-          "tetap bisa dicari lewat nama di Cari Teman.";
-        var TEKS_GAGAL_HAPUS_LOKASI = "Mati, tapi lokasimu " +
-          "belum berhasil dihapus dari server. Periksa " +
-          "koneksi internetmu; penghapusan akan dicoba lagi " +
-          "otomatis.";
+        /* Tampilan saklar di Profil cukup satu tulisan
+           Aktifkan/Nonaktifkan (lihat tampilSaklarLokasi);
+           teks status di bawah ini hanya muncul saat proses
+           berjalan atau ada masalah, jadi dibuat singkat. */
+        var TEKS_SAKLAR_MATI = "Mati.";
+        var TEKS_GAGAL_HAPUS_LOKASI = "Lokasimu belum " +
+          "berhasil dihapus dari server. Periksa koneksi " +
+          "internetmu; akan dicoba lagi otomatis.";
         var idWatchLokasi = null;
         var idPenggunaWatch = "";
         var timerLokasi = null;
@@ -9933,10 +9924,24 @@
             saklarLokasiSaya.setAttribute("aria-checked",
               aktif ? "true" : "false");
           }
+          /* Tulisan di samping saklar: cukup Aktifkan saat
+             mati / Nonaktifkan saat hidup. */
+          if (judulLokasiSaya) {
+            judulLokasiSaya.textContent = aktif
+              ? "Nonaktifkan fitur Pengguna di Sekitar"
+              : "Aktifkan fitur Pengguna di Sekitar";
+          }
           if (statusLokasiSaya && teksStatus) {
             statusLokasiSaya.textContent = teksStatus;
             statusLokasiSaya.className = "lokasi-saya-status" +
               (jenis ? " " + jenis : "");
+            /* Baris status hanya ditampilkan saat proses
+               berjalan (teks berakhiran "…") atau ada
+               masalah; keadaan biasa cukup ditunjukkan
+               tulisan Aktifkan/Nonaktifkan dan saklarnya. */
+            statusLokasiSaya.hidden =
+              !(jenis === "gagal" ||
+                teksStatus.indexOf("…") !== -1);
           }
           perbaruiStatusSayaSekitar();
         }
@@ -10017,17 +10022,13 @@
                   hour: "2-digit", minute: "2-digit"
                 });
               } catch (e) { jam = ""; }
-              tampilSaklarLokasi(true, "Hidup — orang lain bisa " +
-                "menemukanmu di Pengguna di Sekitar radius " +
-                "1 km. Terakhir diperbarui" +
-                (jam ? " pukul " + jam : "") +
-                ", mengikuti perpindahanmu selama aplikasi " +
-                "terbuka.", "aktif");
+              tampilSaklarLokasi(true, "Hidup" +
+                (jam ? ", terakhir diperbarui pukul " + jam : "") +
+                ".", "aktif");
             } else {
-              tampilSaklarLokasi(true, "Hidup, tapi pembaruan " +
-                "lokasi terakhir belum tersimpan. Periksa " +
-                "koneksi internetmu; akan dicoba lagi saat kamu " +
-                "berpindah.", "gagal");
+              tampilSaklarLokasi(true, "Pembaruan lokasi " +
+                "terakhir belum tersimpan. Periksa koneksi " +
+                "internetmu.", "gagal");
             }
             if (posisiMenungguKirim) {
               var menunggu = posisiMenungguKirim;
@@ -10095,13 +10096,9 @@
           if (!navigator.geolocation) {
             matikanSaklarLokasi(
               "HP/browser ini tidak mendukung lokasi GPS, " +
-              "jadi saklar dimatikan dan lokasimu dihapus — " +
-              "kamu tidak tampil di Pengguna di Sekitar, " +
-              "tapi tetap bisa dicari lewat nama di " +
-              "Cari Teman.",
-              "HP/browser ini tidak mendukung lokasi GPS, " +
-              "jadi saklar dimatikan. " +
-              TEKS_GAGAL_HAPUS_LOKASI);
+              "jadi fitur ini dimatikan.",
+              "HP/browser ini tidak mendukung lokasi GPS. " +
+              TEKS_GAGAL_HAPUS_LOKASI, "gagal");
             return;
           }
           idPenggunaWatch = sesi.user.id;
@@ -10129,21 +10126,15 @@
               if (galat &&
                   galat.code === galat.PERMISSION_DENIED) {
                 matikanSaklarLokasi(
-                  "Izin lokasi belum diberikan, jadi saklar " +
-                  "dimatikan dan lokasimu dihapus — kamu " +
-                  "tidak tampil di Pengguna di Sekitar, tapi " +
-                  "tetap bisa dicari lewat nama di Cari " +
-                  "Teman. Aktifkan izin lokasi untuk " +
-                  "browser/aplikasi ini di pengaturan HP, " +
-                  "lalu hidupkan lagi saklarnya bila ingin " +
-                  "tampil.",
-                  "Izin lokasi belum diberikan, jadi saklar " +
-                  "dimatikan. " + TEKS_GAGAL_HAPUS_LOKASI);
+                  "Izin lokasi belum diberikan, jadi fitur " +
+                  "ini dimatikan. Aktifkan izin lokasi di " +
+                  "pengaturan HP, lalu coba lagi.",
+                  "Izin lokasi belum diberikan. " +
+                  TEKS_GAGAL_HAPUS_LOKASI, "gagal");
               } else {
-                tampilSaklarLokasi(true, "Hidup, tapi GPS " +
-                  "belum berhasil didapat. Pastikan " +
-                  "GPS/lokasi HP menyala; akan dicoba lagi " +
-                  "otomatis.", "gagal");
+                tampilSaklarLokasi(true, "GPS belum berhasil " +
+                  "didapat. Pastikan GPS/lokasi HP menyala.",
+                  "gagal");
               }
             },
             { enableHighAccuracy: true, timeout: 20000,
@@ -10195,7 +10186,8 @@
         /* Matikan saklar: watch berhenti dan lat/lng dihapus
            dari server. Pesan akhir bisa disesuaikan pemanggil
            (mis. izin lokasi ditolak). */
-        function matikanSaklarLokasi(pesanBerhasil, pesanGagal) {
+        function matikanSaklarLokasi(pesanBerhasil, pesanGagal,
+            jenisBerhasil) {
           var sesi = sesiPengguna();
           hentikanWatchLokasi();
           if (!sesi || !sesi.user || !sesi.user.id) {
@@ -10203,8 +10195,7 @@
             return;
           }
           simpanPilihanLokasi(sesi.user.id, false);
-          tampilSaklarLokasi(false, "Mematikan… menghapus " +
-            "lokasimu dari Pengguna di Sekitar.");
+          tampilSaklarLokasi(false, "Mematikan…");
           hapusLokasiDariServer(sesi).then(function (terhapus) {
             var sesiKini = sesiPengguna();
             /* Saklar sudah dihidupkan lagi / akun berganti
@@ -10216,7 +10207,7 @@
             tampilSaklarLokasi(false, terhapus
               ? (pesanBerhasil || TEKS_SAKLAR_MATI)
               : (pesanGagal || TEKS_GAGAL_HAPUS_LOKASI),
-              terhapus ? "" : "gagal");
+              terhapus ? (jenisBerhasil || "") : "gagal");
           });
         }
         /* Samakan saklar + watch dengan keadaan masuk dan
@@ -10245,8 +10236,7 @@
              benar-benar tidak terlihat di Pengguna di
              Sekitar. Berhasil sekali, penandanya disimpan
              dan tidak diulang lagi. */
-          tampilSaklarLokasi(false, "Mati — menghapus " +
-            "lokasimu dari Pengguna di Sekitar…");
+          tampilSaklarLokasi(false, "Menghapus lokasimu…");
           hapusLokasiDariServer(sesi).then(function (terhapus) {
             var sesiKini = sesiPengguna();
             if (!sesiKini || !sesiKini.user ||
@@ -10262,8 +10252,7 @@
             var sesi = sesiPengguna();
             if (!sesi || !sesi.user || !sesi.user.id) {
               tampilSaklarLokasi(false, "Masuk dulu untuk " +
-                "menghidupkan saklar Pengguna di Sekitar.",
-                "gagal");
+                "mengaktifkan fitur ini.", "gagal");
               return;
             }
             var aktifBaru = saklarLokasiSaya
