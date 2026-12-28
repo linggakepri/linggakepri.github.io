@@ -8333,8 +8333,8 @@
           if (masuk) {
             var nama = namaPengguna(sesi.user);
             judul.textContent = "Profil";
-            sub.textContent = "Kamu sudah masuk ke akunmu di website " +
-              "Kabupaten Lingga Kepulauan Riau.";
+            sub.textContent = "";
+            sub.hidden = true;
             profilNama.textContent = nama;
             profilNomor.textContent = formatNomor(nomorPengguna(sesi.user)) ||
               "Nomor telepon belum tercatat";
@@ -8359,6 +8359,7 @@
             profilUserIdTampil = null;
             aturModeEditProfil(false);
             judul.textContent = mode === "daftar" ? "Daftar" : "Login";
+            sub.hidden = false;
             sub.textContent = mode === "daftar"
               ? "Daftar cukup pakai nama, nomor telepon, dan kata " +
                 "sandi — tanpa email."
@@ -8386,6 +8387,7 @@
           namaWrap.hidden = !daftar;
           lupaWrap.hidden = daftar;
           judul.textContent = daftar ? "Daftar" : "Login";
+          sub.hidden = false;
           sub.textContent = daftar
             ? "Daftar cukup pakai nama, nomor telepon, dan kata " +
               "sandi — tanpa email."
