@@ -3193,6 +3193,7 @@
         background:var(--sea-soft);color:var(--sea-deep);margin-bottom:16px;
       }
       .login-ikon .ikon-minimal{width:32px;height:32px}
+      .login-ikon[hidden],.login-kartu h1[hidden]{display:none}
       .login-kartu h1{margin:0;font-size:30px;line-height:1.15}
       .login-kartu h1:focus{outline:none}
       .login-sub{margin:8px 0 0;color:var(--muted);font-size:15.5px}
@@ -6146,7 +6147,10 @@
             <button class="cari-teman-hapus" id="hapusCariTeman" type="button" hidden>Hapus</button>
           </div>
         </form>
-        
+        <div class="tukang-hero-aksi">
+          <a class="btn btn-cari-teman" href="#login">Isi
+            profilku supaya tampil di sini</a>
+        </div>
         <div class="profil-teman-detail" id="detailProfilTeman" hidden>
           <button type="button" class="profil-teman-kembali"
                   id="kembaliDaftarTeman">
@@ -6339,7 +6343,7 @@
     <div class="login-page" id="halamanLogin" hidden>
       <div class="wrap">
         <div class="login-kartu">
-          <span class="login-ikon" aria-hidden="true"><svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="8"/><path d="M7 42c2.5-8 8.5-12 17-12s14.5 4 17 12"/></svg></span>
+          <span class="login-ikon" id="loginIkon" aria-hidden="true"><svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="8"/><path d="M7 42c2.5-8 8.5-12 17-12s14.5 4 17 12"/></svg></span>
           <h1 id="loginJudul" tabindex="-1">Login</h1>
           <p class="login-sub" id="loginSub">Masuk cukup pakai nomor telepon
           dan kata sandi — tanpa email.</p>
@@ -8030,6 +8034,7 @@
         var lupaWrap = document.getElementById("lupaWrap");
         var judul = document.getElementById("loginJudul");
         var sub = document.getElementById("loginSub");
+        var ikonLogin = document.getElementById("loginIkon");
         var formWrap = document.getElementById("loginFormWrap");
         var profil = document.getElementById("loginProfil");
         var profilAvatar = document.getElementById("profilAvatar");
@@ -8386,7 +8391,11 @@
             ? "Buka halaman Profil" : "Buka halaman Login");
           if (masuk) {
             var nama = namaPengguna(sesi.user);
-            judul.textContent = "Profil";
+            /* Sudah masuk: ikon orang, judul Profil, dan
+               tulisan sambutan tidak ditampilkan; langsung
+               kartu akun pengguna. */
+            judul.hidden = true;
+            if (ikonLogin) ikonLogin.hidden = true;
             sub.textContent = "";
             sub.hidden = true;
             profilNama.textContent = nama;
@@ -8416,6 +8425,8 @@
                Keluar, atau sesi berakhir): nomor telepon
                terakhir terisi otomatis dari simpanan. */
             isiNomorLoginTersimpan();
+            judul.hidden = false;
+            if (ikonLogin) ikonLogin.hidden = false;
             judul.textContent = mode === "daftar" ? "Daftar" : "Login";
             sub.hidden = false;
             sub.textContent = mode === "daftar"
@@ -8444,6 +8455,8 @@
           tabDaftar.setAttribute("aria-pressed", daftar ? "true" : "false");
           namaWrap.hidden = !daftar;
           lupaWrap.hidden = daftar;
+          judul.hidden = false;
+          if (ikonLogin) ikonLogin.hidden = false;
           judul.textContent = daftar ? "Daftar" : "Login";
           sub.hidden = false;
           sub.textContent = daftar
@@ -10165,12 +10178,6 @@
             lokasiEl.textContent = lokasi.join(", ");
             kepala.appendChild(lokasiEl);
           }
-          var terkunciEl = document.createElement("p");
-          terkunciEl.className = "teman-info-terkunci";
-          terkunciEl.textContent =
-            "Info profil terlihat setelah pertemanan " +
-            "disetujui";
-          kepala.appendChild(terkunciEl);
           if (labelTambahan) {
             var labelEl = document.createElement("span");
             labelEl.className = "sekitar-label";
@@ -10195,7 +10202,6 @@
             var terlihat = infoProfilTerlihat(teks(baris.id));
             if (lokasiEl) lokasiEl.hidden = !terlihat;
             if (bioEl) bioEl.hidden = !terlihat;
-            terkunciEl.hidden = terlihat;
           };
           perbaruiInfoKartu();
           var pendengarInfoKartu = function () {
