@@ -1435,6 +1435,9 @@
       }
       .jual-beli-page .ojek-hero{border-color:#be185d;background:linear-gradient(135deg,#500724,var(--surface) 64%)}
       .jual-beli-page .ojek-hero h1 .accent{color:#f9a8d4}
+      /* Judul halaman ini cukup "Jual Beli Kendaraan" dan
+         diperkecil supaya hemat ruangan (permintaan Firdaus). */
+      .ojek-page.tukang-page.jual-beli-page .ojek-hero h1{font-size:clamp(24px,4.5vw,38px)}
       .jual-beli-page .logo-ojek-besar{box-shadow:0 0 0 3px rgba(249,168,212,.6),var(--shadow)}
       .jual-beli-page .ojek-langkah li{border-color:rgba(249,168,212,.5)}
       .jual-beli-page .ojek-langkah b{background:#f9a8d4;color:#500724}
@@ -1531,6 +1534,148 @@
       .cari-kendaraan-kosong p{margin:8px auto 0;color:var(--muted);font-size:15px;max-width:34em}
       .cari-kendaraan-kosong .btn{margin-top:16px}
       .tukang-card.sembunyi-cari{display:none}
+
+      /* ---------- pola Marketplace (Jual Beli Kendaraan) ----------
+         Mengikuti contoh Marketplace Facebook dari Firdaus:
+         daftar berupa grid 3 kolom ke samping (tiga saja,
+         permintaan Firdaus) foto kendaraan dengan harga dan
+         judul singkat di bawah foto, daftarnya mengisi ke
+         bawah baris demi baris; mengklik foto
+         membuka tampilan detail (foto besar/galeri, judul, harga,
+         status Tersedia, lokasi, deskripsi, merek, tahun, surat,
+         alamat, tanggal ditawarkan, Hubungi Penjual) dengan
+         tombol kembali ke daftar. */
+      .jual-beli-page .tukang-list.mp-grid{
+        grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+        align-items:start;max-width:960px;
+      }
+      .jual-beli-page .tukang-card.mp-kartu{
+        background:var(--surface);border:1px solid var(--line);
+        border-radius:16px;overflow:hidden;padding:0;
+      }
+      .mp-kartu-kosong{border:1.5px dashed #be185d;background:var(--surface-2)}
+      .mp-kartu-btn{
+        display:block;width:100%;padding:0;border:0;background:none;
+        font:inherit;color:inherit;text-align:left;cursor:pointer;
+      }
+      .mp-kartu-btn:focus-visible{outline:3px solid #f9a8d4;outline-offset:-3px}
+      .mp-foto-bungkus{position:relative;background:var(--surface-2)}
+      .mp-foto{width:100%;aspect-ratio:1/1;object-fit:cover}
+      .mp-foto-kosong{
+        aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;
+        justify-content:center;gap:8px;text-align:center;padding:16px;
+        color:#f9a8d4;font-weight:800;font-size:15px;
+      }
+      .mp-foto-kosong svg{width:54px;height:54px}
+      .mp-foto-kosong small{color:var(--muted);font-weight:600;font-size:13px;line-height:1.45}
+      .mp-status-lencana{
+        position:absolute;left:10px;top:10px;
+        background:rgba(6,22,28,.82);color:#8fe6b0;
+        font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;
+      }
+      .mp-kartu-isi{padding:11px 13px 14px}
+      .mp-harga{margin:0;font-size:18px;line-height:1.25;font-weight:800;color:var(--ink)}
+      .mp-harga.kosong{color:var(--muted);font-size:15px}
+      .mp-judul{
+        margin:3px 0 0;font-size:15px;line-height:1.4;font-weight:600;color:var(--ink);
+        display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+      }
+      .mp-lokasi{margin:4px 0 0;color:var(--muted);font-size:13.5px;font-weight:600}
+      .mp-detail-sumber{display:none}
+      .mp-daftar-iklan{justify-content:center;grid-column:1/-1}
+      /* Tampilan detail kendaraan ala Marketplace */
+      .mp-detail{max-width:840px;margin-top:6px;scroll-margin-top:92px}
+      @media (max-width:860px){.mp-detail{scroll-margin-top:216px}}
+      .mp-kembali{
+        display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+        font:inherit;font-weight:800;font-size:15px;color:#fbcfe8;
+        background:rgba(244,114,182,.14);border:1.5px solid #f472b6;
+        padding:11px 18px;border-radius:999px;min-height:48px;margin-bottom:14px;
+      }
+      .mp-kembali:hover{background:rgba(244,114,182,.26)}
+      .mp-kembali svg{width:19px;height:19px;flex:none}
+      .mp-galeri{position:relative;border-radius:18px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line)}
+      .mp-galeri-foto{width:100%;aspect-ratio:4/3;object-fit:cover}
+      .mp-galeri-kosong{
+        aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;
+        justify-content:center;gap:9px;text-align:center;padding:20px;
+        color:#f9a8d4;font-weight:800;font-size:17px;
+      }
+      .mp-galeri-kosong svg{width:64px;height:64px}
+      .mp-galeri-kosong small{color:var(--muted);font-weight:600;font-size:14px;line-height:1.5;max-width:26em}
+      .mp-galeri-nav{
+        position:absolute;top:50%;transform:translateY(-50%);
+        width:44px;height:44px;border-radius:50%;cursor:pointer;
+        border:1px solid rgba(255,255,255,.35);background:rgba(6,22,28,.72);color:#fff;
+        display:grid;place-items:center;
+      }
+      .mp-galeri-nav svg{width:22px;height:22px}
+      .mp-galeri-prev{left:12px}
+      .mp-galeri-next{right:12px}
+      .mp-galeri-hitung{
+        position:absolute;right:12px;bottom:12px;
+        background:rgba(6,22,28,.82);color:#fff;font-size:12.5px;font-weight:800;
+        padding:4px 11px;border-radius:999px;
+      }
+      .mp-galeri-thumb{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+      .mp-galeri-thumb button{
+        padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;
+        cursor:pointer;background:none;width:72px;height:72px;flex:none;
+      }
+      .mp-galeri-thumb button[aria-current="true"]{border-color:#f9a8d4}
+      .mp-galeri-thumb img{width:100%;height:100%;object-fit:cover}
+      .mp-detail-isi{margin-top:18px}
+      .mp-detail-judul{margin:0;font-size:clamp(24px,4.5vw,34px);line-height:1.2;font-weight:800;letter-spacing:-.01em}
+      .mp-detail-harga{margin:8px 0 0;font-size:clamp(22px,4vw,30px);line-height:1.2;font-weight:800;color:#f9a8d4}
+      .mp-detail-harga.kosong{color:var(--muted);font-size:19px}
+      .mp-detail-status{
+        display:inline-flex;align-items:center;gap:7px;margin-top:13px;
+        background:rgba(87,217,119,.16);color:#8fe6b0;border:1px solid rgba(87,217,119,.5);
+        font-weight:800;font-size:14px;padding:7px 14px;border-radius:999px;
+      }
+      .mp-detail-status .titik{width:9px;height:9px;border-radius:50%;background:#57d977;flex:none}
+      .mp-detail-ditawarkan{margin:13px 0 0;color:var(--muted);font-size:15.5px;font-weight:600}
+      .mp-detail-ditawarkan strong{color:var(--ink)}
+      .mp-pesan-cepat{
+        margin-top:18px;background:var(--surface);border:1px solid var(--line);
+        border-radius:18px;padding:16px;
+      }
+      .mp-pesan-cepat p{margin:0 0 12px;color:var(--muted);font-size:14.5px;font-weight:700}
+      .mp-pesan-gelembung{
+        display:inline-block;background:var(--sea-soft);color:var(--ink);
+        font-weight:700;font-size:15.5px;padding:11px 17px;border-radius:999px;
+      }
+      .mp-detail-aksi{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:14px}
+      .mp-detail-aksi .btn{justify-content:center;padding:15px 12px;font-size:15.5px;min-height:56px;text-align:center}
+      .mp-detail-bagian{margin-top:26px}
+      .mp-detail-bagian h3{margin:0 0 10px;font-size:20px;font-weight:800}
+      .mp-detail-deskripsi{margin:0;color:var(--muted);font-size:16px;max-width:44em}
+      .mp-detail-deskripsi strong{color:var(--ink)}
+      .mp-rincian{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+      .mp-rincian li{
+        display:flex;justify-content:space-between;gap:18px;align-items:baseline;
+        padding:13px 2px;border-bottom:1px solid var(--line);
+      }
+      .mp-rincian small{color:var(--muted);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;flex:none}
+      .mp-rincian b{text-align:right;font-size:15.5px;line-height:1.45}
+      .mp-rincian .kosong{color:var(--muted);font-weight:600}
+      .mp-detail-catatan{margin:12px 0 0;color:var(--muted);font-size:13.5px;font-weight:600}
+      .mp-pembuka-bawah{margin:22px 0 0;color:var(--muted);font-size:15.5px;max-width:44em}
+      .mp-pembuka-bawah strong{color:var(--ink)}
+      @media (max-width:560px){
+        .jual-beli-page .tukang-list.mp-grid{gap:8px}
+        .mp-kartu{border-radius:12px}
+        .mp-kartu-isi{padding:8px 8px 10px}
+        .mp-harga{font-size:13.5px}
+        .mp-harga.kosong{font-size:12px}
+        .mp-judul{font-size:12.5px;line-height:1.35}
+        .mp-lokasi{font-size:11.5px}
+        .mp-foto-kosong{gap:5px;padding:8px;font-size:12px}
+        .mp-foto-kosong svg{width:34px;height:34px}
+        .mp-foto-kosong small{display:none}
+        .mp-status-lencana{left:6px;top:6px;font-size:10px;padding:3px 7px}
+        .mp-detail-aksi{grid-template-columns:1fr}
+      }
       /* ---------- halaman Kafe and Resto ----------
          Halaman terpisah di dalam berkas yang sama: dibuka lewat
          tombol Kafe and Resto di barisan kedua menu, tepat di
@@ -4388,7 +4533,7 @@
         <div class="ojek-hero">
           <div class="ojek-hero-judul">
             <img class="logo-ojek-besar" src="data:image/webp;base64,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" alt="Logo Jual Beli Kendaraan: mobil merah dan motor biru dengan label harga kuning dan panah tukar jual beli, dengan Gunung Daik, pohon kelapa, matahari, dan ombak laut Lingga" width="96" height="96" />
-            <h1 id="jualBeliJudul" tabindex="-1">Jual Beli Kendaraan di <span class="accent">Kabupaten Lingga</span></h1>
+            <h1 id="jualBeliJudul" tabindex="-1">Jual Beli <span class="accent">Kendaraan</span></h1>
           </div>
           <form class="cari-kendaraan" id="formCariKendaraan" role="search">
             <div class="cari-kendaraan-kotak">
@@ -4401,20 +4546,6 @@
             </div>
             <p class="cari-kendaraan-status" id="statusCariKendaraan" role="status" aria-live="polite">Ketik merek/tipe kendaraan yang kamu cari, contoh: <strong>Beat</strong>, <strong>Vario</strong>, atau <strong>Avanza</strong> — daftarnya langsung tersaring.</p>
           </form>
-          <p>
-            Mau <strong>beli mobil atau motor</strong>, atau mau
-            <strong>jual kendaraanmu</strong>? Langsung lihat
-            <strong>daftar kendaraan dijual</strong> di bawah ini —
-            daftarnya menampilkan <strong>foto kendaraan dan
-            merek/tipe-nya</strong>. Kalau mau melihat detail
-            kendaraan, ketuk tombol <strong>Selengkapnya</strong>:
-            ada <strong>spesifikasi, tahun, surat-menyurat
-            (STNK/BPKB), harga, dan alamat kendaraan</strong>,
-            lengkap dengan nomor HP dan tombol
-            <strong>Hubungi Penjual</strong> lewat
-            telepon/WhatsApp, jadi kamu bisa menghubungi penjualnya
-            langsung. Tidak perlu memilih kecamatan dulu.
-          </p>
           <div class="tukang-jangkauan">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
             <p><strong>Penjualan kendaraan aktif terutama di Daik
@@ -4427,7 +4558,7 @@
           </div>
           <ol class="ojek-langkah">
             <li><b>1</b> Lihat foto &amp; merek kendaraan</li>
-            <li><b>2</b> Ketuk Selengkapnya, cek detailnya</li>
+            <li><b>2</b> Ketuk foto, cek detailnya</li>
             <li><b>3</b> Hubungi penjualnya</li>
           </ol>
           <div class="tukang-hero-aksi">
@@ -4442,88 +4573,88 @@
           </div>
         </div>
 
-        <div class="tukang-daftar">
+        
+        <div class="mp-detail" id="detailKendaraan" hidden>
+          <button type="button" class="mp-kembali" id="kembaliDaftarKendaraan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            Kembali ke daftar kendaraan
+          </button>
+          <div class="mp-galeri" id="mpGaleri"></div>
+          <div class="mp-galeri-thumb" id="mpGaleriThumb" hidden></div>
+          <div class="mp-detail-isi" id="mpDetailIsi"></div>
+        </div>
+
+        <div class="tukang-daftar" id="daftarKendaraanBungkus">
           <div class="tukang-daftar-head">
-            <h2>Daftar <span class="accent">kendaraan dijual</span></h2>
+            <h2>Pilihan hari ini — <span class="accent">kendaraan dijual</span></h2>
             <span class="ojek-tag ojek-tag-kosong">Belum ada iklan</span>
           </div>
-          <p>Di sinilah daftar kendaraan dijual tampil — tiap
-          kartu iklan menampilkan <strong>foto kendaraan,
-          merek/tipe, dan harga singkat</strong>. Ketuk tombol
-          <strong>Selengkapnya</strong> di kartu kendaraan untuk
-          melihat detailnya: <strong>spesifikasi, tahun,
-          surat-menyurat (STNK/BPKB), alamat kendaraan, dan nomor
-          HP penjual</strong>, lalu ketuk <strong>Telepon</strong>
-          atau <strong>WhatsApp</strong> untuk menghubungi
-          penjualnya langsung. Saat ini
+          <p>Foto-foto kendaraan yang siap dijual tampil di bawah
+          ini dengan <strong>harga dan judul singkatnya</strong>.
+          <strong>Ketuk foto kendaraan</strong> untuk melihat
+          semua detailnya — <strong>merek, spesifikasi, tahun,
+          surat-menyurat (STNK/BPKB), alamat kendaraan, tanggal
+          ditawarkan</strong> — lalu ketuk <strong>Hubungi
+          Penjual</strong> untuk menelepon atau mengirim pesan
+          WhatsApp ke penjualnya. Saat ini
           <strong>belum ada iklan yang terpasang</strong>, jadi
-          kartunya masih kosong seperti di bawah ini. Lagi cari
-          kendaraan sekarang? Ketuk tombol WhatsApp hijau
-          <strong>“Tanya kendaraan via WhatsApp”</strong> — pesanmu
-          masuk ke admin dan dibantu dicarikan infonya.</p>
+          tempatnya masih kosong seperti di bawah ini; ketuk
+          tempat kosong itu untuk melihat contoh tampilan
+          detailnya. Lagi cari kendaraan sekarang? Ketuk tombol
+          WhatsApp hijau <strong>“Tanya kendaraan via
+          WhatsApp”</strong> — pesanmu masuk ke admin dan dibantu
+          dicarikan infonya.</p>
 
-          <div class="tukang-list" id="daftarKendaraan">
-            <article class="tukang-card tukang-card-kosong" aria-label="Tempat kosong daftar kendaraan dijual, belum ada iklan terpasang">
-              <div class="jual-beli-foto-kosong" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 11 3H4v7l9.59 9.59a2 2 0 0 0 2.82 0l4.18-4.18a2 2 0 0 0 0-2.82Z"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/></svg>
-                Foto kendaraan dijual
-                <small>Foto mobil/motor yang dijual akan tampil di sini</small>
-              </div>
-              <h3>Belum ada kendaraan dijual</h3>
-              <p class="tukang-keahlian-singkat">Merek/tipe kendaraan yang dijual akan tampil di sini</p>
-              <p class="jual-beli-harga kosong">Harga — tampil di sini</p>
-              <button type="button" class="tukang-selengkapnya-btn" data-label-buka="Lihat selengkapnya detail kendaraan dijual" data-label-tutup="Tutup detail kendaraan dijual" aria-expanded="false" aria-controls="detailJualBeliKosong" aria-label="Lihat selengkapnya detail kendaraan dijual">
-                <span class="tukang-selengkapnya-teks">Selengkapnya</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <div class="tukang-list mp-grid" id="daftarKendaraan">
+            <article class="tukang-card tukang-card-kosong mp-kartu mp-kartu-kosong" aria-label="Tempat kosong daftar kendaraan dijual, belum ada iklan terpasang">
+              <button type="button" class="mp-kartu-btn" data-mp-buka aria-label="Lihat contoh tampilan detail kendaraan; belum ada iklan terpasang">
+                <span class="mp-foto-bungkus" style="display:block">
+                  <span class="mp-foto-kosong" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 11 3H4v7l9.59 9.59a2 2 0 0 0 2.82 0l4.18-4.18a2 2 0 0 0 0-2.82Z"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/></svg>
+                    Foto kendaraan dijual
+                    <small>Foto mobil/motor yang dijual akan tampil di sini — ketuk untuk melihat contoh detailnya</small>
+                  </span>
+                </span>
+                <span class="mp-kartu-isi" style="display:block">
+                  <span class="mp-harga kosong" style="display:block">Harga — tampil di sini</span>
+                  <span class="mp-judul" style="display:-webkit-box">Belum ada kendaraan dijual</span>
+                  <span class="mp-lokasi" style="display:block">Kabupaten Lingga</span>
+                </span>
               </button>
-              <div class="tukang-selengkapnya" id="detailJualBeliKosong" hidden>
-              <ul class="tukang-detail">
-                <li>
-                  <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
-                  <div><small>Spesifikasi</small><b class="kosong">— spesifikasi kendaraan tampil di sini</b></div>
-                </li>
-                <li>
-                  <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
-                  <div><small>Tahun kendaraan</small><b class="kosong">— tahun kendaraan tampil di sini</b></div>
-                </li>
-                <li>
-                  <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span>
-                  <div><small>Surat-menyurat (STNK/BPKB)</small><b class="kosong">— kelengkapan STNK/BPKB tampil di sini</b></div>
-                </li>
-                <li>
-                  <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-                  <div><small>Alamat kendaraan</small><b class="kosong">— alamat kendaraan di Kabupaten Lingga tampil di sini</b></div>
-                </li>
-                <li>
-                  <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-                  <div><small>Nomor HP penjual</small><b class="kosong">— nomor HP penjual tampil di sini</b></div>
-                </li>
-              </ul>
-              <p class="jual-beli-hubungi-label">Hubungi Penjual</p>
-              <div class="tukang-aksi">
-                <a class="btn btn-telepon-tukang" href="tel:+6285923697881" aria-label="Hubungi penjual lewat telepon; belum ada iklan, sementara telepon admin di nomor 0859-2369-7881 untuk tanya kendaraan yang dijual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Telepon</a>
-                <a class="btn btn-wa" href="https://wa.me/6282169886856?text=Halo%2C%20saya%20mau%20tanya%20kendaraan%20yang%20dijual%20di%20Kabupaten%20Lingga." target="_blank" rel="noopener" aria-label="Hubungi penjual lewat WhatsApp; belum ada iklan, sementara WhatsApp admin di nomor 0821-6988-6856 untuk tanya kendaraan yang dijual"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg> WhatsApp</a>
-              </div>
-              <p class="tukang-aksi-catatan">Belum ada iklan terpasang, jadi tombol Hubungi Penjual di atas sementara menghubungi admin untuk tanya kendaraan yang dijual.</p>
+              <div class="mp-detail-sumber">
+                <p class="mp-sumber-judul">Belum ada kendaraan dijual</p>
+                <p class="mp-sumber-harga kosong">Harga — tampil di sini</p>
+                <p class="mp-sumber-ditawarkan">Ditawarkan di <strong>Kabupaten Lingga</strong> — lokasi kendaraan akan tampil di sini setelah ada iklan terpasang.</p>
+                <p class="mp-sumber-deskripsi">Ini contoh tampilan detail kendaraan. Setelah penjual memasang iklan, di sinilah deskripsi kendaraannya tampil — kondisi mesin, kelengkapan, dan keterangan lain dari penjual.</p>
+                <ul class="mp-rincian">
+                  <li><small>Merek / tipe</small><b class="kosong">— merek/tipe kendaraan tampil di sini</b></li>
+                  <li><small>Spesifikasi</small><b class="kosong">— spesifikasi kendaraan tampil di sini</b></li>
+                  <li><small>Tahun kendaraan</small><b class="kosong">— tahun kendaraan tampil di sini</b></li>
+                  <li><small>Surat-menyurat (STNK/BPKB)</small><b class="kosong">— kelengkapan STNK/BPKB tampil di sini</b></li>
+                  <li><small>Alamat kendaraan</small><b class="kosong">— alamat kendaraan di Kabupaten Lingga tampil di sini</b></li>
+                  <li><small>Tanggal ditawarkan</small><b class="kosong">— tanggal penjualan/ditawarkan tampil di sini</b></li>
+                  <li><small>Nomor HP penjual</small><b class="kosong">— nomor HP penjual tampil di sini</b></li>
+                </ul>
+                <div class="mp-sumber-aksi">
+                  <a class="btn btn-telepon-tukang" href="tel:+6285923697881" aria-label="Hubungi penjual lewat telepon; belum ada iklan, sementara telepon admin di nomor 0859-2369-7881 untuk tanya kendaraan yang dijual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Telepon</a>
+                  <a class="btn btn-wa" href="https://wa.me/6282169886856?text=Apa%20ini%20masih%20ada%3F%0AHalo%20admin%2C%20saya%20mau%20tanya%20kendaraan%20yang%20dijual%20di%20Kabupaten%20Lingga." target="_blank" rel="noopener" aria-label="Kirim pesan WhatsApp ke penjual; belum ada iklan, sementara WhatsApp admin di nomor 0821-6988-6856 untuk tanya kendaraan yang dijual"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg> Kirim Pesan di WhatsApp</a>
+                </div>
+                <p class="mp-detail-catatan">Belum ada iklan terpasang, jadi tombol Hubungi Penjual di atas sementara menghubungi admin untuk tanya kendaraan yang dijual.</p>
               </div>
             </article>
 
-            <article class="tukang-card tukang-daftar-card">
-              <h3>Punya mobil/motor mau dijual di Kabupaten Lingga?</h3>
-              <p>Isi tempat kosong di daftar ini — pasang iklannya
-              <strong>gratis</strong>, seperti Pasang Iklan Gratis.
-              Kirim foto kendaraan, merek/tipe, spesifikasi, tahun,
-              surat-menyurat (STNK/BPKB), harga, alamat kendaraan,
-              dan nomor HP-mu ke admin, nanti foto dan merek
-              kendaraanmu tampil di daftar kendaraan dijual ini,
-              dan detailnya terbuka saat pembeli mengetuk
-              Selengkapnya, lengkap dengan tombol Hubungi Penjual
-              supaya pembeli bisa menghubungimu langsung lewat
-              telepon/WhatsApp.</p>
-              <a class="btn btn-ojek-cta btn-jual-beli-cta" href="https://wa.me/6282169886856?text=Halo%20admin%2C%20saya%20mau%20pasang%20iklan%20jual%20kendaraan%20gratis%20di%20halaman%20Jual%20Beli%20Kendaraan.%0ANama%20penjual%3A%0AMerek/tipe%20kendaraan%3A%0ASpesifikasi%20kendaraan%3A%0ATahun%20kendaraan%3A%0ASurat-menyurat%20%28STNK/BPKB%29%3A%0AHarga%20jual%3A%0AAlamat%20kendaraan%20%28di%20Kabupaten%20Lingga%29%3A%0ANomor%20HP%20saya%3A%0AFoto%20kendaraan%20saya%20kirim%20setelah%20pesan%20ini." target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
-                Pasang iklan gratis via WhatsApp
-              </a>
+            <article class="tukang-card tukang-daftar-card mp-kartu mp-daftar-iklan">
+              <div class="mp-kartu-isi" style="padding:20px">
+                <h3>Punya mobil/motor mau dijual?</h3>
+                <p>Pasang iklannya <strong>gratis</strong> di sini.
+                Kirim foto, merek/tipe, tahun, surat, harga, alamat,
+                dan nomor HP-mu ke admin — pembeli mengetuk foto
+                kendaraanmu untuk melihat detail dan menghubungimu.</p>
+                <a class="btn btn-ojek-cta btn-jual-beli-cta" href="https://wa.me/6282169886856?text=Halo%20admin%2C%20saya%20mau%20pasang%20iklan%20jual%20kendaraan%20gratis%20di%20halaman%20Jual%20Beli%20Kendaraan.%0ANama%20penjual%3A%0AMerek/tipe%20kendaraan%3A%0ASpesifikasi%20kendaraan%3A%0ATahun%20kendaraan%3A%0ASurat-menyurat%20%28STNK/BPKB%29%3A%0AHarga%20jual%3A%0AAlamat%20kendaraan%20%28di%20Kabupaten%20Lingga%29%3A%0ANomor%20HP%20saya%3A%0AFoto%20kendaraan%20saya%20kirim%20setelah%20pesan%20ini." target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
+                  Pasang iklan gratis via WhatsApp
+                </a>
+              </div>
             </article>
           </div>
 
@@ -4549,6 +4680,20 @@
               Tanya kendaraan via WhatsApp
             </a>
           </div>
+          
+          <p class="mp-pembuka-bawah">
+                      Mau <strong>beli mobil atau motor</strong>, atau mau
+                      <strong>jual kendaraanmu</strong>? Langsung lihat
+                      <strong>foto-foto kendaraan yang dijual</strong> di
+                      daftar di atas, lengkap dengan harga dan judulnya.
+                      <strong>Ketuk foto kendaraan</strong> untuk membuka
+                      detailnya: ada <strong>merek, spesifikasi, tahun,
+                      surat-menyurat (STNK/BPKB), harga, alamat kendaraan,
+                      dan tanggal ditawarkan</strong>, lengkap dengan tombol
+                      <strong>Hubungi Penjual</strong> lewat
+                      telepon/WhatsApp, jadi kamu bisa menghubungi penjualnya
+                      langsung. Tidak perlu memilih kecamatan dulu.
+                    </p>
         </div>
       </div>
     </div>
@@ -4719,10 +4864,9 @@
         // tukang bangunan (ringkas: foto, nama, bintang kecil;
         // detail: level kepuasan, alamat, keahlian, wilayah kerja,
         // nomor telepon, WhatsApp, tombol Telepon/WhatsApp) dan
-        // kartu jual beli kendaraan (ringkas: foto kendaraan,
-        // merek/tipe, harga singkat; detail: spesifikasi, tahun,
-        // surat-menyurat STNK/BPKB, alamat kendaraan, nomor HP
-        // penjual, tombol Hubungi Penjual telepon/WhatsApp), dan
+        // kartu kafe and resto (lihat di bawah); kartu jual beli
+        // kendaraan kini berpola Marketplace (klik foto membuka
+        // tampilan detail, lihat skrip Marketplace), dan
         // kartu kafe and resto (ringkas: foto tempat, nama, jam
         // buka singkat; detail: alamat, jam buka, menu andalan,
         // nomor telepon/WhatsApp, tombol hubungi).
@@ -4818,6 +4962,196 @@
     </script>
     <script>
       (function () {
+        // Pola Marketplace di halaman Jual Beli Kendaraan:
+        // daftar berupa grid 3 kolom ke samping foto kendaraan dengan harga
+        // dan judul singkat; mengklik foto membuka tampilan
+        // detail (foto besar/galeri, judul, harga, status
+        // Tersedia, ditawarkan di lokasi, deskripsi, merek,
+        // tahun, surat-menyurat, alamat, tanggal ditawarkan, dan
+        // Hubungi Penjual Telepon + Kirim Pesan di WhatsApp
+        // dengan pesan awal "Apa ini masih ada?"). Tombol
+        // "Kembali ke daftar kendaraan" mengembalikan ke daftar,
+        // isi kolom pencarian tetap tersimpan. Isi detail diambil
+        // dari .mp-detail-sumber di kartu yang diketuk.
+        var halaman = document.getElementById("halamanJualBeli");
+        var detail = document.getElementById("detailKendaraan");
+        var galeri = document.getElementById("mpGaleri");
+        var thumb = document.getElementById("mpGaleriThumb");
+        var isi = document.getElementById("mpDetailIsi");
+        var kembali = document.getElementById("kembaliDaftarKendaraan");
+        var daftarBungkus = document.getElementById("daftarKendaraanBungkus");
+        if (!halaman || !detail || !galeri || !isi || !kembali) return;
+        var hero = halaman.querySelector(".ojek-hero");
+        var tombolTerakhir = null;
+        var fotoAktif = 0;
+        var daftarFoto = [];
+
+        function tampilFoto(i) {
+          if (!daftarFoto.length) return;
+          fotoAktif = (i + daftarFoto.length) % daftarFoto.length;
+          var img = galeri.querySelector(".mp-galeri-foto");
+          if (img) {
+            img.src = daftarFoto[fotoAktif].src;
+            img.alt = daftarFoto[fotoAktif].alt;
+          }
+          var hitung = galeri.querySelector(".mp-galeri-hitung");
+          if (hitung) hitung.textContent = (fotoAktif + 1) + " / " + daftarFoto.length;
+          Array.prototype.forEach.call(thumb.children, function (t, j) {
+            t.setAttribute("aria-current", j === fotoAktif ? "true" : "false");
+          });
+        }
+
+        function bukaDetail(tombol) {
+          var kartu = tombol.closest ? tombol.closest("article") : null;
+          if (!kartu) return;
+          var sumber = kartu.querySelector(".mp-detail-sumber");
+          if (!sumber) return;
+          tombolTerakhir = tombol;
+
+          // Galeri: foto asli kendaraan (bisa lebih dari satu),
+          // atau bidang tempat foto untuk kartu kosong.
+          galeri.innerHTML = "";
+          thumb.innerHTML = "";
+          thumb.hidden = true;
+          daftarFoto = Array.prototype.map.call(
+            kartu.querySelectorAll("img.mp-foto"),
+            function (img) { return { src: img.getAttribute("src"), alt: img.alt || "" }; });
+          if (daftarFoto.length) {
+            var imgBesar = document.createElement("img");
+            imgBesar.className = "mp-galeri-foto";
+            galeri.appendChild(imgBesar);
+            if (daftarFoto.length > 1) {
+              var prev = document.createElement("button");
+              prev.type = "button";
+              prev.className = "mp-galeri-nav mp-galeri-prev";
+              prev.setAttribute("aria-label", "Foto kendaraan sebelumnya");
+              prev.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+              prev.addEventListener("click", function () { tampilFoto(fotoAktif - 1); });
+              var next = document.createElement("button");
+              next.type = "button";
+              next.className = "mp-galeri-nav mp-galeri-next";
+              next.setAttribute("aria-label", "Foto kendaraan berikutnya");
+              next.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+              next.addEventListener("click", function () { tampilFoto(fotoAktif + 1); });
+              var hitung = document.createElement("span");
+              hitung.className = "mp-galeri-hitung";
+              galeri.appendChild(prev);
+              galeri.appendChild(next);
+              galeri.appendChild(hitung);
+              daftarFoto.forEach(function (f, j) {
+                var t = document.createElement("button");
+                t.type = "button";
+                t.setAttribute("aria-label", "Lihat foto kendaraan ke-" + (j + 1));
+                var ti = document.createElement("img");
+                ti.src = f.src;
+                ti.alt = "";
+                t.appendChild(ti);
+                t.addEventListener("click", function () { tampilFoto(j); });
+                thumb.appendChild(t);
+              });
+              thumb.hidden = false;
+            }
+            tampilFoto(0);
+          } else {
+            var kosongFoto = kartu.querySelector(".mp-foto-kosong");
+            var bidang = document.createElement("div");
+            bidang.className = "mp-galeri-kosong";
+            if (kosongFoto) bidang.innerHTML = kosongFoto.innerHTML;
+            galeri.appendChild(bidang);
+          }
+
+          // Isi detail: judul, harga, status, ditawarkan, pesan
+          // cepat + Hubungi Penjual, deskripsi, rincian.
+          isi.innerHTML = "";
+          function ambil(sel) { return sumber.querySelector(sel); }
+          function tambahTeks(sel, tag, kelas) {
+            var el = ambil(sel);
+            if (!el) return null;
+            var baru = document.createElement(tag);
+            baru.className = kelas + (el.classList.contains("kosong") ? " kosong" : "");
+            baru.innerHTML = el.innerHTML;
+            isi.appendChild(baru);
+            return baru;
+          }
+          var judul = tambahTeks(".mp-sumber-judul", "h2", "mp-detail-judul");
+          if (judul) judul.setAttribute("tabindex", "-1");
+          tambahTeks(".mp-sumber-harga", "p", "mp-detail-harga");
+          var status = document.createElement("span");
+          status.className = "mp-detail-status";
+          var statusTeks = kartu.classList.contains("tukang-card-kosong")
+            ? "Belum ada iklan"
+            : (kartu.getAttribute("data-status") || "Tersedia");
+          status.innerHTML = '<span class="titik" aria-hidden="true"></span>' + statusTeks;
+          isi.appendChild(status);
+          tambahTeks(".mp-sumber-ditawarkan", "p", "mp-detail-ditawarkan");
+
+          var aksiSumber = ambil(".mp-sumber-aksi");
+          if (aksiSumber) {
+            var pesan = document.createElement("div");
+            pesan.className = "mp-pesan-cepat";
+            pesan.innerHTML = "<p>Hubungi Penjual — kirim pesan ke penjual:</p>" +
+              '<span class="mp-pesan-gelembung">Apa ini masih ada?</span>';
+            var aksi = document.createElement("div");
+            aksi.className = "mp-detail-aksi";
+            Array.prototype.forEach.call(aksiSumber.children, function (a) {
+              aksi.appendChild(a.cloneNode(true));
+            });
+            pesan.appendChild(aksi);
+            isi.appendChild(pesan);
+          }
+
+          var deskripsi = ambil(".mp-sumber-deskripsi");
+          if (deskripsi) {
+            var bagian = document.createElement("div");
+            bagian.className = "mp-detail-bagian";
+            var hDesk = document.createElement("h3");
+            hDesk.textContent = "Deskripsi";
+            var pDesk = document.createElement("p");
+            pDesk.className = "mp-detail-deskripsi";
+            pDesk.innerHTML = deskripsi.innerHTML;
+            bagian.appendChild(hDesk);
+            bagian.appendChild(pDesk);
+            isi.appendChild(bagian);
+          }
+          var rincian = ambil(".mp-rincian");
+          if (rincian) {
+            var bagian2 = document.createElement("div");
+            bagian2.className = "mp-detail-bagian";
+            var hRin = document.createElement("h3");
+            hRin.textContent = "Rincian kendaraan";
+            bagian2.appendChild(hRin);
+            bagian2.appendChild(rincian.cloneNode(true));
+            isi.appendChild(bagian2);
+          }
+          tambahTeks(".mp-detail-catatan", "p", "mp-detail-catatan");
+
+          if (hero) hero.hidden = true;
+          if (daftarBungkus) daftarBungkus.hidden = true;
+          detail.hidden = false;
+          detail.scrollIntoView({ block: "start" });
+          if (judul) judul.focus({ preventScroll: true });
+        }
+
+        function tutupDetail() {
+          detail.hidden = true;
+          if (hero) hero.hidden = false;
+          if (daftarBungkus) daftarBungkus.hidden = false;
+          if (tombolTerakhir) {
+            tombolTerakhir.scrollIntoView({ block: "center" });
+            tombolTerakhir.focus({ preventScroll: true });
+          }
+        }
+
+        Array.prototype.forEach.call(
+          halaman.querySelectorAll("[data-mp-buka]"),
+          function (tombol) {
+            tombol.addEventListener("click", function () { bukaDetail(tombol); });
+          });
+        kembali.addEventListener("click", tutupDetail);
+      })();
+    </script>
+    <script>
+      (function () {
         // Halaman terpisah di berkas yang sama:
         // - Oleh-Oleh Khas Lingga: alamat #oleh-oleh-khas-lingga.
         // - Pesan Ojek: alamat #pesan-ojek membuka pilihan Ojek Darat
@@ -4835,13 +5169,15 @@
         //   kecamatan, berpola Jasa Tukang Bangunan.
         // - Jual Beli Kendaraan: alamat #jual-beli-kendaraan
         //   (atau #jual-beli); daftar kendaraan dijual berpola
-        //   kartu ringkas foto kendaraan + merek/tipe + harga
-        //   singkat, detailnya (spesifikasi/tahun/STNK-BPKB/
-        //   alamat/nomor HP/tombol Hubungi Penjual) terbuka lewat
-        //   tombol Selengkapnya, sama seperti kartu tukang. Di
-        //   halamannya ada kolom pencarian khusus kendaraan
-        //   ("Mau cari kendaraan apa?") yang menyaring daftarnya
-        //   langsung saat mengetik.
+        //   Marketplace: grid 3 kolom ke samping foto kendaraan + harga +
+        //   judul singkat, mengklik foto membuka tampilan detail
+        //   (galeri/judul/harga/status Tersedia/lokasi/deskripsi/
+        //   merek/tahun/STNK-BPKB/alamat/tanggal ditawarkan/
+        //   tombol Hubungi Penjual) dengan tombol kembali ke
+        //   daftar. Di halamannya ada kolom pencarian khusus
+        //   kendaraan ("Mau cari kendaraan apa?") paling atas di
+        //   bawah judul, yang menyaring grid langsung saat
+        //   mengetik.
         // - Kafe and Resto: alamat #kafe-and-resto (atau
         //   #kafe-resto); daftar kafe dan restoran berpola kartu
         //   ringkas foto tempat + nama + jam buka singkat,
