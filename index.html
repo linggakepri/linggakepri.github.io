@@ -3756,11 +3756,9 @@
       .nav-pesan .notif-pesan{display:grid}
       .nav-pesan .notif-pesan[hidden],
       .pesan-mengambang .notif-pesan[hidden]{display:none}
-      .pesan-page .ojek-hero{
-        border-color:#7f1d3a;
-        background:linear-gradient(135deg,#3d0a1c,var(--surface) 64%);
-      }
-      .pesan-page .ojek-hero h1 .accent{color:#fb7185}
+      /* Kotak penjelasan "Pesan Saya" sudah dihapus; tombol
+         Cari Teman tampil ringkas di paling atas halaman. */
+      .pesan-page .pesan-cari-aksi{margin-top:0}
       .pesan-page .ojek-tag{background:#3d0a1c;color:#fda4af}
       .pesan-page .ojek-tag-kosong{background:var(--sea-soft);color:var(--sea-deep)}
       .pesan-isi{max-width:760px;margin-inline:auto}
@@ -6271,31 +6269,15 @@
     
     <div class="ojek-page pesan-page" id="halamanPesan" hidden>
       <div class="wrap">
-        <div class="ojek-hero">
-          <div class="ojek-hero-judul">
-            <span class="logo-ojek-besar ikon-besar-wrap" aria-hidden="true"><svg class="ikon-minimal ikon-besar" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="38" height="27" rx="4"/><path d="m6 14 18 14L42 14"/></svg></span>
-            <h1 id="pesanJudul" tabindex="-1">Pesan <span class="accent">Saya</span></h1>
-          </div>
-          <p>
-            Ini <strong>kotak pesanmu</strong> dengan pengguna
-            website Kabupaten Lingga lainnya. Supaya bisa
-            saling berkirim pesan, kalian harus
-            <strong>berteman dulu</strong>: kirim permintaan
-            lewat tombol <strong>Tambah Teman</strong>, dan
-            setelah disetujui tombol Pesannya aktif. Pesan
-            yang masuk dan yang kamu kirim tampil di sini per
-            percakapan, dan bisa kamu <strong>balas
-            langsung</strong> — tanpa perlu saling tahu nomor
-            WhatsApp.
-          </p>
-          <div class="tukang-hero-aksi">
-            <a class="btn btn-cari-teman" href="#cari-teman">
+        
+        <div class="pesan-isi">
+          <div class="tukang-hero-aksi pesan-cari-aksi">
+            <a class="btn btn-cari-teman" id="pesanCariTeman"
+               href="#cari-teman">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.9-3.3 3.3-5 6.5-5s5.6 1.7 6.5 5"/><circle cx="17" cy="9" r="2.8"/><path d="M18 15.3c2.3.4 3.7 1.9 4.3 4.2"/></svg>
               Cari teman untuk dikirimi pesan
             </a>
           </div>
-        </div>
-        <div class="pesan-isi">
           
           <div class="permintaan-teman" id="permintaanTeman" hidden>
             <div class="tukang-daftar-head">
@@ -7227,7 +7209,7 @@
             document.title = "Pesan — Kabupaten Lingga Kepulauan Riau";
             document.dispatchEvent(new CustomEvent("halaman-pesan"));
             window.scrollTo(0, 0);
-            if (!pertamaKali) document.getElementById("pesanJudul").focus({ preventScroll: true });
+            if (!pertamaKali) document.getElementById("pesanCariTeman").focus({ preventScroll: true });
           } else if (keLogin) {
             document.title = hash === "#daftar"
               ? "Daftar — Kabupaten Lingga Kepulauan Riau"
