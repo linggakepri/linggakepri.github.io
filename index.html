@@ -13377,6 +13377,15 @@
          disimpan ke database; klasifikasi jalan di perangkat.
          Selagi memindai foto tangkapan, garis merah berjalan
          naik-turun di atas foto dan hilang begitu hasil tampil.
+         Efek suara halus (WebAudio, tanpa berkas suara): bunyi
+         pemindai lembut selagi memindai setelah Tangkap ditekan,
+         bunyi berhasil dua nada naik bila barang dikenali dan
+         ada padanannya, dan bunyi berbeda dua nada turun bila
+         tidak dikenali / tanpa padanan / gagal. Suara hanya
+         dimulai dari ketukan Tangkap (interaksi pengguna, supaya
+         tidak diblokir browser), volumenya kecil, berhenti saat
+         hasil tampil atau pengguna meninggalkan Scan, dan gagal
+         audio tidak mengganggu alur Scan sama sekali.
          Barang tidak dikenali / keyakinan rendah / tidak ada
          padanan: tampil persis "Barang tidak dikenali.
          Silakan scan yang lainnya." plus tombol Scan Lagi.
@@ -13445,6 +13454,151 @@
           }
         }
 
+        /* ---------- efek suara Scan (WebAudio) ----------
+           Bunyi dibuat langsung dengan osilator, tanpa berkas
+           suara: sapuan nada lembut berulang selagi memindai
+           (seirama garis merah 1,5 detik), dua nada naik bila
+           berhasil dikenali dan ada padanannya, dua nada turun
+           yang lebih rendah bila tidak dikenali / tanpa
+           padanan / gagal. Konteks audio hanya dibuat dan
+           dibangunkan di dalam ketukan Tangkap (interaksi
+           pengguna), jadi browser tidak memblokirnya dan tidak
+           ada suara sebelum pengguna mengetuk Tangkap. Volume
+           sengaja kecil supaya tidak mengganggu. Semua jalur
+           audio dibungkus try/catch: bila audio gagal, alur
+           Scan tetap jalan seperti biasa tanpa suara. */
+        var konteksAudioScan = null;
+        var pengaturSuaraPindai = null; /* interval bunyi memindai */
+        var suaraScanAktif = false;     /* Tangkap sedang diproses */
+        var suaraHasilSudah = false;    /* bunyi hasil sudah dimainkan */
+
+        function siapkanAudioScan() {
+          try {
+            var KelasAudio = window.AudioContext ||
+              window.webkitAudioContext;
+            if (!KelasAudio) return;
+            if (!konteksAudioScan) konteksAudioScan = new KelasAudio();
+            if (konteksAudioScan.state === "suspended" &&
+                konteksAudioScan.resume) {
+              var janji = konteksAudioScan.resume();
+              if (janji && janji.catch) janji.catch(function () {});
+            }
+          } catch (e) { /* audio gagal: Scan tetap jalan */ }
+        }
+
+        function mainkanNadaScan(frekAwal, frekAkhir, tunda, durasi,
+            volume, tipe) {
+          try {
+            var ctx = konteksAudioScan;
+            if (!ctx || ctx.state !== "running") return;
+            var mulai = ctx.currentTime + (tunda || 0);
+            var osilator = ctx.createOscillator();
+            var penguat = ctx.createGain();
+            osilator.type = tipe || "sine";
+            osilator.frequency.setValueAtTime(frekAwal, mulai);
+            osilator.frequency.exponentialRampToValueAtTime(
+              Math.max(1, frekAkhir), mulai + durasi);
+            penguat.gain.setValueAtTime(0.0001, mulai);
+            penguat.gain.exponentialRampToValueAtTime(
+              volume, mulai + 0.02);
+            penguat.gain.exponentialRampToValueAtTime(
+              0.0001, mulai + durasi);
+            osilator.connect(penguat);
+            penguat.connect(ctx.destination);
+            osilator.start(mulai);
+            osilator.stop(mulai + durasi + 0.05);
+          } catch (e) { /* audio gagal: Scan tetap jalan */ }
+        }
+
+        function hentikanSuaraPindai() {
+          if (pengaturSuaraPindai) {
+            window.clearInterval(pengaturSuaraPindai);
+            pengaturSuaraPindai = null;
+          }
+        }
+
+        /* Berhenti total: pindah halaman, tab disembunyikan,
+           atau Scan Lagi — tidak ada bunyi yang tertinggal
+           berbunyi di halaman lain. */
+        function hentikanSemuaSuaraScan() {
+          hentikanSuaraPindai();
+          suaraScanAktif = false;
+        }
+
+        /* Bunyi pemindai halus selagi AI memindai foto dan
+           mencocokkannya ke website/database. Dibatasi sekitar
+           15 detik supaya tidak berbunyi terus bila model /
+           database lama menjawab; bunyi hasil akhirnya tetap
+           dimainkan sesudah itu. */
+        function mulaiSuaraMemindai() {
+          hentikanSuaraPindai();
+          if (!suaraScanAktif) return;
+          var batas = Date.now() + 15000;
+          function denyut() {
+            if (!suaraScanAktif || !diHalamanScan() ||
+                Date.now() > batas) {
+              hentikanSuaraPindai();
+              return;
+            }
+            try {
+              if (konteksAudioScan &&
+                  konteksAudioScan.state === "suspended" &&
+                  konteksAudioScan.resume) {
+                var janji = konteksAudioScan.resume();
+                if (janji && janji.then) {
+                  janji.then(function () {
+                    if (suaraScanAktif && diHalamanScan()) {
+                      mainkanNadaScan(880, 1318, 0, 0.3, 0.028);
+                    }
+                  }).catch(function () {});
+                  return;
+                }
+              }
+            } catch (e) { /* audio gagal: Scan tetap jalan */ }
+            mainkanNadaScan(880, 1318, 0, 0.3, 0.028);
+          }
+          denyut();
+          pengaturSuaraPindai = window.setInterval(denyut, 1500);
+        }
+
+        /* Bunyi hasil, sekali saja untuk satu Tangkap:
+           berhasil = dua nada naik; tidak dikenali / gagal =
+           dua nada turun yang lebih rendah dan berbeda. */
+        function bunyiHasilScan(berhasil) {
+          if (!suaraScanAktif || suaraHasilSudah) return;
+          suaraHasilSudah = true;
+          hentikanSuaraPindai();
+          if (!diHalamanScan()) {
+            suaraScanAktif = false;
+            return;
+          }
+          function mainkan() {
+            if (berhasil) {
+              mainkanNadaScan(1046, 1046, 0, 0.14, 0.05);
+              mainkanNadaScan(1568, 1568, 0.15, 0.22, 0.05);
+            } else {
+              mainkanNadaScan(440, 415, 0, 0.18, 0.045, "triangle");
+              mainkanNadaScan(349, 330, 0.2, 0.26, 0.045, "triangle");
+            }
+          }
+          try {
+            if (konteksAudioScan &&
+                konteksAudioScan.state === "suspended" &&
+                konteksAudioScan.resume) {
+              var janji = konteksAudioScan.resume();
+              if (janji && janji.then) {
+                janji.then(function () {
+                  if (suaraScanAktif && diHalamanScan()) mainkan();
+                  suaraScanAktif = false;
+                }).catch(function () { suaraScanAktif = false; });
+                return;
+              }
+            }
+          } catch (e) { /* audio gagal: Scan tetap jalan */ }
+          mainkan();
+          suaraScanAktif = false;
+        }
+
         /* Barang tidak dikenali / keyakinan rendah / tidak ada
            padanan di website/database: tampilkan persis kata
            ini (permintaan Firdaus) plus tombol Scan Lagi. */
@@ -13452,6 +13606,7 @@
           "Barang tidak dikenali. Silakan scan yang lainnya.";
         function tampilkanTidakDikenali() {
           hentikanGarisPindai();
+          bunyiHasilScan(false); /* bunyi tidak dikenali */
           tombolScanLagi.textContent = "Scan Lagi";
           tombolScanLagi.hidden = false;
           aturStatus(PESAN_TIDAK_DIKENALI, "gagal");
@@ -13593,6 +13748,7 @@
           }
           var nomor = ++nomorPermintaan;
           nomorPengenalan++; /* hasil pengenalan lama dibatalkan */
+          hentikanSemuaSuaraScan(); /* bunyi Tangkap lama berhenti */
           hentikanGarisPindai();
           memintaKamera = true;
           bingkai.hidden = false;
@@ -13859,6 +14015,7 @@
             });
             profilScan.hidden = false;
             if (sumber === "tangkap" && !adaHasilLain) {
+              bunyiHasilScan(true); /* dikenali: ada padanan di database */
               aturStatus("Tidak ditemukan barang yang cocok di website, tapi ditemukan profil pengguna terkait di database — lihat di bawah.", "sukses");
             }
           }).catch(function () {
@@ -13869,6 +14026,7 @@
             if (nomor !== nomorPencarianProfil) return;
             profilScan.hidden = true;
             if (sumber === "tangkap" && !adaHasilLain) {
+              bunyiHasilScan(false); /* tidak ada padanan yang bisa dipastikan */
               aturStatus("Tidak ditemukan barang yang cocok di website untuk \u201c" +
                 (namaTampil || teks) + "\u201d, dan database profil belum bisa dimuat (koneksi atau tabelnya). Ketuk Scan Lagi untuk mencoba lagi sebentar lagi.", "gagal");
             }
@@ -14015,6 +14173,7 @@
 
           if (sumber === "tangkap") {
             if (menu.length || daftar.length) {
+              bunyiHasilScan(true); /* dikenali dan ada padanan di website */
               aturStatus("Ini yang cocok untuk \u201c" + namaTampil + "\u201d di website. Profil pengguna terkait juga dicari di database.", "sukses");
             } else {
               /* Website kosong: status sementara selagi database
@@ -14261,8 +14420,10 @@
              foto selagi AI melihat objek yang mencolok dan
              mencocokkannya ke website/database; garisnya
              hilang begitu hasil tampil (prosesPrediksi /
-             prosesHasil / gagal memuat model). */
+             prosesHasil / gagal memuat model). Bunyi pemindai
+             halus berjalan bersama garisnya. */
           mulaiGarisPindai();
+          mulaiSuaraMemindai();
           var mulaiMemindai = Date.now();
           if (teksKenali) teksKenali.textContent = "Memindai gambar…";
           if (daftarLabelKenali) daftarLabelKenali.innerHTML = "";
@@ -14291,6 +14452,7 @@
           }).catch(function () {
             if (nomor !== nomorPengenalan) return;
             hentikanGarisPindai();
+            bunyiHasilScan(false); /* model gagal: bunyi tidak berhasil */
             if (teksKenali) teksKenali.textContent = "Pengenalan gambar belum bisa jalan.";
             aturCatatanKenali("Model pengenalan gambar gagal dimuat dari internet (CDN) atau tidak jalan di browser ini, jadi foto belum dikenali otomatis. Periksa koneksi lalu ketuk Scan Lagi. Foto ini tidak dikirim ke mana pun.");
             aturStatus("Pengenalan gambar gagal dimuat, jadi foto belum dikenali otomatis. Periksa koneksi lalu ketuk Scan Lagi.", "gagal");
@@ -14325,6 +14487,14 @@
             return;
           }
           if (navigator.vibrate) navigator.vibrate(60);
+          /* Efek suara dimulai dari ketukan Tangkap ini saja
+             (interaksi pengguna): konteks audio dibuat /
+             dibangunkan sekarang supaya tidak diblokir browser,
+             lalu bunyi memindai jalan di kenaliGambar. Gagal
+             audio tidak mengganggu tangkapan. */
+          suaraScanAktif = true;
+          suaraHasilSudah = false;
+          siapkanAudioScan();
           matikanKamera();
           if (fotoTangkap) fotoTangkap.src = dataFoto;
           if (panelTangkap) panelTangkap.hidden = false;
@@ -14370,12 +14540,18 @@
            (visibilitychange/pagehide). Permintaan izin kamera
            yang masih berjalan ikut dibatalkan matikanKamera. */
         window.addEventListener("hashchange", function () {
-          if (!diHalamanScan() && (sedangScan || memintaKamera)) {
-            matikanKamera();
-            aturStatus("");
+          if (!diHalamanScan()) {
+            /* Meninggalkan Scan: bunyi memindai ikut berhenti,
+               tidak berbunyi di halaman lain. */
+            hentikanSemuaSuaraScan();
+            if (sedangScan || memintaKamera) {
+              matikanKamera();
+              aturStatus("");
+            }
           }
         });
         function kameraBerhentiOtomatis() {
+          hentikanSemuaSuaraScan();
           if (!(sedangScan || memintaKamera)) return;
           matikanKamera();
           bingkai.hidden = false;
