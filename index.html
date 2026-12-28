@@ -3193,7 +3193,6 @@
         background:var(--sea-soft);color:var(--sea-deep);margin-bottom:16px;
       }
       .login-ikon .ikon-minimal{width:32px;height:32px}
-      .login-ikon[hidden],.login-kartu h1[hidden]{display:none}
       .login-kartu h1{margin:0;font-size:30px;line-height:1.15}
       .login-kartu h1:focus{outline:none}
       .login-sub{margin:8px 0 0;color:var(--muted);font-size:15.5px}
@@ -3280,7 +3279,14 @@
       .login-lupa a:focus-visible{outline:3px solid var(--sand);outline-offset:1px;border-radius:8px}
             /* Profil setelah masuk */
       .login-profil{margin-top:22px;display:grid;gap:16px}
-      .login-profil-atas{display:flex;align-items:center;gap:15px}
+      .login-profil-atas{display:flex;align-items:flex-start;gap:15px}
+      /* Kolom foto profil: foto bulat di atas, tombol Edit
+         Profil kecil tepat di bawahnya. */
+      .login-profil-foto{
+        display:flex;flex-direction:column;align-items:center;
+        gap:6px;flex:none;
+      }
+      .login-profil-identitas{padding-top:8px;min-width:0}
       /* Foto profil bulat bisa diketuk untuk upload gambar dari
          HP; lencana kamera kecil di sudutnya menandakan itu.
          Isinya bisa foto unggahan, inisial berwarna, atau ikon
@@ -3358,8 +3364,8 @@
       .login-keluar:disabled{opacity:.65;cursor:wait}
       /* Ringkasan profil setelah masuk: data profil tampil dulu
          sebagai ringkasan; form foto + data profil disembunyikan
-         di balik tombol/menu Edit Profil yang jelas di bawah
-         ringkasan. Ketuk Edit Profil membuka panel edit yang
+         di balik tombol Edit Profil kecil tepat di bawah foto
+         profil. Ketuk Edit Profil membuka panel edit yang
          berisi panel foto dan form data yang sudah ada, lengkap
          dengan tombol Batal untuk kembali ke ringkasan tanpa
          menyimpan perubahan data. */
@@ -3384,13 +3390,16 @@
       .profil-ringkasan-daftar dd.kosong{
         color:var(--muted);font-weight:500;font-style:italic;
       }
+      /* Tombol Edit Profil: kecil, tepat di bawah foto profil,
+         dengan tulisan kecil. */
       .tombol-edit-profil{
-        font:inherit;font-weight:800;font-size:16.5px;cursor:pointer;
-        width:100%;min-height:54px;border:0;border-radius:999px;
-        background:#c4a8ff;color:#2a1660;padding:14px 20px;
-        display:inline-flex;align-items:center;justify-content:center;gap:10px;
+        font:inherit;font-weight:800;font-size:11.5px;line-height:1.2;
+        cursor:pointer;min-height:30px;border:0;border-radius:999px;
+        background:#c4a8ff;color:#2a1660;padding:6px 10px;
+        display:inline-flex;align-items:center;justify-content:center;gap:5px;
+        white-space:nowrap;
       }
-      .tombol-edit-profil svg{width:20px;height:20px;flex:none}
+      .tombol-edit-profil svg{width:12px;height:12px;flex:none}
       .tombol-edit-profil:hover{filter:brightness(1.07)}
       .tombol-edit-profil:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
       .tombol-edit-profil:disabled{opacity:.65;cursor:wait}
@@ -6147,10 +6156,7 @@
             <button class="cari-teman-hapus" id="hapusCariTeman" type="button" hidden>Hapus</button>
           </div>
         </form>
-        <div class="tukang-hero-aksi">
-          <a class="btn btn-cari-teman" href="#login">Isi
-            profilku supaya tampil di sini</a>
-        </div>
+        
         <div class="profil-teman-detail" id="detailProfilTeman" hidden>
           <button type="button" class="profil-teman-kembali"
                   id="kembaliDaftarTeman">
@@ -6164,14 +6170,16 @@
                 tabindex="-1"></h2>
             <p class="profil-teman-lokasi" data-profil-lokasi></p>
             <p class="profil-teman-bio" data-profil-bio></p>
-            <p class="profil-teman-info-terkunci"
-               data-profil-info-terkunci hidden>
-              Lokasi dan bio pengguna ini terlihat setelah
-              pertemanan kalian disetujui.</p>
             
             <div class="aksi-teman aksi-teman-besar"
                  data-profil-aksi></div>
           </article>
+        </div>
+        <div class="tukang-hero-aksi">
+          <a class="btn btn-cari-teman" href="#login">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+            Isi profilku supaya tampil di sini
+          </a>
         </div>
         <div class="tukang-daftar">
           <div class="tukang-daftar-head">
@@ -6216,10 +6224,6 @@
             <span class="sekitar-label profil-teman-jarak"
                   data-profil-jarak hidden></span>
             <p class="profil-teman-bio" data-profil-bio></p>
-            <p class="profil-teman-info-terkunci"
-               data-profil-info-terkunci hidden>
-              Lokasi dan bio pengguna ini terlihat setelah
-              pertemanan kalian disetujui.</p>
             
             <div class="aksi-teman aksi-teman-besar"
                  data-profil-aksi></div>
@@ -6374,6 +6378,38 @@
                 Nomor ini tersimpan di perangkat ini, jadi terisi
                 otomatis saat kamu membuka Login lagi.</p>
               </div>
+              
+              <div class="login-field" id="alamatWrap" hidden>
+                <label for="alamatDaftar">Alamat</label>
+                <input id="alamatDaftar" name="alamat_tempat_tinggal"
+                       type="text" maxlength="160"
+                       placeholder="Contoh: Desa Batu Berdaun, RT 01/RW 02"
+                       autocomplete="street-address"
+                       autocapitalize="words" enterkeyhint="next"
+                       aria-describedby="bantuanAlamatDaftar" />
+                <p class="login-bantuan" id="bantuanAlamatDaftar">Alamat
+                tempat tinggalmu. Hanya tersimpan di akunmu dan tidak
+                ditampilkan ke publik.</p>
+              </div>
+              <div class="login-field" id="kecamatanWrap" hidden>
+                <label for="kecamatanDaftar">Kecamatan</label>
+                <select id="kecamatanDaftar" name="kecamatan"
+                        aria-describedby="bantuanKecamatanDaftar">
+                  <option value="">Pilih kecamatan</option>
+                  <option value="Singkep">Kecamatan Singkep</option>
+                  <option value="Singkep Barat">Kecamatan Singkep Barat</option>
+                  <option value="Lingga">Kecamatan Lingga</option>
+                  <option value="Lingga Utara">Kecamatan Lingga Utara</option>
+                  <option value="Lingga Timur">Kecamatan Lingga Timur</option>
+                  <option value="Senayang">Kecamatan Senayang</option>
+                  <option value="Selayar">Kecamatan Selayar</option>
+                  <option value="Kepulauan Posek">Kecamatan Kepulauan Posek</option>
+                  <option value="Bakung Serumpun">Kecamatan Bakung Serumpun</option>
+                </select>
+                <p class="login-bantuan" id="bantuanKecamatanDaftar">Kecamatan
+                tempat tinggalmu di Kabupaten Lingga. Kecamatan ini
+                tampil di menu Cari Teman.</p>
+              </div>
               <div class="login-field">
                 <label for="password">Kata sandi</label>
                 <div class="login-sandi">
@@ -6400,14 +6436,23 @@
           <div class="login-profil" id="loginProfil" hidden>
             <div class="login-profil-atas">
               
-              <button type="button" class="login-avatar-btn" id="profilAvatarBtn"
-                      aria-label="Ubah foto profil: upload gambar dari HP">
-                <span class="login-avatar" id="profilAvatar" aria-hidden="true">?</span>
-                <span class="login-avatar-lencana" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
-              </button>
+              <div class="login-profil-foto">
+                <button type="button" class="login-avatar-btn" id="profilAvatarBtn"
+                        aria-label="Ubah foto profil: upload gambar dari HP">
+                  <span class="login-avatar" id="profilAvatar" aria-hidden="true">?</span>
+                  <span class="login-avatar-lencana" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+                </button>
+                
+                <button type="button" class="tombol-edit-profil"
+                        id="tombolEditProfil" aria-expanded="false"
+                        aria-controls="panelEditProfil">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                  Edit Profil
+                </button>
+              </div>
               <input type="file" id="inputFotoProfil" accept="image/*" hidden
                      aria-label="Pilih gambar untuk foto profil" />
-              <div>
+              <div class="login-profil-identitas">
                 <p class="login-profil-nama" id="profilNama"></p>
                 <p class="login-profil-nomor" id="profilNomor"></p>
               </div>
@@ -6452,12 +6497,6 @@
                   <dd id="ringkasanBio">Belum diisi</dd>
                 </div>
               </dl>
-              <button type="button" class="tombol-edit-profil"
-                      id="tombolEditProfil" aria-expanded="false"
-                      aria-controls="panelEditProfil">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
-                Edit Profil
-              </button>
             </div>
             <p class="login-status sukses" id="statusProfil" role="status"
                aria-live="polite" hidden></p>
@@ -7224,7 +7263,14 @@
               detail: { mode: hash === "#daftar" ? "daftar" : "masuk" }
             }));
             window.scrollTo(0, 0);
-            if (!pertamaKali) document.getElementById("loginJudul").focus({ preventScroll: true });
+            if (!pertamaKali) {
+              var judulLogin = document.getElementById("loginJudul");
+              /* Saat sudah masuk, judul Profil disembunyikan;
+                 fokus pindah ke foto profil di kartu akun. */
+              (judulLogin.hidden
+                ? document.getElementById("profilAvatarBtn")
+                : judulLogin).focus({ preventScroll: true });
+            }
           } else if (keOleh) {
             document.title = "Oleh-Oleh Khas Lingga — Kabupaten Lingga Kepulauan Riau";
             window.scrollTo(0, 0);
@@ -7979,8 +8025,16 @@
          email yang terlihat/diminta: nomor dinormalisasi
          (08xx -> 628xx, +62xx -> 628xx) lalu dipetakan internal
          ke email sintetis <nomor>@linggakepri.app untuk Supabase
-         Auth yang sama. Nama dan nomor telepon disimpan di
-         user_metadata (full_name, nama, nomor_telepon, phone);
+         Auth yang sama. Form Daftar berisi nama lengkap, nomor
+         telepon, alamat, pilihan kecamatan (9 kecamatan
+         Kabupaten Lingga), dan kata sandi; kabupaten tidak
+         ditanyakan, tetap Lingga. Nama, nomor telepon, alamat,
+         kabupaten Lingga, dan kecamatan disimpan di
+         user_metadata (full_name, nama, nomor_telepon, phone,
+         alamat_tempat_tinggal, alamat, kabupaten, kecamatan),
+         dan setelah daftar berhasil kecamatan disalin ke tabel
+         profil_publik lewat upsertProfilPublik (alamat tidak
+         ikut ke tabel publik);
          profil menampilkan nomor telepon, bukan email sintetis.
          Setelah masuk pengguna juga bisa mengubah foto profil
          (upload gambar dari HP yang dikompres jadi JPEG maks
@@ -8024,6 +8078,11 @@
         var tabDaftar = document.getElementById("tabDaftar");
         var namaWrap = document.getElementById("namaWrap");
         var inputNama = document.getElementById("name");
+        var alamatWrap = document.getElementById("alamatWrap");
+        var inputAlamatDaftar = document.getElementById("alamatDaftar");
+        var kecamatanWrap = document.getElementById("kecamatanWrap");
+        var inputKecamatanDaftar =
+          document.getElementById("kecamatanDaftar");
         var inputAkun = document.getElementById("username");
         var inputSandi = document.getElementById("password");
         var lihatSandi = document.getElementById("lihatSandi");
@@ -8034,7 +8093,7 @@
         var lupaWrap = document.getElementById("lupaWrap");
         var judul = document.getElementById("loginJudul");
         var sub = document.getElementById("loginSub");
-        var ikonLogin = document.getElementById("loginIkon");
+        var loginIkon = document.getElementById("loginIkon");
         var formWrap = document.getElementById("loginFormWrap");
         var profil = document.getElementById("loginProfil");
         var profilAvatar = document.getElementById("profilAvatar");
@@ -8258,8 +8317,10 @@
           tampilkanNilai(ringkasanBio, meta.bio || meta.catatan || "");
         }
         /* Buka/tutup panel Edit Profil: ringkasan dan tombol
-           Edit Profil tampil saat panel tertutup, panel foto +
-           form data tampil saat panel terbuka. Foto bulat di
+           Edit Profil kecil di bawah foto profil tampil saat
+           panel tertutup, panel foto + form data tampil saat
+           panel terbuka (tombol kecil itu disembunyikan selama
+           panel terbuka, seperti sebelumnya). Foto bulat di
            ringkasan membuka panel edit; di dalam panel, foto
            bulat itu membuka pemilih gambar dari HP. */
         function aturModeEditProfil(terbuka) {
@@ -8267,6 +8328,7 @@
           if (profilRingkasan) profilRingkasan.hidden = modeEditProfil;
           if (panelEditProfil) panelEditProfil.hidden = !modeEditProfil;
           if (tombolEditProfil) {
+            tombolEditProfil.hidden = modeEditProfil;
             tombolEditProfil.setAttribute("aria-expanded",
               modeEditProfil ? "true" : "false");
           }
@@ -8391,11 +8453,13 @@
             ? "Buka halaman Profil" : "Buka halaman Login");
           if (masuk) {
             var nama = namaPengguna(sesi.user);
-            /* Sudah masuk: ikon orang, judul Profil, dan
-               tulisan sambutan tidak ditampilkan; langsung
-               kartu akun pengguna. */
+            /* Kepala Profil (ikon orang, judul "Profil", dan
+               tulisan penjelasan) dihapus atas permintaan
+               Firdaus; yang tampil langsung kartu akunnya.
+               Kepala ini hanya tampil di form Login/Daftar. */
+            judul.textContent = "Profil";
             judul.hidden = true;
-            if (ikonLogin) ikonLogin.hidden = true;
+            if (loginIkon) loginIkon.hidden = true;
             sub.textContent = "";
             sub.hidden = true;
             profilNama.textContent = nama;
@@ -8425,9 +8489,9 @@
                Keluar, atau sesi berakhir): nomor telepon
                terakhir terisi otomatis dari simpanan. */
             isiNomorLoginTersimpan();
-            judul.hidden = false;
-            if (ikonLogin) ikonLogin.hidden = false;
             judul.textContent = mode === "daftar" ? "Daftar" : "Login";
+            judul.hidden = false;
+            if (loginIkon) loginIkon.hidden = false;
             sub.hidden = false;
             sub.textContent = mode === "daftar"
               ? "Daftar cukup pakai nama, nomor telepon, dan kata " +
@@ -8454,14 +8518,15 @@
           tabMasuk.setAttribute("aria-pressed", daftar ? "false" : "true");
           tabDaftar.setAttribute("aria-pressed", daftar ? "true" : "false");
           namaWrap.hidden = !daftar;
+          if (alamatWrap) alamatWrap.hidden = !daftar;
+          if (kecamatanWrap) kecamatanWrap.hidden = !daftar;
           lupaWrap.hidden = daftar;
-          judul.hidden = false;
-          if (ikonLogin) ikonLogin.hidden = false;
           judul.textContent = daftar ? "Daftar" : "Login";
           sub.hidden = false;
           sub.textContent = daftar
-            ? "Daftar cukup pakai nama, nomor telepon, dan kata " +
-              "sandi — tanpa email."
+            ? "Daftar pakai nama lengkap, nomor telepon, alamat, " +
+              "kecamatan, dan kata sandi — tanpa email. " +
+              "Kabupatennya tetap Lingga."
             : "Masuk cukup pakai nomor telepon dan kata sandi — " +
               "tanpa email.";
           submit.textContent = daftar ? "Daftar" : "Masuk";
@@ -8469,11 +8534,16 @@
           gantiMode.textContent = daftar ? "Masuk" : "Daftar";
           /* Penanda untuk pengelola kata sandi Chrome/Google:
              kata sandi baru saat Daftar, kata sandi yang sudah
-             ada saat Masuk. Nama hanya wajib saat Daftar (kolomnya
-             disembunyikan saat Masuk). */
+             ada saat Masuk. Nama, alamat, dan kecamatan hanya
+             wajib saat Daftar (kolomnya disembunyikan saat
+             Masuk). */
           inputSandi.setAttribute("autocomplete",
             daftar ? "new-password" : "current-password");
           inputNama.required = daftar;
+          if (inputAlamatDaftar) inputAlamatDaftar.required = daftar;
+          if (inputKecamatanDaftar) {
+            inputKecamatanDaftar.required = daftar;
+          }
           pesanStatus("");
         }
         /* Nomor yang diketik di form Login langsung tersimpan di
@@ -8596,7 +8666,11 @@
         form.addEventListener("submit", function (e) {
           e.preventDefault();
           if (sibuk || sesi) return;
-          var nama = inputNama.value.trim();
+          var nama = inputNama.value.trim().slice(0, 80);
+          var alamat = inputAlamatDaftar
+            ? inputAlamatDaftar.value.trim().slice(0, 160) : "";
+          var kecamatan = inputKecamatanDaftar
+            ? inputKecamatanDaftar.value : "";
           var nomor = normalkanNomor(inputAkun.value);
           var sandi = inputSandi.value;
           if (mode === "daftar" && !nama) {
@@ -8607,6 +8681,18 @@
           if (!nomor) {
             pesanStatus("Isi nomor telepon yang benar, contoh: 0812-3456-7890.", "gagal");
             inputAkun.focus();
+            return;
+          }
+          if (mode === "daftar" && !alamat) {
+            pesanStatus("Isi dulu alamat tempat tinggal kamu.", "gagal");
+            if (inputAlamatDaftar) inputAlamatDaftar.focus();
+            return;
+          }
+          if (mode === "daftar" &&
+              DAFTAR_KECAMATAN.indexOf(kecamatan) === -1) {
+            pesanStatus("Pilih dulu kecamatan tempat tinggal kamu " +
+              "di Kabupaten Lingga.", "gagal");
+            if (inputKecamatanDaftar) inputKecamatanDaftar.focus();
             return;
           }
           inputAkun.value = formatNomor(nomor);
@@ -8629,9 +8715,14 @@
           var janji = daftar
             ? panggilAuth("/auth/v1/signup", {
                 email: emailSintetis(nomor), password: sandi,
+                /* Metadata akun: nama lengkap, nomor telepon,
+                   alamat, dan kecamatan dari form Daftar.
+                   Kabupaten tidak ditanyakan, tetap Lingga. */
                 data: {
                   full_name: nama, nama: nama,
-                  nomor_telepon: nomor, phone: nomor
+                  nomor_telepon: nomor, phone: nomor,
+                  alamat_tempat_tinggal: alamat, alamat: alamat,
+                  kabupaten: "Lingga", kecamatan: kecamatan
                 }
               })
             : panggilAuth("/auth/v1/token?grant_type=password", {
@@ -8661,6 +8752,13 @@
                 refresh_token: d.refresh_token || "",
                 user: d.user
               });
+              /* Baru daftar: langsung salin profil ke
+                 profil_publik supaya kecamatan (dan kabupaten
+                 Lingga) dari form Daftar tampil di Cari Teman
+                 tanpa menunggu pengguna menyimpan Edit Profil.
+                 Alamat tidak ikut disalin — hanya ada di
+                 user_metadata pribadi. */
+              if (daftar) upsertProfilPublik();
               pesanProfil(daftar
                 ? "Pendaftaran berhasil — selamat datang, " +
                   namaPengguna(d.user) + "!"
@@ -8781,8 +8879,10 @@
             });
         }
         /* Salin profil ke tabel publik profil_publik untuk menu
-           Cari Teman, setiap kali pengguna menyimpan profil
-           (data maupun foto/ikon). PRIVASI: yang disalin HANYA
+           Cari Teman, setiap kali pengguna baru daftar dan setiap
+           kali menyimpan profil (data maupun foto/ikon).
+           Kabupaten tetap Lingga bila metadata belum berisi.
+           PRIVASI: yang disalin HANYA
            id, nama, foto_profil, kabupaten, kecamatan, dan bio.
            Nomor WhatsApp/kontak pribadi dan alamat lengkap tidak
            pernah dikirim ke tabel ini — keduanya hanya ada di
@@ -8798,7 +8898,7 @@
             id: sesi.user.id,
             nama: meta.full_name || meta.nama || meta.name || "",
             foto_profil: meta.foto_profil || meta.ikon_profil || null,
-            kabupaten: meta.kabupaten || "",
+            kabupaten: meta.kabupaten || "Lingga",
             kecamatan: meta.kecamatan || "",
             bio: meta.bio || ""
           };
@@ -8931,7 +9031,8 @@
           if (!sibukFoto && inputFotoProfil) inputFotoProfil.click();
         }
         /* Menu Edit Profil di dalam halaman Profil: tombol Edit
-           Profil di bawah ringkasan membuka panel foto + form
+           Profil kecil tepat di bawah foto profil membuka panel
+           foto + form
            data; tombol Batal menutup panel dan mengembalikan
            isian form ke data akun (perubahan data yang belum
            disimpan dibuang). Foto/ikon yang diganti di panel
@@ -10047,14 +10148,11 @@
             tujuan.kotak.querySelector("[data-profil-lokasi]");
           var bioEl =
             tujuan.kotak.querySelector("[data-profil-bio]");
-          var terkunciEl = tujuan.kotak
-            .querySelector("[data-profil-info-terkunci]");
           if (lokasiEl) {
             lokasiEl.hidden = !terlihat ||
               !lokasiEl.textContent;
           }
           if (bioEl) bioEl.hidden = !terlihat;
-          if (terkunciEl) terkunciEl.hidden = terlihat;
         }
         /* Buka halaman profil satu orang dari kartu yang
            diketuk: hanya profil orang itu yang tampil. */
@@ -11235,9 +11333,16 @@
                     null, null, true, "Coba lagi", true);
                   return;
                 }
+                /* Akun yang sedang masuk tidak ditampilkan di
+                   daftar sekitarmu sendiri; hitungan pengguna
+                   di bawah memakai daftar tersaring ini. */
+                var sesiKini = sesiPengguna();
+                var idSayaKini = ((sesiKini && sesiKini.user &&
+                  sesiKini.user.id) || idSaya || "")
+                  .toString().trim().toLowerCase();
                 var dekat = hasil.data.filter(function (b) {
                   return b && typeof b === "object" &&
-                    teks(b.id) !== idSaya &&
+                    teks(b.id).toLowerCase() !== idSayaKini &&
                     isFinite(Number(b.jarak_meter)) &&
                     Number(b.jarak_meter) <= 1000;
                 }).sort(function (a, b) {
