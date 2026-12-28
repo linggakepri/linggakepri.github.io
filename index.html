@@ -31,6 +31,15 @@
               hashAwal === "#daftar") {
             document.documentElement.classList.add("halaman-login-aktif");
           }
+          /* Halaman Scan (#scan/#scan-qr) tampil tanpa menu-menu
+             atas dan tanpa kolom pencarian (tidak ada fungsinya
+             di Scan); di atas hanya logo Beranda dan ikon Pesan.
+             Tandai sejak awal supaya menu atasnya tidak sempat
+             berkedip tampil. Skrip rute di bawah memperbarui
+             tanda ini setiap alamat berubah; menu bawah tetap. */
+          if (hashAwal === "#scan" || hashAwal === "#scan-qr") {
+            document.documentElement.classList.add("halaman-scan-aktif");
+          }
         } catch (e) {
           /* Bila deteksi gagal, tombol Download APK tetap tampil
              seperti biasa. */
@@ -4344,6 +4353,52 @@
       @media (max-width:380px){
         #atas .pasang-iklan-sec{padding-top:268px}
       }
+
+      /* ---------- halaman Scan tanpa menu atas & pencarian ----------
+         Permintaan Firdaus: khusus halaman Scan (#scan/#scan-qr;
+         kelas halaman-scan-aktif dipasang skrip awal di <head>
+         dan diperbarui skrip rute), menu-menu bagian atas
+         (panel menu warna-warni) dan kolom pencarian atas
+         dihilangkan karena tidak ada fungsinya di Scan. Di atas
+         hanya tersisa logo Beranda di kiri (klik/ketuk menuju
+         Beranda #atas) dan ikon Pesan menyala bertitik merah di
+         kanan. Menu bawah (.bilah-bawah) tetap tampil, dan
+         pencarian kecocokan setelah Tangkap tetap otomatis dari
+         pengenalan gambar, bukan lewat kolom pencarian atas.
+         Aturan ini ditaruh paling akhir supaya menimpa aturan
+         panel/bar atas sebelumnya. */
+      html.halaman-scan-aktif .nav-links,
+      html.halaman-scan-aktif .nav-cari,
+      html.halaman-scan-aktif .nav-login,
+      html.halaman-scan-aktif .brand-name,
+      html.halaman-scan-aktif .menu-mengambang-cari,
+      html.halaman-scan-aktif .menu-mengambang-baris,
+      html.halaman-scan-aktif .cari-panel,
+      html.halaman-scan-aktif .cari-latar{display:none !important}
+      /* Bar atas layar besar: logo di kiri, Pesan di kanan. */
+      html.halaman-scan-aktif .brand-group{
+        flex:1 1 100%;width:100%;justify-content:space-between;
+      }
+      html.halaman-scan-aktif .nav-pesan{margin-left:auto}
+      @media (max-width:640px){
+        /* Di HP logo + Pesan tampil dari panel mengambang;
+           bar atas biasa disembunyikan seluruhnya supaya kolom
+           pencarian/Login tidak ikut tampil di lebar menengah. */
+        html.halaman-scan-aktif .nav{display:none !important}
+        /* Panel mengambang jadi bar ramping: logo Beranda di
+           kiri, ikon Pesan menyala di kanan, tanpa pencarian
+           dan tanpa grid menu warna-warni di bawahnya. */
+        html.halaman-scan-aktif .menu-mengambang-atas{
+          justify-content:space-between;width:100%;
+        }
+        html.halaman-scan-aktif .pesan-mengambang{margin-left:auto}
+        /* Panel atas kini ramping, jadi ruang kosong di atas
+           isi Scan dikurangi: judul + kamera langsung naik. */
+        html.halaman-scan-aktif .scan-page{padding-top:86px}
+      }
+      @media (max-width:380px){
+        html.halaman-scan-aktif .scan-page{padding-top:82px}
+      }
     </style>
   </head>
   <body>
@@ -7502,6 +7557,27 @@
              supaya tidak melayang di atas form Login/Daftar. */
           document.documentElement.classList.toggle(
             "halaman-login-aktif", keLogin);
+          /* Halaman Scan tampil tanpa menu-menu atas dan tanpa
+             kolom pencarian (tidak ada fungsinya di Scan); di
+             atas hanya logo Beranda dan ikon Pesan, menu bawah
+             tetap tampil. Panel pencarian yang sedang terbuka
+             ikut ditutup supaya tidak melayang di atas kamera. */
+          document.documentElement.classList.toggle(
+            "halaman-scan-aktif", keScan);
+          if (keScan) {
+            var panelCariScan = document.getElementById("panelCari");
+            var latarCariScan = document.getElementById("latarCari");
+            if (panelCariScan) panelCariScan.hidden = true;
+            if (latarCariScan) latarCariScan.hidden = true;
+            ["cariBtnAtas", "cariBtnHp"].forEach(
+              function (idTombolCari) {
+                var tombolCariScan =
+                  document.getElementById(idTombolCari);
+                if (tombolCariScan) {
+                  tombolCariScan.setAttribute("aria-expanded", "false");
+                }
+              });
+          }
           if (keLogin) {
             var panelCariLogin = document.getElementById("panelCari");
             var latarCariLogin = document.getElementById("latarCari");
