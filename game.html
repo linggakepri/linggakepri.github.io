@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Game Antar Pulau Lingga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg:#dff3f7;--ink:#073b4c;--panel:#ffffff;--accent:#ff7b00;--accent2:#0096c7;
+    --bottom: max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  @media (prefers-color-scheme:dark){:root{--bg:#06222e;--ink:#e8f7fb;--panel:#0b3547}}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Nunito",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+    min-height:100dvh;padding-bottom:var(--bottom);overscroll-behavior:none;
+  }
+  .wrap{max-width:540px;margin:0 auto;padding:10px 10px calc(10px + var(--bottom));display:flex;flex-direction:column;gap:8px;min-height:100dvh}
+  /* HUD */
+  .hud{display:flex;align-items:stretch;gap:8px}
+  .stat{flex:1;background:var(--panel);border-radius:14px;padding:6px 10px;text-align:center;box-shadow:0 2px 0 rgba(0,60,80,.15)}
+  .stat small{display:block;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+  .stat b{font-family:"Fredoka",sans-serif;font-size:22px;line-height:1.05}
+  #lives{font-size:16px;letter-spacing:1px;white-space:nowrap}
+  .iconbtn{width:48px;min-height:48px;border:0;border-radius:14px;background:var(--panel);color:var(--ink);font-size:21px;cursor:pointer;box-shadow:0 2px 0 rgba(0,60,80,.15)}
+  .iconbtn:active{transform:translateY(2px);box-shadow:none}
+  /* Route */
+  .route{background:var(--panel);border-radius:14px;padding:8px 12px 10px;box-shadow:0 2px 0 rgba(0,60,80,.15)}
+  .route-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;font-size:14px}
+  .route-top .cargo{font-size:12.5px;font-weight:800;opacity:.75;text-align:right}
+  .track{position:relative;height:10px;background:#bfe6ef;border-radius:99px;margin:10px 11px 0}
+  @media (prefers-color-scheme:dark){.track{background:#14506a}}
+  .fill{position:absolute;inset:0 auto 0 0;width:0%;background:linear-gradient(90deg,#00b4d8,#06d6a0);border-radius:99px;transition:width .2s linear}
+  .boatdot{position:absolute;top:50%;left:0%;transform:translate(-50%,-58%);font-size:20px;transition:left .2s linear;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+  .fuelrow{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;font-weight:900}
+  .fueltrack{flex:1;height:10px;background:#ffe3c2;border-radius:99px;overflow:hidden}
+  .fuelfill{height:100%;width:100%;background:linear-gradient(90deg,#ff7b00,#ffb703);border-radius:99px}
+  .fuelfill.low{background:linear-gradient(90deg,#d90429,#ff7b00)}
+  /* Stage */
+  .stage{position:relative;flex:1;min-height:380px;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(0,60,80,.28), inset 0 0 0 3px rgba(255,255,255,.35);touch-action:none;background:#0a7ea4}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .banner{
+    position:absolute;left:50%;top:16%;transform:translate(-50%,-50%) scale(.8);z-index:5;
+    background:rgba(255,255,255,.96);color:#073b4c;border-radius:18px;padding:12px 20px;text-align:center;
+    font-family:"Fredoka",sans-serif;font-weight:700;font-size:clamp(19px,5.4vw,27px);line-height:1.15;
+    box-shadow:0 10px 28px rgba(0,40,60,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90%;
+  }
+  .banner small{display:block;font-family:"Nunito",sans-serif;font-weight:900;font-size:14px;color:#ff7b00;margin-top:3px}
+  .banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  /* Overlays */
+  .overlay{
+    position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:22px;background:linear-gradient(180deg,rgba(4,70,100,.42),rgba(3,45,70,.66));color:#fff;
+  }
+  .overlay[hidden]{display:none}
+  .overlay .big-boat{font-size:64px;line-height:1;animation:bob 1.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+  @media (prefers-reduced-motion:reduce){.overlay .big-boat{animation:none}}
+  .overlay h1{font-family:"Fredoka",sans-serif;font-size:clamp(30px,8.5vw,44px);line-height:1.05;margin:8px 0 4px;text-shadow:0 3px 0 rgba(0,40,60,.45)}
+  .overlay h1 .hl{color:#ffd166}
+  .overlay p{margin:4px 0;font-weight:800;font-size:15.5px;max-width:380px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+  .howto{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px;max-width:440px}
+  .howto span{background:rgba(255,255,255,.94);color:#073b4c;font-weight:900;font-size:13px;border-radius:99px;padding:7px 12px}
+  .playbtn{
+    margin-top:18px;border:0;cursor:pointer;font-family:"Fredoka",sans-serif;font-weight:700;font-size:23px;color:#fff;
+    background:linear-gradient(180deg,#ff9e2c,#ff6d00);padding:15px 42px;border-radius:99px;min-height:60px;
+    box-shadow:0 6px 0 #c24e00,0 14px 26px rgba(0,0,0,.35);
+  }
+  .playbtn:active{transform:translateY(5px);box-shadow:0 1px 0 #c24e00}
+  .finalscore{font-family:"Fredoka",sans-serif;font-size:52px;color:#ffd166;line-height:1;margin:6px 0}
+  /* Controls */
+  .controls{display:flex;gap:10px;align-items:stretch}
+  .ctl{
+    flex:1;min-height:72px;border:0;border-radius:18px;cursor:pointer;color:#fff;
+    font-family:"Fredoka",sans-serif;font-weight:700;font-size:19px;user-select:none;-webkit-user-select:none;touch-action:none;
+    box-shadow:0 5px 0 rgba(0,50,70,.45);
+  }
+  .ctl:active,.ctl.held{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,50,70,.45);filter:brightness(1.12)}
+  .ctl small{display:block;font-family:"Nunito",sans-serif;font-size:11.5px;font-weight:900;opacity:.9}
+  #btnLeft,#btnRight{background:linear-gradient(180deg,#00b4d8,#0077b6);font-size:30px}
+  #btnGas{background:linear-gradient(180deg,#06d6a0,#049a72);flex:1.25}
+  .hint{text-align:center;font-size:12.5px;font-weight:800;opacity:.7;margin:0}
+  @media (min-width:700px){ .stage{min-height:520px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hud">
+    <div class="stat"><small>Skor</small><b id="score">0</b></div>
+    <div class="stat"><small>Nyawa</small><b id="lives">❤️❤️❤️</b></div>
+    <div class="stat"><small>Pulau</small><b id="islands">0</b></div>
+    <button class="iconbtn" id="btnSound" aria-label="Suara hidup atau mati">🔊</button>
+    <button class="iconbtn" id="btnPause" aria-label="Jeda">⏸️</button>
+  </div>
+
+  <div class="route">
+    <div class="route-top">
+      <span id="routeLabel">⚓ Dabo Singkep → Daik Lingga</span>
+      <span class="cargo" id="cargoLabel">🧑‍🤝‍🧑 Antar 3 penumpang</span>
+    </div>
+    <div class="track"><div class="fill" id="routeFill"></div><div class="boatdot" id="boatDot">⛵</div></div>
+    <div class="fuelrow"><span>⛽ Bensin</span><div class="fueltrack"><div class="fuelfill" id="fuelFill"></div></div><span id="fuelPct">100%</span></div>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="game"></canvas>
+    <div class="banner" id="banner"></div>
+
+    <div class="overlay" id="startScreen">
+      <div class="big-boat">⛵</div>
+      <h1>Pompong<br><span class="hl">Antar Pulau Lingga</span></h1>
+      <p>Antar penumpang &amp; oleh-oleh keliling Kabupaten Lingga. Hindari karang, ambil ikan bilis dan bensin!</p>
+      <div class="howto">
+        <span>👆 Geser layar</span><span>◀ ▶ Tombol arah</span><span>🪨 Hindari karang</span><span>🐟 Ambil ikan +10</span><span>⛽ Isi bensin</span>
+      </div>
+      <button class="playbtn" id="btnStart">▶ &nbsp;MULAI BERLAYAR</button>
+      <p style="font-size:13px;opacity:.9">Dabo Singkep • Batu Berdaun • Daik Lingga • Pancur • Senayang • Jagoh</p>
+    </div>
+
+    <div class="overlay" id="overScreen" hidden>
+      <div class="big-boat">🌊</div>
+      <h1 id="overTitle">Pompong Kandas!</h1>
+      <p id="overMsg">Tidak apa-apa, coba lagi ya.</p>
+      <div class="finalscore" id="finalScore">0</div>
+      <p id="overStats"></p>
+      <button class="playbtn" id="btnAgain">🔄 &nbsp;MAIN LAGI</button>
+    </div>
+
+    <div class="overlay" id="pauseScreen" hidden>
+      <div class="big-boat">⚓</div>
+      <h1>Berlabuh Dulu</h1>
+      <p>Pompong sedang berhenti sebentar.</p>
+      <button class="playbtn" id="btnResume">▶ &nbsp;LANJUT BERLAYAR</button>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="ctl" id="btnLeft" aria-label="Belok kiri">◀<small>KIRI</small></button>
+    <button class="ctl" id="btnGas" aria-label="Gas cepat">🚀 GAS<small>lebih cepat, bensin boros</small></button>
+    <button class="ctl" id="btnRight" aria-label="Belok kanan">▶<small>KANAN</small></button>
+  </div>
+  <p class="hint">Di komputer: tombol panah ◀ ▶ untuk belok, tahan ↑ untuk gas. Atau geser pompong dengan jari / mouse.</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var canvas=document.getElementById('game'), ctx=canvas.getContext('2d');
+  var stage=document.getElementById('stage');
+  var W=0,H=0,DPR=1;
+  function resize(){
+    var r=stage.getBoundingClientRect();
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=Math.max(280,r.width); H=Math.max(320,r.height);
+    canvas.width=W*DPR; canvas.height=H*DPR;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    if(player){ player.y=H-105; player.x=Math.max(36,Math.min(W-36,player.x||W/2)); }
+  }
+  window.addEventListener('resize',resize);
+
+  var ROUTES=[
+    {from:'Dabo Singkep', to:'Daik Lingga', cargo:'🧑‍🤝‍🧑 Antar 3 penumpang'},
+    {from:'Daik Lingga', to:'Batu Berdaun', cargo:'🐟 Bawa ikan bilis kering'},
+    {from:'Batu Berdaun', to:'Pancur', cargo:'🎁 Antar oleh-oleh khas Lingga'},
+    {from:'Pancur', to:'Senayang', cargo:'🧑‍🤝‍🧑 Antar 5 penumpang'},
+    {from:'Senayang', to:'Jagoh', cargo:'🥥 Bawa kelapa & sagu'},
+    {from:'Jagoh', to:'Dabo Singkep', cargo:'🐟 Bawa hasil laut segar'},
+    {from:'Dabo Singkep', to:'Batu Berdaun', cargo:'🏠 Antar warga pulang kampung'},
+    {from:'Batu Berdaun', to:'Daik Lingga', cargo:'🎁 Antar oleh-oleh khas Lingga'}
+  ];
+
+  var state='ready'; // ready | playing | paused | over
+  var player=null, obstacles=[], items=[], decors=[], particles=[], floaters=[];
+  var score=0,best=0,lives=3,fuel=100,islandCount=0,legIndex=0,legDist=0,legGoal=900;
+  var speed=0, baseSpeed=2.6, spawnT=0,itemT=0,decorT=0,waveOff=0,shake=0,invuln=0,time=0;
+  var keys={left:false,right:false,gas:false};
+  var dragX=null;
+  var soundOn=true, audio=null;
+
+  var el={
+    score:document.getElementById('score'), lives:document.getElementById('lives'),
+    islands:document.getElementById('islands'), route:document.getElementById('routeLabel'),
+    cargo:document.getElementById('cargoLabel'), fill:document.getElementById('routeFill'),
+    dot:document.getElementById('boatDot'), fuelFill:document.getElementById('fuelFill'),
+    fuelPct:document.getElementById('fuelPct'), banner:document.getElementById('banner'),
+    start:document.getElementById('startScreen'), over:document.getElementById('overScreen'),
+    pause:document.getElementById('pauseScreen')
+  };
+  var bannerTimer=null;
+  function showBanner(html,ms){
+    el.banner.innerHTML=html; el.banner.classList.add('show');
+    clearTimeout(bannerTimer);
+    bannerTimer=setTimeout(function(){el.banner.classList.remove('show');},ms||2200);
+  }
+  function beep(freq,dur,type,vol,slide){
+    if(!soundOn) return;
+    try{
+      if(!audio) audio=new (window.AudioContext||window.webkitAudioContext)();
+      if(audio.state==='suspended') audio.resume();
+      var o=audio.createOscillator(), g=audio.createGain(), t=audio.currentTime;
+      o.type=type||'sine'; o.frequency.setValueAtTime(freq,t);
+      if(slide) o.frequency.exponentialRampToValueAtTime(slide,t+dur);
+      g.gain.setValueAtTime(vol||0.12,t);
+      g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+      o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t+dur);
+    }catch(e){}
+  }
+  function jingle(){ [523,659,784,1047].forEach(function(f,i){ setTimeout(function(){beep(f,.22,'triangle',.14);},i*110); }); }
+
+  function reset(){
+    score=0;lives=3;fuel=100;islandCount=0;legIndex=0;legDist=0;legGoal=900;
+    baseSpeed=2.6; obstacles=[];items=[];decors=[];particles=[];floaters=[];
+    spawnT=30;itemT=70;decorT=0;shake=0;invuln=0;
+    player={x:W/2,y:H-105,vx:0,tilt:0,r:26};
+    updateHUD();
+  }
+  function updateHUD(){
+    el.score.textContent=score;
+    el.lives.textContent=lives>0?('❤️'.repeat(lives)):'💔';
+    el.islands.textContent=islandCount;
+    var r=ROUTES[legIndex%ROUTES.length];
+    el.route.textContent='⚓ '+r.from+' → '+r.to;
+    el.cargo.textContent=r.cargo;
+    var p=Math.min(100,legDist/legGoal*100);
+    el.fill.style.width=p+'%'; el.dot.style.left=p+'%';
+    var f=Math.max(0,Math.round(fuel));
+    el.fuelFill.style.width=f+'%';
+    el.fuelFill.className='fuelfill'+(f<28?' low':'');
+    el.fuelPct.textContent=f+'%';
+  }
+
+  function startGame(){
+    resize(); reset();
+    el.start.hidden=true; el.over.hidden=true; el.pause.hidden=true;
+    state='playing';
+    showBanner('⚓ Berangkat dari '+ROUTES[0].from+'!<small>Tujuan: '+ROUTES[0].to+'</small>',2400);
+    beep(392,.18,'triangle',.13,587);
+  }
+  function gameOver(title,msg){
+    state='over';
+    if(score>best) best=score;
+    document.getElementById('overTitle').textContent=title;
+    document.getElementById('overMsg').textContent=msg;
+    document.getElementById('finalScore').textContent=score;
+    document.getElementById('overStats').textContent=
+      '🏝️ '+islandCount+' pulau dicapai  •  ⭐ Skor terbaik sesi ini: '+best;
+    el.over.hidden=false;
+    beep(220,.5,'sawtooth',.08,110);
+  }
+  function arriveIsland(){
+    var r=ROUTES[legIndex%ROUTES.length];
+    islandCount++; score+=100; fuel=Math.min(100,fuel+45);
+    legIndex++; legDist=0; legGoal=900+islandCount*90;
+    baseSpeed=Math.min(5.4,2.6+islandCount*0.28);
+    var next=ROUTES[legIndex%ROUTES.length];
+    showBanner('🏝️ Sampai di '+r.to+'!<small>+100 poin • bensin ditambah • lanjut ke '+next.to+'</small>',2600);
+    jingle(); confetti();
+    obstacles=obstacles.filter(function(o){return o.y<player.y-190;});
+    updateHUD();
+  }
+  function confetti(){
+    var colors=['#ffd166','#06d6a0','#ff7b00','#00b4d8','#ef476f'];
+    for(var i=0;i<46;i++){
+      particles.push({x:W/2+(Math.random()-.5)*W*.7,y:60+Math.random()*40,
+        vx:(Math.random()-.5)*3,vy:1+Math.random()*3,r:3+Math.random()*4,
+        c:colors[i%colors.length],life:70+Math.random()*40,conf:true});
+    }
+  }
+  function splash(x,y,n,color){
+    for(var i=0;i<(n||14);i++){
+      particles.push({x:x,y:y,vx:(Math.random()-.5)*4,vy:-Math.random()*3.4,
+        r:2+Math.random()*3.4,c:color||'rgba(255,255,255,.9)',life:26+Math.random()*18,grav:.16});
+    }
+  }
+  function floater(x,y,text,color){
+    floaters.push({x:x,y:y,text:text,color:color||'#fff',life:52});
+  }
+
+  function spawnObstacle(){
+    var kinds=['rock','rock','log','boat','whirl'];
+    var kind=kinds[Math.floor(Math.random()*kinds.length)];
+    var x=44+Math.random()*(W-88);
+    obstacles.push({kind:kind,x:x,y:-56,r:kind==='boat'?27:(kind==='whirl'?30:24),
+      rot:Math.random()*6.28,drift:kind==='boat'?(Math.random()<.5?-0.55:0.55):0,seed:Math.random()*10});
+  }
+  function spawnItem(){
+    var roll=Math.random();
+    var kind=roll<0.52?'fish':(roll<0.74?'fuel':(roll<0.9?'star':'passenger'));
+    items.push({kind:kind,x:42+Math.random()*(W-84),y:-40,r:19,seed:Math.random()*10});
+  }
+  function spawnDecor(){
+    var side=Math.random()<.5?0:1;
+    decors.push({x:side?W-8:8,y:-90,side:side,w:56+Math.random()*46,
+      palms:2+Math.floor(Math.random()*3),house:Math.random()<.55,seed:Math.random()*10});
+  }
+
+  function hitObstacle(o){
+    if(invuln>0) return;
+    lives--; invuln=95; shake=14;
+    splash(player.x,player.y,26,'rgba(255,220,180,.95)');
+    beep(160,.32,'sawtooth',.14,70);
+    floater(player.x,player.y-52,'💥 Nabrak!','#ffd166');
+    obstacles.splice(obstacles.indexOf(o),1);
+    updateHUD();
+    if(lives<=0) gameOver('Pompong Kandas!','Pompong rusak kena karang. Tidak apa-apa, coba lagi ya, Kapten!');
+    else showBanner('💥 Aduh, nabrak!<small>Nyawa tinggal '+lives+' — hati-hati ya</small>',1500);
+  }
+  function collect(it){
+    if(it.kind==='fish'){ score+=10; floater(it.x,it.y-24,'🐟 +10','#b8f7ff'); beep(880,.13,'sine',.11,1320); }
+    else if(it.kind==='star'){ score+=25; floater(it.x,it.y-24,'⭐ +25','#ffd166'); beep(1047,.18,'triangle',.13,1568); }
+    else if(it.kind==='passenger'){ score+=30; floater(it.x,it.y-24,'🧑 Penumpang naik +30','#c8ffd8'); beep(659,.16,'triangle',.12,988); }
+    else if(it.kind==='fuel'){ fuel=Math.min(100,fuel+34); floater(it.x,it.y-24,'⛽ Bensin +34','#ffe3b3'); beep(440,.2,'triangle',.12,660); }
+    splash(it.x,it.y,10);
+    updateHUD();
+  }
+
+  function update(){
+    time++;
+    var gas=keys.gas&&state==='playing';
+    speed=baseSpeed*(gas?1.65:1);
+    waveOff=(waveOff+speed)%46;
+
+    // steering
+    var steer=0;
+    if(keys.left) steer-=1;
+    if(keys.right) steer+=1;
+    if(dragX!==null&&player){
+      var dx=dragX-player.x;
+      player.vx+=Math.max(-1,Math.min(1,dx/26))*0.85;
+    }
+    player.vx+=steer*0.62;
+    player.vx*=0.84;
+    player.x+=player.vx;
+    if(player.x<36){player.x=36;player.vx=0;}
+    if(player.x>W-36){player.x=W-36;player.vx=0;}
+    player.tilt+=((Math.max(-.34,Math.min(.34,player.vx*.045)))-player.tilt)*.14;
+    player.y=H-105+Math.sin(time*.09)*3;
+
+    // wake
+    if(time%3===0) particles.push({x:player.x+(Math.random()-.5)*16,y:player.y+34,
+      vx:(Math.random()-.5)*.6,vy:2.2,r:3+Math.random()*5,c:'rgba(255,255,255,.55)',life:30});
+    if(gas&&time%2===0) splash(player.x,player.y+38,2);
+
+    // progress & fuel
+    legDist+=speed*1.55;
+    fuel-=gas?0.052:0.03;
+    if(fuel<=0){ fuel=0; updateHUD(); gameOver('Bensin Habis!','Pompong berhenti di tengah laut. Ambil jeriken bensin ⛽ di perjalanan ya!'); return; }
+    if(legDist>=legGoal){ arriveIsland(); }
+
+    // spawning (makin jauh makin ramai)
+    spawnT--; itemT--; decorT--;
+    if(spawnT<=0){ spawnObstacle(); spawnT=Math.max(34,86-islandCount*6-Math.random()*26); }
+    if(itemT<=0){ spawnItem(); itemT=64+Math.random()*70; }
+    if(decorT<=0){ spawnDecor(); decorT=150+Math.random()*170; }
+
+    var i,o,it;
+    for(i=obstacles.length-1;i>=0;i--){
+      o=obstacles[i];
+      o.y+=speed+(o.kind==='boat'?1.15:0);
+      o.x+=o.drift; o.rot+=o.kind==='whirl'?0.06:0.004;
+      if(o.x<36||o.x>W-36) o.drift*=-1;
+      if(o.y>H+70){ obstacles.splice(i,1); score+=2; continue; }
+      var ddx=o.x-player.x, ddy=o.y-player.y;
+      if(ddx*ddx+ddy*ddy < Math.pow(o.r+player.r-9,2)) hitObstacle(o);
+      if(state!=='playing') return;
+    }
+    for(i=items.length-1;i>=0;i--){
+      it=items[i]; it.y+=speed;
+      if(it.y>H+50){ items.splice(i,1); continue; }
+      var ix=it.x-player.x, iy=it.y-player.y;
+      if(ix*ix+iy*iy < Math.pow(it.r+player.r,2)){ collect(it); items.splice(i,1); }
+    }
+    for(i=decors.length-1;i>=0;i--){
+      decors[i].y+=speed*0.92;
+      if(decors[i].y>H+130) decors.splice(i,1);
+    }
+    if(invuln>0) invuln--;
+    if(shake>0) shake*=0.86;
+    if(time%6===0) updateHUD();
+  }
+
+  /* ---------- Drawing ---------- */
+  function drawSea(){
+    var g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'#12a5c4'); g.addColorStop(.55,'#0a84ad'); g.addColorStop(1,'#066a94');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    // Gunung Daik silhouette far away
+    ctx.save(); ctx.globalAlpha=.20; ctx.fillStyle='#04394f';
+    ctx.beginPath();
+    ctx.moveTo(W*.52,86); ctx.lineTo(W*.66,10); ctx.lineTo(W*.72,44); ctx.lineTo(W*.79,16);
+    ctx.lineTo(W*.94,86); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha=.13;
+    ctx.beginPath(); ctx.moveTo(-10,92); ctx.lineTo(W*.2,26); ctx.lineTo(W*.42,92); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    // moving wave dashes
+    ctx.strokeStyle='rgba(255,255,255,.30)'; ctx.lineWidth=2.4; ctx.lineCap='round';
+    for(var row=-1;row<H/46+1;row++){
+      var y=row*46+waveOff;
+      for(var col=0;col<6;col++){
+        var x=((col*97+row*53)%(W+60))-30;
+        ctx.beginPath(); ctx.arc(x,y,11,Math.PI*1.08,Math.PI*1.72); ctx.stroke();
+      }
+    }
+    // sparkle
+    ctx.fillStyle='rgba(255,255,255,.35)';
+    for(var s=0;s<26;s++){
+      var sx=(s*83+((time*0.7+s*31)%40))%W, sy=(s*127+waveOff*2)%H;
+      ctx.fillRect(sx,sy,3,1.6);
+    }
+  }
+  function drawDecor(d){
+    ctx.save(); ctx.translate(d.x,d.y);
+    var dir=d.side?-1:1;
+    ctx.fillStyle='#f4d58d';
+    ctx.beginPath(); ctx.ellipse(dir*d.w*.32,0,d.w,58,0,0,6.29); ctx.fill();
+    ctx.fillStyle='#8fd18b';
+    ctx.beginPath(); ctx.ellipse(dir*d.w*.42,-6,d.w*.72,42,0,0,6.29); ctx.fill();
+    // palms
+    for(var i=0;i<d.palms;i++){
+      var px=dir*(14+i*20), py=-16+((i*23+d.seed*7)%30);
+      ctx.strokeStyle='#8a5a2b'; ctx.lineWidth=4; ctx.lineCap='round';
+      ctx.beginPath(); ctx.moveTo(px,py+16); ctx.quadraticCurveTo(px+dir*4,py,px+dir*9,py-13); ctx.stroke();
+      ctx.strokeStyle='#1f9d55'; ctx.lineWidth=3.4;
+      for(var f=0;f<5;f++){
+        var a=-2.7+f*.62;
+        ctx.beginPath(); ctx.moveTo(px+dir*9,py-13);
+        ctx.quadraticCurveTo(px+dir*9+Math.cos(a)*13,py-13+Math.sin(a)*9-4,
+                             px+dir*9+Math.cos(a)*21,py-13+Math.sin(a)*13+5);
+        ctx.stroke();
+      }
+    }
+    if(d.house){
+      var hx=dir*d.w*.55, hy=8;
+      ctx.fillStyle='#fff7e8'; ctx.fillRect(hx-13,hy-8,26,18);
+      ctx.fillStyle='#c1440e';
+      ctx.beginPath(); ctx.moveTo(hx-17,hy-8); ctx.lineTo(hx,hy-22); ctx.lineTo(hx+17,hy-8); ctx.closePath(); ctx.fill();
+      ctx.fillStyle='#7c4a21'; ctx.fillRect(hx-4,hy-1,8,11);
+    }
+    ctx.restore();
+  }
+  function drawObstacle(o){
+    ctx.save(); ctx.translate(o.x,o.y);
+    if(o.kind==='rock'){
+      ctx.fillStyle='rgba(255,255,255,.5)';
+      ctx.beginPath(); ctx.ellipse(0,12,30,9,0,0,6.29); ctx.fill();
+      ctx.fillStyle='#6c757d';
+      ctx.beginPath();
+      ctx.moveTo(-24,14); ctx.lineTo(-17,-8); ctx.lineTo(-4,-20); ctx.lineTo(11,-14);
+      ctx.lineTo(24,4); ctx.lineTo(18,15); ctx.closePath(); ctx.fill();
+      ctx.fillStyle='#8d99ae';
+      ctx.beginPath(); ctx.moveTo(-17,-8); ctx.lineTo(-4,-20); ctx.lineTo(4,-6); ctx.lineTo(-6,4); ctx.closePath(); ctx.fill();
+      ctx.fillStyle='#495057';
+      ctx.beginPath(); ctx.moveTo(11,-14); ctx.lineTo(24,4); ctx.lineTo(10,8); ctx.closePath(); ctx.fill();
+    } else if(o.kind==='log'){
+      ctx.rotate(Math.sin(o.seed)*0.7);
+      ctx.fillStyle='rgba(255,255,255,.45)';
+      ctx.beginPath(); ctx.ellipse(0,7,34,8,0,0,6.29); ctx.fill();
+      ctx.fillStyle='#8a5a2b';
+      ctx.beginPath(); ctx.ellipse(0,0,32,10,0,0,6.29); ctx.fill();
+      ctx.fillStyle='#a9713a'; ctx.fillRect(-30,-6,60,4);
+      ctx.fillStyle='#e6c79c';
+      ctx.beginPath(); ctx.ellipse(31,0,6,10,0,0,6.29); ctx.fill();
+      ctx.strokeStyle='#b08954'; ctx.lineWidth=1.6;
+      ctx.beginPath(); ctx.ellipse(31,0,3.4,6,0,0,6.29); ctx.stroke();
+    } else if(o.kind==='whirl'){
+      ctx.rotate(o.rot);
+      for(var i=0;i<3;i++){
+        ctx.strokeStyle='rgba(255,255,255,'+(0.75-i*0.18)+')'; ctx.lineWidth=4.5-i; ctx.lineCap='round';
+        ctx.beginPath(); ctx.arc(0,0,9+i*9,i*2.1,i*2.1+3.9); ctx.stroke();
+      }
+      ctx.fillStyle='#04506e'; ctx.beginPath(); ctx.arc(0,0,5.5,0,6.29); ctx.fill();
+    } else if(o.kind==='boat'){
+      ctx.rotate(Math.PI+(o.drift>0?0.14:-0.14)); // sailing toward player
+      drawBoatShape('#b23a48','#f1fa8c',0.92,false);
+    }
+    ctx.restore();
+  }
+  function drawItem(it){
+    var bobY=Math.sin(time*.11+it.seed)*3.4;
+    ctx.save(); ctx.translate(it.x,it.y+bobY);
+    ctx.fillStyle='rgba(255,255,255,.5)';
+    ctx.beginPath(); ctx.ellipse(0,14,20,6,0,0,6.29); ctx.fill();
+    ctx.font='31px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    var emoji=it.kind==='fish'?'🐟':it.kind==='fuel'?'⛽':it.kind==='star'?'⭐':'🧑';
+    // glow ring so items are easy to spot
+    ctx.strokeStyle=it.kind==='fuel'?'rgba(255,183,3,.95)':'rgba(255,255,255,.85)';
+    ctx.lineWidth=2.6; ctx.setLineDash([5,5]); ctx.lineDashOffset=-time*.6;
+    ctx.beginPath(); ctx.arc(0,0,22,0,6.29); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillText(emoji,0,1);
+    ctx.restore();
+  }
+  function drawBoatShape(hull,roof,scale,isPlayer){
+    ctx.save(); ctx.scale(scale,scale);
+    // wake foam
+    ctx.fillStyle='rgba(255,255,255,.5)';
+    ctx.beginPath(); ctx.ellipse(0,36,22,8,0,0,6.29); ctx.fill();
+    // hull (bow pointing up)
+    ctx.fillStyle=hull;
+    ctx.beginPath();
+    ctx.moveTo(0,-44);
+    ctx.quadraticCurveTo(21,-24,19,10);
+    ctx.quadraticCurveTo(18,30,10,36);
+    ctx.lineTo(-10,36);
+    ctx.quadraticCurveTo(-18,30,-19,10);
+    ctx.quadraticCurveTo(-21,-24,0,-44);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,.22)'; ctx.lineWidth=2; ctx.stroke();
+    // deck stripe
+    ctx.fillStyle='rgba(255,255,255,.85)';
+    ctx.beginPath();
+    ctx.moveTo(0,-38); ctx.quadraticCurveTo(15,-22,14,6); ctx.lineTo(-14,6);
+    ctx.quadraticCurveTo(-15,-22,0,-38); ctx.closePath(); ctx.fill();
+    // canopy roof
+    ctx.fillStyle=roof;
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(-15,-4,30,30,7); else ctx.rect(-15,-4,30,30);
+    ctx.fill(); ctx.strokeStyle='rgba(0,0,0,.18)'; ctx.stroke();
+    ctx.strokeStyle='rgba(0,0,0,.14)'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(-15,6); ctx.lineTo(15,6); ctx.moveTo(-15,16); ctx.lineTo(15,16); ctx.stroke();
+    if(isPlayer){
+      // passengers peeking at the sides
+      ctx.font='15px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText('🧑',-17,12); ctx.fillText('👩',17,12);
+      // flag
+      ctx.strokeStyle='#5b3a1a'; ctx.lineWidth=2.4;
+      ctx.beginPath(); ctx.moveTo(0,-40); ctx.lineTo(0,-56); ctx.stroke();
+      var wv=Math.sin(time*.32)*3;
+      ctx.fillStyle='#e63946';
+      ctx.beginPath(); ctx.moveTo(0,-56); ctx.lineTo(17,-52+wv); ctx.lineTo(0,-47); ctx.closePath(); ctx.fill();
+      ctx.fillStyle='#ffffff';
+      ctx.beginPath(); ctx.moveTo(0,-51.5); ctx.lineTo(11,-50+wv*.6); ctx.lineTo(0,-47); ctx.closePath(); ctx.fill();
+    }
+    // outboard motor
+    ctx.fillStyle='#343a40';
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(-6,34,12,13,3); else ctx.rect(-6,34,12,13);
+    ctx.fill();
+    ctx.restore();
+  }
+  function drawPlayer(){
+    if(invuln>0 && Math.floor(time/4)%2===0 && state==='playing') ctx.globalAlpha=.35;
+    ctx.save(); ctx.translate(player.x,player.y); ctx.rotate(player.tilt);
+    drawBoatShape('#ff7b00','#ffd166',1.06,true);
+    ctx.restore(); ctx.globalAlpha=1;
+  }
+  function drawParticles(){
+    for(var i=particles.length-1;i>=0;i--){
+      var p=particles[i];
+      p.x+=p.vx; p.y+=p.vy; if(p.grav)p.vy+=p.grav; p.life--;
+      if(p.life<=0){ particles.splice(i,1); continue; }
+      ctx.globalAlpha=Math.min(1,p.life/26);
+      ctx.fillStyle=p.c;
+      if(p.conf){ ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.life*.16); ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.5); ctx.restore(); }
+      else { ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.29); ctx.fill(); }
+    }
+    ctx.globalAlpha=1;
+  }
+  function drawFloaters(){
+    ctx.font='900 16px Nunito, sans-serif'; ctx.textAlign='center';
+    for(var i=floaters.length-1;i>=0;i--){
+      var f=floaters[i]; f.y-=1.05; f.life--;
+      if(f.life<=0){ floaters.splice(i,1); continue; }
+      ctx.globalAlpha=Math.min(1,f.life/24);
+      ctx.lineWidth=4; ctx.strokeStyle='rgba(3,50,70,.75)';
+      ctx.strokeText(f.text,f.x,f.y);
+      ctx.fillStyle=f.color; ctx.fillText(f.text,f.x,f.y);
+    }
+    ctx.globalAlpha=1;
+  }
+  function draw(){
+    ctx.save();
+    if(shake>0.4) ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+    drawSea();
+    decors.forEach(drawDecor);
+    items.forEach(drawItem);
+    obstacles.forEach(drawObstacle);
+    if(player) drawPlayer();
+    drawParticles(); drawFloaters();
+    ctx.restore();
+    if(state==='playing'&&fuel<28){
+      ctx.fillStyle='rgba(217,4,41,'+(0.10+0.07*Math.sin(time*.25))+')';
+      ctx.fillRect(0,0,W,7); ctx.fillRect(0,H-7,W,7);
+    }
+  }
+  function loop(){
+    if(state==='playing') update();
+    else { time++; waveOff=(waveOff+0.7)%46; if(player) player.y=H-105+Math.sin(time*.07)*3; }
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------- Controls ---------- */
+  function bindHold(id,key){
+    var b=document.getElementById(id);
+    function on(e){ e.preventDefault(); keys[key]=true; b.classList.add('held'); }
+    function off(e){ keys[key]=false; b.classList.remove('held'); }
+    b.addEventListener('pointerdown',on);
+    b.addEventListener('pointerup',off);
+    b.addEventListener('pointerleave',off);
+    b.addEventListener('pointercancel',off);
+    b.addEventListener('contextmenu',function(e){e.preventDefault();});
+  }
+  bindHold('btnLeft','left'); bindHold('btnRight','right'); bindHold('btnGas','gas');
+
+  function stageX(e){
+    var r=stage.getBoundingClientRect();
+    var cx=(e.touches&&e.touches[0])?e.touches[0].clientX:e.clientX;
+    return cx-r.left;
+  }
+  stage.addEventListener('pointerdown',function(e){
+    if(state!=='playing') return;
+    dragX=stageX(e);
+  });
+  stage.addEventListener('pointermove',function(e){
+    if(dragX!==null) dragX=stageX(e);
+  });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+    stage.addEventListener(ev,function(){ dragX=null; });
+  });
+
+  window.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){ keys.left=true; e.preventDefault(); }
+    if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'){ keys.right=true; e.preventDefault(); }
+    if(e.key==='ArrowUp'||e.key==='w'||e.key==='W'){ keys.gas=true; e.preventDefault(); }
+    if(e.key===' '||e.key==='Enter'){
+      if(state==='ready'||state==='over') startGame();
+      else if(state==='paused') resume();
+      e.preventDefault();
+    }
+    if(e.key==='p'||e.key==='P'||e.key==='Escape') togglePause();
+  });
+  window.addEventListener('keyup',function(e){
+    if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A') keys.left=false;
+    if(e.key==='ArrowRight'||e.key==='d'||e.key==='D') keys.right=false;
+    if(e.key==='ArrowUp'||e.key==='w'||e.key==='W') keys.gas=false;
+  });
+
+  function resume(){ if(state==='paused'){ state='playing'; el.pause.hidden=true; } }
+  function togglePause(){
+    if(state==='playing'){ state='paused'; el.pause.hidden=false; }
+    else if(state==='paused') resume();
+  }
+  document.getElementById('btnStart').addEventListener('click',startGame);
+  document.getElementById('btnAgain').addEventListener('click',startGame);
+  document.getElementById('btnResume').addEventListener('click',resume);
+  document.getElementById('btnPause').addEventListener('click',togglePause);
+  document.getElementById('btnSound').addEventListener('click',function(){
+    soundOn=!soundOn; this.textContent=soundOn?'🔊':'🔇';
+    if(soundOn) beep(784,.14,'triangle',.12);
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden&&state==='playing') togglePause();
+  });
+
+  resize(); reset();
+  // a couple of pretty islands behind the start screen
+  decors.push({x:6,y:H*.30,side:0,w:78,palms:3,house:true,seed:2});
+  decors.push({x:W-6,y:H*.62,side:1,w:88,palms:3,house:true,seed:5});
+  decors.push({x:6,y:H*.82,side:0,w:64,palms:2,house:false,seed:8});
+  updateHUD();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
