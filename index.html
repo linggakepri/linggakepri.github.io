@@ -4063,14 +4063,21 @@
          atas disembunyikan: bar atas layar besar (.nav) dan panel
          menu mengambang HP (.menu-mengambang) — termasuk tombol
          Beranda, kolom pencarian, ikon Pesan, dan semua tombol
-         menu di dalamnya. Yang tampil hanya judul besar
-         Login/Daftar dan formnya; menu bawah (.bilah-bawah)
-         tetap tampil supaya pengguna bisa kembali. Karena panel
-         atas hilang, ruang kosong di atas kartu login di HP
-         dikurangi, dan panel pencarian (bila dibuka lewat menu
-         bawah) naik ke dekat tepi atas layar. */
+         menu di dalamnya. Tumpukan tombol melayang di kanan
+         bawah (.mengambang-kanan: WhatsApp, Telepon, dan
+         Download APK) beserta status unduhan APK-nya juga
+         disembunyikan, khusus di halaman ini saja, supaya tidak
+         mengganggu proses login/pendaftaran; di halaman lain
+         ketiganya tetap tampil seperti biasa. Yang tampil hanya
+         judul besar Login/Daftar dan formnya; menu bawah
+         (.bilah-bawah) tetap tampil supaya pengguna bisa
+         kembali. Karena panel atas hilang, ruang kosong di atas
+         kartu login di HP dikurangi, dan panel pencarian (bila
+         dibuka lewat menu bawah) naik ke dekat tepi atas layar. */
       html.halaman-login-aktif .nav,
-      html.halaman-login-aktif .menu-mengambang{display:none !important}
+      html.halaman-login-aktif .menu-mengambang,
+      html.halaman-login-aktif .mengambang-kanan,
+      html.halaman-login-aktif .apk-status{display:none !important}
       html.halaman-login-aktif .login-page{padding-top:36px}
       html.halaman-login-aktif .cari-panel{top:16px}
       @media (max-width:640px){
