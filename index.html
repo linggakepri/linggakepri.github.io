@@ -816,7 +816,7 @@
         .gallery.filtered{grid-template-columns:1fr 1fr;grid-template-rows:190px;grid-auto-rows:190px}
         .folder{padding:10px 15px;font-size:14.5px}
         section{padding:48px 0}
-        .nav-links a:not(.nav-galeri):not(.nav-oleh):not(.nav-cv):not(.nav-profil):not(.nav-ojek):not(.nav-penginapan):not(.nav-rental):not(.nav-tukang):not(.nav-angkutan):not(.nav-jual-beli):not(.nav-kafe-resto){display:none}
+        .nav-links a:not(.nav-galeri):not(.nav-oleh):not(.nav-cv):not(.nav-profil):not(.nav-ojek):not(.nav-penginapan):not(.nav-rental):not(.nav-tukang):not(.nav-angkutan):not(.nav-jual-beli):not(.nav-kafe-resto):not(.nav-cari-teman){display:none}
         .brand-name small{display:none}
       }
       @media (max-width:920px){
@@ -1911,7 +1911,7 @@
          dan Beranda, Profil, serta Oleh-Oleh tetap di bar atas. */
       .menu-mengambang{display:none}
       @media (max-width:640px){
-        .nav-links a.nav-profil,.nav-links a.nav-oleh,.nav-links a.nav-ojek,.nav-links a.nav-penginapan,.nav-links a.nav-rental,.nav-links a.nav-tukang,.nav-links a.nav-angkutan,.nav-links a.nav-jual-beli,.nav-links a.nav-kafe-resto{display:none}
+        .nav-links a.nav-profil,.nav-links a.nav-oleh,.nav-links a.nav-ojek,.nav-links a.nav-penginapan,.nav-links a.nav-rental,.nav-links a.nav-tukang,.nav-links a.nav-angkutan,.nav-links a.nav-jual-beli,.nav-links a.nav-kafe-resto,.nav-links a.nav-cari-teman{display:none}
         .brand-group .nav-beranda{display:none}
         .menu-mengambang{
           position:fixed;left:8px;right:8px;top:8px;z-index:21;width:auto;
@@ -2426,7 +2426,7 @@
          kolom sisanya ruang kosong untuk menu berikutnya. */
       .nav-links{display:grid;grid-template-columns:repeat(4,auto);gap:4px;justify-content:end}
       .nav-links a{font-size:12px;min-height:30px;padding:5px 9px;justify-content:center}
-      .nav-oleh,.nav-ojek,.nav-penginapan,.nav-rental,.nav-tukang,.nav-angkutan,.nav-jual-beli,.nav-kafe-resto{
+      .nav-oleh,.nav-ojek,.nav-penginapan,.nav-rental,.nav-tukang,.nav-angkutan,.nav-jual-beli,.nav-kafe-resto,.nav-cari-teman{
         font-size:12px;padding:4px 10px 4px 6px;gap:5px;
       }
       .nav-oleh .logo-oleh-ikon,.nav-ojek .logo-ojek-ikon,
@@ -2832,7 +2832,7 @@
         /* Saat halaman digulir, panel menyusut jadi bar ikon mini
            satu baris (8 ikon saja) supaya isi halaman lega;
            kembali ke atas, grid menu tampil lagi. */
-        .menu-mengambang.panel-mini .menu-mengambang-baris{grid-template-columns:repeat(8,1fr)}
+        .menu-mengambang.panel-mini .menu-mengambang-baris{grid-template-columns:repeat(9,1fr)}
         .menu-mengambang.panel-mini .menu-mengambang-baris .menu-mengambang-item{
           min-height:42px;padding:4px 0;font-size:0;gap:0;border-radius:12px;
         }
@@ -3082,6 +3082,7 @@
       .angkutan-mengambang .ikon-minimal{color:#2dd4bf}
       .jual-beli-mengambang .ikon-minimal{color:#f9a8d4}
       .kafe-resto-mengambang .ikon-minimal{color:#e7c39a}
+      .cari-teman-mengambang .ikon-minimal{color:#fb7185}
       /* Bilah bawah: ikon garis minimalis yang sama */
       .bilah-bawah-item .ikon-minimal{width:26px;height:26px}
       .bilah-bawah-game .ikon-minimal{width:28px;height:28px;animation:joystick-goyang 2.6s ease-in-out infinite;transform-origin:50% 85%}
@@ -3109,6 +3110,7 @@
       .angkutan-page .ikon-besar-wrap{color:#2dd4bf}
       .jual-beli-page .ikon-besar-wrap{color:#f9a8d4}
       .kafe-resto-page .ikon-besar-wrap{color:#e7c39a}
+      .cari-teman-page .ikon-besar-wrap{color:#fb7185}
       .laut-hero .ikon-besar-wrap{color:var(--sea)}
 
       /* ---------- widget cuaca kecil satu baris ringkas ----------
@@ -3214,13 +3216,25 @@
       .login-field{display:grid;gap:7px}
       .login-field label{font-weight:700;font-size:14.5px}
       .login-bantuan{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
-      .login-field input{
+      .login-field input,.login-field select,.login-field textarea{
         font:inherit;font-size:16px;color:var(--ink);width:100%;
         background:var(--surface-2);border:2px solid var(--line);
         border-radius:14px;padding:12px 14px;min-height:50px;
       }
-      .login-field input::placeholder{color:#7d9aa0}
-      .login-field input:focus{outline:none;border-color:var(--sea)}
+      .login-field textarea{resize:vertical;min-height:88px;line-height:1.55}
+      .login-field input::placeholder,.login-field textarea::placeholder{color:#7d9aa0}
+      .login-field input:focus,.login-field select:focus,.login-field textarea:focus{outline:none;border-color:var(--sea)}
+      .login-field input:disabled,.login-field select:disabled,.login-field textarea:disabled{opacity:.65}
+      /* Form data profil pribadi setelah masuk: nama, alamat
+         tempat tinggal, kabupaten, kecamatan, nomor telepon
+         WhatsApp, pekerjaan, dan bio/catatan singkat. */
+      .profil-data-form{
+        display:grid;gap:14px;background:var(--surface-2);
+        border:1px solid var(--line);border-radius:18px;padding:16px;
+      }
+      .profil-data-form .login-field input,
+      .profil-data-form .login-field select,
+      .profil-data-form .login-field textarea{background:var(--surface)}
       .login-sandi{position:relative}
       .login-sandi input{padding-right:84px}
       .login-lihat{
@@ -3264,10 +3278,71 @@
             /* Profil setelah masuk */
       .login-profil{margin-top:22px;display:grid;gap:16px}
       .login-profil-atas{display:flex;align-items:center;gap:15px}
-      .login-avatar{
-        width:62px;height:62px;flex:none;border-radius:50%;display:grid;place-items:center;
-        background:var(--sea);color:#04222b;font-size:27px;font-weight:900;
+      /* Foto profil bulat bisa diketuk untuk upload gambar dari
+         HP; lencana kamera kecil di sudutnya menandakan itu.
+         Isinya bisa foto unggahan, inisial berwarna, atau ikon
+         bawaan pilihan pengguna. */
+      .login-avatar-btn{
+        position:relative;width:66px;height:66px;flex:none;padding:0;
+        background:none;border:0;border-radius:50%;cursor:pointer;
+        font-family:inherit;
       }
+      .login-avatar-btn:hover .login-avatar{filter:brightness(1.08)}
+      .login-avatar-btn:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+      .login-avatar-btn:disabled{opacity:.65;cursor:wait}
+      .login-avatar{
+        width:66px;height:66px;border-radius:50%;display:grid;place-items:center;
+        overflow:hidden;background:var(--sea);color:#04222b;
+        font-size:28px;font-weight:900;line-height:1;
+      }
+      .login-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+      .login-avatar svg{width:34px;height:34px}
+      .login-avatar-lencana{
+        position:absolute;right:-2px;bottom:-2px;width:25px;height:25px;
+        border-radius:50%;display:grid;place-items:center;
+        background:var(--sand);color:#3a2403;border:2px solid var(--surface);
+        pointer-events:none;
+      }
+      .login-avatar-lencana svg{width:14px;height:14px}
+      /* Panel ubah foto profil: upload dari HP, pilihan ikon
+         bawaan (inisial berwarna / ikon sederhana), hapus foto. */
+      .foto-profil-kontrol{
+        display:grid;gap:12px;background:var(--surface-2);
+        border:1px solid var(--line);border-radius:18px;padding:16px;
+      }
+      .foto-profil-judul{margin:0;font-weight:800;font-size:16px}
+      .foto-profil-bantuan{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+      .foto-profil-pilihan{display:flex;flex-wrap:wrap;gap:10px}
+      .foto-profil-pilihan button{
+        width:48px;height:48px;flex:none;padding:0;border-radius:50%;
+        border:2px solid transparent;cursor:pointer;font-family:inherit;
+        display:grid;place-items:center;font-size:20px;font-weight:900;line-height:1;
+      }
+      .foto-profil-pilihan button svg{width:24px;height:24px}
+      .foto-profil-pilihan button:hover{filter:brightness(1.1)}
+      .foto-profil-pilihan button:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+      .foto-profil-pilihan button[aria-pressed="true"]{
+        border-color:var(--ink);outline:2px solid var(--sand);outline-offset:2px;
+      }
+      .foto-profil-pilihan button:disabled{opacity:.6;cursor:wait}
+      .foto-profil-aksi{display:flex;flex-wrap:wrap;gap:10px}
+      .foto-profil-upload{
+        flex:1 1 160px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;
+        background:var(--sea);color:#04222b;border:0;border-radius:999px;
+        padding:12px 18px;min-height:48px;
+        display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      }
+      .foto-profil-upload svg{width:18px;height:18px;flex:none}
+      .foto-profil-upload:hover{filter:brightness(1.08)}
+      .foto-profil-upload:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+      .foto-profil-hapus{
+        flex:1 1 130px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;
+        background:transparent;color:#fca5a5;border:2px solid rgba(248,113,113,.65);
+        border-radius:999px;padding:12px 18px;min-height:48px;
+      }
+      .foto-profil-hapus:hover{background:rgba(248,113,113,.14)}
+      .foto-profil-hapus:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+      .foto-profil-upload:disabled,.foto-profil-hapus:disabled{opacity:.6;cursor:wait}
       .login-profil-nama{margin:0;font-size:21px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
       .login-profil-nomor{margin:3px 0 0;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
       .login-keluar{
@@ -3278,11 +3353,78 @@
       .login-keluar:hover{background:rgba(248,113,113,.14)}
       .login-keluar:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
       .login-keluar:disabled{opacity:.65;cursor:wait}
+
+      /* ---------- menu & halaman Cari Teman ----------
+         Menu baru di baris ketiga kolom pertama grid menu, tepat
+         di bawah Jasa Tukang Bangunan. Halaman #cari-teman
+         menampilkan profil publik pengguna (tabel Supabase
+         profil_publik): kartu foto, nama, kecamatan, kabupaten,
+         dan bio saja, tanpa kontak/alamat lengkap. */
+      .nav-cari-teman{
+        text-decoration:none;font-weight:800;font-size:13px;
+        background:#fb7185;color:#4c0519;padding:6px 13px 6px 8px;border-radius:999px;
+        display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+      }
+      .nav-links a.nav-cari-teman{color:#4c0519}
+      .nav-links a.nav-cari-teman:hover{background:#fb7185;filter:brightness(1.07)}
+      .nav-cari-teman[aria-current="page"]{outline:3px solid rgba(251,113,133,.5);outline-offset:2px}
+      .cari-teman-page .ojek-hero{
+        border-color:#7f1d3a;
+        background:linear-gradient(135deg,#3d0a1c,var(--surface) 64%);
+      }
+      .cari-teman-page .ojek-hero h1 .accent{color:#fb7185}
+      .cari-teman-page .ojek-langkah li{border-color:rgba(251,113,133,.45)}
+      .cari-teman-page .ojek-langkah b{background:#fb7185;color:#4c0519}
+      .cari-teman-page .ojek-tag{background:#3d0a1c;color:#fda4af}
+      .cari-teman-page .ojek-tag-kosong{background:var(--sea-soft);color:var(--sea-deep)}
+      .cari-teman-page .tukang-daftar h2 .accent{color:#fb7185}
+      .teman-status{margin:14px 2px 0;color:var(--muted);font-size:15px;font-weight:600}
+      .teman-grid{
+        display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+        gap:16px;margin-top:20px;align-items:start;
+      }
+      .teman-card{
+        background:var(--surface);border:1px solid var(--line);
+        border-radius:var(--radius);padding:20px;
+        display:grid;gap:12px;align-content:start;
+      }
+      .teman-atas{display:flex;align-items:center;gap:14px;min-width:0}
+      .teman-foto{
+        width:64px;height:64px;flex:none;border-radius:50%;overflow:hidden;
+        display:grid;place-items:center;background:var(--sea);color:#04222b;
+        font-size:26px;font-weight:900;line-height:1;
+      }
+      .teman-foto img{width:100%;height:100%;object-fit:cover}
+      .teman-foto svg{width:32px;height:32px}
+      .teman-nama{margin:0;font-size:19px;line-height:1.3;font-weight:800;overflow-wrap:anywhere}
+      .teman-lokasi{margin:3px 0 0;color:var(--muted);font-size:14.5px;font-weight:600;line-height:1.45}
+      .teman-bio{margin:0;color:var(--muted);font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+      .teman-kosong{
+        margin-top:20px;border:1.5px dashed #7f1d3a;background:var(--surface-2);
+        border-radius:18px;padding:22px;display:grid;gap:14px;justify-items:start;
+      }
+      .teman-kosong p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
+      .teman-kosong p strong{color:var(--ink)}
+      .teman-kosong .btn{padding:13px 20px;font-size:15px}
+      .btn-cari-teman{background:#fb7185;color:#4c0519}
+      .btn-cari-teman:hover{filter:brightness(1.07)}
+      /* Grid menu HP kini tiga baris (Cari Teman di baris ketiga),
+         jadi ruang di atas isi halaman ditambah supaya judul
+         tidak tertutup panel menu mengambang. */
       @media (max-width:640px){
-        .login-page{padding:198px 0 44px}
+        .laut,.profil-page,.oleh-page,.ojek-page{padding-top:262px}
+        section{scroll-margin-top:274px}
+        .cari-panel{top:270px}
+      }
+      @media (max-width:380px){
+        .laut,.profil-page,.oleh-page,.ojek-page{padding-top:256px}
+        .cari-panel{top:264px}
+      }
+      @media (max-width:640px){
+        .login-page{padding:262px 0 44px}
         .login-kartu{padding:24px 20px;border-radius:22px}
       }
-      @media (max-width:380px){.login-page{padding-top:192px}}
+      @media (max-width:380px){.login-page{padding-top:256px}}
     </style>
   </head>
   <body>
@@ -3337,12 +3479,17 @@
             <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 13c-2-3 2-4 0-7M26 13c-2-3 2-4 0-7"/><path d="M9 19h23v9a9 9 0 0 1-9 9h-5a9 9 0 0 1-9-9z"/><path d="M32 22h3a6 6 0 0 1 0 12h-4"/><path d="M6 43h32"/></svg>
             Kafe and Resto
           </a>
+          
+          <a class="nav-cari-teman" id="navCariTeman" href="#cari-teman" aria-label="Buka halaman Cari Teman: daftar profil publik pengguna di Kabupaten Lingga">
+            <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="16" r="7"/><path d="M4 40c1.8-6.5 6.5-10 13-10s11.2 3.5 13 10"/><circle cx="34" cy="18" r="5.5"/><path d="M36 30.5c4.5.7 7.3 3.7 8.5 8.5"/></svg>
+            Cari Teman
+          </a>
         </nav>
       </div>
     </header>
 
     
-    <nav class="menu-mengambang" aria-label="Menu Beranda, Cari, Pesan Ojek, Rental Kendaraan, Penginapan, Oleh-Oleh, Jasa Tukang Bangunan, Jasa Angkutan, Jual Beli Kendaraan, dan Kafe and Resto">
+    <nav class="menu-mengambang" aria-label="Menu Beranda, Cari, Pesan Ojek, Rental Kendaraan, Penginapan, Oleh-Oleh, Jasa Tukang Bangunan, Jasa Angkutan, Jual Beli Kendaraan, Kafe and Resto, dan Cari Teman">
       <div class="menu-mengambang-atas">
         <div class="beranda-bidang">
           <a class="menu-mengambang-item beranda-mengambang" href="#atas" aria-label="Kembali ke beranda (bagian atas halaman)">
@@ -3388,6 +3535,10 @@
           <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 13c-2-3 2-4 0-7M26 13c-2-3 2-4 0-7"/><path d="M9 19h23v9a9 9 0 0 1-9 9h-5a9 9 0 0 1-9-9z"/><path d="M32 22h3a6 6 0 0 1 0 12h-4"/><path d="M6 43h32"/></svg>
           Kafe and Resto
         </a>
+        <a class="menu-mengambang-item cari-teman-mengambang" id="cariTemanMengambang" href="#cari-teman" aria-label="Buka halaman Cari Teman: daftar profil publik pengguna di Kabupaten Lingga">
+          <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="16" r="7"/><path d="M4 40c1.8-6.5 6.5-10 13-10s11.2 3.5 13 10"/><circle cx="34" cy="18" r="5.5"/><path d="M36 30.5c4.5.7 7.3 3.7 8.5 8.5"/></svg>
+          Cari Teman
+        </a>
       </div>
     </nav>
 
@@ -3417,6 +3568,7 @@
         <button class="cari-chip" type="button" data-cari="ikan bilis">Ikan bilis</button>
         <button class="cari-chip" type="button" data-cari="oleh-oleh">Oleh-oleh</button>
         <button class="cari-chip" type="button" data-cari="pasang iklan">Pasang iklan</button>
+        <button class="cari-chip" type="button" data-cari="cari teman">Cari teman</button>
       </div>
       <ul class="cari-hasil" id="hasilCari"></ul>
     </div>
@@ -5378,6 +5530,55 @@
     </div>
 
     
+    <div class="ojek-page cari-teman-page" id="halamanCariTeman" hidden>
+      <div class="wrap">
+        <div class="ojek-hero">
+          <div class="ojek-hero-judul">
+            <span class="logo-ojek-besar ikon-besar-wrap" aria-hidden="true"><svg class="ikon-minimal ikon-besar" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="16" r="7"/><path d="M4 40c1.8-6.5 6.5-10 13-10s11.2 3.5 13 10"/><circle cx="34" cy="18" r="5.5"/><path d="M36 30.5c4.5.7 7.3 3.7 8.5 8.5"/></svg></span>
+            <h1 id="cariTemanJudul" tabindex="-1">Cari Teman di <span class="accent">Kabupaten Lingga</span></h1>
+          </div>
+          <p>
+            Kenalan dengan <strong>warga Kabupaten Lingga</strong>
+            lainnya di sini. Daftar ini berisi
+            <strong>profil pengguna</strong> yang sudah mengisi dan
+            menyimpan profilnya — ada <strong>foto, nama,
+            kecamatan, kabupaten, dan bio singkat</strong>. Demi
+            privasi, <strong>nomor WhatsApp dan alamat lengkap
+            tidak ditampilkan</strong> di sini.
+          </p>
+          <ol class="ojek-langkah">
+            <li><b>1</b> Lihat profil teman</li>
+            <li><b>2</b> Baca kecamatan &amp; bionya</li>
+            <li><b>3</b> Kenali teman sekecamatanmu</li>
+          </ol>
+          <div class="tukang-hero-aksi">
+            <a class="btn btn-cari-teman" href="#login">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+              Isi profilku supaya tampil di sini
+            </a>
+          </div>
+        </div>
+
+        <div class="tukang-daftar">
+          <div class="tukang-daftar-head">
+            <h2>Daftar <span class="accent">teman</span></h2>
+            <span class="ojek-tag ojek-tag-kosong" id="temanTag">Memuat…</span>
+          </div>
+          <p class="teman-status" id="statusCariTeman" role="status"
+             aria-live="polite">Memuat daftar teman…</p>
+          <div class="teman-grid" id="daftarTeman"></div>
+          <div class="teman-kosong" id="temanKosong" hidden>
+            <p id="temanKosongTeks"></p>
+            <a class="btn btn-cari-teman" id="temanKosongLogin"
+               href="#login">Masuk &amp; isi profilku</a>
+            <button type="button" class="btn btn-ghost"
+                    id="temanCobaLagi" hidden>Coba lagi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
     <div class="login-page" id="halamanLogin" hidden>
       <div class="wrap">
         <div class="login-kartu">
@@ -5435,14 +5636,107 @@
           </div>
           <div class="login-profil" id="loginProfil" hidden>
             <div class="login-profil-atas">
-              <span class="login-avatar" id="profilAvatar" aria-hidden="true">?</span>
+              
+              <button type="button" class="login-avatar-btn" id="profilAvatarBtn"
+                      aria-label="Ubah foto profil: upload gambar dari HP">
+                <span class="login-avatar" id="profilAvatar" aria-hidden="true">?</span>
+                <span class="login-avatar-lencana" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+              </button>
+              <input type="file" id="inputFotoProfil" accept="image/*" hidden
+                     aria-label="Pilih gambar untuk foto profil" />
               <div>
                 <p class="login-profil-nama" id="profilNama"></p>
                 <p class="login-profil-nomor" id="profilNomor"></p>
               </div>
             </div>
+            <div class="foto-profil-kontrol">
+              <p class="foto-profil-judul">Foto profil</p>
+              <p class="foto-profil-bantuan">Ketuk foto bulat di atas
+              untuk upload gambar dari HP kamu, atau pilih salah satu
+              ikon bawaan di bawah ini. Pilihanmu tersimpan di akunmu,
+              jadi tampil lagi setiap kamu masuk.</p>
+              <div class="foto-profil-pilihan" id="pilihanIkonProfil"
+                   role="group" aria-label="Pilihan ikon profil bawaan"></div>
+              <div class="foto-profil-aksi">
+                <button type="button" class="foto-profil-upload" id="tombolUploadFoto">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+                  Upload foto dari HP
+                </button>
+                <button type="button" class="foto-profil-hapus" id="tombolHapusFoto" hidden>Hapus foto</button>
+              </div>
+            </div>
             <p class="login-status sukses" id="statusProfil" role="status"
                aria-live="polite" hidden></p>
+            
+            <form class="profil-data-form" id="formProfilData">
+              <p class="foto-profil-judul">Data profil pribadi</p>
+              <p class="foto-profil-bantuan">Isi atau ubah data
+              profilmu di bawah ini, lalu ketuk Simpan profil. Nama,
+              foto, kabupaten, kecamatan, dan bio akan tampil di
+              menu Cari Teman. Alamat tempat tinggal dan nomor
+              telepon WhatsApp hanya tersimpan di akunmu dan tidak
+              ditampilkan ke publik.</p>
+              <div class="login-field">
+                <label for="profilFormNama">Nama lengkap</label>
+                <input id="profilFormNama" name="nama_lengkap" type="text"
+                       placeholder="Nama lengkap kamu" autocomplete="name"
+                       autocapitalize="words" maxlength="80" required />
+              </div>
+              <div class="login-field">
+                <label for="profilFormAlamat">Alamat tempat tinggal</label>
+                <input id="profilFormAlamat" name="alamat_tempat_tinggal"
+                       type="text" maxlength="160"
+                       placeholder="Contoh: Desa Batu Berdaun, RT 01/RW 02"
+                       autocomplete="street-address" />
+              </div>
+              <div class="login-field">
+                <label for="profilFormKabupaten">Kabupaten</label>
+                <input id="profilFormKabupaten" name="kabupaten" type="text"
+                       placeholder="Contoh: Lingga" maxlength="80"
+                       autocapitalize="words" />
+              </div>
+              <div class="login-field">
+                <label for="profilFormKecamatan">Kecamatan</label>
+                <select id="profilFormKecamatan" name="kecamatan">
+                  <option value="">Pilih kecamatan</option>
+                  <option value="Singkep">Kecamatan Singkep</option>
+                  <option value="Singkep Barat">Kecamatan Singkep Barat</option>
+                  <option value="Lingga">Kecamatan Lingga</option>
+                  <option value="Lingga Utara">Kecamatan Lingga Utara</option>
+                  <option value="Lingga Timur">Kecamatan Lingga Timur</option>
+                  <option value="Senayang">Kecamatan Senayang</option>
+                  <option value="Selayar">Kecamatan Selayar</option>
+                  <option value="Kepulauan Posek">Kecamatan Kepulauan Posek</option>
+                  <option value="Bakung Serumpun">Kecamatan Bakung Serumpun</option>
+                </select>
+              </div>
+              <div class="login-field">
+                <label for="profilFormWhatsapp">Nomor telepon WhatsApp</label>
+                <input id="profilFormWhatsapp" name="nomor_whatsapp" type="tel"
+                       placeholder="0812-3456-7890" inputmode="tel"
+                       autocomplete="tel" autocapitalize="none"
+                       spellcheck="false" aria-describedby="bantuanWhatsapp" />
+                <p class="login-bantuan" id="bantuanWhatsapp">Nomor
+                WhatsApp yang bisa dihubungi. Terisi dari nomor
+                telepon akunmu, boleh diganti bila berbeda.</p>
+              </div>
+              <div class="login-field">
+                <label for="profilFormPekerjaan">Pekerjaan</label>
+                <input id="profilFormPekerjaan" name="pekerjaan" type="text"
+                       placeholder="Contoh: Tukang bangunan" maxlength="80"
+                       autocapitalize="words" />
+              </div>
+              <div class="login-field">
+                <label for="profilFormBio">Bio / catatan singkat</label>
+                <textarea id="profilFormBio" name="bio" rows="3"
+                          maxlength="280"
+                          placeholder="Ceritakan sedikit tentang dirimu atau catatan singkatmu"></textarea>
+                <p class="login-bantuan">Maksimal 280 karakter.</p>
+              </div>
+              <p class="login-status" id="statusProfilData" role="status"
+                 aria-live="polite" hidden></p>
+              <button type="submit" class="login-submit" id="tombolSimpanProfil">Simpan profil</button>
+            </form>
             <button type="button" class="login-keluar" id="tombolKeluar">Keluar</button>
           </div>
         </div>
@@ -5851,6 +6145,10 @@
         //   detailnya (alamat/jam buka/menu andalan/nomor
         //   telepon-WhatsApp/tombol hubungi) terbuka lewat tombol
         //   Selengkapnya, sama seperti kartu tukang.
+        // - Cari Teman: alamat #cari-teman; daftar profil publik
+        //   pengguna dari tabel Supabase profil_publik, kartu
+        //   foto/nama/kecamatan/kabupaten/bio saja (tanpa nomor
+        //   WhatsApp/kontak/alamat lengkap, demi privasi).
         // - Rental Kendaraan: alamat #rental-kendaraan membuka
         //   pilihan Mobil (tautan daerah #rental-mobil-<kecamatan>)
         //   dan #rental-kendaraan-motor membuka pilihan Motor
@@ -5867,6 +6165,7 @@
         var halamanAngkutan = document.getElementById("halamanAngkutan");
         var halamanJualBeli = document.getElementById("halamanJualBeli");
         var halamanKafeResto = document.getElementById("halamanKafeResto");
+        var halamanCariTeman = document.getElementById("halamanCariTeman");
         var halamanLogin = document.getElementById("halamanLogin");
         var navOleh = document.getElementById("navOleh");
         var navOjek = document.getElementById("navOjek");
@@ -5876,6 +6175,7 @@
         var navAngkutan = document.getElementById("navAngkutan");
         var navJualBeli = document.getElementById("navJualBeli");
         var navKafeResto = document.getElementById("navKafeResto");
+        var navCariTeman = document.getElementById("navCariTeman");
         var navLogin = document.getElementById("navLogin");
         var olehMengambang = document.getElementById("olehMengambang");
         var ojekMengambang = document.getElementById("ojekMengambang");
@@ -5885,6 +6185,7 @@
         var angkutanMengambang = document.getElementById("angkutanMengambang");
         var jualBeliMengambang = document.getElementById("jualBeliMengambang");
         var kafeRestoMengambang = document.getElementById("kafeRestoMengambang");
+        var cariTemanMengambang = document.getElementById("cariTemanMengambang");
         var panelOjekDarat = document.getElementById("panelOjekDarat");
         var panelOjekLaut = document.getElementById("panelOjekLaut");
         var modeDarat = document.getElementById("modeDarat");
@@ -5914,6 +6215,7 @@
             hash.indexOf("#jual-beli-") === 0;
           var keKafeResto = hash === "#kafe-and-resto" || hash === "#kafe-resto" ||
             hash === "#cafe-and-resto" || hash.indexOf("#kafe-and-resto-") === 0;
+          var keCariTeman = hash === "#cari-teman";
           var keLogin = hash === "#login" || hash === "#masuk" || hash === "#daftar";
           panelOjekDarat.hidden = keLaut;
           panelOjekLaut.hidden = !keLaut;
@@ -5931,8 +6233,9 @@
           halamanAngkutan.hidden = !keAngkutan;
           halamanJualBeli.hidden = !keJualBeli;
           halamanKafeResto.hidden = !keKafeResto;
+          halamanCariTeman.hidden = !keCariTeman;
           halamanLogin.hidden = !keLogin;
-          beranda.hidden = keOleh || keOjek || kePenginapan || keRental || keTukang || keAngkutan || keJualBeli || keKafeResto || keLogin;
+          beranda.hidden = keOleh || keOjek || kePenginapan || keRental || keTukang || keAngkutan || keJualBeli || keKafeResto || keCariTeman || keLogin;
           navOleh.toggleAttribute("aria-current", keOleh);
           if (keOleh) navOleh.setAttribute("aria-current", "page");
           olehMengambang.toggleAttribute("aria-current", keOleh);
@@ -5965,6 +6268,10 @@
           if (keKafeResto) navKafeResto.setAttribute("aria-current", "page");
           kafeRestoMengambang.toggleAttribute("aria-current", keKafeResto);
           if (keKafeResto) kafeRestoMengambang.setAttribute("aria-current", "page");
+          navCariTeman.toggleAttribute("aria-current", keCariTeman);
+          if (keCariTeman) navCariTeman.setAttribute("aria-current", "page");
+          cariTemanMengambang.toggleAttribute("aria-current", keCariTeman);
+          if (keCariTeman) cariTemanMengambang.setAttribute("aria-current", "page");
           navLogin.toggleAttribute("aria-current", keLogin);
           if (keLogin) navLogin.setAttribute("aria-current", "page");
           if (keOjek) {
@@ -6049,6 +6356,11 @@
               window.scrollTo(0, 0);
               if (!pertamaKali) document.getElementById("kafeRestoJudul").focus({ preventScroll: true });
             }
+          } else if (keCariTeman) {
+            document.title = "Cari Teman — Kabupaten Lingga Kepulauan Riau";
+            document.dispatchEvent(new CustomEvent("halaman-cari-teman"));
+            window.scrollTo(0, 0);
+            if (!pertamaKali) document.getElementById("cariTemanJudul").focus({ preventScroll: true });
           } else if (keLogin) {
             document.title = hash === "#daftar"
               ? "Daftar — Kabupaten Lingga Kepulauan Riau"
@@ -6815,6 +7127,14 @@
          Auth yang sama. Nama dan nomor telepon disimpan di
          user_metadata (full_name, nama, nomor_telepon, phone);
          profil menampilkan nomor telepon, bukan email sintetis.
+         Setelah masuk pengguna juga bisa mengubah foto profil
+         (upload gambar dari HP yang dikompres jadi JPEG maks
+         256x256, pilihan ikon bawaan, atau hapus foto) dan data
+         profil pribadi (nama lengkap, alamat tempat tinggal,
+         kabupaten, kecamatan, nomor telepon WhatsApp, pekerjaan,
+         bio/catatan singkat); semuanya disimpan ke user_metadata
+         lewat PUT /auth/v1/user dengan access_token sesi, jadi
+         tampil lagi saat masuk di perangkat mana pun.
          PENTING: di Supabase (Authentication > Providers > Email)
          "Confirm email" harus DIMATIKAN, supaya akun nomor telepon
          langsung aktif setelah daftar — email sintetis itu tidak
@@ -6855,9 +7175,171 @@
         var labelNav = document.getElementById("labelNavLogin");
         var loginBawah = document.getElementById("loginBawah");
         var navLogin = document.getElementById("navLogin");
+        var profilAvatarBtn = document.getElementById("profilAvatarBtn");
+        var inputFotoProfil = document.getElementById("inputFotoProfil");
+        var pilihanIkonProfil = document.getElementById("pilihanIkonProfil");
+        var tombolUploadFoto = document.getElementById("tombolUploadFoto");
+        var tombolHapusFoto = document.getElementById("tombolHapusFoto");
+        var formProfilData = document.getElementById("formProfilData");
+        var profilFormNama = document.getElementById("profilFormNama");
+        var profilFormAlamat = document.getElementById("profilFormAlamat");
+        var profilFormKabupaten = document.getElementById("profilFormKabupaten");
+        var profilFormKecamatan = document.getElementById("profilFormKecamatan");
+        var profilFormWhatsapp = document.getElementById("profilFormWhatsapp");
+        var profilFormPekerjaan = document.getElementById("profilFormPekerjaan");
+        var profilFormBio = document.getElementById("profilFormBio");
+        var statusProfilData = document.getElementById("statusProfilData");
+        var tombolSimpanProfil = document.getElementById("tombolSimpanProfil");
         var mode = "masuk";
         var sesi = null;
         var sibuk = false;
+        var sibukFoto = false;
+        /* Pratinjau pilihan foto/ikon yang sedang disimpan:
+           tampil langsung di avatar sebelum Supabase menjawab,
+           lalu dibuang (kembali ke data akun) bila simpan gagal. */
+        var pratinjauProfil = null;
+
+        /* Pilihan ikon profil bawaan: inisial nama berwarna dan
+           ikon sederhana. Id-nya disimpan di user_metadata
+           (ikon_profil); foto unggahan disimpan sebagai JPEG
+           kecil di user_metadata.foto_profil. */
+        var PILIHAN_IKON_PROFIL = [
+          { id: "inisial-tosca", jenis: "inisial", latar: "#3fc1cf",
+            warna: "#04222b", label: "Inisial nama warna tosca" },
+          { id: "inisial-kuning", jenis: "inisial", latar: "#f0b357",
+            warna: "#3a2403", label: "Inisial nama warna kuning pasir" },
+          { id: "inisial-hijau", jenis: "inisial", latar: "#57d977",
+            warna: "#06351a", label: "Inisial nama warna hijau" },
+          { id: "inisial-ungu", jenis: "inisial", latar: "#c4a8ff",
+            warna: "#2a1660", label: "Inisial nama warna ungu" },
+          { id: "inisial-merah-muda", jenis: "inisial", latar: "#f9a8d4",
+            warna: "#500724", label: "Inisial nama warna merah muda" },
+          { id: "ikon-orang", jenis: "ikon", latar: "#123a42",
+            warna: "#8fdcdf", label: "Ikon orang",
+            svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="8"/><path d="M7 42c2.5-8 8.5-12 17-12s14.5 4 17 12"/></svg>' },
+          { id: "ikon-bintang", jenis: "ikon", latar: "#3a2403",
+            warna: "#f0b357", label: "Ikon bintang",
+            svg: '<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 5l5.7 12.3L43 19l-9.8 9.1 2.6 13.3L24 34.9l-11.8 6.5 2.6-13.3L5 19l13.3-1.7z"/></svg>' },
+          { id: "ikon-ombak", jenis: "ikon", latar: "#0a3542",
+            warna: "#3fc1cf", label: "Ikon ombak laut",
+            svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M4 18c5-5 10-5 15 0s10 5 15 0 8-4 10-2"/><path d="M4 30c5-5 10-5 15 0s10 5 15 0 8-4 10-2"/></svg>' },
+          { id: "ikon-perahu", jenis: "ikon", latar: "#2a1660",
+            warna: "#c4a8ff", label: "Ikon perahu pompong",
+            svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6v22"/><path d="M24 8l12 16H24"/><path d="M24 13L15 24h9"/><path d="M6 32h36l-5 8H13z"/></svg>' },
+          { id: "ikon-matahari", jenis: "ikon", latar: "#4a1a05",
+            warna: "#ff9e7d", label: "Ikon matahari",
+            svg: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4.2 4.2M33.3 33.3l4.2 4.2M37.5 10.5l-4.2 4.2M14.7 33.3l-4.2 4.2"/></svg>' }
+        ];
+        function pilihanIkon(id) {
+          for (var i = 0; i < PILIHAN_IKON_PROFIL.length; i++) {
+            if (PILIHAN_IKON_PROFIL[i].id === id) return PILIHAN_IKON_PROFIL[i];
+          }
+          return null;
+        }
+        function inisialNama(nama) {
+          return ((nama || "").trim().charAt(0) || "?").toUpperCase();
+        }
+        /* Foto tersimpan hanya diterima bila benar data gambar
+           kecil hasil kompres di browser ini. */
+        function fotoProfilSah(nilai) {
+          return typeof nilai === "string" && nilai.length < 200000 &&
+            /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(nilai);
+        }
+        /* Pilihan yang sedang tampil: pratinjau bila ada, kalau
+           tidak dari user_metadata akun. */
+        function pilihanProfilTampil() {
+          if (pratinjauProfil) return pratinjauProfil;
+          var meta = (sesi && sesi.user && sesi.user.user_metadata) || {};
+          return {
+            foto: fotoProfilSah(meta.foto_profil) ? meta.foto_profil : null,
+            ikon: pilihanIkon(meta.ikon_profil) ? meta.ikon_profil : null
+          };
+        }
+        function gambarAvatarProfil(nama) {
+          var pilihan = pilihanProfilTampil();
+          profilAvatar.style.background = "";
+          profilAvatar.style.color = "";
+          profilAvatar.textContent = "";
+          if (pilihan.foto) {
+            var img = document.createElement("img");
+            img.src = pilihan.foto;
+            img.alt = "";
+            profilAvatar.appendChild(img);
+          } else {
+            var ikon = pilihanIkon(pilihan.ikon) || PILIHAN_IKON_PROFIL[0];
+            profilAvatar.style.background = ikon.latar;
+            profilAvatar.style.color = ikon.warna;
+            if (ikon.jenis === "ikon") profilAvatar.innerHTML = ikon.svg;
+            else profilAvatar.textContent = inisialNama(nama);
+          }
+          /* Tandai pilihan bawaan yang sedang dipakai (foto
+             unggahan berarti tidak ada ikon yang terpilih), samakan
+             huruf inisial di tombol pilihan dengan nama pengguna,
+             dan tampilkan tombol hapus hanya bila ada foto/ikon
+             pilihan yang bisa dihapus. */
+          var terpilih = pilihan.foto ? null
+            : (pilihan.ikon || PILIHAN_IKON_PROFIL[0].id);
+          if (pilihanIkonProfil) {
+            Array.prototype.forEach.call(
+              pilihanIkonProfil.querySelectorAll("button[data-ikon]"),
+              function (tombol) {
+                tombol.setAttribute("aria-pressed",
+                  tombol.getAttribute("data-ikon") === terpilih
+                    ? "true" : "false");
+                if (tombol.getAttribute("data-jenis") === "inisial") {
+                  tombol.textContent = inisialNama(nama);
+                }
+              });
+          }
+          if (tombolHapusFoto) {
+            tombolHapusFoto.hidden = !(pilihan.foto || pilihan.ikon);
+            tombolHapusFoto.textContent = pilihan.foto
+              ? "Hapus foto" : "Hapus ikon pilihan";
+          }
+        }
+        function pesanProfil(teks, jenis) {
+          statusProfil.textContent = teks;
+          statusProfil.className = "login-status" + (jenis ? " " + jenis : "");
+          statusProfil.hidden = !teks;
+        }
+        function pesanProfilData(teks, jenis) {
+          if (!statusProfilData) return;
+          statusProfilData.textContent = teks;
+          statusProfilData.className = "login-status" +
+            (jenis ? " " + jenis : "");
+          statusProfilData.hidden = !teks;
+        }
+        /* Isian form data profil yang belum disimpan jangan
+           ditimpa saat tampilan diperbarui (mis. setelah ganti
+           foto); form hanya diisi ulang dari akun bila belum
+           diubah pengguna atau penggunanya berganti. */
+        var profilFormKotor = false;
+        var profilFormUserId = null;
+        var DAFTAR_KECAMATAN = ["Singkep", "Singkep Barat", "Lingga",
+          "Lingga Utara", "Lingga Timur", "Senayang", "Selayar",
+          "Kepulauan Posek", "Bakung Serumpun"];
+        function isiFormProfilData(user) {
+          if (!formProfilData || !user) return;
+          if (profilFormKotor && profilFormUserId === user.id) return;
+          var meta = user.user_metadata || {};
+          profilFormNama.value =
+            meta.full_name || meta.nama || meta.name || "";
+          profilFormAlamat.value = meta.alamat_tempat_tinggal ||
+            meta.alamat_desa || meta.alamat || meta.desa || "";
+          profilFormKabupaten.value = meta.kabupaten || "Lingga";
+          var kecamatan = (meta.kecamatan || "")
+            .replace(/^kecamatan\s+/i, "").trim();
+          profilFormKecamatan.value =
+            DAFTAR_KECAMATAN.indexOf(kecamatan) !== -1 ? kecamatan : "";
+          var nomorWa = normalkanNomor(meta.nomor_whatsapp ||
+            meta.whatsapp || meta.nomor_wa || "");
+          profilFormWhatsapp.value = formatNomor(
+            nomorWa || nomorPengguna(user));
+          profilFormPekerjaan.value = meta.pekerjaan || "";
+          profilFormBio.value = meta.bio || meta.catatan || "";
+          profilFormKotor = false;
+          profilFormUserId = user.id;
+        }
 
         function bacaSesi() {
           try {
@@ -6936,7 +7418,8 @@
             profilNama.textContent = nama;
             profilNomor.textContent = formatNomor(nomorPengguna(sesi.user)) ||
               "Nomor telepon belum tercatat";
-            profilAvatar.textContent = (nama.trim().charAt(0) || "?").toUpperCase();
+            gambarAvatarProfil(nama);
+            isiFormProfilData(sesi.user);
             if (window.location.hash === "#login" ||
                 window.location.hash === "#masuk" ||
                 window.location.hash === "#daftar") {
@@ -7159,11 +7642,11 @@
                 refresh_token: d.refresh_token || "",
                 user: d.user
               });
-              statusProfil.textContent = daftar
+              pesanProfil(daftar
                 ? "Pendaftaran berhasil — selamat datang, " +
                   namaPengguna(d.user) + "!"
-                : "Selamat datang kembali, " + namaPengguna(d.user) + "!";
-              statusProfil.hidden = false;
+                : "Selamat datang kembali, " + namaPengguna(d.user) + "!",
+                "sukses");
               return;
             }
             /* Daftar tanpa sesi = akun belum langsung aktif
@@ -7202,6 +7685,369 @@
         }
 
 
+        /* ---------- ubah foto / ikon profil ----------
+           Foto bulat diketuk (atau tombol Upload) membuka pemilih
+           gambar HP. Foto dikompres di browser menjadi JPEG
+           persegi maks 256x256 yang kecil, ditampilkan langsung
+           sebagai pratinjau, lalu disimpan ke akun lewat
+           PUT /auth/v1/user (user_metadata.foto_profil) memakai
+           access_token sesi — jadi foto/ikon yang sama tampil
+           lagi saat masuk di perangkat mana pun. Ikon bawaan
+           disimpan di user_metadata.ikon_profil; hapus foto
+           mengosongkan keduanya dan profil kembali memakai
+           inisial nama. */
+        function aturSibukFoto(nilai) {
+          sibukFoto = nilai;
+          if (profilAvatarBtn) profilAvatarBtn.disabled = nilai;
+          if (tombolUploadFoto) tombolUploadFoto.disabled = nilai;
+          if (tombolHapusFoto) tombolHapusFoto.disabled = nilai;
+          tombolKeluar.disabled = nilai;
+          if (pilihanIkonProfil) {
+            Array.prototype.forEach.call(
+              pilihanIkonProfil.querySelectorAll("button"),
+              function (tombol) { tombol.disabled = nilai; });
+          }
+          if (formProfilData) {
+            Array.prototype.forEach.call(
+              formProfilData.querySelectorAll(
+                "input, select, textarea, button"),
+              function (kolom) { kolom.disabled = nilai; });
+          }
+        }
+        function putMetadataProfil(perubahan, token) {
+          return fetch(SUPABASE_URL + "/auth/v1/user", {
+            method: "PUT",
+            headers: {
+              "apikey": SUPABASE_KEY,
+              "Authorization": "Bearer " + token,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ data: perubahan })
+          }).then(function (res) {
+            return res.text().then(function (teks) {
+              var data = null;
+              try { data = teks ? JSON.parse(teks) : null; }
+              catch (e) { data = null; }
+              return { ok: res.ok, status: res.status, data: data };
+            });
+          });
+        }
+        function segarkanTokenProfil() {
+          return panggilAuth("/auth/v1/token?grant_type=refresh_token", {
+            refresh_token: sesi.refresh_token
+          }).then(function (hasil) {
+            if (hasil.ok && hasil.data && hasil.data.access_token) {
+              sesi.access_token = hasil.data.access_token;
+              sesi.refresh_token = hasil.data.refresh_token ||
+                sesi.refresh_token;
+              simpanSesi(sesi);
+              return true;
+            }
+            return false;
+          }).catch(function () { return false; });
+        }
+        function kirimMetadataProfil(perubahan) {
+          return putMetadataProfil(perubahan, sesi.access_token)
+            .then(function (hasil) {
+              if ((hasil.status === 401 || hasil.status === 403) &&
+                  sesi && sesi.refresh_token) {
+                return segarkanTokenProfil().then(function (berhasil) {
+                  return berhasil
+                    ? putMetadataProfil(perubahan, sesi.access_token)
+                    : hasil;
+                });
+              }
+              return hasil;
+            });
+        }
+        /* Salin profil ke tabel publik profil_publik untuk menu
+           Cari Teman, setiap kali pengguna menyimpan profil
+           (data maupun foto/ikon). PRIVASI: yang disalin HANYA
+           id, nama, foto_profil, kabupaten, kecamatan, dan bio.
+           Nomor WhatsApp/kontak pribadi dan alamat lengkap tidak
+           pernah dikirim ke tabel ini — keduanya hanya ada di
+           user_metadata pribadi. Bila tabelnya belum dibuat,
+           kegagalan ini diabaikan supaya simpan profil tetap
+           berhasil; halaman Cari Teman menampilkan pesan bahwa
+           menu itu segera aktif. */
+        function upsertProfilPublik() {
+          if (!sesi || !sesi.user || !sesi.user.id ||
+              !sesi.access_token) return;
+          var meta = sesi.user.user_metadata || {};
+          var baris = {
+            id: sesi.user.id,
+            nama: meta.full_name || meta.nama || meta.name || "",
+            foto_profil: meta.foto_profil || meta.ikon_profil || null,
+            kabupaten: meta.kabupaten || "",
+            kecamatan: meta.kecamatan || "",
+            bio: meta.bio || ""
+          };
+          fetch(SUPABASE_URL + "/rest/v1/profil_publik", {
+            method: "POST",
+            headers: {
+              "apikey": SUPABASE_KEY,
+              "Authorization": "Bearer " + sesi.access_token,
+              "Content-Type": "application/json",
+              "Prefer": "resolution=merge-duplicates,return=minimal"
+            },
+            body: JSON.stringify(baris)
+          }).catch(function () { /* tabel belum ada: abaikan */ });
+        }
+        /* Simpan perubahan user_metadata ke akun Supabase lewat
+           PUT /auth/v1/user. Dipakai bersama oleh foto/ikon
+           profil dan form data profil pribadi. setelahSelesai
+           dipanggil sebelum tampilan diperbarui, supaya pratinjau
+           foto dibuang dan isian form yang berhasil disimpan
+           tidak lagi dianggap belum tersimpan. */
+        function simpanMetadataProfil(perubahan, pesanSukses,
+                                      pesanProses, setelahSelesai,
+                                      tampilkanPesan) {
+          var pesan = tampilkanPesan || pesanProfil;
+          if (sibukFoto) return;
+          if (!sesi || !sesi.access_token) {
+            if (setelahSelesai) setelahSelesai(false);
+            tampilkan();
+            pesan("Sesi masukmu sudah berakhir. Keluar lalu masuk " +
+              "lagi, kemudian coba lagi.", "gagal");
+            return;
+          }
+          aturSibukFoto(true);
+          pesan(pesanProses);
+          kirimMetadataProfil(perubahan).then(function (hasil) {
+            aturSibukFoto(false);
+            if (setelahSelesai) setelahSelesai(hasil.ok);
+            if (hasil.ok) {
+              if (hasil.data && hasil.data.id) {
+                sesi.user = hasil.data;
+              } else if (sesi.user) {
+                var meta = sesi.user.user_metadata || {};
+                Object.keys(perubahan).forEach(function (kunci) {
+                  meta[kunci] = perubahan[kunci];
+                });
+                sesi.user.user_metadata = meta;
+              }
+              simpanSesi(sesi);
+              upsertProfilPublik();
+              pesan(pesanSukses, "sukses");
+            } else {
+              tampilkan();
+              pesan((hasil.status === 401 || hasil.status === 403)
+                ? "Sesi masukmu sudah berakhir. Keluar lalu masuk " +
+                  "lagi, kemudian coba lagi."
+                : "Profil belum bisa disimpan. Periksa koneksi " +
+                  "internetmu, lalu coba lagi.", "gagal");
+            }
+          }).catch(function () {
+            aturSibukFoto(false);
+            if (setelahSelesai) setelahSelesai(false);
+            tampilkan();
+            pesan("Profil belum bisa disimpan. Periksa koneksi " +
+              "internetmu, lalu coba lagi.", "gagal");
+          });
+        }
+        function simpanPilihanProfil(perubahan, pratinjau,
+                                     pesanSukses, pesanProses) {
+          if (sibukFoto) return;
+          pratinjauProfil = pratinjau;
+          tampilkan();
+          simpanMetadataProfil(perubahan, pesanSukses, pesanProses,
+            function () { pratinjauProfil = null; }, pesanProfil);
+        }
+        /* Kompres foto pilihan menjadi JPEG persegi maks 256x256:
+           potong tengah (agak ke atas untuk foto tegak, supaya
+           wajah tidak terpotong), lalu turunkan ukuran/mutu
+           sampai berkasnya kecil untuk disimpan di akun. */
+        function kompresFotoProfil(berkas) {
+          return new Promise(function (selesai, gagal) {
+            var url = URL.createObjectURL(berkas);
+            var img = new Image();
+            img.onload = function () {
+              try {
+                var sisi = Math.min(img.naturalWidth, img.naturalHeight);
+                if (!sisi) throw new Error("gambar kosong");
+                var sx = (img.naturalWidth - sisi) / 2;
+                var sy = (img.naturalHeight - sisi) *
+                  (img.naturalHeight > img.naturalWidth ? 0.25 : 0.5);
+                var pertama = Math.min(256, sisi);
+                var daftarUkuran = [pertama, 224, 192, 160]
+                  .filter(function (u, i, semua) {
+                    return u <= pertama && semua.indexOf(u) === i;
+                  });
+                var daftarMutu = [0.82, 0.72, 0.62, 0.52];
+                var hasil = "";
+                for (var a = 0; a < daftarUkuran.length; a++) {
+                  var kanvas = document.createElement("canvas");
+                  kanvas.width = daftarUkuran[a];
+                  kanvas.height = daftarUkuran[a];
+                  var konteks = kanvas.getContext("2d");
+                  konteks.fillStyle = "#ffffff";
+                  konteks.fillRect(0, 0, kanvas.width, kanvas.height);
+                  konteks.drawImage(img, sx, sy, sisi, sisi,
+                    0, 0, kanvas.width, kanvas.height);
+                  for (var b = 0; b < daftarMutu.length; b++) {
+                    hasil = kanvas.toDataURL("image/jpeg", daftarMutu[b]);
+                    if (hasil.length <= 52000) {
+                      URL.revokeObjectURL(url);
+                      selesai(hasil);
+                      return;
+                    }
+                  }
+                }
+                URL.revokeObjectURL(url);
+                selesai(hasil);
+              } catch (e) {
+                URL.revokeObjectURL(url);
+                gagal(e);
+              }
+            };
+            img.onerror = function () {
+              URL.revokeObjectURL(url);
+              gagal(new Error("gambar tidak terbaca"));
+            };
+            img.src = url;
+          });
+        }
+        function bukaPemilihFoto() {
+          if (!sibukFoto && inputFotoProfil) inputFotoProfil.click();
+        }
+        if (profilAvatarBtn) {
+          profilAvatarBtn.addEventListener("click", bukaPemilihFoto);
+        }
+        if (tombolUploadFoto) {
+          tombolUploadFoto.addEventListener("click", bukaPemilihFoto);
+        }
+        if (inputFotoProfil) {
+          inputFotoProfil.addEventListener("change", function () {
+            var berkas = inputFotoProfil.files &&
+              inputFotoProfil.files[0];
+            inputFotoProfil.value = "";
+            if (!berkas || sibukFoto) return;
+            if (berkas.type && berkas.type.indexOf("image/") !== 0) {
+              pesanProfil("Berkas itu bukan gambar. Pilih foto " +
+                "atau gambar dari HP kamu ya.", "gagal");
+              return;
+            }
+            if (berkas.size > 25 * 1024 * 1024) {
+              pesanProfil("Foto itu terlalu besar. Pilih foto " +
+                "yang lebih kecil ya.", "gagal");
+              return;
+            }
+            aturSibukFoto(true);
+            pesanProfil("Memproses foto…");
+            kompresFotoProfil(berkas).then(function (dataFoto) {
+              aturSibukFoto(false);
+              simpanPilihanProfil(
+                { foto_profil: dataFoto, ikon_profil: null },
+                { foto: dataFoto, ikon: null },
+                "Foto profil berhasil disimpan. Foto ini akan " +
+                  "tampil setiap kamu masuk, di perangkat mana pun.",
+                "Foto sudah dipilih. Menyimpan ke akunmu…");
+            }).catch(function () {
+              aturSibukFoto(false);
+              pesanProfil("Foto tidak bisa dibaca. Coba pilih " +
+                "foto lain ya.", "gagal");
+            });
+          });
+        }
+        if (pilihanIkonProfil) {
+          PILIHAN_IKON_PROFIL.forEach(function (ikon) {
+            var tombol = document.createElement("button");
+            tombol.type = "button";
+            tombol.setAttribute("data-ikon", ikon.id);
+            tombol.setAttribute("data-jenis", ikon.jenis);
+            tombol.setAttribute("aria-pressed", "false");
+            tombol.setAttribute("aria-label",
+              "Pakai ikon profil: " + ikon.label);
+            tombol.title = ikon.label;
+            tombol.style.background = ikon.latar;
+            tombol.style.color = ikon.warna;
+            if (ikon.jenis === "ikon") tombol.innerHTML = ikon.svg;
+            else tombol.textContent = "?";
+            tombol.addEventListener("click", function () {
+              var tampil = pilihanProfilTampil();
+              if (!tampil.foto && tampil.ikon === ikon.id) return;
+              simpanPilihanProfil(
+                { foto_profil: null, ikon_profil: ikon.id },
+                { foto: null, ikon: ikon.id },
+                "Ikon profil berhasil disimpan. Ikon ini akan " +
+                  "tampil setiap kamu masuk, di perangkat mana pun.",
+                "Menyimpan ikon profil…");
+            });
+            pilihanIkonProfil.appendChild(tombol);
+          });
+        }
+        if (tombolHapusFoto) {
+          tombolHapusFoto.addEventListener("click", function () {
+            var adaFoto = !!pilihanProfilTampil().foto;
+            simpanPilihanProfil(
+              { foto_profil: null, ikon_profil: null },
+              { foto: null, ikon: null },
+              adaFoto
+                ? "Foto profil sudah dihapus. Sekarang profilmu " +
+                  "memakai inisial nama."
+                : "Ikon pilihan sudah dihapus. Sekarang profilmu " +
+                  "memakai inisial nama.",
+              adaFoto ? "Menghapus foto profil…"
+                      : "Menghapus ikon pilihan…");
+          });
+        }
+
+        /* Form data profil pribadi: nama lengkap, alamat tempat
+           tinggal, kabupaten, kecamatan (9 kecamatan Kabupaten
+           Lingga), nomor telepon WhatsApp, pekerjaan, dan
+           bio/catatan singkat — semuanya disimpan ke
+           user_metadata akun. Nomor WhatsApp disimpan dalam
+           format 628xx supaya siap dipakai tautan wa.me. */
+        if (formProfilData) {
+          formProfilData.addEventListener("input", function () {
+            profilFormKotor = true;
+          });
+          formProfilData.addEventListener("change", function () {
+            profilFormKotor = true;
+          });
+          formProfilData.addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (sibukFoto) return;
+            var nama = profilFormNama.value.trim().slice(0, 80);
+            if (!nama) {
+              pesanProfilData("Isi dulu nama lengkap kamu.", "gagal");
+              profilFormNama.focus();
+              return;
+            }
+            var nomorWaMentah = profilFormWhatsapp.value.trim();
+            var nomorWa = nomorWaMentah
+              ? normalkanNomor(nomorWaMentah) : "";
+            if (nomorWaMentah && !nomorWa) {
+              pesanProfilData("Nomor telepon WhatsApp tidak valid. " +
+                "Periksa lagi nomornya, contoh 0812-3456-7890.",
+                "gagal");
+              profilFormWhatsapp.focus();
+              return;
+            }
+            var alamat = profilFormAlamat.value.trim().slice(0, 160);
+            var kecamatan = profilFormKecamatan.value;
+            if (DAFTAR_KECAMATAN.indexOf(kecamatan) === -1) {
+              kecamatan = "";
+            }
+            simpanMetadataProfil({
+              full_name: nama,
+              nama: nama,
+              alamat_tempat_tinggal: alamat,
+              alamat: alamat,
+              kabupaten: profilFormKabupaten.value.trim().slice(0, 80),
+              kecamatan: kecamatan,
+              nomor_whatsapp: nomorWa,
+              pekerjaan: profilFormPekerjaan.value.trim().slice(0, 80),
+              bio: profilFormBio.value.trim().slice(0, 280)
+            }, "Profil berhasil disimpan. Data profilmu akan tampil " +
+              "lagi setiap kamu masuk, di perangkat mana pun.",
+              "Menyimpan profil…",
+              function (berhasil) {
+                if (berhasil) profilFormKotor = false;
+              }, pesanProfilData);
+          });
+        }
+
         tombolKeluar.addEventListener("click", function () {
           if (sibuk) return;
           var token = sesi && sesi.access_token;
@@ -7211,6 +8057,10 @@
             tombolKeluar.disabled = false;
             tombolKeluar.textContent = "Keluar";
             statusProfil.hidden = true;
+            pesanProfilData("");
+            profilFormKotor = false;
+            profilFormUserId = null;
+            pratinjauProfil = null;
             /* Bersihkan kata sandi yang tadi sengaja dibiarkan
                terisi supaya Chrome sempat menawarkan
                penyimpanan; sekarang form Masuk tampil lagi dan
@@ -7260,9 +8110,8 @@
                 simpanSesi({
                   access_token: token, refresh_token: refresh, user: user
                 });
-                statusProfil.textContent = "Selamat datang, " +
-                  namaPengguna(user) + "!";
-                statusProfil.hidden = false;
+                pesanProfil("Selamat datang, " +
+                  namaPengguna(user) + "!", "sukses");
               }
               window.location.hash = "#login";
             }).catch(function () {
@@ -7331,6 +8180,207 @@
         aturMode(window.location.hash === "#daftar" ? "daftar" : "masuk");
         tampilkan();
         if (!tangkapDariAlamat()) periksaSesi();
+      })();
+    </script>
+    <script>
+      /* Halaman Cari Teman (#cari-teman): daftar profil publik
+         dari tabel Supabase profil_publik lewat REST
+         GET /rest/v1/profil_publik?select=* memakai publishable
+         key. Kartu hanya menampilkan foto, nama, kecamatan,
+         kabupaten, dan bio — nomor WhatsApp/kontak pribadi dan
+         alamat lengkap tidak ada di tabel ini dan tidak pernah
+         ditampilkan (privasi). Bila tabelnya belum dibuat,
+         tampil pesan ramah bahwa menu ini segera aktif. */
+      (function () {
+        var daftar = document.getElementById("daftarTeman");
+        if (!daftar) return;
+        var SUPABASE_URL = "https://smxfuaaztwbrimvradex.supabase.co";
+        var SUPABASE_KEY = "sb_publishable_BhnWG2HAPsK7n3bxXise_g_9Ieo0Mz7";
+        var status = document.getElementById("statusCariTeman");
+        var tag = document.getElementById("temanTag");
+        var kosong = document.getElementById("temanKosong");
+        var kosongTeks = document.getElementById("temanKosongTeks");
+        var kosongLogin = document.getElementById("temanKosongLogin");
+        var cobaLagi = document.getElementById("temanCobaLagi");
+        var sedangMemuat = false;
+
+        /* Ikon bawaan yang mungkin tersimpan di foto_profil
+           (id ikon pilihan pengguna di halaman Profil). */
+        var IKON_TEMAN = {
+          "inisial-tosca": ["#3fc1cf", "#04222b", ""],
+          "inisial-kuning": ["#f0b357", "#3a2403", ""],
+          "inisial-hijau": ["#57d977", "#06351a", ""],
+          "inisial-ungu": ["#c4a8ff", "#2a1660", ""],
+          "inisial-merah-muda": ["#f9a8d4", "#500724", ""],
+          "ikon-orang": ["#123a42", "#8fdcdf",
+            '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="8"/><path d="M7 42c2.5-8 8.5-12 17-12s14.5 4 17 12"/></svg>'],
+          "ikon-bintang": ["#3a2403", "#f0b357",
+            '<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 5l5.7 12.3L43 19l-9.8 9.1 2.6 13.3L24 34.9l-11.8 6.5 2.6-13.3L5 19l13.3-1.7z"/></svg>'],
+          "ikon-ombak": ["#0a3542", "#3fc1cf",
+            '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M4 18c5-5 10-5 15 0s10 5 15 0 8-4 10-2"/><path d="M4 30c5-5 10-5 15 0s10 5 15 0 8-4 10-2"/></svg>'],
+          "ikon-perahu": ["#2a1660", "#c4a8ff",
+            '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6v22"/><path d="M24 8l12 16H24"/><path d="M24 13L15 24h9"/><path d="M6 32h36l-5 8H13z"/></svg>'],
+          "ikon-matahari": ["#4a1a05", "#ff9e7d",
+            '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4.2 4.2M33.3 33.3l4.2 4.2M37.5 10.5l-4.2 4.2M14.7 33.3l-4.2 4.2"/></svg>']
+        };
+        function fotoSah(nilai) {
+          return typeof nilai === "string" && nilai.length < 200000 &&
+            /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/
+              .test(nilai);
+        }
+        function teks(nilai) {
+          return typeof nilai === "string" ? nilai.trim() : "";
+        }
+        function buatKartu(baris) {
+          var nama = teks(baris.nama) || "Pengguna Lingga";
+          var kartu = document.createElement("article");
+          kartu.className = "teman-card";
+          var atas = document.createElement("div");
+          atas.className = "teman-atas";
+          var foto = document.createElement("span");
+          foto.className = "teman-foto";
+          foto.setAttribute("aria-hidden", "true");
+          if (fotoSah(baris.foto_profil)) {
+            var img = document.createElement("img");
+            img.src = baris.foto_profil;
+            img.alt = "";
+            img.loading = "lazy";
+            foto.appendChild(img);
+          } else {
+            var ikon = IKON_TEMAN[baris.foto_profil];
+            if (ikon) {
+              foto.style.background = ikon[0];
+              foto.style.color = ikon[1];
+              if (ikon[2]) foto.innerHTML = ikon[2];
+              else foto.textContent =
+                (nama.charAt(0) || "?").toUpperCase();
+            } else {
+              foto.textContent = (nama.charAt(0) || "?").toUpperCase();
+            }
+          }
+          atas.appendChild(foto);
+          var kepala = document.createElement("div");
+          var judul = document.createElement("h3");
+          judul.className = "teman-nama";
+          judul.textContent = nama;
+          kepala.appendChild(judul);
+          var kecamatan = teks(baris.kecamatan)
+            .replace(/^kecamatan\s+/i, "");
+          var kabupaten = teks(baris.kabupaten)
+            .replace(/^kabupaten\s+/i, "");
+          var lokasi = [];
+          if (kecamatan) lokasi.push("Kecamatan " + kecamatan);
+          if (kabupaten) lokasi.push("Kabupaten " + kabupaten);
+          if (lokasi.length) {
+            var lokasiEl = document.createElement("p");
+            lokasiEl.className = "teman-lokasi";
+            lokasiEl.textContent = lokasi.join(", ");
+            kepala.appendChild(lokasiEl);
+          }
+          atas.appendChild(kepala);
+          kartu.appendChild(atas);
+          var bio = teks(baris.bio);
+          if (bio) {
+            var bioEl = document.createElement("p");
+            bioEl.className = "teman-bio";
+            bioEl.textContent = bio;
+            kartu.appendChild(bioEl);
+          }
+          return kartu;
+        }
+        function tampilKosong(pesanHtml, adaCobaLagi, adaLogin) {
+          daftar.textContent = "";
+          kosongTeks.innerHTML = pesanHtml;
+          kosong.hidden = false;
+          cobaLagi.hidden = !adaCobaLagi;
+          kosongLogin.hidden = !adaLogin;
+        }
+        function muatTeman() {
+          if (sedangMemuat) return;
+          sedangMemuat = true;
+          status.textContent = "Memuat daftar teman…";
+          status.hidden = false;
+          kosong.hidden = true;
+          fetch(SUPABASE_URL + "/rest/v1/profil_publik?select=*", {
+            headers: {
+              "apikey": SUPABASE_KEY,
+              "Authorization": "Bearer " + SUPABASE_KEY
+            }
+          }).then(function (res) {
+            return res.text().then(function (isi) {
+              var data = null;
+              try { data = isi ? JSON.parse(isi) : null; }
+              catch (e) { data = null; }
+              return { ok: res.ok, status: res.status, data: data };
+            });
+          }).then(function (hasil) {
+            sedangMemuat = false;
+            if (hasil.ok && Array.isArray(hasil.data)) {
+              var baris = hasil.data.filter(function (b) {
+                return b && typeof b === "object";
+              }).sort(function (a, b) {
+                return teks(a.nama).localeCompare(teks(b.nama), "id");
+              });
+              daftar.textContent = "";
+              baris.forEach(function (b) {
+                daftar.appendChild(buatKartu(b));
+              });
+              if (baris.length) {
+                tag.textContent = baris.length + " teman terdaftar";
+                tag.classList.remove("ojek-tag-kosong");
+                status.textContent = "Menampilkan " + baris.length +
+                  " profil teman di Kabupaten Lingga.";
+                kosong.hidden = true;
+              } else {
+                tag.textContent = "Belum ada yang terdaftar";
+                tag.classList.add("ojek-tag-kosong");
+                status.hidden = true;
+                tampilKosong("<strong>Belum ada teman yang " +
+                  "terdaftar.</strong> Jadilah yang pertama: masuk " +
+                  "ke akunmu, isi data profilmu, lalu ketuk " +
+                  "<strong>Simpan profil</strong> — profilmu akan " +
+                  "tampil di sini.", false, true);
+              }
+              return;
+            }
+            /* Tabel profil_publik belum dibuat di Supabase
+               (404 / PGRST205 / 42P01): pesan ramah, bukan error. */
+            var kode = hasil.data &&
+              (hasil.data.code || hasil.data.error_code || "");
+            var pesan = hasil.data &&
+              (hasil.data.message || hasil.data.msg || "");
+            var tabelBelumAda = hasil.status === 404 ||
+              kode === "PGRST205" || kode === "42P01" ||
+              /profil_publik/.test(pesan) &&
+                /(does not exist|not find|schema cache)/i.test(pesan);
+            tag.textContent = tabelBelumAda
+              ? "Segera aktif" : "Belum bisa dimuat";
+            tag.classList.add("ojek-tag-kosong");
+            status.hidden = true;
+            if (tabelBelumAda) {
+              tampilKosong("<strong>Menu Cari Teman segera " +
+                "aktif.</strong> Daftar profil teman sedang " +
+                "disiapkan. Sementara ini, kamu bisa masuk dan " +
+                "mengisi profilmu dulu supaya nanti langsung " +
+                "tampil di sini.", true, true);
+            } else {
+              tampilKosong("<strong>Daftar teman belum bisa " +
+                "dimuat.</strong> Periksa koneksi internetmu, " +
+                "lalu coba lagi.", true, false);
+            }
+          }).catch(function () {
+            sedangMemuat = false;
+            tag.textContent = "Belum bisa dimuat";
+            tag.classList.add("ojek-tag-kosong");
+            status.hidden = true;
+            tampilKosong("<strong>Daftar teman belum bisa " +
+              "dimuat.</strong> Periksa koneksi internetmu, " +
+              "lalu coba lagi.", true, false);
+          });
+        }
+        cobaLagi.addEventListener("click", muatTeman);
+        document.addEventListener("halaman-cari-teman", muatTeman);
+        if (window.location.hash === "#cari-teman") muatTeman();
       })();
     </script>
   </body>
