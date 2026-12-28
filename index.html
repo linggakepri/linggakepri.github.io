@@ -662,6 +662,28 @@
       footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
       .foot-in{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
       footer b{color:var(--ink)}
+      /* Keterangan pengembang di paling bawah website */
+      .pengembang{
+        margin-top:26px;background:var(--surface);border:1px solid var(--line);
+        border-radius:var(--radius);padding:24px 26px;
+        display:grid;grid-template-columns:1.1fr .9fr;gap:18px 36px;align-items:start;
+      }
+      .pengembang h2{margin:0;font-size:19px;line-height:1.3;font-weight:800;color:var(--ink)}
+      .pengembang .pengembang-desc{margin:8px 0 0;font-size:14.5px;line-height:1.65}
+      .pengembang-list{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+      .pengembang-list li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.55}
+      .pengembang-list .ic{
+        width:38px;height:38px;border-radius:12px;flex:none;
+        display:grid;place-items:center;background:var(--sea-soft);color:var(--sea-deep);
+      }
+      .pengembang-list .ic svg{width:19px;height:19px}
+      .pengembang-list small{display:block;color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+      .pengembang-list b{color:var(--ink);font-size:15px}
+      .pengembang-list a{color:var(--sea-deep);font-weight:800;text-decoration:none}
+      .pengembang-list a:hover{text-decoration:underline;text-underline-offset:3px}
+      @media (max-width:720px){
+        .pengembang{grid-template-columns:1fr;padding:20px}
+      }
       .credits{margin-top:14px;font-size:12.5px;line-height:1.7}
       .credits a{color:var(--muted);text-underline-offset:3px}
       .credits a:hover{color:var(--sea-deep)}
@@ -3327,6 +3349,30 @@
         <div class="foot-in">
           <span><b>Kabupaten Lingga Kepulauan Riau</b> · Pesan ojek, rental kendaraan, penginapan &amp; oleh-oleh khas Lingga</span>
           <span>WhatsApp admin 0821-6988-6856</span>
+        </div>
+        <div class="pengembang" aria-label="Keterangan tentang website dan pengembang">
+          <div>
+            <h2>Tentang Website &amp; Pengembang</h2>
+            <p class="pengembang-desc">Website daerah Kabupaten Lingga, Provinsi Kepulauan Riau — untuk pesan ojek, rental kendaraan, penginapan, oleh-oleh khas Lingga, dan kabar terbaru.</p>
+          </div>
+          <ul class="pengembang-list">
+            <li>
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg></span>
+              <span><small>Pengembang / Developer</small><b>Ripandi Pirdaus</b></span>
+            </li>
+            <li>
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg></span>
+              <span><small>WhatsApp</small><a href="https://wa.me/6282169886856" target="_blank" rel="noopener" aria-label="Chat WhatsApp pengembang Ripandi Pirdaus">0821-6988-6856</a></span>
+            </li>
+            <li>
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <span><small>Alamat</small><b>Desa Batu Berdaun, Kecamatan Singkep, Kabupaten Lingga, Provinsi Kepulauan Riau</b></span>
+            </li>
+            <li>
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>
+              <span><small>Tanggal Pembuatan Website</small><b>28 Desember 2026</b></span>
+            </li>
+          </ul>
         </div>
         <p class="credits">
           Foto Lingga:
