@@ -3856,6 +3856,113 @@
       }
       .teman-kirim-pesan svg{width:17px;height:17px}
       .teman-kirim-pesan:disabled{opacity:.75;cursor:default;filter:none}
+      /* ---------- pertemanan: syarat sebelum berkirim pesan ----------
+         Tombol Pesan hanya aktif bila permintaan pertemanan
+         sudah disetujui (salah satu arah, tabel Supabase
+         pertemanan). Belum berteman tampil tombol Tambah
+         Teman; permintaan terkirim tampil Menunggu
+         persetujuan; permintaan masuk tampil Setujui/Tolak.
+         Wadah .aksi-teman dipakai di kartu Cari Teman,
+         Pengguna di Sekitar, profil satu orang (varian
+         besar), daftar permintaan masuk di #pesan, dan
+         pengganti form balas yang belum berteman. */
+      .aksi-teman{
+        display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+        justify-content:flex-end;margin-left:auto;max-width:54%;
+      }
+      .aksi-teman .aksi-teman-btn{
+        margin-left:0;max-width:100%;
+        padding:10px 13px;font-size:13.5px;line-height:1.3;
+        white-space:normal;text-align:center;justify-content:center;
+      }
+      .aksi-teman .tombol-tambah-teman,
+      .pengguna-sekitar-page .aksi-teman .tombol-tambah-teman{
+        background:var(--sea);color:#04222b;
+        box-shadow:0 6px 16px rgba(63,193,207,.35);
+      }
+      .aksi-teman .tombol-setujui-teman,
+      .pengguna-sekitar-page .aksi-teman .tombol-setujui-teman{
+        background:#57d977;color:#06351a;
+        box-shadow:0 6px 16px rgba(87,217,119,.3);
+      }
+      .aksi-teman .tombol-tolak-teman{
+        background:transparent;color:#fda4af;
+        border:2px solid #7f1d3a;box-shadow:none;
+      }
+      .aksi-teman .tombol-tolak-teman:hover{
+        filter:none;border-color:#fb7185;color:#fecdd3;
+      }
+      .aksi-teman .tombol-menunggu-teman,
+      .pengguna-sekitar-page .aksi-teman .tombol-menunggu-teman{
+        background:var(--surface-2);color:var(--muted);
+        border:1.5px solid var(--line);box-shadow:none;
+      }
+      .aksi-teman-catatan{
+        flex:1 1 100%;margin:0;color:var(--muted);
+        font-size:14px;font-weight:600;line-height:1.55;
+      }
+      .aksi-teman-galat{
+        flex:1 1 100%;margin:0;color:#fecaca;
+        font-size:13.5px;font-weight:700;line-height:1.5;
+        text-align:right;
+      }
+      /* Varian besar di profil satu orang: tombol selebar
+         kartu; Setujui dan Tolak berdampingan sama lebar. */
+      .aksi-teman-besar{
+        width:100%;max-width:none;margin:28px 0 0;
+        justify-content:center;
+      }
+      .aksi-teman-besar .aksi-teman-btn{
+        flex:1 1 200px;width:auto;min-height:58px;
+        padding:16px 22px;font-size:17px;border-radius:999px;
+      }
+      .aksi-teman-besar .aksi-teman-btn svg{width:20px;height:20px}
+      .aksi-teman-besar .aksi-teman-catatan,
+      .aksi-teman-besar .aksi-teman-galat{text-align:center}
+      /* Varian selebar wadah (daftar permintaan masuk di
+         #pesan dan pengganti form balas): rata kiri. */
+      .aksi-teman-penuh{
+        margin-left:0;max-width:none;justify-content:flex-start;
+      }
+      .aksi-teman-penuh .aksi-teman-galat{text-align:left}
+      /* Daftar permintaan pertemanan masuk di #pesan. */
+      .permintaan-teman{margin-top:30px}
+      .permintaan-teman[hidden]{display:none}
+      .permintaan-teman .tukang-daftar-head{margin-top:0}
+      .permintaan-teman .tukang-daftar-head h2{margin:0}
+      .permintaan-teman .tukang-daftar-head h2 .accent{color:#57d977}
+      .permintaan-daftar{display:grid;gap:14px;margin-top:18px}
+      .permintaan-card{
+        background:var(--surface);border:1px solid #2c5c3a;
+        border-radius:var(--radius);padding:18px 20px;
+        display:grid;gap:14px;
+      }
+      .permintaan-card .percakapan-kepala{min-width:0}
+      .permintaan-card .percakapan-foto{
+        background:#57d977;color:#06351a;
+      }
+      .permintaan-status{
+        margin:14px 2px 0;color:var(--muted);
+        font-size:15px;font-weight:600;line-height:1.6;
+      }
+      .permintaan-status[hidden]{display:none}
+      /* Info profil (kecamatan/kabupaten & bio) baru terlihat
+         setelah pertemanan disetujui; sebelumnya yang tampil
+         hanya foto dan nama, plus keterangan ini. */
+      .teman-info-terkunci{
+        margin:3px 0 0;color:var(--muted);font-size:13px;
+        font-weight:600;line-height:1.45;font-style:italic;
+      }
+      .teman-info-terkunci[hidden],
+      .teman-lokasi[hidden],.teman-bio[hidden]{display:none}
+      .profil-teman-info-terkunci{
+        margin:20px 0 0;color:var(--muted);font-size:15px;
+        font-weight:600;line-height:1.6;font-style:italic;
+        max-width:34em;
+      }
+      .profil-teman-info-terkunci[hidden],
+      .profil-teman-lokasi[hidden],
+      .profil-teman-bio[hidden]{display:none}
       /* Kotak tulis pesan (dari kartu Cari Teman) */
       .tulis-pesan-latar{
         position:fixed;inset:0;z-index:60;background:rgba(2,12,16,.68);
@@ -6046,8 +6153,8 @@
           <div class="cari-teman-kotak">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
             <input class="cari-teman-input" id="inputCariTeman" type="search" name="cari-teman"
-                   placeholder="Ketik nama, kecamatan, kabupaten, atau bio…"
-                   aria-label="Cari teman terdaftar berdasarkan nama, kecamatan, kabupaten, atau bio"
+                   placeholder="Ketik nama teman…"
+                   aria-label="Cari teman terdaftar berdasarkan nama"
                    autocomplete="off" enterkeyhint="search" />
             <button class="cari-teman-hapus" id="hapusCariTeman" type="button" hidden>Hapus</button>
           </div>
@@ -6066,12 +6173,13 @@
                 tabindex="-1"></h2>
             <p class="profil-teman-lokasi" data-profil-lokasi></p>
             <p class="profil-teman-bio" data-profil-bio></p>
-            <button type="button"
-                    class="tombol-kirim-pesan profil-teman-kirim"
-                    data-profil-kirim>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-              <span data-profil-kirim-teks>Kirim Pesan</span>
-            </button>
+            <p class="profil-teman-info-terkunci"
+               data-profil-info-terkunci hidden>
+              Lokasi dan bio pengguna ini terlihat setelah
+              pertemanan kalian disetujui.</p>
+            
+            <div class="aksi-teman aksi-teman-besar"
+                 data-profil-aksi></div>
           </article>
         </div>
         <div class="tukang-daftar">
@@ -6117,12 +6225,13 @@
             <span class="sekitar-label profil-teman-jarak"
                   data-profil-jarak hidden></span>
             <p class="profil-teman-bio" data-profil-bio></p>
-            <button type="button"
-                    class="tombol-kirim-pesan profil-teman-kirim"
-                    data-profil-kirim>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-              <span data-profil-kirim-teks>Kirim Pesan</span>
-            </button>
+            <p class="profil-teman-info-terkunci"
+               data-profil-info-terkunci hidden>
+              Lokasi dan bio pengguna ini terlihat setelah
+              pertemanan kalian disetujui.</p>
+            
+            <div class="aksi-teman aksi-teman-besar"
+                 data-profil-aksi></div>
           </article>
         </div>
         <div class="ojek-hero">
@@ -6133,7 +6242,8 @@
           <ol class="ojek-langkah">
             <li><b>1</b> Izinkan lokasi GPS</li>
             <li><b>2</b> Ketuk foto/nama pengguna dalam 1 km</li>
-            <li><b>3</b> Ketuk Kirim Pesan untuk menyapa</li>
+            <li><b>3</b> Ketuk Tambah Teman; setelah disetujui,
+              tombol Pesan aktif untuk menyapa</li>
           </ol>
           <div class="tukang-hero-aksi">
             <button type="button" class="btn btn-sekitar" id="sekitarAktifkanLokasi">
@@ -6189,10 +6299,15 @@
           </div>
           <p>
             Ini <strong>kotak pesanmu</strong> dengan pengguna
-            website Kabupaten Lingga lainnya. Pesan yang masuk
-            dan yang kamu kirim tampil di sini per percakapan,
-            dan bisa kamu <strong>balas langsung</strong> —
-            tanpa perlu saling tahu nomor WhatsApp.
+            website Kabupaten Lingga lainnya. Supaya bisa
+            saling berkirim pesan, kalian harus
+            <strong>berteman dulu</strong>: kirim permintaan
+            lewat tombol <strong>Tambah Teman</strong>, dan
+            setelah disetujui tombol Pesannya aktif. Pesan
+            yang masuk dan yang kamu kirim tampil di sini per
+            percakapan, dan bisa kamu <strong>balas
+            langsung</strong> — tanpa perlu saling tahu nomor
+            WhatsApp.
           </p>
           <div class="tukang-hero-aksi">
             <a class="btn btn-cari-teman" href="#cari-teman">
@@ -6202,6 +6317,18 @@
           </div>
         </div>
         <div class="pesan-isi">
+          
+          <div class="permintaan-teman" id="permintaanTeman" hidden>
+            <div class="tukang-daftar-head">
+              <h2>Permintaan <span class="accent">pertemanan</span></h2>
+              <span class="ojek-tag ojek-tag-kosong"
+                    id="permintaanTag">Memuat…</span>
+            </div>
+            <p class="permintaan-status" id="statusPermintaan"
+               role="status" aria-live="polite" hidden></p>
+            <div class="permintaan-daftar"
+                 id="daftarPermintaan"></div>
+          </div>
           <div class="tukang-daftar-head">
             <h2>Daftar <span class="accent">percakapan</span></h2>
             <span class="ojek-tag ojek-tag-kosong" id="pesanTag">Memuat…</span>
@@ -9084,6 +9211,603 @@
       })();
     </script>
     <script>
+      /* Pertemanan: syarat sebelum berkirim pesan antar
+         pengguna (permintaan Firdaus). Pengguna hanya bisa
+         mengirim pesan ke pengguna lain setelah permintaan
+         pertemanannya disetujui:
+         - belum berteman: tombol "Tambah Teman" mengirim
+           permintaan;
+         - permintaan sudah terkirim: tombol "Menunggu
+           persetujuan" (tidak aktif);
+         - ada permintaan masuk dari orang itu: tombol
+           "Setujui" dan "Tolak";
+         - sudah disetujui (salah satu arah): tombol Pesan
+           aktif dan membuka kotak tulis pesan seperti semula.
+         Berlaku di kartu Cari Teman, kartu Pengguna di
+         Sekitar, profil satu orang, daftar permintaan masuk
+         di #pesan, dan form balas percakapan.
+         Data di tabel Supabase pertemanan (kolom dari_id,
+         dari_nama, ke_id, status 'menunggu'/'disetujui',
+         dibuat; unik dari_id+ke_id) lewat REST memakai
+         access_token sesi Login yang sama. Menyetujui =
+         ubah status baris masuk jadi 'disetujui'; menolak =
+         hapus baris masuk itu. Bila tabelnya belum dibuat,
+         tampil "Segera aktif" dan tombol Pesan tidak aktif. */
+      window.PertemananLingga = (function () {
+        var SUPABASE_URL = "https://smxfuaaztwbrimvradex.supabase.co";
+        var SUPABASE_KEY = "sb_publishable_BhnWG2HAPsK7n3bxXise_g_9Ieo0Mz7";
+        var KUNCI_SESI = "linggakepri-sesi";
+        /* belum-diketahui | memuat | ada | belum-ada | gagal */
+        var statusTabel = "belum-diketahui";
+        var peta = {}; /* id lawan -> {arah, status, dari_nama, dibuat} */
+        var idPemilikCache = "";
+        var janjiMuat = null;
+        var terakhirMuatMs = 0;
+
+        var IKON_PESAN =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>';
+        var IKON_TAMBAH =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.3 3.2-5 6.5-5s5.7 1.7 6.5 5"/><path d="M19 5v6M16 8h6"/></svg>';
+        var IKON_SETUJUI =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>';
+        var IKON_TOLAK =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+        var IKON_MENUNGGU =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>';
+
+        function teks(nilai) {
+          return typeof nilai === "string" ? nilai.trim() : "";
+        }
+        function bacaSesi() {
+          try {
+            var data = JSON.parse(
+              window.localStorage.getItem(KUNCI_SESI) || "null");
+            if (!data || !data.access_token || !data.user ||
+                !data.user.id) return null;
+            return data;
+          } catch (e) { return null; }
+        }
+        function idSaya() {
+          var sesi = bacaSesi();
+          return sesi ? sesi.user.id : "";
+        }
+        function namaSaya(sesi) {
+          var meta = (sesi && sesi.user &&
+            sesi.user.user_metadata) || {};
+          return meta.full_name || meta.nama || meta.name ||
+            "Pengguna Lingga";
+        }
+        function tabelBelumAda(hasil) {
+          var kode = hasil.data &&
+            (hasil.data.code || hasil.data.error_code || "");
+          var pesan = hasil.data &&
+            (hasil.data.message || hasil.data.msg || "");
+          return hasil.status === 404 || kode === "PGRST205" ||
+            kode === "42P01" ||
+            /pertemanan/.test(pesan) &&
+              /(does not exist|not find|schema cache)/i.test(pesan);
+        }
+        function panggilRest(jalur, pilihan, token) {
+          var kepala = {
+            "apikey": SUPABASE_KEY,
+            "Authorization": "Bearer " + token
+          };
+          if (pilihan && pilihan.kepala) {
+            Object.keys(pilihan.kepala).forEach(function (kunci) {
+              kepala[kunci] = pilihan.kepala[kunci];
+            });
+          }
+          return fetch(SUPABASE_URL + jalur, {
+            method: (pilihan && pilihan.method) || "GET",
+            headers: kepala,
+            body: pilihan && pilihan.body
+              ? JSON.stringify(pilihan.body) : undefined
+          }).then(function (res) {
+            return res.text().then(function (isi) {
+              var data = null;
+              try { data = isi ? JSON.parse(isi) : null; }
+              catch (e) { data = null; }
+              return { ok: res.ok, status: res.status, data: data };
+            });
+          });
+        }
+        /* Permintaan REST dengan access_token sesi; token
+           kedaluwarsa (401/403) disegarkan sekali memakai
+           refresh_token lalu permintaan diulangi, sama seperti
+           skrip Pesan. */
+        function denganToken(permintaan) {
+          var sesi = bacaSesi();
+          if (!sesi) return Promise.resolve(null);
+          return permintaan(sesi).then(function (hasil) {
+            if (!hasil || (hasil.status !== 401 &&
+                hasil.status !== 403) || !sesi.refresh_token) {
+              return hasil;
+            }
+            return fetch(SUPABASE_URL +
+              "/auth/v1/token?grant_type=refresh_token", {
+              method: "POST",
+              headers: {
+                "apikey": SUPABASE_KEY,
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify({
+                refresh_token: sesi.refresh_token
+              })
+            }).then(function (res) {
+              return res.text().then(function (isi) {
+                var data = null;
+                try { data = isi ? JSON.parse(isi) : null; }
+                catch (e) { data = null; }
+                if (!res.ok || !data || !data.access_token) {
+                  return hasil;
+                }
+                sesi.access_token = data.access_token;
+                sesi.refresh_token = data.refresh_token ||
+                  sesi.refresh_token;
+                if (data.user) sesi.user = data.user;
+                try {
+                  window.localStorage.setItem(KUNCI_SESI,
+                    JSON.stringify(sesi));
+                } catch (e) { /* sesi tetap dipakai di memori */ }
+                return permintaan(sesi);
+              });
+            }).catch(function () { return hasil; });
+          });
+        }
+        function kabariBerubah() {
+          document.dispatchEvent(
+            new CustomEvent("pertemanan-berubah"));
+        }
+        /* Muat semua baris pertemanan yang melibatkan saya
+           (permintaan keluar maupun masuk), lalu petakan per
+           lawan bicara. Prioritas bila dua arah sama-sama ada:
+           disetujui di atas permintaan masuk yang menunggu,
+           itu di atas permintaan keluar yang menunggu. */
+        function muat(paksa, abaikanJeda) {
+          var sesi = bacaSesi();
+          if (!sesi) {
+            if (idPemilikCache || statusTabel !== "belum-diketahui") {
+              peta = {};
+              idPemilikCache = "";
+              statusTabel = "belum-diketahui";
+              kabariBerubah();
+            }
+            return Promise.resolve(null);
+          }
+          var saya = sesi.user.id;
+          if (idPemilikCache && idPemilikCache !== saya) {
+            peta = {};
+            statusTabel = "belum-diketahui";
+          }
+          if (janjiMuat) return janjiMuat;
+          if (!paksa && idPemilikCache === saya &&
+              (statusTabel === "ada" ||
+               statusTabel === "belum-ada")) {
+            return Promise.resolve(null);
+          }
+          if (paksa && !abaikanJeda && idPemilikCache === saya &&
+              statusTabel === "ada" &&
+              Date.now() - terakhirMuatMs < 2000) {
+            return Promise.resolve(null);
+          }
+          if (statusTabel !== "ada") statusTabel = "memuat";
+          var saring = encodeURIComponent(
+            "(dari_id.eq." + saya + ",ke_id.eq." + saya + ")");
+          janjiMuat = denganToken(function (sesiAktif) {
+            return panggilRest("/rest/v1/pertemanan?select=" +
+              "dari_id,dari_nama,ke_id,status,dibuat&or=" + saring,
+              null, sesiAktif.access_token);
+          }).then(function (hasil) {
+            janjiMuat = null;
+            if (idSaya() !== saya) return hasil;
+            if (hasil && hasil.ok && Array.isArray(hasil.data)) {
+              var petaBaru = {};
+              hasil.data.forEach(function (baris) {
+                if (!baris || typeof baris !== "object") return;
+                var keluar = baris.dari_id === saya;
+                var lawan = keluar ? baris.ke_id : baris.dari_id;
+                if (!lawan || lawan === saya) return;
+                var entri = {
+                  arah: keluar ? "keluar" : "masuk",
+                  status: baris.status === "disetujui"
+                    ? "disetujui" : "menunggu",
+                  dari_nama: teks(baris.dari_nama),
+                  dibuat: baris.dibuat || ""
+                };
+                var lama = petaBaru[lawan];
+                var nilai = function (e) {
+                  return e.status === "disetujui" ? 3
+                    : e.arah === "masuk" ? 2 : 1;
+                };
+                if (!lama || nilai(entri) > nilai(lama)) {
+                  petaBaru[lawan] = entri;
+                }
+              });
+              peta = petaBaru;
+              idPemilikCache = saya;
+              statusTabel = "ada";
+              terakhirMuatMs = Date.now();
+            } else if (hasil && tabelBelumAda(hasil)) {
+              peta = {};
+              idPemilikCache = saya;
+              statusTabel = "belum-ada";
+              terakhirMuatMs = Date.now();
+            } else if (statusTabel !== "ada" ||
+                idPemilikCache !== saya) {
+              /* Gagal memuat ulang tidak menghapus keadaan baik
+                 yang sudah diketahui sebelumnya. */
+              statusTabel = "gagal";
+            }
+            kabariBerubah();
+            return hasil;
+          }).catch(function () {
+            janjiMuat = null;
+            if (idSaya() === saya &&
+                (statusTabel !== "ada" ||
+                 idPemilikCache !== saya)) {
+              statusTabel = "gagal";
+              kabariBerubah();
+            }
+            return null;
+          });
+          return janjiMuat;
+        }
+        function statusUntuk(id) {
+          id = teks(id);
+          var saya = idSaya();
+          if (id && saya && id === saya) return "sendiri";
+          if (!saya) return "belum-login";
+          if (statusTabel === "belum-ada") return "segera-aktif";
+          if (statusTabel === "gagal") return "gagal";
+          if (statusTabel !== "ada" || idPemilikCache !== saya) {
+            return "memuat";
+          }
+          var relasi = peta[id];
+          if (!relasi) return "belum";
+          if (relasi.status === "disetujui") return "disetujui";
+          return relasi.arah === "masuk"
+            ? "masuk-menunggu" : "keluar-menunggu";
+        }
+        function sudahBerteman(id) {
+          return statusUntuk(id) === "disetujui";
+        }
+        function permintaanMasuk() {
+          if (statusTabel !== "ada" ||
+              idPemilikCache !== idSaya()) return [];
+          return Object.keys(peta).filter(function (id) {
+            return peta[id].arah === "masuk" &&
+              peta[id].status === "menunggu";
+          }).map(function (id) {
+            return {
+              id: id,
+              nama: peta[id].dari_nama || "Pengguna Lingga",
+              dibuat: peta[id].dibuat
+            };
+          }).sort(function (a, b) {
+            return String(b.dibuat || "")
+              .localeCompare(String(a.dibuat || ""));
+          });
+        }
+        function keadaan() {
+          return { statusTabel: statusTabel, idSaya: idSaya() };
+        }
+
+        /* ---------- tombol aksi pertemanan/pesan ---------- */
+        function buatTombol(label, ikon, kelas, keterangan,
+            nonaktif, saatKlik) {
+          var tombol = document.createElement("button");
+          tombol.type = "button";
+          tombol.className =
+            "tombol-kirim-pesan teman-kirim-pesan " +
+            "aksi-teman-btn " + kelas;
+          tombol.innerHTML = ikon;
+          tombol.appendChild(document.createTextNode(label));
+          if (keterangan) {
+            tombol.setAttribute("aria-label", keterangan);
+            tombol.title = keterangan;
+          }
+          tombol.disabled = !!nonaktif;
+          if (saatKlik) {
+            tombol.addEventListener("click", saatKlik);
+          }
+          return tombol;
+        }
+        function tambahCatatan(el, isi) {
+          var catatan = document.createElement("p");
+          catatan.className = "aksi-teman-catatan";
+          catatan.textContent = isi;
+          el.appendChild(catatan);
+        }
+        /* Jalankan kirim/setujui/tolak dengan keadaan sibuk di
+           wadah tombolnya; berhasil = muat ulang keadaan
+           pertemanan supaya semua tombol di halaman ikut
+           berubah, gagal = pesan galat di bawah tombol. */
+        function jalankanAksi(el, permintaan, labelSibuk,
+            pesanGalat) {
+          el._pertemananSibuk = labelSibuk;
+          el._pertemananGalat = "";
+          renderAksi(el);
+          permintaan.then(function (hasil) {
+            el._pertemananSibuk = "";
+            if (hasil && (hasil.ok || hasil.status === 409)) {
+              var kosong = hasil.ok &&
+                Array.isArray(hasil.data) && !hasil.data.length;
+              return muat(true, true).then(function () {
+                if (kosong) {
+                  el._pertemananGalat =
+                    "Permintaan itu sudah tidak ada. " +
+                    "Keadaannya sudah dimuat ulang.";
+                  renderAksi(el);
+                }
+              });
+            }
+            if (hasil && tabelBelumAda(hasil)) {
+              statusTabel = "belum-ada";
+              peta = {};
+              idPemilikCache = idSaya();
+              kabariBerubah();
+              return null;
+            }
+            el._pertemananGalat = hasil &&
+                (hasil.status === 401 || hasil.status === 403)
+              ? "Sesi masukmu sudah berakhir. Masuk lagi dulu, " +
+                "lalu coba lagi."
+              : pesanGalat;
+            renderAksi(el);
+            return null;
+          }).catch(function () {
+            el._pertemananSibuk = "";
+            el._pertemananGalat = pesanGalat;
+            renderAksi(el);
+          });
+        }
+        function renderAksi(el) {
+          var info = el._pertemanan;
+          if (!info) return;
+          var id = info.id;
+          var nama = info.nama || "Pengguna Lingga";
+          var besar = info.besar;
+          var denganCatatan = (besar || info.penuh) &&
+            info.catatan !== false;
+          el.textContent = "";
+          if (el._pertemananSibuk) {
+            el.appendChild(buatTombol(el._pertemananSibuk,
+              IKON_MENUNGGU, "tombol-menunggu-teman", "", true,
+              null));
+          } else {
+            var status = statusUntuk(id);
+            if (status === "sendiri") {
+              el.appendChild(buatTombol(
+                besar ? "Ini profil kamu" : "Profil kamu", "",
+                "tombol-menunggu-teman", "Ini profil kamu",
+                true, null));
+            } else if (status === "belum-login") {
+              el.appendChild(buatTombol("Tambah Teman",
+                IKON_TAMBAH, "tombol-tambah-teman",
+                "Masuk dulu untuk mengirim permintaan " +
+                  "pertemanan ke " + nama,
+                false, function () {
+                  window.location.hash = "#login";
+                }));
+              if (denganCatatan) {
+                tambahCatatan(el, "Masuk dulu, lalu kirim " +
+                  "permintaan pertemanan ke " + nama +
+                  ". Tombol Pesan aktif setelah permintaanmu " +
+                  "disetujui.");
+              }
+            } else if (status === "segera-aktif") {
+              el.appendChild(buatTombol("Segera aktif",
+                IKON_MENUNGGU, "tombol-menunggu-teman",
+                "Fitur pertemanan segera aktif. Setelah aktif, " +
+                  "kirim permintaan pertemanan dulu; tombol " +
+                  "Pesan menyala setelah disetujui.",
+                true, null));
+              if (denganCatatan) {
+                tambahCatatan(el, "Fitur pertemanan segera " +
+                  "aktif. Setelah aktif, kirim permintaan " +
+                  "pertemanan ke " + nama + " dulu; tombol " +
+                  "Pesan menyala setelah disetujui.");
+              }
+            } else if (status === "memuat") {
+              el.appendChild(buatTombol("Memuat…",
+                IKON_MENUNGGU, "tombol-menunggu-teman",
+                "Memeriksa keadaan pertemanan dengan " + nama,
+                true, null));
+            } else if (status === "gagal") {
+              el.appendChild(buatTombol("Coba lagi", "",
+                "tombol-tambah-teman",
+                "Periksa lagi keadaan pertemanan dengan " + nama,
+                false, function () { muat(true); }));
+              if (denganCatatan) {
+                tambahCatatan(el, "Keadaan pertemanan dengan " +
+                  nama + " belum bisa diperiksa. Periksa " +
+                  "koneksi internetmu, lalu coba lagi.");
+              }
+            } else if (status === "disetujui") {
+              var labelPesan = info.labelPesan ||
+                (besar ? "Kirim Pesan kepada " + nama : "Pesan");
+              var tombolPesan = buatTombol(labelPesan,
+                IKON_PESAN, "",
+                "Kirim pesan ke " + nama, false, function () {
+                  document.dispatchEvent(new CustomEvent(
+                    "kirim-pesan-ke",
+                    { detail: { id: id, nama: nama,
+                        tombol: tombolPesan } }));
+                });
+              el.appendChild(tombolPesan);
+            } else if (status === "masuk-menunggu") {
+              if (denganCatatan) {
+                tambahCatatan(el, nama + " mengirim " +
+                  "permintaan pertemanan kepadamu. Setujui " +
+                  "dulu supaya kalian bisa saling berkirim " +
+                  "pesan.");
+              }
+              el.appendChild(buatTombol("Setujui",
+                IKON_SETUJUI, "tombol-setujui-teman",
+                "Setujui permintaan pertemanan dari " + nama,
+                false, function () {
+                  jalankanAksi(el, denganToken(function (sesi) {
+                    return panggilRest(
+                      "/rest/v1/pertemanan?dari_id=eq." +
+                        encodeURIComponent(id) + "&ke_id=eq." +
+                        encodeURIComponent(sesi.user.id), {
+                        method: "PATCH",
+                        kepala: {
+                          "Content-Type": "application/json",
+                          "Prefer": "return=representation"
+                        },
+                        body: { status: "disetujui" }
+                      }, sesi.access_token);
+                  }), "Menyetujui…",
+                  "Permintaan dari " + nama + " belum bisa " +
+                    "disetujui. Periksa koneksi internetmu, " +
+                    "lalu coba lagi.");
+                }));
+              el.appendChild(buatTombol("Tolak",
+                IKON_TOLAK, "tombol-tolak-teman",
+                "Tolak permintaan pertemanan dari " + nama,
+                false, function () {
+                  jalankanAksi(el, denganToken(function (sesi) {
+                    return panggilRest(
+                      "/rest/v1/pertemanan?dari_id=eq." +
+                        encodeURIComponent(id) + "&ke_id=eq." +
+                        encodeURIComponent(sesi.user.id), {
+                        method: "DELETE",
+                        kepala: {
+                          "Prefer": "return=representation"
+                        }
+                      }, sesi.access_token);
+                  }), "Menolak…",
+                  "Permintaan dari " + nama + " belum bisa " +
+                    "ditolak. Periksa koneksi internetmu, " +
+                    "lalu coba lagi.");
+                }));
+            } else if (status === "keluar-menunggu") {
+              el.appendChild(buatTombol("Menunggu persetujuan",
+                IKON_MENUNGGU, "tombol-menunggu-teman",
+                "Permintaan pertemanan ke " + nama +
+                  " sudah terkirim. Tombol Pesan aktif setelah " +
+                  nama + " menyetujuinya.",
+                true, null));
+              if (denganCatatan) {
+                tambahCatatan(el, "Permintaan pertemananmu ke " +
+                  nama + " sudah terkirim. Tombol Pesan aktif " +
+                  "setelah " + nama + " menyetujuinya.");
+              }
+            } else { /* belum berteman */
+              el.appendChild(buatTombol("Tambah Teman",
+                IKON_TAMBAH, "tombol-tambah-teman",
+                "Kirim permintaan pertemanan ke " + nama,
+                false, function () {
+                  jalankanAksi(el, denganToken(function (sesi) {
+                    return panggilRest("/rest/v1/pertemanan", {
+                      method: "POST",
+                      kepala: {
+                        "Content-Type": "application/json",
+                        "Prefer": "return=representation"
+                      },
+                      body: {
+                        dari_id: sesi.user.id,
+                        dari_nama: namaSaya(sesi),
+                        ke_id: id,
+                        status: "menunggu"
+                      }
+                    }, sesi.access_token);
+                  }), "Mengirim…",
+                  "Permintaan pertemanan ke " + nama +
+                    " belum bisa dikirim. Periksa koneksi " +
+                    "internetmu, lalu coba lagi.");
+                }));
+              if (denganCatatan) {
+                tambahCatatan(el, "Kirim permintaan " +
+                  "pertemanan dulu. Tombol Pesan aktif setelah " +
+                  nama + " menyetujuinya.");
+              }
+            }
+          }
+          if (el._pertemananGalat) {
+            var galat = document.createElement("p");
+            galat.className = "aksi-teman-galat";
+            galat.setAttribute("role", "alert");
+            galat.textContent = el._pertemananGalat;
+            el.appendChild(galat);
+          }
+        }
+        /* Pasang aksi pertemanan/pesan ke wadah yang sudah
+           ada (profil satu orang); wadahnya dipakai ulang
+           untuk orang berikutnya. */
+        function pasangAksi(el, id, nama, opsi) {
+          if (!el) return el;
+          opsi = opsi || {};
+          el._pertemanan = {
+            id: teks(id),
+            nama: teks(nama) || "Pengguna Lingga",
+            besar: !!opsi.besar,
+            penuh: !!opsi.penuh,
+            catatan: opsi.catatan,
+            labelPesan: opsi.labelPesan || ""
+          };
+          el._pertemananSibuk = "";
+          el._pertemananGalat = "";
+          if (!el._pertemananTerpasang) {
+            el._pertemananTerpasang = true;
+            var pendengar = function () {
+              if (!document.contains(el)) {
+                document.removeEventListener(
+                  "pertemanan-berubah", pendengar);
+                return;
+              }
+              el._pertemananGalat = "";
+              renderAksi(el);
+            };
+            document.addEventListener(
+              "pertemanan-berubah", pendengar);
+          }
+          renderAksi(el);
+          if (bacaSesi() && statusTabel === "belum-diketahui") {
+            muat();
+          }
+          return el;
+        }
+        function buatAksi(id, nama, opsi) {
+          opsi = opsi || {};
+          var el = document.createElement("div");
+          el.className = "aksi-teman" +
+            (opsi.besar ? " aksi-teman-besar" : "") +
+            (opsi.penuh ? " aksi-teman-penuh" : "");
+          return pasangAksi(el, id, nama, opsi);
+        }
+
+        /* Keadaan pertemanan dimuat saat halaman dibuka, saat
+           masuk/keluar, dan dimuat ulang tiap membuka halaman
+           yang menampilkan tombolnya, supaya permintaan yang
+           baru masuk langsung terlihat. */
+        document.addEventListener("sesi-berubah", function () {
+          muat(true);
+        });
+        window.addEventListener("storage", function (e) {
+          if (!e.key || e.key === KUNCI_SESI) muat(true);
+        });
+        ["halaman-cari-teman", "halaman-pengguna-sekitar",
+         "halaman-pesan"].forEach(function (namaKejadian) {
+          document.addEventListener(namaKejadian, function () {
+            muat(true);
+          });
+        });
+        muat();
+
+        return {
+          muat: muat,
+          statusUntuk: statusUntuk,
+          sudahBerteman: sudahBerteman,
+          permintaanMasuk: permintaanMasuk,
+          keadaan: keadaan,
+          buatAksi: buatAksi,
+          pasangAksi: pasangAksi
+        };
+      })();
+    </script>
+    <script>
       /* Halaman Cari Teman (#cari-teman): daftar profil publik
          dari tabel Supabase profil_publik lewat REST
          GET /rest/v1/profil_publik kolom publik saja (tanpa lat/lng)
@@ -9246,6 +9970,32 @@
           if (kabupaten) lokasi.push("Kabupaten " + kabupaten);
           return lokasi;
         }
+        /* Info profil (kecamatan/kabupaten & bio) hanya
+           terlihat untuk profil sendiri dan setelah
+           pertemanan disetujui. Sebelum itu yang tampil
+           hanya foto dan nama, supaya pengguna tetap bisa
+           mengirim permintaan pertemanan. */
+        function infoProfilTerlihat(id) {
+          if (!window.PertemananLingga) return true;
+          var status = window.PertemananLingga.statusUntuk(id);
+          return status === "sendiri" || status === "disetujui";
+        }
+        function perbaruiInfoProfil(tujuan) {
+          if (!tujuan.kotak) return;
+          var terlihat = infoProfilTerlihat(tujuan.id);
+          var lokasiEl =
+            tujuan.kotak.querySelector("[data-profil-lokasi]");
+          var bioEl =
+            tujuan.kotak.querySelector("[data-profil-bio]");
+          var terkunciEl = tujuan.kotak
+            .querySelector("[data-profil-info-terkunci]");
+          if (lokasiEl) {
+            lokasiEl.hidden = !terlihat ||
+              !lokasiEl.textContent;
+          }
+          if (bioEl) bioEl.hidden = !terlihat;
+          if (terkunciEl) terkunciEl.hidden = terlihat;
+        }
         /* Buka halaman profil satu orang dari kartu yang
            diketuk: hanya profil orang itu yang tampil. */
         function bukaProfil(baris, labelTambahan, sumber, pembuka) {
@@ -9274,21 +10024,18 @@
           var bioEl = kotak.querySelector("[data-profil-bio]");
           bioEl.textContent = bio || "Belum ada bio.";
           bioEl.classList.toggle("kosong", !bio);
-          var kirim = kotak.querySelector("[data-profil-kirim]");
-          var kirimTeks =
-            kotak.querySelector("[data-profil-kirim-teks]");
-          if (tujuan.id && tujuan.id === idPenggunaMasuk()) {
-            kirimTeks.textContent = "Ini profil kamu";
-            kirim.disabled = true;
-            kirim.setAttribute("aria-label", "Ini profil kamu");
-            kirim.removeAttribute("title");
-          } else {
-            kirimTeks.textContent = "Kirim Pesan kepada " + nama;
-            kirim.disabled = false;
-            kirim.setAttribute("aria-label",
-              "Kirim pesan kepada " + nama);
-            kirim.title = "Kirim pesan kepada " + nama;
+          /* Aksi besar di profil satu orang mengikuti aturan
+             pertemanan: Tambah Teman bila belum berteman,
+             Menunggu persetujuan bila permintaan terkirim,
+             Setujui/Tolak bila ada permintaan masuk dari
+             orang ini, dan "Kirim Pesan kepada [Nama]" hanya
+             aktif setelah pertemanan disetujui. */
+          if (window.PertemananLingga) {
+            window.PertemananLingga.pasangAksi(
+              kotak.querySelector("[data-profil-aksi]"),
+              tujuan.id, nama, { besar: true });
           }
+          perbaruiInfoProfil(tujuan);
           kotak.hidden = false;
           tujuan.halaman.classList.add("profil-terbuka");
           window.scrollTo(0, 0);
@@ -9314,19 +10061,18 @@
               tutupProfil(sumber, true);
             });
           }
-          /* Tombol besar "Kirim Pesan kepada [Nama]" membuka
-             kotak tulis pesan ke orang itu, sama seperti tombol
-             Pesan di samping nama pada kartunya. */
-          var kirim = tujuan.kotak
-            .querySelector("[data-profil-kirim]");
-          if (kirim) {
-            kirim.addEventListener("click", function () {
-              document.dispatchEvent(new CustomEvent(
-                "kirim-pesan-ke",
-                { detail: { id: tujuan.id, nama: tujuan.nama,
-                    tombol: kirim } }));
+          /* Tombol aksi besar di profil ini (Tambah Teman /
+             Menunggu persetujuan / Setujui-Tolak / Kirim
+             Pesan) dipasang skrip Pertemanan saat profil
+             dibuka, lihat bukaProfil. Keadaan pertemanan
+             berubah saat profil terbuka (mis. baru
+             menyetujui): info profilnya langsung tampil. */
+          document.addEventListener("pertemanan-berubah",
+            function () {
+              if (tujuan.kotak && !tujuan.kotak.hidden) {
+                perbaruiInfoProfil(tujuan);
+              }
             });
-          }
         });
         function buatKartu(baris, labelTambahan, sumber) {
           var nama = teks(baris.nama) || "Pengguna Lingga";
@@ -9365,12 +10111,19 @@
           judul.appendChild(namaBtn);
           kepala.appendChild(judul);
           var lokasi = lokasiTeman(baris);
+          var lokasiEl = null;
           if (lokasi.length) {
-            var lokasiEl = document.createElement("p");
+            lokasiEl = document.createElement("p");
             lokasiEl.className = "teman-lokasi";
             lokasiEl.textContent = lokasi.join(", ");
             kepala.appendChild(lokasiEl);
           }
+          var terkunciEl = document.createElement("p");
+          terkunciEl.className = "teman-info-terkunci";
+          terkunciEl.textContent =
+            "Info profil terlihat setelah pertemanan " +
+            "disetujui";
+          kepala.appendChild(terkunciEl);
           if (labelTambahan) {
             var labelEl = document.createElement("span");
             labelEl.className = "sekitar-label";
@@ -9380,45 +10133,48 @@
           atas.appendChild(kepala);
           kartu.appendChild(atas);
           var bio = teks(baris.bio);
+          var bioEl = null;
           if (bio) {
-            var bioEl = document.createElement("p");
+            bioEl = document.createElement("p");
             bioEl.className = "teman-bio";
             bioEl.textContent = bio;
             kartu.appendChild(bioEl);
           }
-          /* Tombol Pesan di samping nama akun: membuka kotak
-             tulis pesan yang ditujukan ke profil pengguna pada
-             kartu ini (id + nama kartu ini diteruskan ke skrip
-             Pesan lewat kejadian "kirim-pesan-ke", jadi pesan
-             terkirim ke pengguna tersebut). Nomor WhatsApp
-             tidak ditampilkan. Belum masuk diarahkan ke Login
-             oleh skrip Pesan; kartu profil sendiri tidak bisa
-             dikirimi pesan. */
-          var tombolPesan = document.createElement("button");
-          tombolPesan.type = "button";
-          tombolPesan.className =
-            "tombol-kirim-pesan teman-kirim-pesan";
-          var idTeman = teks(baris.id);
-          if (idTeman && idTeman === idPenggunaMasuk()) {
-            tombolPesan.textContent = "Profil kamu";
-            tombolPesan.disabled = true;
-            tombolPesan.setAttribute("aria-label",
-              "Ini profil kamu");
-          } else {
-            tombolPesan.innerHTML =
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>' +
-              "Pesan";
-            tombolPesan.setAttribute("aria-label",
-              "Kirim pesan ke " + nama);
-            tombolPesan.title = "Kirim pesan ke " + nama;
-            tombolPesan.addEventListener("click", function () {
-              document.dispatchEvent(new CustomEvent(
-                "kirim-pesan-ke",
-                { detail: { id: idTeman, nama: nama,
-                    tombol: tombolPesan } }));
-            });
+          /* Lokasi & bio kartu hanya tampil setelah
+             pertemanan disetujui (atau profil sendiri);
+             keadaan berubah (disetujui/ditolak) langsung
+             memperbarui kartu ini tanpa memuat ulang daftar. */
+          var perbaruiInfoKartu = function () {
+            var terlihat = infoProfilTerlihat(teks(baris.id));
+            if (lokasiEl) lokasiEl.hidden = !terlihat;
+            if (bioEl) bioEl.hidden = !terlihat;
+            terkunciEl.hidden = terlihat;
+          };
+          perbaruiInfoKartu();
+          var pendengarInfoKartu = function () {
+            if (!document.contains(kartu)) {
+              document.removeEventListener(
+                "pertemanan-berubah", pendengarInfoKartu);
+              return;
+            }
+            perbaruiInfoKartu();
+          };
+          document.addEventListener(
+            "pertemanan-berubah", pendengarInfoKartu);
+          /* Aksi di samping nama akun mengikuti aturan
+             pertemanan (skrip Pertemanan): tombol Pesan
+             hanya aktif bila pertemanan sudah disetujui dan
+             membuka kotak tulis pesan ke pengguna kartu ini;
+             belum berteman tampil Tambah Teman, permintaan
+             terkirim tampil Menunggu persetujuan, dan
+             permintaan masuk dari orang ini tampil
+             Setujui/Tolak. Nomor WhatsApp tidak ditampilkan;
+             belum masuk diarahkan ke Login; kartu profil
+             sendiri tidak bisa dikirimi pesan. */
+          if (window.PertemananLingga) {
+            atas.appendChild(window.PertemananLingga.buatAksi(
+              teks(baris.id), nama, {}));
           }
-          atas.appendChild(tombolPesan);
           return kartu;
         }
         /* Pencarian teman: kata yang diketik dicocokkan dengan
@@ -9433,15 +10189,20 @@
         }
         function cocokPencarian(baris, kataKata) {
           if (!kataKata.length) return true;
-          var kecamatan = teks(baris.kecamatan)
-            .replace(/^kecamatan\s+/i, "");
-          var kabupaten = teks(baris.kabupaten)
-            .replace(/^kabupaten\s+/i, "");
+          /* Info profil yang belum boleh terlihat (belum
+             berteman) tidak ikut dicocokkan: pencarian hanya
+             memakai nama, supaya lokasi/bio tidak terbaca
+             lewat hasil pencarian. */
+          var terlihat = infoProfilTerlihat(teks(baris.id));
+          var kecamatan = terlihat ? teks(baris.kecamatan)
+            .replace(/^kecamatan\s+/i, "") : "";
+          var kabupaten = terlihat ? teks(baris.kabupaten)
+            .replace(/^kabupaten\s+/i, "") : "";
           var isi = normalisasi([
             teks(baris.nama) || "Pengguna Lingga",
             kecamatan ? "Kecamatan " + kecamatan : "",
             kabupaten ? "Kabupaten " + kabupaten : "",
-            teks(baris.bio)
+            terlihat ? teks(baris.bio) : ""
           ].join(" "));
           return kataKata.every(function (kata) {
             return isi.indexOf(kata) !== -1;
@@ -9494,7 +10255,9 @@
             tag.classList.remove("ojek-tag-kosong");
             status.textContent = "Menampilkan " +
               semuaTeman.length +
-              " profil teman di Kabupaten Lingga.";
+              " profil teman di Kabupaten Lingga. Ketuk " +
+              "Tambah Teman dulu; tombol Pesan aktif setelah " +
+              "permintaan pertemananmu disetujui.";
           }
           tidakDitemukan.hidden = hasil.length !== 0;
           if (!hasil.length) {
@@ -10476,7 +11239,10 @@
                   statusSekitar.textContent = "Menampilkan " +
                     dekat.length + " pengguna terdaftar " +
                     "dalam radius 1 km dari lokasimu, " +
-                    "terdekat di atas." + catatanSimpan;
+                    "terdekat di atas. Ketuk Tambah Teman " +
+                    "dulu; tombol Pesan aktif setelah " +
+                    "permintaan pertemananmu disetujui." +
+                    catatanSimpan;
                   kosongSekitar.hidden = true;
                 } else {
                   tagSekitar.textContent = "Belum ada dalam 1 km";
@@ -10655,10 +11421,26 @@
         var notifPesanAtas =
           document.getElementById("notifPesanAtas");
         var notifPesanHp = document.getElementById("notifPesanHp");
+        var kotakPermintaan =
+          document.getElementById("permintaanTeman");
+        var tagPermintaan =
+          document.getElementById("permintaanTag");
+        var statusPermintaan =
+          document.getElementById("statusPermintaan");
+        var daftarPermintaan =
+          document.getElementById("daftarPermintaan");
+        /* Profil publik terakhir yang dimuat (nama + foto),
+           untuk kartu permintaan pertemanan masuk. */
+        var profilTerakhir = {};
+        var pesanSudahDimuat = false;
         var sedangMemuat = false;
         var sedangMengirim = false;
         var sedangCekNotif = false;
         var cekNotifTerakhirMs = 0;
+        /* Jumlah pesan masuk belum dibaca terakhir diketahui;
+           titik merah menampilkan jumlah ini ditambah jumlah
+           permintaan pertemanan masuk yang menunggu. */
+        var jumlahPesanBelumDibaca = 0;
         var hashSebelumnya = window.location.hash;
         var tujuanPesan = null;
         var pembukaTulis = null;
@@ -10717,19 +11499,43 @@
         }
         /* Tampilkan/sembunyikan titik merah + angka di kedua
            ikon amplop (bar atas desktop & panel HP), sekalian
-           perbarui labelnya untuk pembaca layar. */
-        function tampilNotifPesan(jumlah) {
+           perbarui labelnya untuk pembaca layar. Angkanya
+           jumlah pesan masuk belum dibaca DITAMBAH jumlah
+           permintaan pertemanan masuk yang menunggu
+           persetujuan. Dipanggil tanpa angka = pakai jumlah
+           pesan terakhir diketahui (mis. keadaan pertemanan
+           baru berubah). Sedang di #pesan titiknya sembunyi:
+           pesan dan permintaannya sedang dilihat di sana. */
+        function tampilNotifPesan(jumlahPesan) {
+          if (typeof jumlahPesan === "number") {
+            jumlahPesanBelumDibaca = jumlahPesan;
+          }
+          var jumlahPermintaan = window.PertemananLingga
+            ? window.PertemananLingga.permintaanMasuk().length
+            : 0;
+          var jumlah = diHalamanPesan() ? 0
+            : jumlahPesanBelumDibaca + jumlahPermintaan;
           var teksJumlah = jumlah > 99 ? "99+" : String(jumlah);
           [notifPesanAtas, notifPesanHp].forEach(function (titik) {
             if (!titik) return;
             titik.textContent = jumlah > 0 ? teksJumlah : "";
             titik.hidden = !(jumlah > 0);
           });
+          var rincian = [];
+          if (!diHalamanPesan() && jumlahPesanBelumDibaca > 0) {
+            rincian.push(
+              (jumlahPesanBelumDibaca > 99
+                ? "lebih dari 99" : jumlahPesanBelumDibaca) +
+              " pesan masuk belum dibaca");
+          }
+          if (!diHalamanPesan() && jumlahPermintaan > 0) {
+            rincian.push(jumlahPermintaan +
+              " permintaan pertemanan menunggu persetujuan");
+          }
           var label = "Pesan: buka halaman Pesan (inbox) berisi " +
-            "percakapanmu dengan pengguna lain" + (jumlah > 0
-              ? ". Ada " + (jumlah > 99 ? "lebih dari 99" : jumlah) +
-                " pesan masuk belum dibaca"
-              : "");
+            "percakapanmu dengan pengguna lain" +
+            (rincian.length
+              ? ". Ada " + rincian.join(" dan ") : "");
           [ikonPesanAtas, ikonPesanHp].forEach(function (ikon) {
             if (!ikon) return;
             ikon.setAttribute("aria-label", label);
@@ -10761,6 +11567,13 @@
           if (!paksa && sekarang - cekNotifTerakhirMs < 5000) return;
           sedangCekNotif = true;
           cekNotifTerakhirMs = sekarang;
+          /* Permintaan pertemanan masuk ikut dihitung di
+             titik merah, jadi keadaannya ikut disegarkan;
+             selesai memuat, titiknya diperbarui lewat
+             kejadian pertemanan-berubah. */
+          if (window.PertemananLingga) {
+            window.PertemananLingga.muat(true);
+          }
           var idSaya = sesi.user.id;
           var terakhir = bacaTerakhirDibuka(idSaya);
           var jalur = "/rest/v1/pesan?select=id&ke_id=eq." +
@@ -10883,6 +11696,15 @@
            access_token. dari_nama diisi nama pengirim supaya
            penerima tahu siapa yang mengirim. */
         function kirimPesan(keId, isi) {
+          /* Pengaman terakhir aturan pertemanan: tanpa
+             persetujuan, pesan tidak dikirim ke server. */
+          if (window.PertemananLingga &&
+              !window.PertemananLingga.sudahBerteman(keId)) {
+            return Promise.resolve({
+              ok: false, status: 409,
+              data: { message: "belum berteman" }
+            });
+          }
           return denganToken(function (sesi) {
             return panggilRest("/rest/v1/pesan", {
               method: "POST",
@@ -10938,6 +11760,115 @@
           }
           return gelembung;
         }
+        /* Daftar permintaan pertemanan masuk di bagian atas
+           #pesan: siapa saja yang mengetuk Tambah Teman
+           kepadamu, dengan tombol Setujui/Tolak. Setelah
+           disetujui barulah kalian bisa saling berkirim
+           pesan dan melihat info profil masing-masing.
+           Tabel pertemanan belum dibuat tampil "Segera
+           aktif"; tidak ada permintaan masuk = bagian ini
+           disembunyikan. */
+        function renderPermintaan() {
+          if (!kotakPermintaan || !window.PertemananLingga) {
+            return;
+          }
+          var keadaan = window.PertemananLingga.keadaan();
+          if (!keadaan.idSaya) {
+            kotakPermintaan.hidden = true;
+            return;
+          }
+          if (keadaan.statusTabel === "belum-ada") {
+            kotakPermintaan.hidden = false;
+            tagPermintaan.textContent = "Segera aktif";
+            tagPermintaan.classList.add("ojek-tag-kosong");
+            statusPermintaan.hidden = false;
+            statusPermintaan.textContent =
+              "Fitur pertemanan segera aktif. Setelah aktif, " +
+              "permintaan pertemanan yang masuk tampil di sini " +
+              "untuk kamu setujui atau tolak; tombol Pesan " +
+              "menyala setelah pertemanan disetujui.";
+            daftarPermintaan.textContent = "";
+            return;
+          }
+          if (keadaan.statusTabel === "gagal") {
+            kotakPermintaan.hidden = false;
+            tagPermintaan.textContent = "Belum bisa dimuat";
+            tagPermintaan.classList.add("ojek-tag-kosong");
+            statusPermintaan.hidden = false;
+            statusPermintaan.textContent =
+              "Permintaan pertemanan masuk belum bisa dimuat. " +
+              "Periksa koneksi internetmu, lalu coba lagi.";
+            daftarPermintaan.textContent = "";
+            var coba = document.createElement("button");
+            coba.type = "button";
+            coba.className = "btn btn-cari-teman";
+            coba.textContent = "Coba lagi";
+            coba.addEventListener("click", function () {
+              window.PertemananLingga.muat(true, true);
+            });
+            daftarPermintaan.appendChild(coba);
+            return;
+          }
+          if (keadaan.statusTabel !== "ada") {
+            kotakPermintaan.hidden = true;
+            return;
+          }
+          var masuk = window.PertemananLingga.permintaanMasuk();
+          if (!masuk.length) {
+            kotakPermintaan.hidden = true;
+            daftarPermintaan.textContent = "";
+            return;
+          }
+          kotakPermintaan.hidden = false;
+          tagPermintaan.textContent = masuk.length +
+            " permintaan masuk";
+          tagPermintaan.classList.remove("ojek-tag-kosong");
+          statusPermintaan.hidden = false;
+          statusPermintaan.textContent =
+            "Setujui supaya kalian bisa saling berkirim pesan " +
+            "dan melihat info profil masing-masing.";
+          daftarPermintaan.textContent = "";
+          masuk.forEach(function (permintaan) {
+            var profil = profilTerakhir[permintaan.id] || {};
+            var nama = teks(profil.nama) || permintaan.nama;
+            var kartu = document.createElement("article");
+            kartu.className = "permintaan-card";
+            var kepala = document.createElement("div");
+            kepala.className = "percakapan-kepala";
+            var foto = document.createElement("span");
+            foto.className = "percakapan-foto";
+            foto.setAttribute("aria-hidden", "true");
+            if (fotoSah(profil.foto_profil)) {
+              var img = document.createElement("img");
+              img.src = profil.foto_profil;
+              img.alt = "";
+              img.loading = "lazy";
+              foto.appendChild(img);
+            } else {
+              foto.textContent =
+                (nama.charAt(0) || "?").toUpperCase();
+            }
+            kepala.appendChild(foto);
+            var kepalaTeks = document.createElement("div");
+            var namaEl = document.createElement("h3");
+            namaEl.className = "percakapan-nama";
+            namaEl.textContent = nama;
+            kepalaTeks.appendChild(namaEl);
+            var sub = document.createElement("p");
+            sub.className = "percakapan-terakhir";
+            var waktu = formatWaktu(permintaan.dibuat);
+            sub.textContent = "Mengirim permintaan " +
+              "pertemanan kepadamu" +
+              (waktu ? " · " + waktu : "");
+            kepalaTeks.appendChild(sub);
+            kepala.appendChild(kepalaTeks);
+            kartu.appendChild(kepala);
+            kartu.appendChild(window.PertemananLingga.buatAksi(
+              permintaan.id, nama,
+              { penuh: true, catatan: false }));
+            daftarPermintaan.appendChild(kartu);
+          });
+        }
         function buatKartuPercakapan(percakapan, idSaya) {
           var kartu = document.createElement("article");
           kartu.className = "percakapan-card";
@@ -10979,6 +11910,26 @@
             utas.appendChild(buatGelembung(baris, idSaya));
           });
           kartu.appendChild(utas);
+          /* Aturan pertemanan: balasan hanya bisa dikirim
+             setelah pertemanan disetujui. Belum berteman
+             form balas diganti aksi pertemanan (Tambah
+             Teman / Menunggu persetujuan / Setujui-Tolak /
+             Segera aktif). */
+          if (window.PertemananLingga &&
+              !window.PertemananLingga
+                .sudahBerteman(percakapan.id)) {
+            var catatanBalas = document.createElement("p");
+            catatanBalas.className = "aksi-teman-catatan";
+            catatanBalas.textContent =
+              "Balasan hanya bisa dikirim setelah " +
+              "pertemanan dengan " + percakapan.nama +
+              " disetujui.";
+            kartu.appendChild(catatanBalas);
+            kartu.appendChild(window.PertemananLingga.buatAksi(
+              percakapan.id, percakapan.nama,
+              { penuh: true, catatan: false }));
+            return kartu;
+          }
           /* Form balas: insert baris baru ke tabel pesan. */
           var form = document.createElement("form");
           form.className = "balas-pesan-form";
@@ -11014,6 +11965,14 @@
             }
             if (!bacaSesi()) {
               window.location.hash = "#login";
+              return;
+            }
+            if (window.PertemananLingga &&
+                !window.PertemananLingga
+                  .sudahBerteman(percakapan.id)) {
+              pesanStatus("Balasan hanya bisa dikirim " +
+                "setelah pertemanan dengan " +
+                percakapan.nama + " disetujui.", "gagal");
               return;
             }
             sedangMengirim = true;
@@ -11080,6 +12039,8 @@
           }
           if (sedangMemuat) return;
           sedangMemuat = true;
+          pesanSudahDimuat = true;
+          renderPermintaan();
           tag.textContent = "Memuat…";
           tag.classList.add("ojek-tag-kosong");
           kosong.hidden = true;
@@ -11109,6 +12070,8 @@
                 semua[1].data.forEach(function (baris) {
                   if (baris && baris.id) profilPerId[baris.id] = baris;
                 });
+                profilTerakhir = profilPerId;
+                renderPermintaan();
               }
               if (hasil && hasil.ok && Array.isArray(hasil.data)) {
                 var perLawan = {};
@@ -11179,9 +12142,10 @@
                   tag.classList.add("ojek-tag-kosong");
                   pesanStatus("");
                   tampilKosong("<strong>Belum ada pesan.</strong> " +
-                    "Sapa teman pertamamu lewat tombol " +
-                    "<strong>Kirim Pesan</strong> di kartu " +
-                    "Cari Teman — balasannya nanti tampil di sini.",
+                    "Ketuk tombol <strong>Tambah Teman</strong> " +
+                    "di kartu Cari Teman; setelah permintaanmu " +
+                    "disetujui, tombol <strong>Pesan</strong> " +
+                    "aktif dan balasannya nanti tampil di sini.",
                     false, true);
                 }
                 return;
@@ -11224,6 +12188,26 @@
           tandaiPesanDibaca();
           muatPesan();
         });
+        /* Keadaan pertemanan berubah (permintaan baru masuk,
+           disetujui, ditolak, tabelnya baru aktif): daftar
+           permintaan masuk dan titik merah diperbarui, dan
+           bila sedang di #pesan percakapannya dimuat ulang
+           supaya form balas langsung aktif setelah
+           persetujuan — kecuali pengguna sedang mengetik
+           balasan, supaya ketikannya tidak hilang. */
+        document.addEventListener("pertemanan-berubah",
+          function () {
+            renderPermintaan();
+            tampilNotifPesan();
+            var sedangMengetik = document.activeElement &&
+              document.activeElement.tagName === "TEXTAREA" &&
+              daftar.contains(document.activeElement);
+            if (diHalamanPesan() && pesanSudahDimuat &&
+                !sedangMemuat && !sedangMengirim &&
+                !sedangMengetik) {
+              muatPesan();
+            }
+          });
         /* Cek titik merah berkala: saat masuk/login (kejadian
            dari skrip Login, juga login/keluar di tab lain lewat
            kejadian storage), tiap 30 detik, dan saat halaman
@@ -11279,6 +12263,14 @@
             return;
           }
           if (!id || id === sesi.user.id) return;
+          /* Aturan pertemanan: kotak tulis pesan hanya
+             terbuka bila pertemanan sudah disetujui.
+             Tombolnya sendiri sudah mengikuti aturan ini;
+             ini pengaman terakhirnya. */
+          if (window.PertemananLingga &&
+              !window.PertemananLingga.sudahBerteman(id)) {
+            return;
+          }
           if (!tujuanPesan || tujuanPesan.id !== id) {
             isiTulis.value = "";
           }
@@ -11328,6 +12320,14 @@
           if (!bacaSesi()) {
             latarTulis.hidden = true;
             window.location.hash = "#login";
+            return;
+          }
+          if (window.PertemananLingga &&
+              !window.PertemananLingga
+                .sudahBerteman(tujuanPesan.id)) {
+            pesanTulis("Pesan hanya bisa dikirim setelah " +
+              "pertemanan dengan " + tujuanPesan.nama +
+              " disetujui.", "gagal");
             return;
           }
           aturSibukTulis(true);
