@@ -5390,28 +5390,34 @@
               <button type="button" id="tabMasuk" aria-pressed="true">Masuk</button>
               <button type="button" id="tabDaftar" aria-pressed="false">Daftar</button>
             </div>
-            <form class="login-form" id="formLogin" novalidate>
+            
+            <form class="login-form" id="formLogin" method="post"
+                  autocomplete="on">
               <div class="login-field" id="namaWrap" hidden>
-                <label for="inputNama">Nama lengkap</label>
-                <input id="inputNama" name="nama" type="text"
-                       placeholder="Nama kamu" autocomplete="name" />
+                <label for="name">Nama lengkap</label>
+                <input id="name" name="name" type="text"
+                       placeholder="Nama kamu" autocomplete="name"
+                       autocapitalize="words" enterkeyhint="next" />
               </div>
               <div class="login-field">
-                <label for="inputAkun">Nomor telepon</label>
-                <input id="inputAkun" name="nomor-telepon" type="tel"
-                       placeholder="0812-3456-7890"
-                       autocomplete="tel" autocapitalize="none"
+                <label for="username">Nomor telepon</label>
+                <input id="username" name="username" type="tel"
+                       placeholder="0812-3456-7890" required
+                       autocomplete="username" autocapitalize="none"
                        spellcheck="false" inputmode="tel"
+                       enterkeyhint="next"
                        aria-describedby="bantuanNomor" />
                 <p class="login-bantuan" id="bantuanNomor">Cukup nomor
                 telepon saja, tanpa email. Boleh ditulis 08… atau +62…</p>
               </div>
               <div class="login-field">
-                <label for="inputSandi">Kata sandi</label>
+                <label for="password">Kata sandi</label>
                 <div class="login-sandi">
-                  <input id="inputSandi" name="kata-sandi" type="password"
-                         placeholder="Kata sandi kamu"
-                         autocomplete="current-password" />
+                  <input id="password" name="password" type="password"
+                         placeholder="Kata sandi kamu" required
+                         autocomplete="current-password"
+                         autocapitalize="none" spellcheck="false"
+                         enterkeyhint="go" />
                   <button type="button" class="login-lihat" id="lihatSandi"
                           aria-pressed="false"
                           aria-label="Lihat kata sandi yang diketik">Lihat</button>
@@ -6827,9 +6833,9 @@
         var tabMasuk = document.getElementById("tabMasuk");
         var tabDaftar = document.getElementById("tabDaftar");
         var namaWrap = document.getElementById("namaWrap");
-        var inputNama = document.getElementById("inputNama");
-        var inputAkun = document.getElementById("inputAkun");
-        var inputSandi = document.getElementById("inputSandi");
+        var inputNama = document.getElementById("name");
+        var inputAkun = document.getElementById("username");
+        var inputSandi = document.getElementById("password");
         var lihatSandi = document.getElementById("lihatSandi");
         var status = document.getElementById("statusLogin");
         var submit = document.getElementById("tombolLoginSubmit");
@@ -6973,8 +6979,13 @@
           submit.textContent = daftar ? "Daftar" : "Masuk";
           gantiTeks.textContent = daftar ? "Sudah punya akun?" : "Belum punya akun?";
           gantiMode.textContent = daftar ? "Masuk" : "Daftar";
+          /* Penanda untuk pengelola kata sandi Chrome/Google:
+             kata sandi baru saat Daftar, kata sandi yang sudah
+             ada saat Masuk. Nama hanya wajib saat Daftar (kolomnya
+             disembunyikan saat Masuk). */
           inputSandi.setAttribute("autocomplete",
             daftar ? "new-password" : "current-password");
+          inputNama.required = daftar;
           pesanStatus("");
         }
         tabMasuk.addEventListener("click", function () { aturMode("masuk"); });
@@ -7055,6 +7066,34 @@
         var pesanJaringan = "Tidak bisa tersambung ke database. Periksa " +
           "koneksi internetmu, lalu coba lagi.";
 
+        /* Tawarkan menyimpan nomor telepon + kata sandi ke
+           pengelola kata sandi Chrome/Google di HP (Credential
+           Management API), seperti situs lain. Login di sini
+           memakai fetch tanpa pindah halaman, jadi Chrome tidak
+           selalu tahu loginnya berhasil hanya dari form-nya;
+           panggilan ini yang memunculkan tawaran "Simpan kata
+           sandi?" setelah masuk/daftar berhasil. Nomor yang
+           disimpan adalah nomor tampilan 08xx yang sama dengan
+           yang terisi di kolom, supaya isian otomatis berikutnya
+           cocok. Hanya dipanggil saat login benar-benar berhasil;
+           di peramban tanpa API ini (Firefox/Safari) tidak terjadi
+           apa-apa dan login tetap berjalan seperti biasa. */
+        function tawarkanSimpanSandi(nomorTampil, sandi, nama) {
+          try {
+            if (!window.PasswordCredential || !navigator.credentials ||
+                !navigator.credentials.store) return;
+            var kredensial = new PasswordCredential({
+              id: nomorTampil,
+              password: sandi,
+              name: nama || nomorTampil
+            });
+            var hasil = navigator.credentials.store(kredensial);
+            if (hasil && hasil.catch) {
+              hasil.catch(function () { /* pengguna menolak menyimpan */ });
+            }
+          } catch (e) { /* abaikan: login tidak boleh gagal karenanya */ }
+        }
+
         form.addEventListener("submit", function (e) {
           e.preventDefault();
           if (sibuk || sesi) return;
@@ -7097,8 +7136,8 @@
                 email: emailSintetis(nomor), password: sandi
               });
           janji.then(function (hasil) {
-            inputSandi.value = "";
             if (!hasil.ok) {
+              inputSandi.value = "";
               aturSibuk(false);
               pesanStatus(pesanError(hasil, daftar ? "daftar" : "masuk"), "gagal");
               return;
@@ -7106,6 +7145,15 @@
             var d = hasil.data || {};
             if (d.access_token && d.user) {
               aturSibuk(false);
+              /* Berhasil masuk/daftar: tawarkan Chrome/Google
+                 menyimpan nomor telepon + kata sandi ini. Kolom
+                 kata sandi sengaja TIDAK dikosongkan di sini —
+                 mengosongkannya sebelum Chrome membaca form bisa
+                 membatalkan tawaran simpan; form-nya sendiri
+                 disembunyikan oleh simpanSesi() dan kolomnya
+                 dibersihkan nanti saat Keluar. */
+              tawarkanSimpanSandi(inputAkun.value, sandi,
+                namaPengguna(d.user));
               simpanSesi({
                 access_token: d.access_token,
                 refresh_token: d.refresh_token || "",
@@ -7121,7 +7169,10 @@
             /* Daftar tanpa sesi = akun belum langsung aktif
                (Confirm email di Supabase masih menyala). Bila
                identities kosong, nomor itu sebenarnya sudah
-               terdaftar (Supabase menyamarkannya demi keamanan). */
+               terdaftar (Supabase menyamarkannya demi keamanan).
+               Belum berhasil masuk, jadi tidak ada tawaran simpan
+               kata sandi dan kolomnya dibersihkan. */
+            inputSandi.value = "";
             aturSibuk(false);
             var identities = d.user && d.user.identities;
             if (daftar && identities && identities.length === 0) {
@@ -7160,6 +7211,16 @@
             tombolKeluar.disabled = false;
             tombolKeluar.textContent = "Keluar";
             statusProfil.hidden = true;
+            /* Bersihkan kata sandi yang tadi sengaja dibiarkan
+               terisi supaya Chrome sempat menawarkan
+               penyimpanan; sekarang form Masuk tampil lagi dan
+               Chrome bisa mengisikannya otomatis dari simpanan. */
+            inputSandi.value = "";
+            inputSandi.type = "password";
+            lihatSandi.textContent = "Lihat";
+            lihatSandi.setAttribute("aria-pressed", "false");
+            lihatSandi.setAttribute("aria-label",
+              "Lihat kata sandi yang diketik");
             simpanSesi(null);
             aturMode("masuk");
             pesanStatus("Kamu sudah keluar. Sampai jumpa lagi!", "sukses");
