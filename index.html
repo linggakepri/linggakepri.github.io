@@ -4180,13 +4180,14 @@
       }
 
       /* ---------- halaman Scan QR (#scan) ----------
-         Ringkas: judul kecil, bingkai kamera, kolom kata kunci
-         manual, lalu hasil + tombol menu terkait. Klik menu
+         Ringkas: judul kecil, bingkai kamera, lalu hasil +
+         tombol menu terkait. Klik menu
          Scan di bilah bawah langsung meminta izin dan membuka
          kamera — tidak ada tombol mulai/unggah di tampilan
-         awal; tombol Berhenti tampil saat kamera aktif, dan
-         Scan Lagi/Coba Lagi hanya setelah hasil, berhenti,
-         atau kamera gagal dibuka. */
+         awal dan tidak ada tombol Berhenti: kamera berhenti
+         otomatis saat pindah halaman/menyembunyikan tab.
+         Scan Lagi/Coba Lagi hanya setelah hasil atau kamera
+         gagal dibuka. */
       .scan-page{padding:22px 0 44px}
       .scan-kartu{max-width:480px;margin-inline:auto}
       .scan-kartu h1{margin:0;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
@@ -4218,7 +4219,7 @@
       .btn-tangkap svg{width:24px;height:24px;flex:none}
       .btn-tangkap:hover{filter:brightness(1.07)}
       .btn-tangkap:active{transform:scale(.98)}
-      /* Foto hasil tangkapan + pilihan nama barang */
+      /* Foto hasil tangkapan + hasil pengenalan gambar */
       .scan-tangkap{
         margin-top:14px;background:var(--surface);border:1px solid var(--line);
         border-radius:20px;padding:16px 18px;
@@ -4229,8 +4230,6 @@
         width:100%;max-height:340px;object-fit:contain;background:#000;
         border-radius:14px;border:1px solid var(--line);
       }
-      .scan-tangkap-judul{margin:16px 0 0;font-size:17px;font-weight:800;line-height:1.4}
-      .scan-tangkap-catatan{margin:6px 0 0;font-size:14px;color:var(--muted);line-height:1.55}
       /* Hasil pengenalan gambar otomatis (MobileNet di browser):
          nama barang teratas + persen keyakinan + label lain. */
       .scan-kenali{
@@ -4248,16 +4247,6 @@
       }
       .scan-kenali-daftar li b{color:var(--ink);font-weight:800;white-space:nowrap}
       .scan-kenali-catatan{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.55}
-      .scan-chip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-      .scan-chip button{
-        font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;
-        color:var(--ink);background:var(--surface-2);
-        border:1px solid var(--line);border-radius:999px;
-        padding:10px 16px;min-height:44px;
-      }
-      .scan-chip button:hover{border-color:var(--sea);color:var(--sea-deep)}
-      .scan-chip button[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:#04222b}
-      .scan-tangkap .scan-manual{margin-top:14px}
       .btn-scan-mulai{background:var(--sea);color:#04222b}
       .btn-scan-mulai:hover{filter:brightness(1.08)}
       .btn-scan-mulai[disabled]{opacity:.6;cursor:wait}
@@ -4265,15 +4254,6 @@
       .scan-status.gagal{color:#fda4af}
       .scan-status.sukses{color:#57d977}
       .scan-catatan{margin:10px 2px 0;font-size:13px;color:var(--muted);line-height:1.55}
-      .scan-manual{display:flex;gap:10px;margin-top:16px}
-      .scan-manual input{
-        flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);
-        background:var(--surface);border:1px solid var(--line);border-radius:999px;
-        padding:12px 18px;min-height:50px;
-      }
-      .scan-manual input::placeholder{color:var(--muted);font-weight:600}
-      .scan-manual input:focus{outline:none;border-color:var(--sea)}
-      .scan-manual .btn{flex:none;padding:12px 20px;font-size:15px}
       .scan-hasil{
         margin-top:18px;background:var(--surface);border:1px solid var(--line);
         border-radius:20px;padding:16px 18px;scroll-margin-top:150px;
@@ -6982,25 +6962,6 @@
               <ul class="scan-kenali-daftar" id="daftarLabelKenali"></ul>
               <p class="scan-kenali-catatan" id="catatanKenali" hidden></p>
             </div>
-            <p class="scan-tangkap-judul">Hasilnya salah? Koreksi nama barangnya di sini.</p>
-            <p class="scan-tangkap-catatan">Foto dikenali otomatis di perangkatmu memakai model gambar ringan (MobileNet) yang dimuat dari internet hanya di halaman Scan ini, lalu hasilnya dicari di website dan database profil pengguna. Pengenalan gambar bisa salah — kalau tidak cocok, pilih atau ketik nama barang yang benar di bawah ini. Foto ini hanya tampil di perangkatmu, tidak dikirim dan tidak disimpan ke database.</p>
-            <div class="scan-chip" id="chipBarang" role="group" aria-label="Pilihan koreksi cepat nama barang">
-              <button type="button" data-kata="galon" aria-pressed="false">Galon</button>
-              <button type="button" data-kata="kipas angin" aria-pressed="false">Kipas angin</button>
-              <button type="button" data-kata="motor" aria-pressed="false">Motor</button>
-              <button type="button" data-kata="mobil" aria-pressed="false">Mobil</button>
-              <button type="button" data-kata="perahu pompong" aria-pressed="false">Perahu / pompong</button>
-              <button type="button" data-kata="oleh-oleh" aria-pressed="false">Oleh-oleh</button>
-              <button type="button" data-kata="penginapan" aria-pressed="false">Penginapan</button>
-              <button type="button" data-kata="ojek" aria-pressed="false">Ojek</button>
-            </div>
-            <form class="scan-manual" id="formBarangTangkap" role="search">
-              <input id="inputBarangTangkap" type="search" name="nama-barang-tangkap"
-                     placeholder="Ketik nama barang, mis. galon"
-                     aria-label="Ketik nama barang dari foto untuk dicari kecocokannya di website"
-                     autocomplete="off" enterkeyhint="search" />
-              <button class="btn btn-scan-mulai" type="submit">Cari Barang</button>
-            </form>
           </div>
           <div class="scan-aksi">
             <button class="btn btn-tangkap" id="tombolTangkap" type="button" hidden aria-label="Tangkap foto dari kamera untuk dicari barang yang cocok di website">
@@ -7008,17 +6969,9 @@
               Tangkap
             </button>
             <button class="btn btn-scan-mulai" id="tombolScanLagi" type="button" hidden>Scan Lagi</button>
-            <button class="btn btn-ghost" id="tombolBerhentiScan" type="button" hidden>Berhenti</button>
           </div>
           <p class="scan-status" id="statusScan" role="status" aria-live="polite" hidden></p>
-          <form class="scan-manual" id="formKataKunciScan" role="search">
-            <input id="inputKataKunciScan" type="search" name="kata-kunci-scan"
-                   placeholder="Ketik kata kunci, mis. motor"
-                   aria-label="Ketik kata kunci untuk dicari di website, contoh motor, ojek, penginapan"
-                   autocomplete="off" enterkeyhint="search" />
-            <button class="btn btn-scan-mulai" type="submit">Cari</button>
-          </form>
-          <p class="scan-catatan">Arahkan kamera ke kode QR untuk membacanya, atau ke barang (misalnya galon atau kipas angin) lalu ketuk Tangkap di bawah kamera. Foto barang dikenali otomatis di perangkatmu, lalu dicarikan yang cocok di website dan database profil pengguna — pengenalan gambar bisa salah, jadi hasilnya tetap bisa dikoreksi. Hasil scan dan foto tangkapan tidak disimpan ke database.</p>
+          <p class="scan-catatan">Arahkan kamera ke kode QR untuk membacanya, atau ke barang (misalnya galon atau kipas angin) lalu ketuk Tangkap di bawah kamera. Foto barang dikenali otomatis di perangkatmu, lalu dicarikan yang cocok di website dan database profil pengguna. Kalau hasilnya tidak cocok, ketuk Scan Lagi lalu tangkap lagi lebih dekat dan terang. Hasil scan dan foto tangkapan tidak disimpan ke database.</p>
           <div class="scan-hasil" id="hasilScan" hidden>
             <p class="scan-hasil-label" id="labelHasilScan">Hasil scan</p>
             <p class="scan-hasil-teks" id="teksHasilScan"></p>
@@ -13026,20 +12979,21 @@
          (nama/kecamatan/kabupaten/bio, tanpa WhatsApp).
          Pengenalan gambar bisa salah dan tidak dijanjikan
          sempurna: bila CDN/model gagal dimuat atau label tidak
-         yakin, tampil pesan jujur dan pilihan cepat/kolom ketik
-         tetap tersedia sebagai koreksi, bukan satu-satunya cara.
+         yakin, tampil pesan jujur dan pengguna cukup ketuk
+         Scan Lagi — tidak ada pengoreksi/pencarian ketik.
          Foto tangkapan dan hasil scan tidak dikirim dan tidak
          disimpan ke database; klasifikasi jalan di perangkat.
-         Kamera dimatikan saat berhenti, hasil terbaca, pindah
-         halaman, atau tab disembunyikan; setelah itu tombol
-         Scan Lagi (atau Coba Lagi bila kamera gagal) tampil. */
+         Tidak ada tombol Berhenti: kamera dimatikan otomatis
+         saat hasil terbaca, pindah halaman (menu bawah, logo
+         Beranda, Pesan, tombol kembali), atau tab/halaman
+         disembunyikan; setelah itu tombol Scan Lagi (atau
+         Coba Lagi bila kamera gagal) tampil. */
       (function () {
         var bingkai = document.getElementById("bingkaiScan");
         var kosong = document.getElementById("kosongScan");
         var teksKosong = document.getElementById("teksKosongScan");
         var video = document.getElementById("videoScan");
         var tombolScanLagi = document.getElementById("tombolScanLagi");
-        var tombolBerhenti = document.getElementById("tombolBerhentiScan");
         var tombolTangkap = document.getElementById("tombolTangkap");
         var panelTangkap = document.getElementById("panelTangkap");
         var fotoTangkap = document.getElementById("fotoTangkap");
@@ -13047,13 +13001,8 @@
         var teksKenali = document.getElementById("teksKenali");
         var daftarLabelKenali = document.getElementById("daftarLabelKenali");
         var catatanKenali = document.getElementById("catatanKenali");
-        var chipBarang = document.getElementById("chipBarang");
-        var formBarang = document.getElementById("formBarangTangkap");
-        var inputBarang = document.getElementById("inputBarangTangkap");
         var scanBawah = document.getElementById("scanBawah");
         var status = document.getElementById("statusScan");
-        var formManual = document.getElementById("formKataKunciScan");
-        var inputManual = document.getElementById("inputKataKunciScan");
         var hasil = document.getElementById("hasilScan");
         var labelHasil = document.getElementById("labelHasilScan");
         var teksHasil = document.getElementById("teksHasilScan");
@@ -13171,7 +13120,6 @@
           video.hidden = true;
           kosong.hidden = false;
           bingkai.classList.remove("menyala");
-          tombolBerhenti.hidden = true;
           tombolScanLagi.hidden = true;
           if (tombolTangkap) tombolTangkap.hidden = true;
         }
@@ -13198,22 +13146,22 @@
             return "Izin kamera ditolak, jadi scan belum bisa jalan. Izinkan kamera untuk website ini di pengaturan browser (ketuk ikon gembok atau kamera di kolom alamat), lalu ketuk Coba Lagi.";
           }
           if (nama === "NotFoundError" || nama === "OverconstrainedError") {
-            return "Kamera tidak ditemukan di perangkat ini. Kamu tetap bisa ketik kata kunci di bawah untuk dicari di website.";
+            return "Kamera tidak ditemukan di perangkat ini, jadi scan belum bisa jalan.";
           }
           if (nama === "NotReadableError" || nama === "AbortError") {
             return "Kamera sedang dipakai aplikasi lain atau tidak bisa dibuka. Tutup aplikasi kamera lain, lalu ketuk Coba Lagi.";
           }
-          return "Kamera tidak bisa dibuka di browser ini. Coba browser Chrome di HP, atau ketik kata kunci di bawah untuk dicari di website.";
+          return "Kamera tidak bisa dibuka di browser ini. Coba browser Chrome di HP, lalu ketuk Coba Lagi.";
         }
 
         function mulaiScan() {
           if (sedangScan || memintaKamera) return;
           if (!window.isSecureContext) {
-            tampilkanGagalKamera("Scan kamera butuh alamat aman (HTTPS). Buka website ini lewat alamat resminya, atau ketik kata kunci di bawah untuk dicari di website.");
+            tampilkanGagalKamera("Scan kamera butuh alamat aman (HTTPS). Buka website ini lewat alamat resminya, lalu ketuk Coba Lagi.");
             return;
           }
           if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            tampilkanGagalKamera("Browser ini tidak mendukung kamera untuk scan. Coba browser Chrome di HP, atau ketik kata kunci di bawah untuk dicari di website.");
+            tampilkanGagalKamera("Browser ini tidak mendukung kamera untuk scan. Coba browser Chrome di HP, lalu ketuk Coba Lagi.");
             return;
           }
           var nomor = ++nomorPermintaan;
@@ -13223,7 +13171,6 @@
           hasil.hidden = true;
           if (panelTangkap) panelTangkap.hidden = true;
           tombolScanLagi.hidden = true;
-          tombolBerhenti.hidden = true;
           if (tombolTangkap) tombolTangkap.hidden = true;
           aturTeksKosong("Membuka kamera… izinkan kamera supaya scan bisa jalan.");
           aturStatus("Meminta izin kamera… izinkan kamera supaya scan bisa jalan.");
@@ -13249,7 +13196,6 @@
             kosong.hidden = true;
             bingkai.classList.add("menyala");
             tombolScanLagi.hidden = true;
-            tombolBerhenti.hidden = false;
             if (tombolTangkap) tombolTangkap.hidden = false;
             aturStatus("Arahkan kamera ke kode QR sampai terbaca, atau ke barang (misalnya galon) lalu ketuk Tangkap di bawah kamera — barangnya dikenali dan dicari otomatis di website/database.");
             /* Model pengenalan gambar mulai dimuat di latar
@@ -13413,9 +13359,9 @@
           });
           kata = kata.slice(0, 8);
           if (!kata.length) {
-            if ((sumber === "manual" || sumber === "tangkap") && !adaHasilLain) {
+            if (sumber === "tangkap" && !adaHasilLain) {
               aturStatus("Tidak ditemukan barang yang cocok di website/database untuk \u201c" +
-                (namaTampil || teks) + "\u201d. Coba kata yang lebih panjang, misalnya motor, ojek, penginapan, atau oleh-oleh.", "gagal");
+                (namaTampil || teks) + "\u201d. Ketuk Scan Lagi lalu tangkap lagi lebih dekat dan terang.", "gagal");
             }
             return;
           }
@@ -13439,9 +13385,9 @@
             if (!cocok.length) {
               /* Website kosong dan database profil juga kosong:
                  pesan akhir yang jelas, bukan diam. */
-              if ((sumber === "manual" || sumber === "tangkap") && !adaHasilLain) {
+              if (sumber === "tangkap" && !adaHasilLain) {
                 aturStatus("Tidak ditemukan barang yang cocok di website/database untuk \u201c" +
-                  (namaTampil || teks) + "\u201d. Coba koreksi nama barangnya di bawah foto, atau pasang iklan gratis kalau kamu yang menjualnya.", "gagal");
+                  (namaTampil || teks) + "\u201d. Ketuk Scan Lagi untuk mencoba lagi, atau pasang iklan gratis kalau kamu yang menjualnya.", "gagal");
               }
               return;
             }
@@ -13485,7 +13431,7 @@
               daftarProfil.appendChild(li);
             });
             profilScan.hidden = false;
-            if ((sumber === "manual" || sumber === "tangkap") && !adaHasilLain) {
+            if (sumber === "tangkap" && !adaHasilLain) {
               aturStatus("Tidak ditemukan barang yang cocok di website, tapi ditemukan profil pengguna terkait di database — lihat di bawah.", "sukses");
             }
           }).catch(function () {
@@ -13495,9 +13441,9 @@
                bahwa database belum bisa diperiksa. */
             if (nomor !== nomorPencarianProfil) return;
             profilScan.hidden = true;
-            if ((sumber === "manual" || sumber === "tangkap") && !adaHasilLain) {
+            if (sumber === "tangkap" && !adaHasilLain) {
               aturStatus("Tidak ditemukan barang yang cocok di website untuk \u201c" +
-                (namaTampil || teks) + "\u201d, dan database profil belum bisa dimuat (koneksi atau tabelnya). Coba lagi sebentar lagi, atau koreksi nama barangnya.", "gagal");
+                (namaTampil || teks) + "\u201d, dan database profil belum bisa dimuat (koneksi atau tabelnya). Ketuk Scan Lagi untuk mencoba lagi sebentar lagi.", "gagal");
             }
           });
         }
@@ -13528,7 +13474,6 @@
 
           labelHasil.textContent = opsi.otomatis ? "Hasil pengenalan gambar — dicari otomatis"
             : sumber === "tangkap" ? "Barang dicari dari foto"
-            : sumber === "manual" ? "Kata kunci"
             : qris ? "Hasil scan — kode QRIS / QR pembayaran"
             : url || skemaLain ? "Hasil scan — link"
             : "Hasil scan";
@@ -13545,7 +13490,7 @@
             catatanHasil.textContent = "Label model: \u201c" + (opsi.labelModel || "-") + "\u201d" +
               (typeof opsi.persen === "number" ? " (" + opsi.persen + "% yakin)" : "") +
               ". Dicari di website/database dengan kata kunci: " + teks +
-              ". Pengenalan gambar bisa salah — koreksi nama barangnya di bawah foto bila tidak cocok.";
+              ". Pengenalan gambar bisa salah — bila tidak cocok, ketuk Scan Lagi lalu tangkap lagi lebih dekat dan terang.";
             catatanHasil.hidden = false;
           } else if (qris) {
             catatanHasil.textContent = "Untuk membayar, buka aplikasi pembayaranmu lalu scan kode ini di sana — halaman ini hanya membaca isinya.";
@@ -13656,11 +13601,6 @@
               btnIklan.textContent = "Pasang Iklan Gratis";
               aksiHasil.appendChild(btnIklan);
             }
-          } else if (sumber === "manual") {
-            aturStatus(menu.length || daftar.length
-              ? "Ini hasil untuk kata kunci itu di website."
-              : "Tidak ditemukan di website. Sedang mencari di database profil pengguna…",
-              menu.length || daftar.length ? "sukses" : "gagal");
           } else {
             aturStatus("QR terbaca." + (menu.length || daftar.length
               ? " Hasil terkait di website ada di bawah."
@@ -13686,7 +13626,7 @@
            halaman lain tidak ikut berat). Foto tidak dikirim ke
            server mana pun untuk dikenali dan tidak disimpan.
            Bila CDN/model gagal dimuat atau labelnya tidak yakin,
-           tampil pesan jujur dan koreksi manual tetap tersedia. */
+           tampil pesan jujur; pengguna cukup ketuk Scan Lagi. */
         var janjiModelKenali = null;
         var modelKenali = null;
         var nomorPengenalan = 0; /* membatalkan hasil pengenalan lama */
@@ -13738,42 +13678,42 @@
            Urutan penting: yang spesifik dulu (perahu sebelum
            galon supaya "container ship" bukan galon, pikap
            sebelum mobil, dst.). kata = yang dicari di website
-           dan database; chip = pilihan koreksi cepat terkait. */
+           dan database. */
         var PETA_LABEL = [
           { pola: /\b(moped|motor scooter|motorcycle|scooter)\b/,
-            nama: "Motor", kata: "motor kendaraan", chip: "motor" },
+            nama: "Motor", kata: "motor kendaraan" },
           { pola: /\b(pickup truck|pickup|trailer truck|moving van|garbage truck|tow truck|forklift|tractor)\b/,
-            nama: "Pikap / truk angkutan", kata: "angkutan pikap truk mobil", chip: "mobil" },
+            nama: "Pikap / truk angkutan", kata: "angkutan pikap truk mobil" },
           { pola: /\b(sports car|limousine|minivan|convertible|jeep|racer|station wagon|taxi|taxicab|ambulance|fire engine|police van|minibus|bus|car)\b/,
-            nama: "Mobil", kata: "mobil kendaraan", chip: "mobil" },
+            nama: "Mobil", kata: "mobil kendaraan" },
           { pola: /\b(mountain bike|bicycle|tricycle|unicycle)\b/,
-            nama: "Sepeda", kata: "sepeda kendaraan", chip: "" },
+            nama: "Sepeda", kata: "sepeda kendaraan" },
           { pola: /\b(speedboat|lifeboat|gondola|catamaran|schooner|yawl|trimaran|ocean liner|container ship|pirate ship|aircraft carrier|submarine|ferry|boat|ship)\b/,
-            nama: "Perahu / pompong", kata: "perahu pompong ojek laut", chip: "perahu pompong" },
+            nama: "Perahu / pompong", kata: "perahu pompong ojek laut" },
           { pola: /\b(water jug|water bottle|pop bottle|soda bottle|wine bottle|beer bottle|water dispenser|dispenser|pitcher|jug|bucket|pail|container|tank|barrel|keg|vat|milk can|bottle)\b/,
-            nama: "Galon / botol air", kata: "galon botol air", chip: "galon" },
+            nama: "Galon / botol air", kata: "galon botol air" },
           { pola: /\b(electric fan|fan)\b/,
-            nama: "Kipas angin", kata: "kipas angin", chip: "kipas angin" },
+            nama: "Kipas angin", kata: "kipas angin" },
           { pola: /\b(coffee mug|coffeepot|espresso|teapot|wine glass|beer glass|goblet|mug|cup)\b/,
-            nama: "Kopi / minuman kafe", kata: "kopi kafe kuliner", chip: "" },
+            nama: "Kopi / minuman kafe", kata: "kopi kafe kuliner" },
           { pola: /\b(goldfish|shark|stingray|electric ray|barracouta|eel|coho salmon|salmon|anemone fish|lionfish|puffer|sturgeon|tench|fish|pizza|cheeseburger|hotdog|hot dog|burrito|bagel|pretzel|guacamole|consomme|hot pot|trifle|meat loaf|carbonara|ice cream|ice lolly|mashed potato|bakery|bakeshop|restaurant|plate|menu)\b/,
-            nama: "Ikan / makanan", kata: "ikan oleh-oleh makanan kuliner", chip: "oleh-oleh" },
+            nama: "Ikan / makanan", kata: "ikan oleh-oleh makanan kuliner" },
           { pola: /\b(boathouse|mobile home|schoolhouse|greenhouse|henhouse|doghouse|barn|church|mosque|palace|castle|monastery|library|hotel|house|home)\b/,
-            nama: "Rumah / penginapan", kata: "penginapan hotel rumah", chip: "penginapan" },
+            nama: "Rumah / penginapan", kata: "penginapan hotel rumah" },
           { pola: /\b(rocking chair|folding chair|chair|throne|dining table|coffee table|table lamp|desk|table|wardrobe|bookcase|china cabinet|file cabinet|medicine chest|entertainment center|studio couch|bed|crib|cradle|bathtub|lampshade)\b/,
-            nama: "Perabot (meja/kursi)", kata: "perabot meja kursi lemari", chip: "" },
+            nama: "Perabot (meja/kursi)", kata: "perabot meja kursi lemari" },
           { pola: /\b(cellular telephone|cellular phone|mobile phone|cellphone|telephone|phone|ipod|hand-held computer|laptop|desktop computer|computer keyboard|monitor|television|radio|remote control)\b/,
-            nama: "HP / telepon", kata: "hp handphone elektronik", chip: "" },
+            nama: "HP / telepon", kata: "hp handphone elektronik" },
           { pola: /\b(power drill|chain saw|shovel|crane|hammer|screwdriver|wrench|plow|harvester|thresher)\b/,
-            nama: "Alat / tukang bangunan", kata: "tukang bangunan renovasi", chip: "" },
+            nama: "Alat / tukang bangunan", kata: "tukang bangunan renovasi" },
           { pola: /\b(grocery store|butcher shop|barbershop|bookshop|shoe shop|tobacco shop|toyshop|confectionery|vending machine|cash machine|slot machine|shop|store|market)\b/,
-            nama: "Toko / usaha", kata: "toko usaha pasang iklan", chip: "" },
+            nama: "Toko / usaha", kata: "toko usaha pasang iklan" },
           { pola: /\b(seashore|lakeside|promontory|coral reef|sandbar|alp|volcano|valley|cliff|geyser|fountain)\b/,
-            nama: "Pantai / wisata alam", kata: "pantai wisata pulau", chip: "" },
+            nama: "Pantai / wisata alam", kata: "pantai wisata pulau" },
           { pola: /\b(dog|cat|horse|cow|pig|sheep|goat|chicken|hen|rooster|duck|goose|bird|monkey|elephant|tiger|lion|bear|zebra|giraffe|panda)\b/,
-            nama: "Hewan", kata: "hewan ternak", chip: "" },
+            nama: "Hewan", kata: "hewan ternak" },
           { pola: /\b(jersey|t-shirt|sweatshirt|cardigan|suit|dress|gown|abaya|kimono|jean|pajama|swimming trunks|bikini|brassiere|sunglasses|sandal|running shoe|clog|cowboy boot|loafer|sock|wig|bonnet|cowboy hat|sombrero|stole|fur coat|trench coat|poncho|overskirt|hoopskirt|miniskirt|apron|bib|diaper)\b/,
-            nama: "Pakaian", kata: "pakaian baju", chip: "" }
+            nama: "Pakaian", kata: "pakaian baju" }
         ];
 
         function terjemahkanLabel(label) {
@@ -13821,14 +13761,14 @@
            Kandidat = label berpadanan Indonesia dengan
            keyakinan tertinggi. Dicari otomatis bila cukup yakin
            (>=4%, dan bila bukan label teratas harus >=10%);
-           selain itu pesan jujur tidak yakin + koreksi manual.
+           selain itu pesan jujur tidak yakin; Scan Lagi saja.
            Label yakin tapi tanpa padanan tetap dicari apa
            adanya, supaya hasilnya jelas ketemu/tidak ketemu. */
         function prosesPrediksi(prediksi) {
           if (!prediksi || !prediksi.length) {
             if (teksKenali) teksKenali.textContent = "Gambar belum bisa dikenali.";
-            aturCatatanKenali("Model tidak memberi label untuk foto ini. Coba foto lebih dekat dan terang, atau koreksi nama barangnya di bawah ini.");
-            aturStatus("Gambar belum bisa dikenali. Coba Tangkap lagi lebih dekat, atau pilih/ketik nama barangnya sebagai koreksi.", "gagal");
+            aturCatatanKenali("Model tidak memberi label untuk foto ini. Ketuk Scan Lagi lalu foto lebih dekat dan terang.");
+            aturStatus("Gambar belum bisa dikenali. Ketuk Scan Lagi lalu Tangkap lagi lebih dekat dan terang.", "gagal");
             return;
           }
           tampilkanLabelKenali(prediksi);
@@ -13854,9 +13794,7 @@
                   persenLabel(teratas.probability) + "); kemungkinan terdekat yang ada di menu website: \u201c" +
                   labelUtama(kandidat.prediksi.className) + "\u201d. ") +
               "Dicari otomatis di website/database dengan kata kunci: " + kandidat.aturan.kata +
-              ". Pengenalan gambar bisa salah — koreksi di bawah foto bila tidak cocok.");
-            if (inputBarang) inputBarang.value = kandidat.aturan.chip || kandidat.aturan.nama;
-            tandaiChip(kandidat.aturan.chip || "");
+              ". Pengenalan gambar bisa salah — bila tidak cocok, ketuk Scan Lagi lalu tangkap lagi.");
             prosesHasil(kandidat.aturan.kata, "tangkap", {
               otomatis: true,
               namaTampil: kandidat.aturan.nama,
@@ -13870,9 +13808,7 @@
               teksKenali.textContent = "Terkenali: \u201c" + labelUtama(teratas.className) +
                 "\u201d (" + persenLabel(teratas.probability) + " yakin)";
             }
-            aturCatatanKenali("Label ini belum ada padanan kata kunci Indonesianya di menu website, jadi tetap dicari apa adanya di website/database. Pengenalan gambar bisa salah — koreksi nama barangnya di bawah foto bila tidak cocok.");
-            if (inputBarang) inputBarang.value = labelUtama(teratas.className);
-            tandaiChip("");
+            aturCatatanKenali("Label ini belum ada padanan kata kunci Indonesianya di menu website, jadi tetap dicari apa adanya di website/database. Pengenalan gambar bisa salah — bila tidak cocok, ketuk Scan Lagi lalu tangkap lagi.");
             prosesHasil(labelUtama(teratas.className), "tangkap", {
               otomatis: true,
               namaTampil: labelUtama(teratas.className),
@@ -13884,9 +13820,9 @@
           if (teksKenali) teksKenali.textContent = "Belum yakin barang apa ini.";
           aturCatatanKenali("Label teratas model \u201c" + labelUtama(teratas.className) + "\u201d hanya " +
             persenLabel(teratas.probability) + " yakin, jadi belum dicari otomatis supaya tidak asal cocok. " +
-            "Coba Tangkap lagi lebih dekat dan terang dengan barang memenuhi layar, atau pilih/ketik nama barangnya di bawah ini sebagai koreksi.");
+            "Ketuk Scan Lagi lalu Tangkap lagi lebih dekat dan terang dengan barang memenuhi layar.");
           aturStatus("Pengenalan gambar belum yakin (label teratas \u201c" + labelUtama(teratas.className) +
-            "\u201d, " + persenLabel(teratas.probability) + "). Coba foto lebih dekat, atau koreksi nama barangnya di bawah foto.", "gagal");
+            "\u201d, " + persenLabel(teratas.probability) + "). Ketuk Scan Lagi lalu foto lebih dekat dan terang.", "gagal");
         }
 
         function kenaliGambar(kanvasFoto, nomor) {
@@ -13906,8 +13842,8 @@
           }).catch(function () {
             if (nomor !== nomorPengenalan) return;
             if (teksKenali) teksKenali.textContent = "Pengenalan gambar belum bisa jalan.";
-            aturCatatanKenali("Model pengenalan gambar gagal dimuat dari internet (CDN) atau tidak jalan di browser ini, jadi foto belum dikenali otomatis. Periksa koneksi lalu Scan Lagi, atau pilih/ketik nama barangnya di bawah ini sebagai koreksi. Foto ini tidak dikirim ke mana pun.");
-            aturStatus("Pengenalan gambar gagal dimuat, jadi foto belum dikenali otomatis. Periksa koneksi lalu coba lagi, atau pilih/ketik nama barangnya di bawah foto.", "gagal");
+            aturCatatanKenali("Model pengenalan gambar gagal dimuat dari internet (CDN) atau tidak jalan di browser ini, jadi foto belum dikenali otomatis. Periksa koneksi lalu ketuk Scan Lagi. Foto ini tidak dikirim ke mana pun.");
+            aturStatus("Pengenalan gambar gagal dimuat, jadi foto belum dikenali otomatis. Periksa koneksi lalu ketuk Scan Lagi.", "gagal");
           });
         }
 
@@ -13916,17 +13852,9 @@
            bingkai video menjadi foto, menampilkannya, lalu
            foto dikenali otomatis (MobileNet di browser) dan
            hasilnya dicari di isi website + profil_publik
-           Supabase tanpa user mengetik dulu. Pilihan cepat dan
-           kolom ketik tetap ada sebagai koreksi bila hasil
-           pengenalan salah atau model gagal dimuat. */
-        function tandaiChip(kata) {
-          if (!chipBarang) return;
-          chipBarang.querySelectorAll("button[data-kata]").forEach(function (chip) {
-            chip.setAttribute("aria-pressed",
-              chip.getAttribute("data-kata") === kata ? "true" : "false");
-          });
-        }
-
+           Supabase tanpa user mengetik dulu. Bila hasil
+           pengenalan salah atau model gagal dimuat, cukup
+           ketuk Scan Lagi — tidak ada pengoreksi. */
         function tangkapFoto() {
           if (!sedangScan || !video.videoWidth || !video.videoHeight) {
             aturStatus("Kamera belum menyala, jadi belum ada foto yang bisa ditangkap. Izinkan kamera dulu, atau ketuk Scan Lagi untuk membuka kamera, arahkan ke barang (misalnya galon), lalu ketuk Tangkap.", "gagal");
@@ -13952,13 +13880,11 @@
           if (panelTangkap) panelTangkap.hidden = false;
           bingkai.hidden = true;
           hasil.hidden = true;
-          tandaiChip("");
-          if (inputBarang) inputBarang.value = "";
           tombolScanLagi.textContent = "Scan Lagi";
           tombolScanLagi.hidden = false;
           /* Langsung kenali foto tangkapan dan cari otomatis
              kecocokannya di website/database — user tidak perlu
-             memilih/mengetik nama barang dulu. */
+             memilih/mengetik nama barang. */
           var nomor = ++nomorPengenalan;
           kenaliGambar(kanvasFoto, nomor);
           if (panelTangkap) {
@@ -13968,61 +13894,13 @@
 
         if (tombolTangkap) tombolTangkap.addEventListener("click", tangkapFoto);
 
-        if (chipBarang) {
-          chipBarang.addEventListener("click", function (e) {
-            var chip = e.target.closest ? e.target.closest("button[data-kata]") : null;
-            if (!chip) return;
-            var kata = chip.getAttribute("data-kata");
-            nomorPengenalan++; /* koreksi manual menang dari hasil otomatis yang masih jalan */
-            tandaiChip(kata);
-            if (inputBarang) inputBarang.value = kata;
-            prosesHasil(kata, "tangkap");
-          });
-        }
-
-        if (formBarang) {
-          formBarang.addEventListener("submit", function (e) {
-            e.preventDefault();
-            var namaBarang = inputBarang.value.trim();
-            if (!namaBarang) {
-              aturStatus("Pilih atau ketik dulu nama barangnya, misalnya galon atau kipas angin.", "gagal");
-              inputBarang.focus();
-              return;
-            }
-            nomorPengenalan++; /* koreksi manual menang dari hasil otomatis yang masih jalan */
-            tandaiChip(namaBarang.toLowerCase());
-            prosesHasil(namaBarang, "tangkap");
-          });
-        }
-
-        /* ---------- kata kunci manual ---------- */
-        formManual.addEventListener("submit", function (e) {
-          e.preventDefault();
-          var kataKunci = inputManual.value.trim();
-          if (!kataKunci) {
-            aturStatus("Ketik dulu kata kuncinya, misalnya motor, ojek, atau penginapan.", "gagal");
-            inputManual.focus();
-            return;
-          }
-          nomorPengenalan++;
-          prosesHasil(kataKunci, "manual");
-        });
-
         tombolScanLagi.addEventListener("click", mulaiScan);
-        tombolBerhenti.addEventListener("click", function () {
-          matikanKamera();
-          bingkai.hidden = false;
-          aturTeksKosong("Kamera mati. Ketuk Scan Lagi untuk membuka kamera lagi.");
-          tombolScanLagi.textContent = "Scan Lagi";
-          tombolScanLagi.hidden = false;
-          aturStatus("Scan dihentikan, kamera mati.");
-        });
 
         /* Klik Scan di menu bawah langsung membuka kamera:
            getUserMedia dipanggil di klik itu juga (izin kamera
            diminta saat itu), sebelum halaman #scan tampil.
-           Klik lagi selagi sudah di #scan (setelah berhenti /
-           hasil / izin ditolak) juga langsung membuka kamera. */
+           Klik lagi selagi sudah di #scan (setelah hasil /
+           izin ditolak) juga langsung membuka kamera. */
         if (scanBawah) {
           scanBawah.addEventListener("click", function () {
             if (diHalamanScan()) window.scrollTo(0, 0);
@@ -14034,22 +13912,32 @@
         document.addEventListener("halaman-scan", mulaiScan);
         if (diHalamanScan()) mulaiScan();
 
-        /* Kamera mati saat pindah halaman / tab disembunyikan. */
+        /* Tidak ada tombol Berhenti: kamera berhenti otomatis
+           begitu pengguna meninggalkan Scan — klik menu bawah,
+           logo Beranda, ikon Pesan, atau tombol kembali semua
+           mengubah hash keluar dari #scan — dan juga saat
+           tab/halaman disembunyikan atau ditinggalkan
+           (visibilitychange/pagehide). Permintaan izin kamera
+           yang masih berjalan ikut dibatalkan matikanKamera. */
         window.addEventListener("hashchange", function () {
           if (!diHalamanScan() && (sedangScan || memintaKamera)) {
             matikanKamera();
             aturStatus("");
           }
         });
+        function kameraBerhentiOtomatis() {
+          if (!(sedangScan || memintaKamera)) return;
+          matikanKamera();
+          bingkai.hidden = false;
+          aturTeksKosong("Kamera mati. Ketuk Scan Lagi untuk membuka kamera lagi.");
+          tombolScanLagi.textContent = "Scan Lagi";
+          tombolScanLagi.hidden = false;
+          aturStatus("Scan dihentikan, kamera mati.");
+        }
         document.addEventListener("visibilitychange", function () {
-          if (document.hidden && (sedangScan || memintaKamera)) {
-            matikanKamera();
-            aturTeksKosong("Kamera mati. Ketuk Scan Lagi untuk membuka kamera lagi.");
-            tombolScanLagi.textContent = "Scan Lagi";
-            tombolScanLagi.hidden = false;
-            aturStatus("Scan dihentikan, kamera mati.");
-          }
+          if (document.hidden) kameraBerhentiOtomatis();
         });
+        window.addEventListener("pagehide", kameraBerhentiOtomatis);
 
         /* Kait pemeriksaan: terjemahan label dan jalur
            label -> pencarian otomatis bisa diperiksa tanpa
