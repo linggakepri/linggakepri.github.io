@@ -4362,6 +4362,27 @@
       .scan-terkait-judul{margin:0 0 10px;font-size:14px;font-weight:800;color:var(--muted)}
       .scan-terkait-daftar{margin:0;padding:0;list-style:none;display:grid;gap:8px}
       .scan-terkait-daftar .cari-hasil-item{width:100%}
+      /* Kartu barang hasil Scan: barang yang cocok langsung
+         tampil sebagai kartu (foto, nama, harga/keterangan),
+         ketuk kartu membuka detail/item tujuannya. */
+      .scan-kartu-barang{
+        display:flex;gap:14px;width:100%;text-align:left;cursor:pointer;
+        background:var(--surface-2);border:1px solid var(--line);
+        border-radius:16px;padding:12px;color:inherit;font:inherit;
+      }
+      .scan-kartu-barang:active{transform:scale(.99)}
+      .scan-kartu-foto{
+        width:104px;height:84px;object-fit:cover;border-radius:12px;
+        flex:0 0 auto;background:var(--surface);
+      }
+      .scan-kartu-isi{display:grid;gap:4px;align-content:center;min-width:0}
+      .scan-kartu-isi .cari-kat{justify-self:start}
+      .scan-kartu-judul{font-size:16.5px;font-weight:800;line-height:1.35}
+      .scan-kartu-harga{font-size:15.5px;font-weight:800;color:var(--sea-deep)}
+      .scan-kartu-ringkas{font-size:13.5px;color:var(--muted);line-height:1.45}
+      @media (max-width:380px){
+        .scan-kartu-foto{width:88px;height:76px}
+      }
       @media (max-width:640px){
         /* Ruang atas cukup supaya judul + bingkai kamera tidak
            tertutup panel menu mengambang HP. */
@@ -7048,7 +7069,6 @@
               <span class="garis-pindai-foto" aria-hidden="true"></span>
             </div>
             <div class="scan-kenali" id="panelKenali" hidden>
-              <p class="scan-kenali-label">Hasil pengenalan gambar</p>
               <p class="scan-kenali-teks" id="teksKenali">Memindai gambar…</p>
               <ul class="scan-kenali-daftar" id="daftarLabelKenali"></ul>
               <p class="scan-kenali-catatan" id="catatanKenali" hidden></p>
@@ -7069,11 +7089,9 @@
             <p class="scan-hasil-catatan" id="catatanHasilScan" hidden></p>
             <div class="scan-hasil-aksi" id="aksiHasilScan"></div>
             <div class="scan-terkait" id="terkaitScan" hidden>
-              <p class="scan-terkait-judul">Hasil terkait di website:</p>
               <ul class="scan-terkait-daftar" id="daftarTerkaitScan"></ul>
             </div>
             <div class="scan-terkait" id="profilScan" hidden>
-              <p class="scan-terkait-judul">Profil pengguna terkait:</p>
               <ul class="scan-terkait-daftar" id="daftarProfilScan"></ul>
             </div>
           </div>
@@ -8025,7 +8043,9 @@
         });
         // Jual beli kendaraan: iklan kendaraan dijual yang terpasang
         document.querySelectorAll("#halamanJualBeli .jual-beli-item").forEach(function (item) {
-          var nama = teksBersih(item.querySelector("h3"));
+          var nama = teksBersih(item.querySelector("h3")) ||
+            teksBersih(item.querySelector(".mp-judul")) ||
+            teksBersih(item.querySelector(".mp-sumber-judul"));
           var harga = teksBersih(item.querySelector(".jual-beli-harga-teks"));
           var alamat = teksBersih(item.querySelector(".jual-beli-alamat"));
           tambahIndeks(nama + " — dijual", "Jual Beli Kendaraan", "cari-kat-jual-beli",
@@ -13606,6 +13626,8 @@
           "Barang tidak dikenali. Silakan scan yang lainnya.";
         function tampilkanTidakDikenali() {
           hentikanGarisPindai();
+          if (panelKenali) panelKenali.hidden = true;
+          hasil.hidden = true;
           bunyiHasilScan(false); /* bunyi tidak dikenali */
           tombolScanLagi.textContent = "Scan Lagi";
           tombolScanLagi.hidden = false;
@@ -13873,7 +13895,12 @@
               if (adaKata(entry.judulNorm, k)) skor += 18;
               else if (adaKata(entry.hay, k)) skor += 4;
             });
-            if (skor && (!ketat || skor >= 8)) cocok.push({ entry: entry, skor: skor });
+            if (skor && (!ketat || skor >= 8)) {
+              if (entry.el) skor += 30;
+              if (entry.el && entry.el.classList &&
+                  entry.el.classList.contains("jual-beli-item")) skor += 40;
+              cocok.push({ entry: entry, skor: skor });
+            }
           });
           cocok.sort(function (a, b) { return b.skor - a.skor; });
           var terlihat = {}, daftar = [];
@@ -13979,26 +14006,26 @@
               var li = document.createElement("li");
               var btn = document.createElement("button");
               btn.type = "button";
-              btn.className = "cari-hasil-item";
+              btn.className = "scan-kartu-barang";
               btn.setAttribute("aria-label",
                 "Buka di Cari Teman: " + (orang.nama || "pengguna"));
               var kat = document.createElement("span");
               kat.className = "cari-kat cari-kat-profil";
               kat.textContent = "Cari Teman";
               var wadah = document.createElement("span");
-              wadah.className = "cari-hasil-teks";
+              wadah.className = "scan-kartu-isi";
               var judul = document.createElement("span");
-              judul.className = "cari-hasil-judul";
+              judul.className = "scan-kartu-judul";
               judul.textContent = orang.nama || "Pengguna";
               var ringkas = document.createElement("span");
-              ringkas.className = "cari-hasil-ringkas";
+              ringkas.className = "scan-kartu-ringkas";
               var wilayah = [orang.kecamatan, orang.kabupaten]
                 .filter(Boolean).join(", ");
               ringkas.textContent = wilayah +
                 (orang.bio ? (wilayah ? " — " : "") + orang.bio : "");
+              wadah.appendChild(kat);
               wadah.appendChild(judul);
               wadah.appendChild(ringkas);
-              btn.appendChild(kat);
               btn.appendChild(wadah);
               btn.addEventListener("click", function () {
                 window.location.hash = "#cari-teman";
@@ -14014,9 +14041,10 @@
               daftarProfil.appendChild(li);
             });
             profilScan.hidden = false;
+            hasil.hidden = false;
             if (sumber === "tangkap" && !adaHasilLain) {
               bunyiHasilScan(true); /* dikenali: ada padanan di database */
-              aturStatus("Tidak ditemukan barang yang cocok di website, tapi ditemukan profil pengguna terkait di database — lihat di bawah.", "sukses");
+              aturStatus("");
             }
           }).catch(function () {
             /* Profil belum bisa dimuat (mis. tabel belum ada /
@@ -14026,9 +14054,7 @@
             if (nomor !== nomorPencarianProfil) return;
             profilScan.hidden = true;
             if (sumber === "tangkap" && !adaHasilLain) {
-              bunyiHasilScan(false); /* tidak ada padanan yang bisa dipastikan */
-              aturStatus("Tidak ditemukan barang yang cocok di website untuk \u201c" +
-                (namaTampil || teks) + "\u201d, dan database profil belum bisa dimuat (koneksi atau tabelnya). Ketuk Scan Lagi untuk mencoba lagi sebentar lagi.", "gagal");
+              tampilkanTidakDikenali();
             }
           });
         }
@@ -14058,9 +14084,13 @@
           var skemaLain = /^(tel|sms|mailto|geo):/i.test(teks) ? teks : null;
           var qris = /^000201/.test(teks) && teks.length > 50;
 
-          labelHasil.textContent = opsi.otomatis ? "Hasil pengenalan gambar — dicari otomatis"
-            : sumber === "tangkap" ? "Barang dicari dari foto"
-            : qris ? "Hasil scan — kode QRIS / QR pembayaran"
+          /* Hasil pengenalan gambar: tanpa judul/penjelasan —
+             barang yang cocok langsung tampil sebagai kartu
+             di bawah. Label/teks/catatan hanya untuk hasil QR. */
+          if (panelKenali) panelKenali.hidden = true;
+          labelHasil.hidden = !!opsi.otomatis;
+          teksHasil.hidden = !!opsi.otomatis;
+          labelHasil.textContent = qris ? "Hasil scan — kode QRIS / QR pembayaran"
             : url || skemaLain ? "Hasil scan — link"
             : "Hasil scan";
           teksHasil.innerHTML = "";
@@ -14069,16 +14099,10 @@
             a.href = url; a.target = "_blank"; a.rel = "noopener";
             a.textContent = teks;
             teksHasil.appendChild(a);
-          } else {
+          } else if (!opsi.otomatis) {
             teksHasil.textContent = namaTampil;
           }
-          if (opsi.otomatis) {
-            catatanHasil.textContent = "Label model: \u201c" + (opsi.labelModel || "-") + "\u201d" +
-              (typeof opsi.persen === "number" ? " (" + opsi.persen + "% yakin)" : "") +
-              ". Dicari di website/database dengan kata kunci: " + teks +
-              ". Pengenalan gambar bisa salah — bila tidak cocok, ketuk Scan Lagi lalu tangkap lagi lebih dekat dan terang.";
-            catatanHasil.hidden = false;
-          } else if (qris) {
+          if (qris) {
             catatanHasil.textContent = "Untuk membayar, buka aplikasi pembayaranmu lalu scan kode ini di sana — halaman ini hanya membaca isinya.";
             catatanHasil.hidden = false;
           } else if (/^WIFI:/i.test(teks)) {
@@ -14096,103 +14120,164 @@
           }
 
           var menu = qris ? [] : menuTerkait(teks);
-          menu.forEach(function (c) {
-            if (c.menu.hash.indexOf("#") !== 0) {
-              var tautanMenu = document.createElement("a");
-              tautanMenu.className = "btn btn-scan-menu";
-              tautanMenu.href = c.menu.hash;
-              tautanMenu.textContent = "Lihat " + c.menu.label;
-              aksiHasil.appendChild(tautanMenu);
-              return;
-            }
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "btn btn-scan-menu";
-            btn.textContent = "Lihat " + c.menu.label;
-            btn.addEventListener("click", function () {
-              bukaMenu(c.menu, c.istilah);
+          if (!opsi.otomatis) {
+            var btnSalin = document.createElement("button");
+            btnSalin.type = "button";
+            btnSalin.className = "btn btn-ghost";
+            btnSalin.textContent = "Salin Hasil";
+            btnSalin.addEventListener("click", function () {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(namaTampil).then(function () {
+                  aturStatus("Hasil scan disalin.", "sukses");
+                }).catch(function () {
+                  aturStatus("Hasil belum bisa disalin otomatis — salin teksnya manual ya.", "gagal");
+                });
+              } else {
+                aturStatus("Browser ini tidak mendukung salin otomatis — salin teksnya manual ya.", "gagal");
+              }
             });
-            aksiHasil.appendChild(btn);
-          });
+            aksiHasil.appendChild(btnSalin);
+          }
 
-          var btnSalin = document.createElement("button");
-          btnSalin.type = "button";
-          btnSalin.className = "btn btn-ghost";
-          btnSalin.textContent = sumber === "tangkap" ? "Salin Nama Barang" : "Salin Hasil";
-          btnSalin.addEventListener("click", function () {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(namaTampil).then(function () {
-                aturStatus("Hasil scan disalin.", "sukses");
-              }).catch(function () {
-                aturStatus("Hasil belum bisa disalin otomatis — salin teksnya manual ya.", "gagal");
-              });
-            } else {
-              aturStatus("Browser ini tidak mendukung salin otomatis — salin teksnya manual ya.", "gagal");
-            }
-          });
-          aksiHasil.appendChild(btnSalin);
+          /* Barang/item yang cocok langsung tampil sebagai
+             kartu di menu Scan ini (foto bila ada, nama,
+             harga/keterangan singkat). Ketuk kartu membuka
+             detail/item tujuannya: iklan kendaraan langsung
+             ke detail penjualannya di Jual Beli Kendaraan,
+             item lain ke halamannya dan disorot. Bila tidak
+             ada item nyata, menu yang cocok tampil sebagai
+             kartu dan ketukannya membuka menu itu. */
+          var daftarSemua = qris ? [] : hasilTerkait(teks, !!opsi.otomatis);
+          var adaItemNyata = daftarSemua.some(function (entry) { return !!entry.el; });
+          var daftar = (opsi.otomatis && adaItemNyata)
+            ? daftarSemua.filter(function (entry) { return !!entry.el; })
+            : daftarSemua;
+          var tampilMenuKartu = !daftar.length && menu.length > 0;
+          terkait.hidden = !(daftar.length || tampilMenuKartu);
+          if (opsi.otomatis && !daftar.length && !tampilMenuKartu) {
+            hasil.hidden = true; /* menunggu profil; bila kosong: tidak dikenali */
+          }
 
-          var daftar = qris ? [] : hasilTerkait(teks, !!opsi.otomatis);
-          terkait.hidden = !daftar.length;
-          daftar.forEach(function (entry) {
+          function buatKartuScan(judulTeks, kategori, kelasKat, harga, ringkas, fotoSrc, saatKlik) {
             var li = document.createElement("li");
             var btn = document.createElement("button");
             btn.type = "button";
-            btn.className = "cari-hasil-item";
-            btn.setAttribute("aria-label", "Buka " + entry.kategori + ": " + entry.judul);
-            var kat = document.createElement("span");
-            kat.className = "cari-kat " + entry.kelasKat;
-            kat.textContent = entry.kategori;
+            btn.className = "scan-kartu-barang";
+            btn.setAttribute("aria-label", "Buka " + kategori + ": " + judulTeks);
+            if (fotoSrc) {
+              var foto = document.createElement("img");
+              foto.className = "scan-kartu-foto";
+              foto.src = fotoSrc;
+              foto.alt = "";
+              btn.appendChild(foto);
+            }
             var wadah = document.createElement("span");
-            wadah.className = "cari-hasil-teks";
+            wadah.className = "scan-kartu-isi";
+            var kat = document.createElement("span");
+            kat.className = "cari-kat " + (kelasKat || "");
+            kat.textContent = kategori;
+            wadah.appendChild(kat);
             var judul = document.createElement("span");
-            judul.className = "cari-hasil-judul";
-            judul.textContent = entry.judul;
-            var ringkas = document.createElement("span");
-            ringkas.className = "cari-hasil-ringkas";
-            ringkas.textContent = entry.ringkas;
+            judul.className = "scan-kartu-judul";
+            judul.textContent = judulTeks;
             wadah.appendChild(judul);
-            wadah.appendChild(ringkas);
-            btn.appendChild(kat);
+            if (harga) {
+              var hargaEl = document.createElement("span");
+              hargaEl.className = "scan-kartu-harga";
+              hargaEl.textContent = harga;
+              wadah.appendChild(hargaEl);
+            }
+            if (ringkas) {
+              var ringkasEl = document.createElement("span");
+              ringkasEl.className = "scan-kartu-ringkas";
+              ringkasEl.textContent = ringkas;
+              wadah.appendChild(ringkasEl);
+            }
             btn.appendChild(wadah);
-            btn.addEventListener("click", function () {
-              if (window.location.hash !== entry.hash) window.location.hash = entry.hash;
-              window.setTimeout(function () {
-                if (entry.el) {
-                  entry.el.scrollIntoView({ behavior: "smooth", block: "start" });
-                  entry.el.classList.add("cari-sorot");
-                  window.setTimeout(function () {
-                    entry.el.classList.remove("cari-sorot");
-                  }, 2600);
-                }
-              }, 160);
-            });
+            btn.addEventListener("click", saatKlik);
             li.appendChild(btn);
             daftarTerkait.appendChild(li);
+          }
+
+          daftar.forEach(function (entry) {
+            var fotoItem = entry.el
+              ? entry.el.querySelector("img.mp-foto, img") : null;
+            var hargaItem = "";
+            var ringkasItem = entry.ringkas || "";
+            if (entry.el) {
+              var hargaElItem = entry.el.querySelector(
+                ".jual-beli-harga-teks, .mp-sumber-harga");
+              if (hargaElItem) {
+                hargaItem = hargaElItem.textContent.replace(/\s+/g, " ").trim();
+              }
+            }
+            if (!hargaItem) {
+              var cocokHarga = ringkasItem.match(/Rp[\d.]+/);
+              if (cocokHarga) hargaItem = cocokHarga[0];
+            }
+            if (hargaItem) {
+              ringkasItem = ringkasItem
+                .replace("Harga " + hargaItem + ".", "")
+                .replace(hargaItem, "").trim();
+            }
+            buatKartuScan(
+              entry.judul.replace(/\s+— dijual$/, ""),
+              entry.kategori, entry.kelasKat, hargaItem, ringkasItem,
+              fotoItem ? fotoItem.getAttribute("src") : null,
+              function () {
+                if (entry.el && entry.el.classList &&
+                    entry.el.classList.contains("jual-beli-item")) {
+                  /* Langsung ke detail penjualan kendaraan ini
+                     di Jual Beli Kendaraan, bukan daftar umum. */
+                  window.location.hash = "#jual-beli-kendaraan";
+                  window.setTimeout(function () {
+                    var input = document.getElementById("inputCariKendaraan");
+                    if (input && input.value) {
+                      input.value = "";
+                      input.dispatchEvent(new Event("input", { bubbles: true }));
+                    }
+                    var tombolDetail = entry.el.querySelector("[data-mp-buka]");
+                    if (tombolDetail) tombolDetail.click();
+                  }, 200);
+                  return;
+                }
+                if (window.location.hash !== entry.hash) window.location.hash = entry.hash;
+                window.setTimeout(function () {
+                  if (entry.el) {
+                    if (entry.el.classList.contains("hide")) {
+                      var tombolSemua = document.querySelector('[data-oleh-filter="semua"]');
+                      if (tombolSemua) tombolSemua.click();
+                    }
+                    entry.el.scrollIntoView({ behavior: "smooth", block: "start" });
+                    entry.el.classList.add("cari-sorot");
+                    window.setTimeout(function () {
+                      entry.el.classList.remove("cari-sorot");
+                    }, 2600);
+                  }
+                }, 200);
+              });
           });
+
+          if (tampilMenuKartu) {
+            menu.forEach(function (c) {
+              buatKartuScan(c.menu.label, c.menu.label, "", "", "",
+                null, function () { bukaMenu(c.menu, c.istilah); });
+            });
+          }
 
           if (sumber === "tangkap") {
             if (menu.length || daftar.length) {
               bunyiHasilScan(true); /* dikenali dan ada padanan di website */
-              aturStatus("Ini yang cocok untuk \u201c" + namaTampil + "\u201d di website. Profil pengguna terkait juga dicari di database.", "sukses");
+              aturStatus("");
             } else {
-              /* Website kosong: status sementara selagi database
-                 profil diperiksa; pesan akhirnya (ditemukan di
-                 database / "Barang tidak dikenali. Silakan scan
-                 yang lainnya." / database gagal dimuat) ditulis
-                 cariProfilTerkait. */
-              aturStatus("Sedang mencari kecocokan di database profil pengguna…");
-              var btnIklan = document.createElement("a");
-              btnIklan.className = "btn btn-scan-menu";
-              btnIklan.href = "#pasang-iklan";
-              btnIklan.textContent = "Pasang Iklan Gratis";
-              aksiHasil.appendChild(btnIklan);
+              /* Website kosong: profil pengguna diperiksa dulu;
+                 bila ada, kartunya tampil; bila tidak ada juga,
+                 tampil persis "Barang tidak dikenali. Silakan
+                 scan yang lainnya." plus Scan Lagi. */
+              aturStatus("");
             }
           } else {
-            aturStatus("QR terbaca." + (menu.length || daftar.length
-              ? " Hasil terkait di website ada di bawah."
-              : url ? "" : " Isinya tidak cocok dengan menu website — hasilnya tetap ditampilkan di bawah."),
-              "sukses");
+            aturStatus("QR terbaca.", "sukses");
           }
           if (!qris && !(url && teks === url)) {
             cariProfilTerkait(teks, sumber,
@@ -14321,21 +14406,9 @@
         }
 
         function tampilkanLabelKenali(prediksi) {
-          if (!panelKenali) return;
-          panelKenali.hidden = false;
-          if (daftarLabelKenali) {
-            daftarLabelKenali.innerHTML = "";
-            prediksi.slice(0, 3).forEach(function (p) {
-              var li = document.createElement("li");
-              var nama = document.createElement("span");
-              nama.textContent = labelUtama(p.className);
-              var persen = document.createElement("b");
-              persen.textContent = persenLabel(p.probability);
-              li.appendChild(nama);
-              li.appendChild(persen);
-              daftarLabelKenali.appendChild(li);
-            });
-          }
+          /* Label/persen model tidak ditampilkan: barang yang
+             cocok langsung tampil sebagai kartu. */
+          if (daftarLabelKenali) daftarLabelKenali.innerHTML = "";
         }
 
         function aturCatatanKenali(pesan) {
@@ -14354,62 +14427,35 @@
         function prosesPrediksi(prediksi) {
           if (!prediksi || !prediksi.length) {
             /* Model tidak memberi label: barang tidak dikenali. */
-            if (teksKenali) teksKenali.textContent = PESAN_TIDAK_DIKENALI;
             if (daftarLabelKenali) daftarLabelKenali.innerHTML = "";
             aturCatatanKenali("");
             tampilkanTidakDikenali();
             return;
           }
           tampilkanLabelKenali(prediksi);
-          var teratas = prediksi[0];
           var kandidat = null;
           prediksi.forEach(function (p) {
             if (kandidat) return;
             var aturan = terjemahkanLabel(p.className);
             if (aturan) kandidat = { prediksi: p, aturan: aturan };
           });
-          var yakin = kandidat && kandidat.prediksi.probability >= 0.04 &&
-            (kandidat.prediksi === teratas || kandidat.prediksi.probability >= 0.10);
-          if (yakin) {
-            var persen = Math.round(kandidat.prediksi.probability * 100);
-            if (teksKenali) {
-              teksKenali.textContent = "Terkenali: " + kandidat.aturan.nama +
-                " (" + persenLabel(kandidat.prediksi.probability) + " yakin)";
-            }
-            aturCatatanKenali(
-              (kandidat.prediksi === teratas
-                ? "Label model: \u201c" + labelUtama(teratas.className) + "\u201d. "
-                : "Label teratas model \u201c" + labelUtama(teratas.className) + "\u201d (" +
-                  persenLabel(teratas.probability) + "); kemungkinan terdekat yang ada di menu website: \u201c" +
-                  labelUtama(kandidat.prediksi.className) + "\u201d. ") +
-              "Dicari otomatis di website/database dengan kata kunci: " + kandidat.aturan.kata +
-              ". Pengenalan gambar bisa salah — bila tidak cocok, ketuk Scan Lagi lalu tangkap lagi.");
+          if (kandidat) {
+            /* Label terpetakan ke kategori yang dikenal tetap
+               ditampilkan barang yang cocoknya walaupun persen
+               keyakinannya rendah (mis. moped 12%). */
+            if (panelKenali) panelKenali.hidden = true;
+            aturCatatanKenali("");
             prosesHasil(kandidat.aturan.kata, "tangkap", {
               otomatis: true,
               namaTampil: kandidat.aturan.nama,
               labelModel: labelUtama(kandidat.prediksi.className),
-              persen: persen
+              persen: Math.round(kandidat.prediksi.probability * 100)
             });
             return;
           }
-          if (!kandidat && teratas.probability >= 0.10) {
-            if (teksKenali) {
-              teksKenali.textContent = "Terkenali: \u201c" + labelUtama(teratas.className) +
-                "\u201d (" + persenLabel(teratas.probability) + " yakin)";
-            }
-            aturCatatanKenali("Label ini belum ada padanan kata kunci Indonesianya di menu website, jadi tetap dicari apa adanya di website/database. Pengenalan gambar bisa salah — bila tidak cocok, ketuk Scan Lagi lalu tangkap lagi.");
-            prosesHasil(labelUtama(teratas.className), "tangkap", {
-              otomatis: true,
-              namaTampil: labelUtama(teratas.className),
-              labelModel: labelUtama(teratas.className),
-              persen: Math.round(teratas.probability * 100)
-            });
-            return;
-          }
-          /* Keyakinan rendah: barang dianggap tidak dikenali,
-             tampilkan kata persisnya plus tombol Scan Lagi. */
-          if (teksKenali) teksKenali.textContent = PESAN_TIDAK_DIKENALI;
-          if (daftarLabelKenali) daftarLabelKenali.innerHTML = "";
+          /* Tidak terpetakan/tidak ada padanan: persis kata ini
+             plus tombol Scan Lagi. */
+          if (panelKenali) panelKenali.hidden = true;
           aturCatatanKenali("");
           tampilkanTidakDikenali();
         }
