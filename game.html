@@ -343,9 +343,9 @@
     player.y=H-105+Math.sin(time*.09)*3;
 
     // wake
-    if(time%3===0) particles.push({x:player.x+(Math.random()-.5)*16,y:player.y+34,
+    if(time%3===0) particles.push({x:player.x+(Math.random()-.5)*16,y:player.y+54,
       vx:(Math.random()-.5)*.6,vy:2.2,r:3+Math.random()*5,c:'rgba(255,255,255,.55)',life:30});
-    if(gas&&time%2===0) splash(player.x,player.y+38,2);
+    if(gas&&time%2===0) splash(player.x,player.y+56,2);
 
     // progress & fuel
     legDist+=speed*1.55;
@@ -495,7 +495,117 @@
     ctx.fillText(emoji,0,1);
     ctx.restore();
   }
+  function flower(x,y){
+    // small red-yellow Malay floral ornament painted on the hull side
+    ctx.save(); ctx.translate(x,y);
+    ctx.fillStyle='#e63946';
+    for(var i=0;i<5;i++){
+      var a=i/5*6.283;
+      ctx.beginPath(); ctx.arc(Math.cos(a)*2.6,Math.sin(a)*2.6,2.1,0,6.29); ctx.fill();
+    }
+    ctx.fillStyle='#ffd60a';
+    ctx.beginPath(); ctx.arc(0,0,1.9,0,6.29); ctx.fill();
+    ctx.restore();
+  }
+  function drawPlayerPompong(){
+    // Pompong penumpang Melayu (from the user's photo), seen from above:
+    // long blue hull, dark pointed bow, red-blue stern, long cream /
+    // pale-green canopy, dark passenger windows, red-yellow flowers.
+    ctx.save(); ctx.scale(1.02,1.02);
+    // wake foam
+    ctx.fillStyle='rgba(255,255,255,.55)';
+    ctx.beginPath(); ctx.ellipse(0,50,20,8,0,0,6.29); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(-13,42,7,13,.35,0,6.29); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(13,42,7,13,-.35,0,6.29); ctx.fill();
+
+    // long blue hull, bow pointing up
+    var hullGrad=ctx.createLinearGradient(-18,0,18,0);
+    hullGrad.addColorStop(0,'#0b4f9e'); hullGrad.addColorStop(.5,'#1a7fd4'); hullGrad.addColorStop(1,'#0b4f9e');
+    ctx.fillStyle=hullGrad;
+    ctx.beginPath();
+    ctx.moveTo(0,-58);
+    ctx.quadraticCurveTo(15,-42,18,-16);
+    ctx.quadraticCurveTo(19,14,15,38);
+    ctx.quadraticCurveTo(13,47,7,48);
+    ctx.lineTo(-7,48);
+    ctx.quadraticCurveTo(-13,47,-15,38);
+    ctx.quadraticCurveTo(-19,14,-18,-16);
+    ctx.quadraticCurveTo(-15,-42,0,-58);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle='#06315f'; ctx.lineWidth=2.2; ctx.stroke();
+
+    // dark pointed bow deck
+    ctx.fillStyle='#12263f';
+    ctx.beginPath();
+    ctx.moveTo(0,-58);
+    ctx.quadraticCurveTo(13,-44,15.5,-28);
+    ctx.quadraticCurveTo(7,-21,0,-21);
+    ctx.quadraticCurveTo(-7,-21,-15.5,-28);
+    ctx.quadraticCurveTo(-13,-44,0,-58);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle='rgba(255,214,10,.85)'; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.moveTo(0,-54); ctx.lineTo(0,-24); ctx.stroke();
+
+    // red-blue stern bands
+    ctx.fillStyle='#d90429';
+    ctx.beginPath();
+    ctx.moveTo(-15,36); ctx.lineTo(15,36); ctx.quadraticCurveTo(14,45,7,48);
+    ctx.lineTo(-7,48); ctx.quadraticCurveTo(-14,45,-15,36); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#073b8f'; ctx.fillRect(-15,31,30,5);
+    ctx.fillStyle='#ffd60a'; ctx.fillRect(-15,29.4,30,1.8);
+
+    // floral ornaments along both hull sides
+    [-16,16].forEach(function(sx){
+      flower(sx,-12); flower(sx,2); flower(sx,16); flower(sx,25);
+    });
+
+    // long cream canopy with pale-green stripes
+    var roofGrad=ctx.createLinearGradient(-13,0,13,0);
+    roofGrad.addColorStop(0,'#d9e8c8'); roofGrad.addColorStop(.5,'#fdf6dd'); roofGrad.addColorStop(1,'#cfe3b8');
+    ctx.fillStyle=roofGrad;
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(-13,-20,26,50,9); else ctx.rect(-13,-20,26,50);
+    ctx.fill();
+    ctx.strokeStyle='#7a9a5b'; ctx.lineWidth=2; ctx.stroke();
+    ctx.strokeStyle='rgba(122,154,91,.55)'; ctx.lineWidth=2.4;
+    [-6.5,0,6.5].forEach(function(lx){
+      ctx.beginPath(); ctx.moveTo(lx,-17); ctx.lineTo(lx,27); ctx.stroke();
+    });
+    // canopy cross seams
+    ctx.strokeStyle='rgba(122,154,91,.35)'; ctx.lineWidth=1.6;
+    [-8,4,16].forEach(function(ly){
+      ctx.beginPath(); ctx.moveTo(-12,ly); ctx.lineTo(12,ly); ctx.stroke();
+    });
+
+    // dark passenger windows down both sides of the canopy
+    ctx.fillStyle='#10222e';
+    [-14.5,10.5].forEach(function(wx){
+      [-15,-4,7,18].forEach(function(wy){
+        ctx.beginPath();
+        if(ctx.roundRect) ctx.roundRect(wx,wy,4.6,8,2); else ctx.rect(wx,wy,4.6,8);
+        ctx.fill();
+      });
+    });
+
+    // small flag fluttering at the stern
+    ctx.strokeStyle='#5b3a1a'; ctx.lineWidth=2.2; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(9,44); ctx.lineTo(9,30); ctx.stroke();
+    var wv=Math.sin(time*.34)*2.4;
+    ctx.fillStyle='#e63946';
+    ctx.beginPath(); ctx.moveTo(9,30); ctx.lineTo(23,33+wv); ctx.lineTo(9,36.5); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#ffffff';
+    ctx.beginPath(); ctx.moveTo(9,33.2); ctx.lineTo(18,34.6+wv*.6); ctx.lineTo(9,36.5); ctx.closePath(); ctx.fill();
+
+    // outboard motor
+    ctx.fillStyle='#212529';
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(-6,46,12,12,3); else ctx.rect(-6,46,12,12);
+    ctx.fill();
+    ctx.fillStyle='#495057'; ctx.fillRect(-6,46,12,3.4);
+    ctx.restore();
+  }
   function drawBoatShape(hull,roof,scale,isPlayer){
+    if(isPlayer){ drawPlayerPompong(); return; }
     ctx.save(); ctx.scale(scale,scale);
     // wake foam
     ctx.fillStyle='rgba(255,255,255,.5)';
@@ -523,19 +633,6 @@
     ctx.fill(); ctx.strokeStyle='rgba(0,0,0,.18)'; ctx.stroke();
     ctx.strokeStyle='rgba(0,0,0,.14)'; ctx.lineWidth=2;
     ctx.beginPath(); ctx.moveTo(-15,6); ctx.lineTo(15,6); ctx.moveTo(-15,16); ctx.lineTo(15,16); ctx.stroke();
-    if(isPlayer){
-      // passengers peeking at the sides
-      ctx.font='15px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.fillText('🧑',-17,12); ctx.fillText('👩',17,12);
-      // flag
-      ctx.strokeStyle='#5b3a1a'; ctx.lineWidth=2.4;
-      ctx.beginPath(); ctx.moveTo(0,-40); ctx.lineTo(0,-56); ctx.stroke();
-      var wv=Math.sin(time*.32)*3;
-      ctx.fillStyle='#e63946';
-      ctx.beginPath(); ctx.moveTo(0,-56); ctx.lineTo(17,-52+wv); ctx.lineTo(0,-47); ctx.closePath(); ctx.fill();
-      ctx.fillStyle='#ffffff';
-      ctx.beginPath(); ctx.moveTo(0,-51.5); ctx.lineTo(11,-50+wv*.6); ctx.lineTo(0,-47); ctx.closePath(); ctx.fill();
-    }
     // outboard motor
     ctx.fillStyle='#343a40';
     ctx.beginPath();
