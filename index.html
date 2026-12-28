@@ -14774,7 +14774,19 @@
           otomatisSudahDicoba = true;
           cariOjekSekitar();
         }
-        window.addEventListener("hashchange", otomatisCari);
+        var kotakSekitar = document.getElementById("ojekSekitar");
+        function aturTampilKotak() {
+          /* Kotak pencarian lokasi hanya di Ojek Darat; panel
+             Ojek Laut belum tersedia. */
+          var hash = window.location.hash;
+          kotakSekitar.hidden = hash === "#pesan-ojek-laut" ||
+            hash.indexOf("#laut-") === 0;
+        }
+        window.addEventListener("hashchange", function () {
+          aturTampilKotak();
+          otomatisCari();
+        });
+        aturTampilKotak();
         otomatisCari();
       })();
     </script>
