@@ -5281,26 +5281,19 @@
         </div>
 
         <div id="panelOjekLaut" hidden>
-        <div class="ojek-hero laut-hero">
+        <div class="ojek-hero laut-hero" role="status">
           <div class="ojek-hero-judul">
             <span class="logo-ojek-besar ikon-besar-wrap" aria-hidden="true"><svg class="ikon-minimal ikon-besar" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="37" r="6"/><circle cx="38" cy="37" r="6"/><path d="M11 37l7-10h10l4 10"/><path d="M38 37l-5-13h5"/><path d="M14 27h-4"/><circle cx="29" cy="10" r="6"/><path d="M23 10h12"/><path d="M27 16l-7 11"/><path d="M25 20l9 4"/><path d="M20 27l8 5-2 5"/></svg></span>
-            <h1 id="lautJudul" tabindex="-1">Ojek Laut di <span class="accent">Kabupaten Lingga</span></h1>
+            <h1 id="lautJudul" tabindex="-1">Fitur Ojek Laut <span class="accent">Belum Tersedia</span></h1>
           </div>
           <p>
-            Mau menyeberang <strong>antar pulau</strong>? Pilih
-            <strong>daerah tempat kamu berangkat</strong>, lalu ketuk tombol
-            WhatsApp pemilik perahu/pompong di daerah itu. Tulis
-            <strong>dermaga/pelabuhan jemput</strong> dan
-            <strong>pulau tujuanmu</strong> di pesan WhatsApp-nya. Tarif
-            tanyakan dan sepakati langsung dengan pemilik perahunya sebelum
-            berangkat, dan tanyakan juga <strong>pelampung keselamatan</strong>
-            untuk penumpang.
+            Fitur ojek laut ini <strong>belum tersedia</strong>, jadi
+            pemesanan perahu/pompong antar pulau belum bisa dilakukan
+            di sini. Nanti <strong>akan diberitakan jika sudah
+            tersedia</strong>. Pemilik perahu/pompong yang mau
+            mendaftar tetap bisa lewat tombol
+            <strong>Daftar Menjadi Ojek</strong> di bawah.
           </p>
-          <ol class="ojek-langkah">
-            <li><b>1</b> Pilih daerah keberangkatanmu</li>
-            <li><b>2</b> Ketuk WhatsApp pemilik perahunya</li>
-            <li><b>3</b> Tulis dermaga jemput &amp; pulau tujuan</li>
-          </ol>
         </div>
 
         <div class="ojek-grid" id="gridOjekLaut">
@@ -14770,11 +14763,11 @@
         tombol.addEventListener("click", cariOjekSekitar);
 
         function diHalamanOjek() {
+          /* Otomatis hanya di Ojek Darat; Ojek Laut belum
+             tersedia, jadi tidak perlu meminta lokasi. */
           var hash = window.location.hash;
           return hash === "#pesan-ojek" ||
-            hash === "#pesan-ojek-laut" ||
-            hash.indexOf("#ojek-") === 0 ||
-            hash.indexOf("#laut-") === 0;
+            hash.indexOf("#ojek-") === 0;
         }
         function otomatisCari() {
           if (otomatisSudahDicoba || !diHalamanOjek()) return;
