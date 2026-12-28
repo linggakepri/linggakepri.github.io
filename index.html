@@ -1064,6 +1064,17 @@
         background:#3a2c05;color:#ffe08a;font-size:13.5px;font-weight:800;
       }
       .ojek-sopir .ojek-jarak[hidden]{display:none}
+      /* Ojek aktif di sekitarmu: tukang ojek terdaftar yang
+         mengaktifkan lokasi Pengguna di Sekitar di profilnya. */
+      .ojek-aktif{margin-top:18px}
+      .ojek-aktif h2{margin:0;font-size:21px;font-weight:800}
+      .ojek-aktif-status{margin:8px 0 0;color:var(--muted);font-size:14.5px;font-weight:600;line-height:1.55}
+      .ojek-aktif-status a{color:#ffe08a;font-weight:800}
+      .ojek-aktif-badge{
+        display:inline-block;margin:8px 0 0;padding:4px 11px;border-radius:999px;
+        background:#0d3b22;color:#7ee2a8;font-size:13.5px;font-weight:800;
+      }
+      .ojek-aktif .ojek-sopir{border-color:#14532d}
       .ojek-kosong{
         margin-top:18px;border:1.5px dashed #6b5510;background:var(--surface-2);
         border-radius:18px;padding:20px;
@@ -5185,7 +5196,7 @@
         <div class="ojek-sekitar" id="ojekSekitar">
           <button type="button" class="btn btn-cari-ojek-sekitar" id="tombolCariOjekSekitar">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>
-            Cari ojek di sekitarku
+            Cari Ojek di Sekitar
           </button>
           <p class="ojek-sekitar-status" id="statusOjekSekitar" role="status" aria-live="polite">Izinkan lokasi supaya ojek terdekat dari tempatmu tampil paling atas.</p>
           <p class="ojek-sekitar-privasi">Lokasimu hanya dipakai di HP ini untuk menghitung jarak. Tidak disimpan dan tidak ditampilkan ke orang lain. Jarak dihitung dari perkiraan daerah ojek, bukan titik rumahnya.</p>
@@ -5230,6 +5241,11 @@
         </div>
 
         <div id="panelOjekDarat" aria-label="Pesan Ojek Darat per kecamatan">
+        <div class="ojek-aktif" id="ojekAktifSekitar" hidden>
+          <h2>Ojek aktif di sekitarmu</h2>
+          <p class="ojek-aktif-status" id="statusOjekAktif" role="status" aria-live="polite"></p>
+          <div id="daftarOjekAktif"></div>
+        </div>
         <nav class="ojek-daerah-nav" aria-label="Loncat ke kecamatan">
           <a href="#ojek-singkep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg> Singkep</a>
         </nav>
@@ -14749,16 +14765,164 @@
               window.aturUrutOjekSekitar();
               aturStatus("Ojek terdekat dari lokasimu tampil paling " +
                 "atas. Jaraknya perkiraan dari daerah ojek.");
+              muatOjekAktif();
             },
             function () {
               sedangMencari = false;
               tombol.disabled = false;
               aturStatus("Izin lokasi belum diberikan, jadi daftar " +
                 "ojek tampil seperti biasa. Ketuk tombol " +
-                "\u201cCari ojek di sekitarku\u201d untuk mencoba lagi.");
+                "\u201cCari Ojek di Sekitar\u201d untuk mencoba lagi.");
             },
             { enableHighAccuracy: false, timeout: 12000,
               maximumAge: 60000 });
+        }
+
+        /* Hubungkan kedua akun: tukang ojek yang sudah
+           terdaftar DAN mengaktifkan lokasi Pengguna di
+           Sekitar di profilnya tampil sebagai ojek aktif
+           siap dihubungi. Server (RPC pengguna_sekitar)
+           menghitung jarak dari lokasi GPS profil mereka
+           tanpa mengirim koordinat siapa pun ke browser;
+           hasilnya dicocokkan dengan nama ojek terdaftar di
+           halaman ini. Akun yang sedang masuk disaring.
+           Bila belum masuk atau RPC belum bisa dipakai,
+           daftar ojek terdaftar terdekat tetap tampil. */
+        function normalNama(nama) {
+          return String(nama || "").toLowerCase()
+            .replace(/\([^)]*\)/g, " ")
+            .replace(/[^a-z0-9]+/g, " ").trim();
+        }
+        function daftarOjekTerdaftar() {
+          var hasil = {};
+          document.querySelectorAll(
+            "#gridOjekDarat .ojek-sopir").forEach(function (k) {
+            var namaEl = k.querySelector("h3");
+            var waEl = k.querySelector('a[href*="wa.me/"]');
+            if (!namaEl || !waEl) return;
+            var cocok = waEl.href.match(/wa\.me\/(\d+)/);
+            if (!cocok) return;
+            var daerahEl = k.querySelector(".ojek-sopir-daerah");
+            var fotoEl = k.querySelector("img");
+            hasil[normalNama(namaEl.textContent)] = {
+              nama: namaEl.textContent.trim(),
+              nomor: cocok[1],
+              daerah: daerahEl ? daerahEl.textContent.trim() : "",
+              foto: fotoEl ? fotoEl.src : ""
+            };
+          });
+          return hasil;
+        }
+        function muatOjekAktif() {
+          var kotak = document.getElementById("ojekAktifSekitar");
+          var statusAktif = document.getElementById("statusOjekAktif");
+          var daftar = document.getElementById("daftarOjekAktif");
+          if (!kotak || !statusAktif || !daftar ||
+              !lokasiPengguna) return;
+          kotak.hidden = false;
+          daftar.textContent = "";
+          var sesi = null;
+          try {
+            sesi = JSON.parse(window.localStorage
+              .getItem("linggakepri-sesi") || "null");
+          } catch (e) { sesi = null; }
+          if (!sesi || !sesi.access_token) {
+            statusAktif.innerHTML = "Masuk dulu untuk melihat " +
+              "ojek yang sedang aktif di sekitarmu. " +
+              '<a href="#login">Masuk / Daftar</a>';
+            return;
+          }
+          var idSaya = String((sesi.user && sesi.user.id) || "")
+            .toLowerCase();
+          statusAktif.textContent =
+            "Mencari ojek aktif di sekitarmu\u2026";
+          fetch("https://smxfuaaztwbrimvradex.supabase.co" +
+              "/rest/v1/rpc/pengguna_sekitar", {
+            method: "POST",
+            headers: {
+              "apikey": "sb_publishable_BhnWG2HAPsK7n3bxXise_g_9Ieo0Mz7",
+              "Authorization": "Bearer " + sesi.access_token,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              lat_saya: lokasiPengguna.lat,
+              lng_saya: lokasiPengguna.lng,
+              radius_meter: 50000
+            })
+          }).then(function (res) {
+            if (!res.ok) throw new Error("rpc " + res.status);
+            return res.json();
+          }).then(function (data) {
+            var terdaftar = daftarOjekTerdaftar();
+            var aktif = (Array.isArray(data) ? data : [])
+              .filter(function (b) {
+                return b && String(b.id || "").toLowerCase() !==
+                    idSaya &&
+                  isFinite(Number(b.jarak_meter)) &&
+                  terdaftar[normalNama(b.nama)];
+              })
+              .sort(function (a, b) {
+                return Number(a.jarak_meter) -
+                  Number(b.jarak_meter);
+              });
+            if (!aktif.length) {
+              statusAktif.textContent = "Belum ada ojek aktif " +
+                "di sekitarmu saat ini. Ojek terdaftar " +
+                "terdekat tetap tampil di bawah.";
+              return;
+            }
+            statusAktif.textContent = aktif.length +
+              " ojek aktif dan siap dihubungi di sekitarmu, " +
+              "yang terdekat paling atas.";
+            aktif.forEach(function (b) {
+              var ojek = terdaftar[normalNama(b.nama)];
+              var kartu = document.createElement("article");
+              kartu.className = "ojek-sopir";
+              var atas = document.createElement("div");
+              atas.className = "ojek-sopir-atas";
+              var foto = b.foto_profil || ojek.foto;
+              if (foto) {
+                var img = document.createElement("img");
+                img.src = foto;
+                img.alt = "Foto " + ojek.nama;
+                img.loading = "lazy";
+                img.width = 76; img.height = 76;
+                atas.appendChild(img);
+              }
+              var isi = document.createElement("div");
+              var judul = document.createElement("h3");
+              judul.textContent = ojek.nama;
+              isi.appendChild(judul);
+              var daerah = document.createElement("p");
+              daerah.className = "ojek-sopir-daerah";
+              daerah.textContent = ojek.daerah ||
+                (b.kecamatan ? "Kecamatan " + b.kecamatan : "");
+              isi.appendChild(daerah);
+              var badge = document.createElement("p");
+              badge.className = "ojek-aktif-badge";
+              badge.textContent = "\u25cf Aktif \u00b7 siap " +
+                "dihubungi \u00b7 " +
+                formatJarak(Number(b.jarak_meter) / 1000);
+              isi.appendChild(badge);
+              atas.appendChild(isi);
+              kartu.appendChild(atas);
+              var btn = document.createElement("a");
+              btn.className = "btn btn-wa ojek-wa-btn";
+              btn.href = "https://wa.me/" + ojek.nomor +
+                "?text=" + encodeURIComponent("Halo " +
+                  ojek.nama + ", saya mau pesan ojek.\n" +
+                  "Lokasi jemput: \nTujuan: ");
+              btn.target = "_blank";
+              btn.rel = "noopener";
+              btn.textContent = "Pesan ojek via WhatsApp";
+              kartu.appendChild(btn);
+              daftar.appendChild(kartu);
+            });
+          }).catch(function () {
+            statusAktif.textContent = "Ojek aktif di sekitarmu " +
+              "belum bisa dimuat. Ojek terdaftar terdekat " +
+              "tetap tampil di bawah.";
+          });
         }
         tombol.addEventListener("click", cariOjekSekitar);
 
