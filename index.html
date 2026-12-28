@@ -1522,9 +1522,9 @@
       /* Form pencarian kini di dalam hero, tepat di bawah judul:
          jaga teks statusnya tetap kecil dan terbaca, tidak ikut
          gaya paragraf besar .ojek-hero p. */
-      .jual-beli-page .ojek-hero .cari-kendaraan{margin:16px 0 2px}
+      .jual-beli-page .ojek-hero .cari-kendaraan{margin:12px 0 0}
       .jual-beli-page .ojek-hero .cari-kendaraan-status{
-        margin:10px 4px 0;color:#fbcfe8;font-size:14px;max-width:none;
+        margin:8px 4px 0;color:#fbcfe8;font-size:13.5px;max-width:none;
       }
       .cari-kendaraan-kosong{
         margin-top:16px;background:var(--surface);border:1.5px dashed #be185d;
@@ -1662,6 +1662,20 @@
       .mp-detail-catatan{margin:12px 0 0;color:var(--muted);font-size:13.5px;font-weight:600}
       .mp-pembuka-bawah{margin:22px 0 0;color:var(--muted);font-size:15.5px;max-width:44em}
       .mp-pembuka-bawah strong{color:var(--ink)}
+      /* Urutan halaman ini (permintaan Firdaus, tampilan HP):
+         paling atas judul "Jual Beli Kendaraan", kedua kolom
+         pencarian, di bawahnya langsung daftar/grid foto
+         kendaraan 3 kolom; semua isi lain (ajakan pasang iklan,
+         kepala daftar dan penjelasannya, catatan Daik-Dabo,
+         langkah-langkah, tombol tanya/pasang iklan, tulisan
+         pembuka) ada di bawah daftar. Hero dan jarak ke daftar
+         dirapatkan supaya foto kendaraan langsung terlihat. */
+      .jual-beli-page .ojek-hero{padding:clamp(16px,3vw,24px)}
+      .jual-beli-page .tukang-daftar{margin-top:14px}
+      .jual-beli-page .tukang-list.mp-grid{margin-top:0}
+      .jual-beli-page .mp-daftar-iklan{margin-top:16px;max-width:960px}
+      .jual-beli-page .tukang-daftar-head{margin-top:32px}
+      .jual-beli-page .tukang-jangkauan{margin-top:18px}
       @media (max-width:560px){
         .jual-beli-page .tukang-list.mp-grid{gap:8px}
         .mp-kartu{border-radius:12px}
@@ -4544,33 +4558,9 @@
                      autocomplete="off" enterkeyhint="search" />
               <button class="cari-kendaraan-hapus" id="hapusCariKendaraan" type="button" hidden>Hapus</button>
             </div>
-            <p class="cari-kendaraan-status" id="statusCariKendaraan" role="status" aria-live="polite">Ketik merek/tipe kendaraan yang kamu cari, contoh: <strong>Beat</strong>, <strong>Vario</strong>, atau <strong>Avanza</strong> — daftarnya langsung tersaring.</p>
+            <p class="cari-kendaraan-status" id="statusCariKendaraan" role="status" aria-live="polite">Contoh: <strong>Beat</strong>, <strong>Vario</strong>, <strong>Avanza</strong> — daftarnya langsung tersaring.</p>
           </form>
-          <div class="tukang-jangkauan">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <p><strong>Penjualan kendaraan aktif terutama di Daik
-            Lingga dan Dabo Singkep</strong>, dan penjual dari
-            seluruh Kabupaten Lingga bisa pasang iklan di sini.
-            Sebelum transaksi, <strong>cek kendaraan dan
-            surat-menyuratnya (STNK/BPKB) langsung</strong> dengan
-            penjual, lalu sepakati harga dan serah terimanya
-            berdua.</p>
-          </div>
-          <ol class="ojek-langkah">
-            <li><b>1</b> Lihat foto &amp; merek kendaraan</li>
-            <li><b>2</b> Ketuk foto, cek detailnya</li>
-            <li><b>3</b> Hubungi penjualnya</li>
-          </ol>
-          <div class="tukang-hero-aksi">
-            <a class="btn btn-wa" href="https://wa.me/6282169886856?text=Halo%20admin%2C%20saya%20mau%20tanya%20kendaraan%20yang%20dijual%20di%20Kabupaten%20Lingga.%0ANama%3A%0AKendaraan%20yang%20dicari%20%28mobil/motor%2C%20tipe%29%3A%0AKecamatan/desa%20saya%3A%0APerkiraan%20dana%3A%0AMohon%20info%20kendaraan%20yang%20dijual.%20Terima%20kasih." target="_blank" rel="noopener" aria-label="Tanya kendaraan yang dijual lewat WhatsApp admin">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
-              Tanya kendaraan via WhatsApp
-            </a>
-            <a class="btn btn-daftar-ojek btn-daftar-jual-beli" href="https://wa.me/6282169886856?text=Halo%20admin%2C%20saya%20mau%20pasang%20iklan%20jual%20kendaraan%20gratis%20di%20halaman%20Jual%20Beli%20Kendaraan.%0ANama%20penjual%3A%0AMerek/tipe%20kendaraan%3A%0ASpesifikasi%20kendaraan%3A%0ATahun%20kendaraan%3A%0ASurat-menyurat%20%28STNK/BPKB%29%3A%0AHarga%20jual%3A%0AAlamat%20kendaraan%20%28di%20Kabupaten%20Lingga%29%3A%0ANomor%20HP%20saya%3A%0AFoto%20kendaraan%20saya%20kirim%20setelah%20pesan%20ini." target="_blank" rel="noopener" aria-label="Pasang iklan jual kendaraan gratis lewat WhatsApp admin">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
-              Pasang iklan gratis untuk penjual
-            </a>
-          </div>
+          
         </div>
 
         
@@ -4585,26 +4575,6 @@
         </div>
 
         <div class="tukang-daftar" id="daftarKendaraanBungkus">
-          <div class="tukang-daftar-head">
-            <h2>Pilihan hari ini — <span class="accent">kendaraan dijual</span></h2>
-            <span class="ojek-tag ojek-tag-kosong">Belum ada iklan</span>
-          </div>
-          <p>Foto-foto kendaraan yang siap dijual tampil di bawah
-          ini dengan <strong>harga dan judul singkatnya</strong>.
-          <strong>Ketuk foto kendaraan</strong> untuk melihat
-          semua detailnya — <strong>merek, spesifikasi, tahun,
-          surat-menyurat (STNK/BPKB), alamat kendaraan, tanggal
-          ditawarkan</strong> — lalu ketuk <strong>Hubungi
-          Penjual</strong> untuk menelepon atau mengirim pesan
-          WhatsApp ke penjualnya. Saat ini
-          <strong>belum ada iklan yang terpasang</strong>, jadi
-          tempatnya masih kosong seperti di bawah ini; ketuk
-          tempat kosong itu untuk melihat contoh tampilan
-          detailnya. Lagi cari kendaraan sekarang? Ketuk tombol
-          WhatsApp hijau <strong>“Tanya kendaraan via
-          WhatsApp”</strong> — pesanmu masuk ke admin dan dibantu
-          dicarikan infonya.</p>
-
           <div class="tukang-list mp-grid" id="daftarKendaraan">
             <article class="tukang-card tukang-card-kosong mp-kartu mp-kartu-kosong" aria-label="Tempat kosong daftar kendaraan dijual, belum ada iklan terpasang">
               <button type="button" class="mp-kartu-btn" data-mp-buka aria-label="Lihat contoh tampilan detail kendaraan; belum ada iklan terpasang">
@@ -4642,20 +4612,6 @@
                 <p class="mp-detail-catatan">Belum ada iklan terpasang, jadi tombol Hubungi Penjual di atas sementara menghubungi admin untuk tanya kendaraan yang dijual.</p>
               </div>
             </article>
-
-            <article class="tukang-card tukang-daftar-card mp-kartu mp-daftar-iklan">
-              <div class="mp-kartu-isi" style="padding:20px">
-                <h3>Punya mobil/motor mau dijual?</h3>
-                <p>Pasang iklannya <strong>gratis</strong> di sini.
-                Kirim foto, merek/tipe, tahun, surat, harga, alamat,
-                dan nomor HP-mu ke admin — pembeli mengetuk foto
-                kendaraanmu untuk melihat detail dan menghubungimu.</p>
-                <a class="btn btn-ojek-cta btn-jual-beli-cta" href="https://wa.me/6282169886856?text=Halo%20admin%2C%20saya%20mau%20pasang%20iklan%20jual%20kendaraan%20gratis%20di%20halaman%20Jual%20Beli%20Kendaraan.%0ANama%20penjual%3A%0AMerek/tipe%20kendaraan%3A%0ASpesifikasi%20kendaraan%3A%0ATahun%20kendaraan%3A%0ASurat-menyurat%20%28STNK/BPKB%29%3A%0AHarga%20jual%3A%0AAlamat%20kendaraan%20%28di%20Kabupaten%20Lingga%29%3A%0ANomor%20HP%20saya%3A%0AFoto%20kendaraan%20saya%20kirim%20setelah%20pesan%20ini." target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
-                  Pasang iklan gratis via WhatsApp
-                </a>
-              </div>
-            </article>
           </div>
 
           <div class="cari-kendaraan-kosong" id="cariKendaraanKosong" hidden>
@@ -4664,6 +4620,66 @@
             <a class="btn btn-wa" href="https://wa.me/6282169886856?text=Halo%20admin%2C%20saya%20mau%20tanya%20kendaraan%20yang%20dijual%20di%20Kabupaten%20Lingga.%0AKendaraan%20yang%20dicari%3A%0AMohon%20info%20kendaraan%20yang%20dijual.%20Terima%20kasih." target="_blank" rel="noopener" aria-label="Tanya kendaraan yang dicari lewat WhatsApp admin">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
               Tanya kendaraan via WhatsApp
+            </a>
+          </div>
+
+          
+          <article class="tukang-card tukang-daftar-card mp-kartu mp-daftar-iklan">
+            <div class="mp-kartu-isi" style="padding:20px">
+              <h3>Punya mobil/motor mau dijual?</h3>
+              <p>Pasang iklannya <strong>gratis</strong> di sini.
+              Kirim foto, merek/tipe, tahun, surat, harga, alamat,
+              dan nomor HP-mu ke admin — pembeli mengetuk foto
+              kendaraanmu untuk melihat detail dan menghubungimu.</p>
+              <a class="btn btn-ojek-cta btn-jual-beli-cta" href="https://wa.me/6282169886856?text=Halo%20admin%2C%20saya%20mau%20pasang%20iklan%20jual%20kendaraan%20gratis%20di%20halaman%20Jual%20Beli%20Kendaraan.%0ANama%20penjual%3A%0AMerek/tipe%20kendaraan%3A%0ASpesifikasi%20kendaraan%3A%0ATahun%20kendaraan%3A%0ASurat-menyurat%20%28STNK/BPKB%29%3A%0AHarga%20jual%3A%0AAlamat%20kendaraan%20%28di%20Kabupaten%20Lingga%29%3A%0ANomor%20HP%20saya%3A%0AFoto%20kendaraan%20saya%20kirim%20setelah%20pesan%20ini." target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
+                Pasang iklan gratis via WhatsApp
+              </a>
+            </div>
+          </article>
+
+          <div class="tukang-daftar-head">
+            <h2>Pilihan hari ini — <span class="accent">kendaraan dijual</span></h2>
+            <span class="ojek-tag ojek-tag-kosong">Belum ada iklan</span>
+          </div>
+          <p>Foto-foto kendaraan yang siap dijual tampil di daftar
+          di atas dengan <strong>harga dan judul singkatnya</strong>.
+          <strong>Ketuk foto kendaraan</strong> untuk melihat
+          semua detailnya — <strong>merek, spesifikasi, tahun,
+          surat-menyurat (STNK/BPKB), alamat kendaraan, tanggal
+          ditawarkan</strong> — lalu ketuk <strong>Hubungi
+          Penjual</strong> untuk menelepon atau mengirim pesan
+          WhatsApp ke penjualnya. Saat ini
+          <strong>belum ada iklan yang terpasang</strong>, jadi
+          tempatnya masih kosong seperti di daftar di atas; ketuk
+          tempat kosong itu untuk melihat contoh tampilan
+          detailnya. Lagi cari kendaraan sekarang? Ketuk tombol
+          WhatsApp hijau <strong>“Tanya kendaraan via
+          WhatsApp”</strong> — pesanmu masuk ke admin dan dibantu
+          dicarikan infonya.</p>
+          <div class="tukang-jangkauan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <p><strong>Penjualan kendaraan aktif terutama di Daik
+            Lingga dan Dabo Singkep</strong>, dan penjual dari
+            seluruh Kabupaten Lingga bisa pasang iklan di sini.
+            Sebelum transaksi, <strong>cek kendaraan dan
+            surat-menyuratnya (STNK/BPKB) langsung</strong> dengan
+            penjual, lalu sepakati harga dan serah terimanya
+            berdua.</p>
+          </div>
+          <ol class="ojek-langkah">
+            <li><b>1</b> Lihat foto &amp; merek kendaraan</li>
+            <li><b>2</b> Ketuk foto, cek detailnya</li>
+            <li><b>3</b> Hubungi penjualnya</li>
+          </ol>
+          <div class="tukang-hero-aksi">
+            <a class="btn btn-wa" href="https://wa.me/6282169886856?text=Halo%20admin%2C%20saya%20mau%20tanya%20kendaraan%20yang%20dijual%20di%20Kabupaten%20Lingga.%0ANama%3A%0AKendaraan%20yang%20dicari%20%28mobil/motor%2C%20tipe%29%3A%0AKecamatan/desa%20saya%3A%0APerkiraan%20dana%3A%0AMohon%20info%20kendaraan%20yang%20dijual.%20Terima%20kasih." target="_blank" rel="noopener" aria-label="Tanya kendaraan yang dijual lewat WhatsApp admin">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
+              Tanya kendaraan via WhatsApp
+            </a>
+            <a class="btn btn-daftar-ojek btn-daftar-jual-beli" href="https://wa.me/6282169886856?text=Halo%20admin%2C%20saya%20mau%20pasang%20iklan%20jual%20kendaraan%20gratis%20di%20halaman%20Jual%20Beli%20Kendaraan.%0ANama%20penjual%3A%0AMerek/tipe%20kendaraan%3A%0ASpesifikasi%20kendaraan%3A%0ATahun%20kendaraan%3A%0ASurat-menyurat%20%28STNK/BPKB%29%3A%0AHarga%20jual%3A%0AAlamat%20kendaraan%20%28di%20Kabupaten%20Lingga%29%3A%0ANomor%20HP%20saya%3A%0AFoto%20kendaraan%20saya%20kirim%20setelah%20pesan%20ini." target="_blank" rel="noopener" aria-label="Pasang iklan jual kendaraan gratis lewat WhatsApp admin">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
+              Pasang iklan gratis untuk penjual
             </a>
           </div>
 
@@ -4912,6 +4928,7 @@
         var kosong = document.getElementById("cariKendaraanKosong");
         var kosongTeks = document.getElementById("cariKendaraanKosongTeks");
         var daftar = document.getElementById("daftarKendaraan");
+        var bungkus = document.getElementById("daftarKendaraanBungkus") || daftar;
         if (!form || !input || !daftar) return;
         var statusAwal = status.innerHTML;
         function normalkan(t) {
@@ -4930,7 +4947,7 @@
           });
           var mencari = kata.length > 0;
           Array.prototype.forEach.call(
-            daftar.querySelectorAll(".tukang-card-kosong, .tukang-daftar-card"),
+            bungkus.querySelectorAll(".tukang-card-kosong, .tukang-daftar-card"),
             function (kartu) { kartu.classList.toggle("sembunyi-cari", mencari); });
           hapus.hidden = !mencari;
           if (!mencari) {
