@@ -3570,24 +3570,13 @@
         display:inline-flex;margin-top:7px;padding:3px 10px;border-radius:999px;
         background:#243a08;color:#bef264;font-size:12px;font-weight:800;line-height:1.4;
       }
-      /* Panel status saya di Pengguna di Sekitar: saklar
-         hidup/mati, lokasi tersimpan/belum, dan tombol
-         Hidupkan Saklar — supaya jelas kenapa akun lain
-         belum muncul (saklar akun itu harus hidup dan
-         lokasinya tersimpan dulu). */
-      .sekitar-status-saya{
-        margin-top:18px;background:var(--surface);
-        border:1px solid #3f6212;border-radius:18px;
-        padding:18px 20px;display:grid;gap:8px;justify-items:start;
+      /* Tombol Hidupkan Saklar kecil satu baris di Pengguna
+         di Sekitar, hanya tampil bila saklar saya masih mati
+         (atau belum masuk); saklar utamanya tetap di Profil. */
+      .sekitar-hidupkan-kecil{
+        margin-top:12px;padding:8px 14px;font-size:13.5px;
+        line-height:1.35;
       }
-      .sekitar-status-saya h3{
-        margin:0;font-size:16px;font-weight:800;line-height:1.35;
-      }
-      .sekitar-status-saya p{
-        margin:0;color:var(--muted);font-size:15px;line-height:1.6;
-      }
-      .sekitar-status-saya p strong{color:var(--ink)}
-      .sekitar-status-saya .btn{padding:13px 20px;font-size:15px;margin-top:6px}
       .btn-sekitar{background:#a3e635;color:#1a2e05}
       .btn-sekitar:hover{filter:brightness(1.07)}
       /* Foto dan nama di kartu bisa diketuk: masuk ke halaman
@@ -6258,21 +6247,11 @@
             <h2>Di sekitarmu <span class="accent">(1 km)</span></h2>
             <span class="ojek-tag ojek-tag-kosong" id="sekitarTag">Menunggu lokasi</span>
           </div>
-          <div class="sekitar-status-saya" id="statusSayaSekitar">
-            <h3>Status saya di Pengguna di Sekitar</h3>
-            <p id="statusSaklarSayaSekitar" role="status"
-               aria-live="polite">Saklar saya: memeriksa…</p>
-            <p id="statusLokasiSayaSekitar" role="status"
-               aria-live="polite">Lokasi saya: memeriksa…</p>
-            <p>Supaya akun lain muncul di sini, akun itu harus
-               <strong>masuk dulu, menghidupkan saklar Pengguna
-               di Sekitar di Profilnya, dan lokasinya
-               tersimpan</strong> — baru setelah itu ganti akun
-               dan cari di sini dalam radius 1 km.</p>
-            <button type="button" class="btn btn-sekitar"
-                    id="hidupkanSaklarSekitar" hidden>
-              Hidupkan Saklar</button>
-          </div>
+          
+          <button type="button"
+                  class="btn btn-sekitar sekitar-hidupkan-kecil"
+                  id="hidupkanSaklarSekitar" hidden>
+            Hidupkan Saklar</button>
           <p class="teman-status" id="statusSekitar" role="status"
              aria-live="polite">Menunggu izin lokasi…</p>
           <div class="teman-grid" id="daftarSekitar"></div>
@@ -9852,15 +9831,11 @@
           document.getElementById("sekitarCobaLagi");
         var aktifkanLokasi =
           document.getElementById("sekitarAktifkanLokasi");
-        var statusSaklarSayaSekitar =
-          document.getElementById("statusSaklarSayaSekitar");
-        var statusLokasiSayaSekitar =
-          document.getElementById("statusLokasiSayaSekitar");
         var hidupkanSaklarSekitar =
           document.getElementById("hidupkanSaklarSekitar");
         /* null = belum diketahui/menunggu GPS, true = lat/lng
            berhasil tersimpan di server, false = belum/tidak
-           tersimpan. Ditampilkan di panel Status saya. */
+           tersimpan. */
         var lokasiSayaTersimpan = null;
         var idLokasiSayaTersimpan = "";
         var muatUlangSekitar = false;
@@ -10623,59 +10598,25 @@
           } catch (e) { /* abaikan: penghapusan di server
                            tetap yang menentukan */ }
         }
-        /* Panel Status saya di halaman Pengguna di Sekitar:
-           saklar saya hidup/mati, lokasi saya tersimpan atau
-           belum, dan tombol Hidupkan Saklar bila masih mati.
-           Saklar tetap pilihan pengguna (tidak otomatis
-           hidup saat pertama masuk). */
+        /* Tombol kecil Hidupkan Saklar di halaman Pengguna
+           di Sekitar: hanya tampil bila belum masuk atau
+           saklar saya masih mati. Saklar utamanya tetap di
+           Profil (di bawah nama profil) dan tetap pilihan
+           pengguna — tidak otomatis hidup saat pertama
+           masuk. Pencarian radius 1 km tidak berubah. */
         function perbaruiStatusSayaSekitar() {
-          if (!statusSaklarSayaSekitar ||
-              !statusLokasiSayaSekitar) return;
+          if (!hidupkanSaklarSekitar) return;
           var sesi = sesiPengguna();
           if (!sesi || !sesi.user || !sesi.user.id) {
-            statusSaklarSayaSekitar.innerHTML =
-              "Saklar saya: <strong>belum masuk</strong> — " +
-              "masuk dulu, lalu hidupkan saklar Pengguna di " +
-              "Sekitar di Profil.";
-            statusLokasiSayaSekitar.innerHTML =
-              "Lokasi saya: <strong>belum tersimpan</strong>.";
-            if (hidupkanSaklarSekitar) {
-              hidupkanSaklarSekitar.hidden = false;
-              hidupkanSaklarSekitar.textContent =
-                "Masuk dulu, lalu Hidupkan Saklar";
-            }
+            hidupkanSaklarSekitar.hidden = false;
+            hidupkanSaklarSekitar.textContent =
+              "Masuk dulu, lalu Hidupkan Saklar";
             return;
           }
-          var hidup = lokasiAktifTersimpan(sesi.user.id);
-          var tersimpan = idLokasiSayaTersimpan === sesi.user.id
-            ? lokasiSayaTersimpan : null;
-          statusSaklarSayaSekitar.innerHTML = hidup
-            ? "Saklar saya: <strong>hidup</strong> — orang " +
-              "lain dalam radius 1 km bisa menemukan saya di " +
-              "menu ini."
-            : "Saklar saya: <strong>mati</strong> — orang " +
-              "lain tidak bisa menemukan saya di menu ini " +
-              "(saya tetap bisa dicari lewat nama di " +
-              "Cari Teman).";
-          statusLokasiSayaSekitar.innerHTML = !hidup
-            ? "Lokasi saya: <strong>tidak tersimpan</strong> " +
-              "(dihapus saat saklar mati)."
-            : tersimpan === true
-            ? "Lokasi saya: <strong>tersimpan</strong> — " +
-              "pengguna lain yang saklarnya hidup dalam " +
-              "1 km bisa menemukan saya."
-            : tersimpan === false
-            ? "Lokasi saya: <strong>belum tersimpan</strong> " +
-              "— periksa izin GPS dan koneksi internet, " +
-              "lalu ketuk Cari lagi di sekitarku."
-            : "Lokasi saya: <strong>belum tersimpan</strong> " +
-              "— menunggu izin/GPS, ketuk Izinkan/Allow bila " +
-              "diminta di HP-mu.";
-          if (hidupkanSaklarSekitar) {
-            hidupkanSaklarSekitar.hidden = hidup;
-            hidupkanSaklarSekitar.textContent =
-              "Hidupkan Saklar";
-          }
+          hidupkanSaklarSekitar.hidden =
+            lokasiAktifTersimpan(sesi.user.id);
+          hidupkanSaklarSekitar.textContent =
+            "Hidupkan Saklar";
         }
         function tandaiLokasiSayaTersimpan(id, tersimpan) {
           idLokasiSayaTersimpan = id;
