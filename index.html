@@ -5212,9 +5212,9 @@
             <label>Nomor WhatsApp
               <input type="tel" id="daftarOjekWa" name="nomor_whatsapp" autocomplete="tel" inputmode="tel" placeholder="Contoh: 0812-3456-7890" required />
             </label>
-            <div class="daftar-ojek-jenis" role="radiogroup" aria-label="Pilih jenis ojek">
-              <label><input type="radio" name="daftarOjekJenis" value="darat" checked /> Ojek Darat</label>
-              <label><input type="radio" name="daftarOjekJenis" value="laut" /> Ojek Laut</label>
+            <div class="daftar-ojek-jenis" role="radiogroup" aria-label="Pilih kendaraan ojek: motor atau mobil">
+              <label><input type="radio" name="daftarOjekJenis" value="motor" checked /> Motor</label>
+              <label><input type="radio" name="daftarOjekJenis" value="mobil" /> Mobil</label>
             </div>
             <label>Kecamatan
               <select id="daftarOjekKecamatan" name="kecamatan">
@@ -5232,8 +5232,8 @@
             <label>Desa / alamat
               <input type="text" id="daftarOjekDesa" name="desa_alamat" placeholder="Contoh: Desa Batu Berdaun" />
             </label>
-            <label>Kendaraan / perahu
-              <input type="text" id="daftarOjekKendaraan" name="kendaraan" placeholder="Contoh: motor Beat, atau pompong" />
+            <label>Kendaraan
+              <input type="text" id="daftarOjekKendaraan" name="kendaraan" placeholder="Contoh: motor Beat, atau mobil Avanza" />
             </label>
             <button type="submit" class="btn-kirim-daftar-ojek" id="tombolKirimDaftarOjek">Kirim Pendaftaran</button>
             <p class="status-daftar-ojek" id="statusDaftarOjek" role="status" aria-live="polite" hidden></p>
@@ -5266,6 +5266,7 @@
               <div>
                 <h3>Ripandi Pirdaus (Firdaus)</h3>
                 <p class="ojek-sopir-daerah">Desa Batu Berdaun, Kecamatan Singkep</p>
+                <p class="ojek-nomor">Motor</p>
                 <p class="ojek-nomor">WA 0821-6988-6856</p>
                 <p class="ojek-jarak" hidden></p>
               </div>
@@ -5306,31 +5307,13 @@
             Fitur ojek laut ini <strong>belum tersedia</strong>, jadi
             pemesanan perahu/pompong antar pulau belum bisa dilakukan
             di sini. Nanti <strong>akan diberitakan jika sudah
-            tersedia</strong>. Pemilik perahu/pompong yang mau
-            mendaftar tetap bisa lewat tombol
-            <strong>Daftar Menjadi Ojek</strong> di bawah.
+            tersedia</strong>.
           </p>
         </div>
 
         <div class="ojek-grid" id="gridOjekLaut">
         </div>
 
-        <div class="ojek-cta laut-cta">
-          <div>
-            <h2>Kamu punya perahu/pompong antar pulau di Kabupaten Lingga?</h2>
-            <p>
-              Daftarkan nama dan nomor WhatsApp-mu di halaman ini, gratis —
-              ketuk tombol Daftar Menjadi Ojek, isi formulirnya, dan
-              pendaftaranmu tersimpan di database. Setelah disetujui admin,
-              namamu tampil di daerahmu supaya penumpang bisa
-              menghubungimu langsung.
-            </p>
-          </div>
-          <button type="button" class="btn btn-ojek-cta btn-laut-cta" data-buka-daftar-ojek>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
-            Daftar Menjadi Ojek
-          </button>
-        </div>
         </div>
       </div>
     </div>
@@ -14430,7 +14413,7 @@
          "menunggu". Pendaftar yang statusnya diubah admin
          menjadi "disetujui" (langsung di Supabase Table
          Editor) dimuat dan digabung ke daftar ojek yang ada,
-         dikelompokkan ojek darat/laut per kecamatan, dengan
+         dikelompokkan ojek darat (motor/mobil) per kecamatan, dengan
          tombol WhatsApp ke nomor driver tersebut. Kunci yang
          dipakai publishable key (aman untuk browser, dibatasi
          RLS); tidak ada secret key di website. Bila tabel
@@ -14484,7 +14467,8 @@
           var nomorWa = document.getElementById("daftarOjekWa").value.trim();
           var jenisEl = form.querySelector(
             'input[name="daftarOjekJenis"]:checked');
-          var jenis = jenisEl ? jenisEl.value : "darat";
+          var jenis = jenisEl && jenisEl.value === "mobil"
+            ? "mobil" : "motor";
           var kecamatan = document.getElementById("daftarOjekKecamatan").value;
           var desa = document.getElementById("daftarOjekDesa").value.trim();
           var kendaraan = document.getElementById("daftarOjekKendaraan").value.trim();
@@ -14531,7 +14515,10 @@
         });
 
         /* Muat pendaftar yang sudah disetujui admin, gabung ke
-           daftar yang ada per jenis + kecamatan. Gagal muat
+           daftar ojek darat per kecamatan. Jenis baru motor/
+           mobil; data lama "darat" dibaca sebagai motor, data
+           lama "laut" tidak ditampilkan selama fitur ojek laut
+           belum aktif (datanya tetap di database). Gagal muat
            (tabel belum ada/koneksi) diamkan: daftar yang ada
            tetap tampil seperti biasa. */
         function slugKecamatan(nama) {
@@ -14542,15 +14529,15 @@
         }
         function tampilkanOjekDisetujui(orang) {
           if (!orang || !orang.nama) return;
-          var jenis = orang.jenis === "laut" ? "laut" : "darat";
-          var idDaerah = (jenis === "laut" ? "laut-" : "ojek-") +
-            slugKecamatan(orang.kecamatan);
+          if (orang.jenis === "laut") return;
+          var jenis = orang.jenis === "mobil" ? "mobil" : "motor";
+          var jenisLabel = jenis === "mobil" ? "Mobil" : "Motor";
+          var idDaerah = "ojek-" + slugKecamatan(orang.kecamatan);
           var daerah = document.getElementById(idDaerah);
           if (!daerah) {
             /* Kotak kecamatan kosong tidak ditampilkan; kelompok
                kecamatan dibuat saat ada pendaftar disetujui. */
-            var grid = document.getElementById(
-              jenis === "laut" ? "gridOjekLaut" : "gridOjekDarat");
+            var grid = document.getElementById("gridOjekDarat");
             if (!grid) return;
             daerah = document.createElement("section");
             daerah.className = "ojek-daerah ojek-daerah-ada";
@@ -14607,12 +14594,11 @@
             orang.kecamatan ? "Kecamatan " + orang.kecamatan : ""]
             .filter(Boolean).join(", ");
           isiKartu.appendChild(daerahTeks);
-          if (orang.kendaraan) {
-            var kendaraanTeks = document.createElement("p");
-            kendaraanTeks.className = "ojek-nomor";
-            kendaraanTeks.textContent = orang.kendaraan;
-            isiKartu.appendChild(kendaraanTeks);
-          }
+          var kendaraanTeks = document.createElement("p");
+          kendaraanTeks.className = "ojek-nomor";
+          kendaraanTeks.textContent = jenisLabel +
+            (orang.kendaraan ? " \u00b7 " + orang.kendaraan : "");
+          isiKartu.appendChild(kendaraanTeks);
           var jarakTeks = document.createElement("p");
           jarakTeks.className = "ojek-jarak";
           jarakTeks.hidden = true;
@@ -14620,9 +14606,10 @@
           atas.appendChild(isiKartu);
           kartu.appendChild(atas);
           if (nomor) {
-            var pesanWa = jenis === "laut"
-              ? "Halo " + orang.nama + ", saya mau pesan ojek laut/pompong di Kecamatan " + (orang.kecamatan || "") + ".\nDermaga jemput: \nPulau tujuan: "
-              : "Halo " + orang.nama + ", saya mau pesan ojek di Kecamatan " + (orang.kecamatan || "") + ".\nLokasi jemput: \nTujuan: ";
+            var pesanWa = "Halo " + orang.nama +
+              ", saya mau pesan ojek " + jenis + " di Kecamatan " +
+              (orang.kecamatan || "") +
+              ".\nLokasi jemput: \nTujuan: ";
             var btnWa = document.createElement("a");
             btnWa.className = "btn btn-wa ojek-wa-btn";
             btnWa.href = "https://wa.me/" + nomor + "?text=" +
@@ -14639,8 +14626,7 @@
           var tag = daerah.querySelector(".ojek-tag");
           if (tag) {
             var jumlah = daerah.querySelectorAll(".ojek-sopir").length;
-            tag.textContent = jumlah + (jenis === "laut"
-              ? " perahu/pompong" : " tukang ojek");
+            tag.textContent = jumlah + " tukang ojek";
             tag.classList.remove("ojek-tag-kosong");
           }
         }
@@ -14803,11 +14789,14 @@
             var cocok = waEl.href.match(/wa\.me\/(\d+)/);
             if (!cocok) return;
             var daerahEl = k.querySelector(".ojek-sopir-daerah");
+            var kendaraanEl = k.querySelector(".ojek-nomor");
             var fotoEl = k.querySelector("img");
             hasil[normalNama(namaEl.textContent)] = {
               nama: namaEl.textContent.trim(),
               nomor: cocok[1],
               daerah: daerahEl ? daerahEl.textContent.trim() : "",
+              kendaraan: kendaraanEl ?
+                kendaraanEl.textContent.trim() : "",
               foto: fotoEl ? fotoEl.src : ""
             };
           });
@@ -14901,7 +14890,9 @@
               var badge = document.createElement("p");
               badge.className = "ojek-aktif-badge";
               badge.textContent = "\u25cf Aktif \u00b7 siap " +
-                "dihubungi \u00b7 " +
+                "dihubungi" +
+                (ojek.kendaraan ? " \u00b7 " + ojek.kendaraan : "") +
+                " \u00b7 " +
                 formatJarak(Number(b.jarak_meter) / 1000);
               isi.appendChild(badge);
               atas.appendChild(isi);
