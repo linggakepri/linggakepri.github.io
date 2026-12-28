@@ -3403,6 +3403,52 @@
       .tombol-batal-edit:hover{border-color:var(--sea);color:var(--sea-deep)}
       .tombol-batal-edit:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
       .tombol-batal-edit:disabled{opacity:.65;cursor:wait}
+      /* Saklar "Pengguna di Sekitar" di halaman Profil:
+         hidup = orang lain bisa menemukan pengguna ini di
+         Pengguna di Sekitar radius 1 km (lokasinya diperbarui
+         mengikuti perpindahan selama aplikasi terbuka);
+         mati = lokasinya dihapus, tidak tampil di sana. */
+      .lokasi-saya{
+        display:flex;align-items:flex-start;gap:16px;
+        background:var(--surface-2);border:1px solid var(--line);
+        border-radius:18px;padding:16px;
+      }
+      .lokasi-saya-teks{flex:1 1 auto;min-width:0}
+      .lokasi-saya-judul{
+        margin:0;font-size:16.5px;font-weight:800;line-height:1.35;
+        display:flex;align-items:center;gap:8px;
+      }
+      .lokasi-saya-judul svg{width:20px;height:20px;flex:none;color:var(--sea)}
+      .lokasi-saya-bantuan{
+        margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.55;
+      }
+      .lokasi-saya-status{
+        margin:8px 0 0;font-size:13.5px;font-weight:700;line-height:1.5;
+        color:var(--muted);
+      }
+      .lokasi-saya-status.aktif{color:#8fe6b0}
+      .lokasi-saya-status.gagal{color:#fecaca}
+      .saklar-lokasi{
+        flex:none;width:58px;height:34px;margin-top:2px;padding:3px;
+        border-radius:999px;cursor:pointer;
+        background:var(--surface);border:2px solid var(--line);
+        display:flex;align-items:center;justify-content:flex-start;
+      }
+      .saklar-lokasi-knop{
+        width:24px;height:24px;border-radius:50%;flex:none;
+        background:var(--muted);
+        transition:transform .18s ease,background .18s ease;
+      }
+      .saklar-lokasi[aria-checked="true"]{
+        background:var(--sea);border-color:var(--sea);
+      }
+      .saklar-lokasi[aria-checked="true"] .saklar-lokasi-knop{
+        background:#04222b;transform:translateX(24px);
+      }
+      .saklar-lokasi:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+      @media (prefers-reduced-motion:reduce){
+        .saklar-lokasi-knop{transition:none}
+      }
 
       /* ---------- menu & halaman Cari Teman ----------
          Menu baru di baris ketiga kolom pertama grid menu, tepat
@@ -3655,11 +3701,15 @@
          percakapan pengguna yang masuk dari tabel Supabase
          pesan, bisa dibalas langsung. Di kartu Cari Teman ada
          tombol Kirim Pesan yang membuka kotak tulis pesan ke
-         pengguna itu — tanpa menampilkan nomor WhatsApp. */
+         pengguna itu — tanpa menampilkan nomor WhatsApp.
+         Bila ada pesan masuk yang belum dibaca, di pojok ikon
+         amplop (desktop & HP) muncul titik merah berisi angka
+         jumlahnya; membuka #pesan menghilangkan titik itu. */
       /* Ikon saja (bulat) supaya bar atas desktop tidak penuh:
          Pencarian, Pesan, dan Login semuanya terlihat penuh
          tanpa tumpang tindih dengan grid menu di kanannya. */
       .nav-pesan{
+        position:relative;
         text-decoration:none;flex:none;width:38px;height:38px;
         color:#fda4af;border:2px solid #fb7185;
         padding:0;border-radius:50%;
@@ -3678,6 +3728,7 @@
       .nav-pesan[aria-current="page"]{background:#fb7185;color:#4c0519}
       @media (max-width:640px){.nav-pesan{display:none}}
       .pesan-mengambang{
+        position:relative;
         flex:none;width:38px;height:38px;border-radius:50%;
         display:grid;place-items:center;text-decoration:none;
         background:rgba(4,34,43,.55);color:#fda4af;
@@ -3688,6 +3739,21 @@
       .pesan-mengambang:active{background:#fb7185;color:#4c0519}
       .pesan-mengambang:focus-visible{outline:3px solid var(--sand);outline-offset:1px}
       .pesan-mengambang[aria-current="page"]{background:#fb7185;color:#4c0519}
+      /* Titik merah notif pesan masuk belum dibaca, di pojok
+         kanan atas ikon amplop, berisi angka jumlahnya. */
+      .notif-pesan{
+        position:absolute;top:-6px;right:-7px;z-index:2;
+        min-width:20px;height:20px;padding:0 5px;border-radius:999px;
+        background:#dc2626;color:#fff;border:2px solid #fff;
+        box-shadow:0 2px 8px rgba(0,0,0,.45);
+        display:grid;place-items:center;pointer-events:none;
+        font-size:11px;font-weight:900;line-height:1;
+      }
+      /* Label teks "Pesan" di ikon desktop disembunyikan oleh
+         aturan .nav-pesan span, titik notifnya tetap tampil. */
+      .nav-pesan .notif-pesan{display:grid}
+      .nav-pesan .notif-pesan[hidden],
+      .pesan-mengambang .notif-pesan[hidden]{display:none}
       .pesan-page .ojek-hero{
         border-color:#7f1d3a;
         background:linear-gradient(135deg,#3d0a1c,var(--surface) 64%);
@@ -3806,6 +3872,54 @@
       .tombol-batal-pesan:hover{border-color:#fb7185;color:#fda4af}
       .tombol-batal-pesan:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
       .tombol-batal-pesan:disabled{opacity:.65;cursor:wait}
+
+      /* ---------- menu atas desktop rapi penuh lebar ----------
+         Khusus tampilan desktop (termasuk mode desktop di HP,
+         lebar layar 641px ke atas); tampilan mobile di bawah
+         itu tidak diubah sama sekali. Sebelumnya Beranda +
+         pencarian + amplop + Login dan grid menu warna-warni
+         berebut satu baris, jadi di lebar menengah menunya
+         tumpang tindih dan terpotong di kanan. Sekarang bar
+         atas jadi baris-baris rapi selebar penuh: baris
+         pertama Beranda + kolom pencarian (memanjang mengisi
+         sisa lebar) + ikon amplop Pesan + Login, lalu menu
+         warna-warni di bawahnya sebagai grid penuh lebar
+         (5 kolom di layar lebar, 4 kolom di lebar menengah)
+         yang membungkus rapi tanpa tumpang tindih dan tanpa
+         terpotong. */
+      @media (min-width:641px){
+        .nav-in{flex-wrap:wrap;row-gap:8px}
+        .brand-group{flex:1 1 100%;min-width:0}
+        .nav-cari{flex:1 1 auto;min-width:0;max-width:none}
+        .nav-links{
+          flex:1 1 100%;width:100%;margin-left:0;
+          display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+          gap:6px;justify-content:stretch;
+        }
+        .nav-links a{
+          min-width:0;white-space:normal;text-align:center;
+          line-height:1.2;justify-content:center;
+        }
+        .nav-links a svg{flex:none}
+        /* Bar atas kini lebih tinggi: lompatan anchor dan
+           panel pencarian/status APK disesuaikan supaya tidak
+           tertutup bar atas yang menempel. */
+        section,.ojek-daerah,.banner-iklan-gratis,.oleh-card,
+        .ojek-sopir,.shot,.pay-card,.mp-detail{
+          scroll-margin-top:152px;
+        }
+        .cari-panel{top:142px}
+        .apk-status{top:150px}
+      }
+      @media (min-width:641px) and (max-width:1023px){
+        .nav-links{grid-template-columns:repeat(4,minmax(0,1fr))}
+        section,.ojek-daerah,.banner-iklan-gratis,.oleh-card,
+        .ojek-sopir,.shot,.pay-card,.mp-detail{
+          scroll-margin-top:196px;
+        }
+        .cari-panel{top:186px}
+        .apk-status{top:194px}
+      }
     </style>
   </head>
   <body>
@@ -3824,6 +3938,7 @@
           <a class="nav-pesan" id="navPesan" href="#pesan" title="Pesan" aria-label="Pesan: buka halaman Pesan (inbox) berisi percakapanmu dengan pengguna lain">
             <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="38" height="27" rx="4"/><path d="m6 14 18 14L42 14"/></svg>
             <span>Pesan</span>
+            <span class="notif-pesan" id="notifPesanAtas" hidden aria-hidden="true"></span>
           </a>
           <a class="nav-login" id="navLogin" href="#login" aria-label="Buka halaman Login">
             <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="8"/><path d="M7 42c2.5-8 8.5-12 17-12s14.5 4 17 12"/></svg>
@@ -3895,6 +4010,7 @@
       
       <a class="pesan-mengambang" id="pesanMengambang" href="#pesan" title="Pesan" aria-label="Pesan: buka halaman Pesan (inbox) berisi percakapanmu dengan pengguna lain">
         <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="38" height="27" rx="4"/><path d="m6 14 18 14L42 14"/></svg>
+        <span class="notif-pesan" id="notifPesanHp" hidden aria-hidden="true"></span>
       </a>
       </div>
       <div class="menu-mengambang-baris">
@@ -6056,9 +6172,13 @@
             dalam radius <strong>1 kilometer</strong> dari lokasi
             GPS HP-mu. Saat halaman ini dibuka, HP akan
             <strong>meminta izin lokasi</strong> — lokasimu
-            dipakai untuk menghitung jarak dan disimpan ke
-            profilmu supaya pengguna lain di dekatmu juga bisa
-            menemukanmu. Yang ditampilkan hanya
+            dipakai untuk menghitung jarak. Supaya pengguna lain
+            di dekatmu juga bisa menemukanmu, hidupkan saklar
+            <strong>Pengguna di Sekitar</strong> di halaman
+            <strong>Profil</strong>; bila saklar itu mati,
+            lokasimu tidak disimpan dan kamu tidak tampil di
+            menu ini (tetap bisa dicari lewat nama di Cari
+            Teman). Yang ditampilkan hanya
             <strong>foto, nama, bio, dan jaraknya</strong>;
             <strong>nomor WhatsApp dan titik lokasi persis tidak
             ditampilkan</strong> — ketuk <strong>foto atau
@@ -6269,6 +6389,32 @@
                       aria-controls="panelEditProfil">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
                 Edit Profil
+              </button>
+            </div>
+            
+            <div class="lokasi-saya">
+              <div class="lokasi-saya-teks">
+                <p class="lokasi-saya-judul" id="judulLokasiSaya">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Pengguna di Sekitar
+                </p>
+                <p class="lokasi-saya-bantuan">Hidup: orang lain bisa
+                menemukanmu di menu Pengguna di Sekitar radius 1 km,
+                dan selama website/aplikasi ini terbuka lokasimu
+                diperbarui mengikuti perpindahanmu. Hanya saat
+                aplikasi terbuka — berhenti sendiri saat ditutup.
+                Mati: lokasimu dihapus, kamu tidak tampil di
+                Pengguna di Sekitar, tapi tetap bisa dicari lewat
+                nama di Cari Teman.</p>
+                <p class="lokasi-saya-status" id="statusLokasiSaya"
+                   role="status" aria-live="polite">Mati.</p>
+              </div>
+              <button type="button" class="saklar-lokasi"
+                      id="saklarLokasiSaya" role="switch"
+                      aria-checked="false"
+                      aria-labelledby="judulLokasiSaya"
+                      aria-describedby="statusLokasiSaya">
+                <span class="saklar-lokasi-knop" aria-hidden="true"></span>
               </button>
             </div>
             <p class="login-status sukses" id="statusProfil" role="status"
@@ -8089,6 +8235,12 @@
             else window.localStorage.removeItem(KUNCI_SESI);
           } catch (e) { /* penyimpanan penuh/diblokir: sesi tetap di memori */ }
           tampilkan();
+          /* Beri tahu skrip Pesan supaya titik merah notif pesan
+             masuk langsung dicek saat pengguna masuk (dan
+             dihilangkan saat keluar / berganti akun). */
+          document.dispatchEvent(new CustomEvent("sesi-berubah", {
+            detail: { masuk: !!(data && data.user) }
+          }));
         }
         function namaPengguna(user) {
           var meta = (user && user.user_metadata) || {};
@@ -9551,18 +9703,505 @@
             lat: lat,
             lng: lng
           };
-          return fetch(SUPABASE_URL + "/rest/v1/profil_publik", {
-            method: "POST",
+          function cobaSimpan(token) {
+            return fetch(SUPABASE_URL + "/rest/v1/profil_publik", {
+              method: "POST",
+              headers: {
+                "apikey": SUPABASE_KEY,
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/json",
+                "Prefer": "resolution=merge-duplicates,return=minimal"
+              },
+              body: JSON.stringify(baris)
+            }).then(function (res) {
+              return { ok: res.ok, status: res.status };
+            });
+          }
+          return cobaSimpan(sesi.access_token)
+            .then(function (hasil) {
+              if (hasil.ok) return true;
+              /* Token kedaluwarsa (mis. aplikasi terbuka lama
+                 selama perjalanan): segarkan sekali memakai
+                 refresh_token, simpan sesi barunya, lalu ulangi
+                 penyimpanan yang sama. */
+              if ((hasil.status !== 401 && hasil.status !== 403) ||
+                  !sesi.refresh_token) return false;
+              return fetch(SUPABASE_URL +
+                  "/auth/v1/token?grant_type=refresh_token", {
+                method: "POST",
+                headers: {
+                  "apikey": SUPABASE_KEY,
+                  "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                  refresh_token: sesi.refresh_token
+                })
+              }).then(function (res) {
+                return res.text().then(function (isi) {
+                  var data = null;
+                  try { data = isi ? JSON.parse(isi) : null; }
+                  catch (e) { data = null; }
+                  if (!res.ok || !data || !data.access_token) {
+                    return false;
+                  }
+                  sesi.access_token = data.access_token;
+                  sesi.refresh_token = data.refresh_token ||
+                    sesi.refresh_token;
+                  if (data.user) sesi.user = data.user;
+                  try {
+                    var tersimpan = sesiPengguna();
+                    if (tersimpan && tersimpan.user &&
+                        tersimpan.user.id === sesi.user.id) {
+                      window.localStorage.setItem(
+                        "linggakepri-sesi", JSON.stringify(sesi));
+                    }
+                  } catch (e) { /* sesi tetap dipakai di sini */ }
+                  return cobaSimpan(sesi.access_token)
+                    .then(function (ulang) { return ulang.ok; });
+                });
+              }).catch(function () { return false; });
+            }).catch(function () { return false; });
+        }
+        /* ---------- saklar "Pengguna di Sekitar" (Profil) ---
+           Hidup = orang lain bisa menemukan pengguna ini di
+           menu Pengguna di Sekitar radius 1 km: selama
+           website/aplikasi ini terbuka dan ia masuk,
+           watchPosition mengikuti perpindahannya dan
+           memperbarui lat/lng-nya (dibulatkan 3 angka
+           desimal, sama seperti di atas) ke profil_publik
+           setiap berpindah lebih dari 50 meter atau setiap
+           60 detik — mana yang lebih dulu. Hanya saat
+           aplikasi terbuka: menutupnya menghentikan
+           watchPosition dengan sendirinya.
+           Mati = watch berhenti DAN lat/lng-nya dihapus dari
+           profil_publik (di-set null), jadi ia tidak terlihat
+           di Pengguna di Sekitar; ia tetap bisa dicari lewat
+           nama di Cari Teman karena baris profilnya tidak
+           ikut dihapus. Membuka menu Pengguna di Sekitar saat
+           saklar mati juga tidak menyimpan lokasinya.
+           Pilihan saklar disimpan di localStorage per
+           pengguna, jadi pengguna lain yang masuk di HP yang
+           sama mulai dari mati. Tanpa izin lokasi saklar
+           dimatikan lagi (sekalian menghapus lat/lng) dengan
+           penjelasan. */
+        var saklarLokasiSaya =
+          document.getElementById("saklarLokasiSaya");
+        var statusLokasiSaya =
+          document.getElementById("statusLokasiSaya");
+        var KUNCI_LOKASI_AKTIF = "linggakepri-lokasi-aktif-";
+        /* Penanda lat/lng sudah terhapus dari server saat
+           saklar mati, supaya penghapusan tidak diulang tiap
+           halaman dibuka; dibersihkan lagi begitu lokasi
+           tersimpan kembali saat saklar hidup. */
+        var KUNCI_LOKASI_TERHAPUS = "linggakepri-lokasi-terhapus-";
+        var TEKS_SAKLAR_MATI = "Mati — lokasimu dihapus dan " +
+          "kamu tidak tampil di Pengguna di Sekitar. Kamu " +
+          "tetap bisa dicari lewat nama di Cari Teman.";
+        var TEKS_GAGAL_HAPUS_LOKASI = "Mati, tapi lokasimu " +
+          "belum berhasil dihapus dari server. Periksa " +
+          "koneksi internetmu; penghapusan akan dicoba lagi " +
+          "otomatis.";
+        var idWatchLokasi = null;
+        var idPenggunaWatch = "";
+        var timerLokasi = null;
+        var posisiTerakhirDiketahui = null;
+        var posisiTerakhirTerkirim = null;
+        var posisiMenungguKirim = null;
+        var sedangKirimLokasi = false;
+        var janjiHapusLokasi = null;
+        var idHapusLokasi = "";
+        var cobaKirimLokasiTerakhirMs = 0;
+        var barisProfilSaya = null;
+        var idBarisProfilSaya = "";
+
+        function lokasiAktifTersimpan(id) {
+          try {
+            return window.localStorage
+              .getItem(KUNCI_LOKASI_AKTIF + id) === "1";
+          } catch (e) { return false; }
+        }
+        function simpanPilihanLokasi(id, aktif) {
+          try {
+            window.localStorage.setItem(KUNCI_LOKASI_AKTIF + id,
+              aktif ? "1" : "0");
+          } catch (e) { /* penyimpanan diblokir: saklar tetap
+                           bekerja selama halaman terbuka */ }
+        }
+        function lokasiSudahTerhapus(id) {
+          try {
+            return window.localStorage
+              .getItem(KUNCI_LOKASI_TERHAPUS + id) === "1";
+          } catch (e) { return false; }
+        }
+        function tandaiLokasiTerhapus(id, terhapus) {
+          try {
+            if (terhapus) {
+              window.localStorage.setItem(
+                KUNCI_LOKASI_TERHAPUS + id, "1");
+            } else {
+              window.localStorage.removeItem(
+                KUNCI_LOKASI_TERHAPUS + id);
+            }
+          } catch (e) { /* abaikan: penghapusan di server
+                           tetap yang menentukan */ }
+        }
+        function tampilSaklarLokasi(aktif, teksStatus, jenis) {
+          if (saklarLokasiSaya) {
+            saklarLokasiSaya.setAttribute("aria-checked",
+              aktif ? "true" : "false");
+          }
+          if (statusLokasiSaya && teksStatus) {
+            statusLokasiSaya.textContent = teksStatus;
+            statusLokasiSaya.className = "lokasi-saya-status" +
+              (jenis ? " " + jenis : "");
+          }
+        }
+        function jarakMeterDari(a, b) {
+          var rad = Math.PI / 180;
+          var dLat = (b.lat - a.lat) * rad;
+          var dLng = (b.lng - a.lng) * rad;
+          var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(a.lat * rad) * Math.cos(b.lat * rad) *
+            Math.sin(dLng / 2) * Math.sin(dLng / 2);
+          return 6371000 * 2 * Math.atan2(Math.sqrt(h),
+            Math.sqrt(1 - h));
+        }
+        function bulatkanKoordinat(nilai) {
+          return Math.round(nilai * 1000) / 1000;
+        }
+        /* Baris profil sendiri (tanpa lat/lng) untuk menjaga
+           nama/foto/bio saat menyimpan lokasi, sama seperti
+           di muatSekitar; diambil sekali lalu dipakai ulang
+           selama watch berjalan. */
+        function ambilBarisProfilSaya(sesi) {
+          if (idBarisProfilSaya === sesi.user.id &&
+              barisProfilSaya) {
+            return Promise.resolve(barisProfilSaya);
+          }
+          return fetch(SUPABASE_URL + "/rest/v1/profil_publik" +
+              "?select=id,nama,foto_profil,kecamatan," +
+              "kabupaten,bio&id=eq." +
+              encodeURIComponent(sesi.user.id), {
             headers: {
               "apikey": SUPABASE_KEY,
-              "Authorization": "Bearer " + sesi.access_token,
-              "Content-Type": "application/json",
-              "Prefer": "resolution=merge-duplicates,return=minimal"
-            },
-            body: JSON.stringify(baris)
-          }).then(function (res) { return res.ok; })
-            .catch(function () { return false; });
+              "Authorization": "Bearer " + sesi.access_token
+            }
+          }).then(function (res) {
+            return res.ok ? res.json().catch(function () {
+              return [];
+            }) : [];
+          }).catch(function () { return []; })
+          .then(function (baris) {
+            barisProfilSaya = Array.isArray(baris) &&
+              baris.length ? baris[0] : null;
+            idBarisProfilSaya = sesi.user.id;
+            return barisProfilSaya;
+          });
         }
+        function kirimPosisiLokasi(posisi) {
+          if (sedangKirimLokasi) {
+            posisiMenungguKirim = posisi;
+            return;
+          }
+          var sesi = sesiPengguna();
+          if (!sesi || !sesi.user ||
+              sesi.user.id !== idPenggunaWatch) {
+            hentikanWatchLokasi();
+            return;
+          }
+          sedangKirimLokasi = true;
+          cobaKirimLokasiTerakhirMs = Date.now();
+          var latBulat = bulatkanKoordinat(posisi.lat);
+          var lngBulat = bulatkanKoordinat(posisi.lng);
+          ambilBarisProfilSaya(sesi).then(function (barisSaya) {
+            return simpanLokasiSaya(sesi, latBulat, lngBulat,
+              barisSaya);
+          }).then(function (tersimpan) {
+            sedangKirimLokasi = false;
+            if (idWatchLokasi === null) return;
+            if (tersimpan) {
+              tandaiLokasiTerhapus(sesi.user.id, false);
+              posisiTerakhirTerkirim = {
+                lat: posisi.lat, lng: posisi.lng,
+                latBulat: latBulat, lngBulat: lngBulat,
+                waktu: Date.now()
+              };
+              var jam = "";
+              try {
+                jam = new Date().toLocaleTimeString("id-ID", {
+                  hour: "2-digit", minute: "2-digit"
+                });
+              } catch (e) { jam = ""; }
+              tampilSaklarLokasi(true, "Hidup — orang lain bisa " +
+                "menemukanmu di Pengguna di Sekitar radius " +
+                "1 km. Terakhir diperbarui" +
+                (jam ? " pukul " + jam : "") +
+                ", mengikuti perpindahanmu selama aplikasi " +
+                "terbuka.", "aktif");
+            } else {
+              tampilSaklarLokasi(true, "Hidup, tapi pembaruan " +
+                "lokasi terakhir belum tersimpan. Periksa " +
+                "koneksi internetmu; akan dicoba lagi saat kamu " +
+                "berpindah.", "gagal");
+            }
+            if (posisiMenungguKirim) {
+              var menunggu = posisiMenungguKirim;
+              posisiMenungguKirim = null;
+              pertimbangkanKirimLokasi(menunggu, true);
+            }
+          }).catch(function () {
+            sedangKirimLokasi = false;
+          });
+        }
+        /* Kirim hanya bila berpindah > 50 meter dari posisi
+           terakhir yang terkirim, atau sudah 60 detik sejak
+           kiriman terakhir. Bila hasil pembulatannya sama
+           dengan yang tersimpan dan belum 60 detik, tidak
+           perlu mengirim nilai yang sama. */
+        function pertimbangkanKirimLokasi(posisi, abaikanJeda) {
+          if (idWatchLokasi === null) return;
+          var sekarang = Date.now();
+          if (posisiTerakhirTerkirim) {
+            var lewat = sekarang - posisiTerakhirTerkirim.waktu;
+            var berpindah = jarakMeterDari(
+              posisiTerakhirTerkirim, posisi);
+            if (berpindah <= 50 && lewat < 60000) return;
+            if (lewat < 60000 &&
+                bulatkanKoordinat(posisi.lat) ===
+                  posisiTerakhirTerkirim.latBulat &&
+                bulatkanKoordinat(posisi.lng) ===
+                  posisiTerakhirTerkirim.lngBulat) return;
+            /* Jeda minimum antar kiriman supaya perjalanan
+               cepat tidak membanjiri server; posisi terbaru
+               tetap dikirim sesudahnya oleh timer. */
+            if (!abaikanJeda &&
+                sekarang - cobaKirimLokasiTerakhirMs < 5000) {
+              posisiMenungguKirim = posisi;
+              return;
+            }
+          }
+          kirimPosisiLokasi(posisi);
+        }
+        function hentikanWatchLokasi() {
+          if (idWatchLokasi !== null && navigator.geolocation) {
+            navigator.geolocation.clearWatch(idWatchLokasi);
+          }
+          idWatchLokasi = null;
+          idPenggunaWatch = "";
+          posisiMenungguKirim = null;
+          if (timerLokasi !== null) {
+            window.clearInterval(timerLokasi);
+            timerLokasi = null;
+          }
+        }
+        function mulaiWatchLokasi() {
+          var sesi = sesiPengguna();
+          if (!sesi || !sesi.user || !sesi.user.id) {
+            hentikanWatchLokasi();
+            tampilSaklarLokasi(false, "Mati.");
+            return;
+          }
+          if (idWatchLokasi !== null &&
+              idPenggunaWatch === sesi.user.id) {
+            tampilSaklarLokasi(true);
+            return;
+          }
+          hentikanWatchLokasi();
+          if (!navigator.geolocation) {
+            matikanSaklarLokasi(
+              "HP/browser ini tidak mendukung lokasi GPS, " +
+              "jadi saklar dimatikan dan lokasimu dihapus — " +
+              "kamu tidak tampil di Pengguna di Sekitar, " +
+              "tapi tetap bisa dicari lewat nama di " +
+              "Cari Teman.",
+              "HP/browser ini tidak mendukung lokasi GPS, " +
+              "jadi saklar dimatikan. " +
+              TEKS_GAGAL_HAPUS_LOKASI);
+            return;
+          }
+          idPenggunaWatch = sesi.user.id;
+          posisiTerakhirDiketahui = null;
+          posisiTerakhirTerkirim = null;
+          posisiMenungguKirim = null;
+          if (idBarisProfilSaya !== sesi.user.id) {
+            barisProfilSaya = null;
+            idBarisProfilSaya = "";
+          }
+          tampilSaklarLokasi(true, "Menghidupkan… ketuk " +
+            "Izinkan/Allow bila diminta di HP-mu.");
+          idWatchLokasi = navigator.geolocation.watchPosition(
+            function (posisi) {
+              var titik = {
+                lat: posisi.coords.latitude,
+                lng: posisi.coords.longitude
+              };
+              if (!koordinatSah(titik.lat, titik.lng)) return;
+              posisiTerakhirDiketahui = titik;
+              pertimbangkanKirimLokasi(titik, false);
+            },
+            function (galat) {
+              if (galat &&
+                  galat.code === galat.PERMISSION_DENIED) {
+                matikanSaklarLokasi(
+                  "Izin lokasi belum diberikan, jadi saklar " +
+                  "dimatikan dan lokasimu dihapus — kamu " +
+                  "tidak tampil di Pengguna di Sekitar, tapi " +
+                  "tetap bisa dicari lewat nama di Cari " +
+                  "Teman. Aktifkan izin lokasi untuk " +
+                  "browser/aplikasi ini di pengaturan HP, " +
+                  "lalu hidupkan lagi saklarnya bila ingin " +
+                  "tampil.",
+                  "Izin lokasi belum diberikan, jadi saklar " +
+                  "dimatikan. " + TEKS_GAGAL_HAPUS_LOKASI);
+              } else {
+                tampilSaklarLokasi(true, "Hidup, tapi GPS " +
+                  "belum berhasil didapat. Pastikan " +
+                  "GPS/lokasi HP menyala; akan dicoba lagi " +
+                  "otomatis.", "gagal");
+              }
+            },
+            { enableHighAccuracy: true, timeout: 20000,
+              maximumAge: 5000 });
+          /* watchPosition hanya berbunyi saat posisi berubah;
+             timer ini memastikan pembaruan 60 detik tetap
+             terkirim walau pengguna diam di satu tempat, dan
+             mengirim posisi yang menunggu jeda minimum. */
+          timerLokasi = window.setInterval(function () {
+            if (idWatchLokasi === null) return;
+            if (posisiMenungguKirim &&
+                Date.now() - cobaKirimLokasiTerakhirMs >= 5000) {
+              var menunggu = posisiMenungguKirim;
+              posisiMenungguKirim = null;
+              pertimbangkanKirimLokasi(menunggu, true);
+            } else if (posisiTerakhirDiketahui) {
+              pertimbangkanKirimLokasi(
+                posisiTerakhirDiketahui, false);
+            }
+          }, 10000);
+        }
+        /* Hapus lat/lng dari profil_publik (di-set null)
+           tanpa menghapus baris profilnya, jadi pengguna
+           tidak terlihat di Pengguna di Sekitar tetapi tetap
+           bisa dicari lewat nama di Cari Teman. */
+        function hapusLokasiDariServer(sesi) {
+          if (janjiHapusLokasi &&
+              idHapusLokasi === sesi.user.id) {
+            return janjiHapusLokasi;
+          }
+          idHapusLokasi = sesi.user.id;
+          janjiHapusLokasi = ambilBarisProfilSaya(sesi)
+            .then(function (barisSaya) {
+              return simpanLokasiSaya(sesi, null, null,
+                barisSaya);
+            }).then(function (terhapus) {
+              janjiHapusLokasi = null;
+              if (terhapus) {
+                tandaiLokasiTerhapus(sesi.user.id, true);
+              }
+              return terhapus;
+            }).catch(function () {
+              janjiHapusLokasi = null;
+              return false;
+            });
+          return janjiHapusLokasi;
+        }
+        /* Matikan saklar: watch berhenti dan lat/lng dihapus
+           dari server. Pesan akhir bisa disesuaikan pemanggil
+           (mis. izin lokasi ditolak). */
+        function matikanSaklarLokasi(pesanBerhasil, pesanGagal) {
+          var sesi = sesiPengguna();
+          hentikanWatchLokasi();
+          if (!sesi || !sesi.user || !sesi.user.id) {
+            tampilSaklarLokasi(false, "Mati.");
+            return;
+          }
+          simpanPilihanLokasi(sesi.user.id, false);
+          tampilSaklarLokasi(false, "Mematikan… menghapus " +
+            "lokasimu dari Pengguna di Sekitar.");
+          hapusLokasiDariServer(sesi).then(function (terhapus) {
+            var sesiKini = sesiPengguna();
+            /* Saklar sudah dihidupkan lagi / akun berganti
+               saat penghapusan berjalan: jangan timpa
+               statusnya. */
+            if (!sesiKini || !sesiKini.user ||
+                sesiKini.user.id !== sesi.user.id ||
+                lokasiAktifTersimpan(sesi.user.id)) return;
+            tampilSaklarLokasi(false, terhapus
+              ? (pesanBerhasil || TEKS_SAKLAR_MATI)
+              : (pesanGagal || TEKS_GAGAL_HAPUS_LOKASI),
+              terhapus ? "" : "gagal");
+          });
+        }
+        /* Samakan saklar + watch dengan keadaan masuk dan
+           pilihan tersimpan: dipanggil saat halaman dibuka,
+           saat masuk/keluar/berganti akun, dan saat pilihan
+           berubah di tab lain. */
+        function sinkronSaklarLokasi() {
+          var sesi = sesiPengguna();
+          if (!sesi || !sesi.user || !sesi.user.id) {
+            hentikanWatchLokasi();
+            tampilSaklarLokasi(false, "Mati.");
+            return;
+          }
+          if (lokasiAktifTersimpan(sesi.user.id)) {
+            mulaiWatchLokasi();
+            return;
+          }
+          hentikanWatchLokasi();
+          if (lokasiSudahTerhapus(sesi.user.id)) {
+            tampilSaklarLokasi(false, TEKS_SAKLAR_MATI);
+            return;
+          }
+          /* Saklar mati tetapi lat/lng mungkin masih ada di
+             server (mis. tersimpan sebelum saklar ini ada,
+             atau penghapusan sebelumnya gagal): hapus supaya
+             benar-benar tidak terlihat di Pengguna di
+             Sekitar. Berhasil sekali, penandanya disimpan
+             dan tidak diulang lagi. */
+          tampilSaklarLokasi(false, "Mati — menghapus " +
+            "lokasimu dari Pengguna di Sekitar…");
+          hapusLokasiDariServer(sesi).then(function (terhapus) {
+            var sesiKini = sesiPengguna();
+            if (!sesiKini || !sesiKini.user ||
+                sesiKini.user.id !== sesi.user.id ||
+                lokasiAktifTersimpan(sesi.user.id)) return;
+            tampilSaklarLokasi(false, terhapus
+              ? TEKS_SAKLAR_MATI : TEKS_GAGAL_HAPUS_LOKASI,
+              terhapus ? "" : "gagal");
+          });
+        }
+        if (saklarLokasiSaya) {
+          saklarLokasiSaya.addEventListener("click", function () {
+            var sesi = sesiPengguna();
+            if (!sesi || !sesi.user || !sesi.user.id) {
+              tampilSaklarLokasi(false, "Masuk dulu untuk " +
+                "menghidupkan saklar Pengguna di Sekitar.",
+                "gagal");
+              return;
+            }
+            var aktifBaru = saklarLokasiSaya
+              .getAttribute("aria-checked") !== "true";
+            if (aktifBaru) {
+              simpanPilihanLokasi(sesi.user.id, true);
+              mulaiWatchLokasi();
+            } else {
+              matikanSaklarLokasi();
+            }
+          });
+        }
+        document.addEventListener("sesi-berubah",
+          sinkronSaklarLokasi);
+        window.addEventListener("storage", function (e) {
+          if (!e.key || e.key === "linggakepri-sesi" ||
+              e.key.indexOf(KUNCI_LOKASI_AKTIF) === 0 ||
+              e.key.indexOf(KUNCI_LOKASI_TERHAPUS) === 0) {
+            sinkronSaklarLokasi();
+          }
+        });
+        window.addEventListener("pagehide", hentikanWatchLokasi);
+        window.addEventListener("pageshow", sinkronSaklarLokasi);
+        sinkronSaklarLokasi();
+
         function muatSekitar() {
           if (!daftarSekitar || sedangMemuatSekitar) return;
           var sesi = sesiPengguna();
@@ -9572,9 +10211,10 @@
             tagSekitar.classList.add("ojek-tag-kosong");
             statusSekitar.hidden = true;
             tampilKosongSekitar("<strong>Masuk dulu untuk " +
-              "melihat pengguna di sekitarmu.</strong> Lokasimu " +
-              "disimpan ke profilmu supaya jarak ke pengguna " +
-              "lain dalam radius 1 km bisa dihitung. Belum " +
+              "melihat pengguna di sekitarmu.</strong> Setelah " +
+              "masuk, hidupkan saklar <strong>Pengguna di " +
+              "Sekitar</strong> di halaman Profil supaya orang " +
+              "lain bisa menemukanmu dalam radius 1 km. Belum " +
               "punya akun? Ketuk Masuk dulu, lalu pilih Daftar.",
               "#login", "Masuk dulu", false, null, true);
             return;
@@ -9607,36 +10247,35 @@
                 posisi.coords.longitude * 1000) / 1000;
               statusSekitar.textContent = "Lokasi didapat. " +
                 "Mencari pengguna dalam radius 1 km…";
-              /* Ambil baris profil sendiri (tanpa lat/lng)
-                 untuk menjaga nama/foto/bio saat menyimpan
-                 lokasi, simpan lat/lng sendiri, lalu minta
-                 daftar terdekat ke RPC pengguna_sekitar di
-                 Supabase. Koordinat pengguna lain TIDAK pernah
-                 diambil ke browser: server yang menghitung
-                 jarak haversine dan hanya mengembalikan
-                 pengguna <= 1 km beserta jaraknya, supaya
-                 lat/lng tidak bisa diunduh publik dari
-                 profil_publik. */
-              fetch(SUPABASE_URL + "/rest/v1/profil_publik" +
-                  "?select=id,nama,foto_profil,kecamatan," +
-                  "kabupaten,bio&id=eq." +
-                  encodeURIComponent(idSaya), {
-                headers: {
-                  "apikey": SUPABASE_KEY,
-                  "Authorization": "Bearer " +
-                    (sesi.access_token || SUPABASE_KEY)
-                }
-              }).then(function (res) {
-                return res.ok ? res.json().catch(function () {
-                  return [];
-                }) : [];
-              }).catch(function () { return []; })
-              .then(function (baris) {
-                var barisSaya = Array.isArray(baris) &&
-                  baris.length ? baris[0] : null;
-                return simpanLokasiSaya(sesi, latSaya, lngSaya,
-                  barisSaya);
-              }).then(function (tersimpan) {
+              /* Lokasi sendiri hanya disimpan bila saklar
+                 "Pengguna di Sekitar" di Profil hidup; bila
+                 mati, pengguna tetap bisa melihat siapa di
+                 sekitarnya (koordinatnya hanya dipakai
+                 menghitung jarak di RPC) tetapi orang lain
+                 tidak bisa menemukan dia. Bila hidup: ambil
+                 baris profil sendiri (tanpa lat/lng) untuk
+                 menjaga nama/foto/bio saat menyimpan lokasi,
+                 simpan lat/lng sendiri, lalu minta daftar
+                 terdekat ke RPC pengguna_sekitar di Supabase.
+                 Koordinat pengguna lain TIDAK pernah diambil
+                 ke browser: server yang menghitung jarak
+                 haversine dan hanya mengembalikan pengguna
+                 <= 1 km beserta jaraknya, supaya lat/lng
+                 tidak bisa diunduh publik dari profil_publik. */
+              var saklarHidup = lokasiAktifTersimpan(idSaya);
+              var janjiSimpan = saklarHidup
+                ? ambilBarisProfilSaya(sesi)
+                    .then(function (barisSaya) {
+                      return simpanLokasiSaya(sesi, latSaya,
+                        lngSaya, barisSaya);
+                    }).then(function (tersimpan) {
+                      if (tersimpan) {
+                        tandaiLokasiTerhapus(idSaya, false);
+                      }
+                      return tersimpan;
+                    })
+                : Promise.resolve(false);
+              janjiSimpan.then(function (tersimpan) {
                 return fetch(SUPABASE_URL +
                     "/rest/v1/rpc/pengguna_sekitar", {
                   method: "POST",
@@ -9657,12 +10296,20 @@
                     try { data = isi ? JSON.parse(isi) : null; }
                     catch (e) { data = null; }
                     return { ok: res.ok, status: res.status,
-                      data: data, tersimpan: tersimpan };
+                      data: data, tersimpan: tersimpan,
+                      saklarMati: !saklarHidup };
                   });
                 });
               }).then(function (hasil) {
                 sedangMemuatSekitar = false;
-                var catatanSimpan = hasil.tersimpan ? "" :
+                var catatanSimpan = hasil.saklarMati
+                  ? " Saklar Pengguna di Sekitar di Profilmu " +
+                    "mati, jadi lokasimu tidak disimpan dan " +
+                    "pengguna lain tidak bisa menemukanmu di " +
+                    "menu ini. Hidupkan saklarnya di Profil " +
+                    "bila ingin ditemukan; kamu tetap bisa " +
+                    "dicari lewat nama di Cari Teman."
+                  : hasil.tersimpan ? "" :
                   " Lokasimu belum tersimpan ke profil " +
                   "(kolom lokasi mungkin belum aktif), jadi " +
                   "pengguna lain mungkin belum bisa " +
@@ -9685,7 +10332,8 @@
                       ", tinggal menunggu pengaktifan " +
                       "pencarian radius 1 km di server. " +
                       "Sementara ini, lihat semua pengguna " +
-                      "di Cari Teman."
+                      "di Cari Teman." +
+                      (hasil.saklarMati ? catatanSimpan : "")
                     : "<strong>Daftar pengguna di sekitar " +
                       "belum bisa dimuat.</strong> Periksa " +
                       "koneksi internetmu, lalu coba lagi." +
@@ -9725,8 +10373,9 @@
                   tampilKosongSekitar("<strong>Belum ada " +
                     "pengguna terdaftar dalam radius 1 km " +
                     "darimu.</strong> Pengguna lain baru " +
-                    "tampil di sini setelah mereka membuka " +
-                    "menu ini dan mengizinkan lokasi. " +
+                    "tampil di sini setelah mereka " +
+                    "menghidupkan saklar Pengguna di Sekitar " +
+                    "di Profil mereka dan mengizinkan lokasi. " +
                     "Sementara ini, lihat semua pengguna " +
                     "di Cari Teman." + catatanSimpan,
                     null, null, true, "Cari lagi di sekitarku",
@@ -9832,6 +10481,15 @@
            tulis pesan ke pengguna itu; kirim = insert baris
            baru ke tabel pesan. Nomor WhatsApp tidak pernah
            ditampilkan.
+         - Titik merah notif di ikon amplop Pesan (bar atas &
+           panel HP): dicek saat masuk/login, tiap 30 detik,
+           dan saat halaman kembali terlihat. Yang dihitung
+           pesan masuk ke pengguna yang lebih baru dari waktu
+           terakhir ia membuka #pesan (disimpan di localStorage
+           per pengguna, tanpa kolom baru di database). Ada
+           yang belum dibaca = titik merah + angka jumlahnya;
+           membuka #pesan menghilangkan titik dan memperbarui
+           waktu terakhir itu.
          Belum masuk diarahkan ke Login. Bila tabel pesan belum
          dibuat di Supabase, tampil pesan ramah bahwa menu ini
          segera aktif (SQL tabelnya menyusul dipandu ke Firdaus). */
@@ -9857,8 +10515,16 @@
           document.getElementById("tombolBatalTulisPesan");
         var tombolKirimTulis =
           document.getElementById("tombolKirimTulisPesan");
+        var ikonPesanAtas = document.getElementById("navPesan");
+        var ikonPesanHp = document.getElementById("pesanMengambang");
+        var notifPesanAtas =
+          document.getElementById("notifPesanAtas");
+        var notifPesanHp = document.getElementById("notifPesanHp");
         var sedangMemuat = false;
         var sedangMengirim = false;
+        var sedangCekNotif = false;
+        var cekNotifTerakhirMs = 0;
+        var hashSebelumnya = window.location.hash;
         var tujuanPesan = null;
         var pembukaTulis = null;
 
@@ -9876,6 +10542,123 @@
             sesi.user.user_metadata) || {};
           return meta.full_name || meta.nama || meta.name ||
             "Pengguna Lingga";
+        }
+
+        /* ---------- titik merah notif pesan masuk ----------
+           Waktu terakhir pengguna membuka #pesan disimpan di
+           localStorage per pengguna (kunci diakhiri id-nya,
+           jadi berganti akun di HP yang sama tidak tercampur).
+           Pesan masuk (ke_id = saya, dari orang lain) yang
+           dibuat lebih baru dari waktu itu dihitung belum
+           dibaca. Belum pernah membuka #pesan = semua pesan
+           masuk dihitung, jadi pesan lama yang belum pernah
+           dilihat tetap memunculkan titik merah. */
+        function kunciTerakhirDibuka(id) {
+          return "linggakepri-pesan-terakhir-dibuka-" + id;
+        }
+        function bacaTerakhirDibuka(id) {
+          try {
+            var nilai = window.localStorage
+              .getItem(kunciTerakhirDibuka(id));
+            return nilai && !isNaN(Date.parse(nilai)) ? nilai : "";
+          } catch (e) { return ""; }
+        }
+        function simpanTerakhirDibuka(id, waktu) {
+          if (!id || !waktu || isNaN(Date.parse(waktu))) return;
+          try {
+            var lama = bacaTerakhirDibuka(id);
+            /* Hanya maju: jam HP yang mundur tidak boleh membuat
+               pesan yang sudah dibaca terhitung baru lagi. */
+            if (!lama || Date.parse(waktu) > Date.parse(lama)) {
+              window.localStorage.setItem(
+                kunciTerakhirDibuka(id), waktu);
+            }
+          } catch (e) { /* penyimpanan diblokir: titik tetap jalan
+                           selama halaman ini terbuka */ }
+        }
+        function diHalamanPesan() {
+          return window.location.hash === "#pesan" ||
+            window.location.hash === "#inbox";
+        }
+        /* Tampilkan/sembunyikan titik merah + angka di kedua
+           ikon amplop (bar atas desktop & panel HP), sekalian
+           perbarui labelnya untuk pembaca layar. */
+        function tampilNotifPesan(jumlah) {
+          var teksJumlah = jumlah > 99 ? "99+" : String(jumlah);
+          [notifPesanAtas, notifPesanHp].forEach(function (titik) {
+            if (!titik) return;
+            titik.textContent = jumlah > 0 ? teksJumlah : "";
+            titik.hidden = !(jumlah > 0);
+          });
+          var label = "Pesan: buka halaman Pesan (inbox) berisi " +
+            "percakapanmu dengan pengguna lain" + (jumlah > 0
+              ? ". Ada " + (jumlah > 99 ? "lebih dari 99" : jumlah) +
+                " pesan masuk belum dibaca"
+              : "");
+          [ikonPesanAtas, ikonPesanHp].forEach(function (ikon) {
+            if (!ikon) return;
+            ikon.setAttribute("aria-label", label);
+            ikon.title = jumlah > 0
+              ? "Pesan (" + teksJumlah + " belum dibaca)" : "Pesan";
+          });
+        }
+        /* Membuka #pesan: titik merah hilang dan waktu terakhir
+           membuka diperbarui ke sekarang. */
+        function tandaiPesanDibaca() {
+          tampilNotifPesan(0);
+          var sesi = bacaSesi();
+          if (sesi) {
+            simpanTerakhirDibuka(sesi.user.id,
+              new Date().toISOString());
+          }
+        }
+        /* Cek pesan masuk belum dibaca ke tabel pesan. Hanya
+           mengambil id barisnya (maks 100) supaya ringan.
+           Gagal jaringan: titik terakhir dibiarkan apa adanya,
+           tidak tiba-tiba hilang. */
+        function cekNotifPesan(paksa) {
+          if (document.hidden) return;
+          if (diHalamanPesan()) { tampilNotifPesan(0); return; }
+          var sesi = bacaSesi();
+          if (!sesi) { tampilNotifPesan(0); return; }
+          var sekarang = Date.now();
+          if (sedangCekNotif) return;
+          if (!paksa && sekarang - cekNotifTerakhirMs < 5000) return;
+          sedangCekNotif = true;
+          cekNotifTerakhirMs = sekarang;
+          var idSaya = sesi.user.id;
+          var terakhir = bacaTerakhirDibuka(idSaya);
+          var jalur = "/rest/v1/pesan?select=id&ke_id=eq." +
+            encodeURIComponent(idSaya) + "&dari_id=neq." +
+            encodeURIComponent(idSaya) + (terakhir
+              ? "&dibuat=gt." + encodeURIComponent(terakhir) : "") +
+            "&order=dibuat.desc&limit=100";
+          denganToken(function (sesiAktif) {
+            return panggilRest(jalur, null, sesiAktif.access_token);
+          }).then(function (hasil) {
+            sedangCekNotif = false;
+            var sesiKini = bacaSesi();
+            if (!sesiKini || sesiKini.user.id !== idSaya) {
+              /* Keluar/berganti akun saat pengecekan berjalan:
+                 hasil lama tidak boleh tampil untuk akun baru. */
+              if (!sesiKini) tampilNotifPesan(0);
+              else cekNotifPesan(true);
+              return;
+            }
+            if (diHalamanPesan()) { tampilNotifPesan(0); return; }
+            if (bacaTerakhirDibuka(idSaya) !== terakhir) {
+              /* #pesan sempat dibuka saat pengecekan berjalan:
+                 hitung ulang dari waktu terakhir yang baru. */
+              cekNotifPesan(true);
+              return;
+            }
+            if (hasil && hasil.ok && Array.isArray(hasil.data)) {
+              tampilNotifPesan(hasil.data.length);
+            } else if (hasil && (tabelBelumAda(hasil) ||
+                hasil.status === 401 || hasil.status === 403)) {
+              tampilNotifPesan(0);
+            }
+          }).catch(function () { sedangCekNotif = false; });
         }
         function teks(nilai) {
           return typeof nilai === "string" ? nilai.trim() : "";
@@ -10195,8 +10978,20 @@
               if (hasil && hasil.ok && Array.isArray(hasil.data)) {
                 var perLawan = {};
                 var urutan = [];
+                var masukTerbaru = "";
                 hasil.data.forEach(function (baris) {
                   if (!baris || typeof baris !== "object") return;
+                  /* Pesan masuk terbaru yang benar-benar tampil:
+                     waktu terakhir membuka dimajukan sampai sini
+                     supaya pesan ini tidak terhitung belum dibaca
+                     lagi (mis. bila jam server di depan jam HP). */
+                  if (baris.ke_id === idSaya &&
+                      baris.dari_id !== idSaya && baris.dibuat &&
+                      (!masukTerbaru ||
+                        Date.parse(baris.dibuat) >
+                          Date.parse(masukTerbaru))) {
+                    masukTerbaru = baris.dibuat;
+                  }
                   var lawan = baris.dari_id === idSaya
                     ? baris.ke_id : baris.dari_id;
                   if (!lawan || lawan === idSaya) return;
@@ -10229,6 +11024,9 @@
                   return String(akhirB.dibuat || "")
                     .localeCompare(String(akhirA.dibuat || ""));
                 });
+                if (masukTerbaru) {
+                  simpanTerakhirDibuka(idSaya, masukTerbaru);
+                }
                 daftar.textContent = "";
                 percakapan.forEach(function (item) {
                   daftar.appendChild(
@@ -10284,7 +11082,43 @@
             });
         }
         cobaLagi.addEventListener("click", muatPesan);
-        document.addEventListener("halaman-pesan", muatPesan);
+        /* Membuka #pesan menghilangkan titik merah notif dan
+           memperbarui waktu terakhir membuka, lalu percakapan
+           dimuat seperti biasa. */
+        document.addEventListener("halaman-pesan", function () {
+          tandaiPesanDibaca();
+          muatPesan();
+        });
+        /* Cek titik merah berkala: saat masuk/login (kejadian
+           dari skrip Login, juga login/keluar di tab lain lewat
+           kejadian storage), tiap 30 detik, dan saat halaman
+           kembali terlihat. Pindah halaman juga dicek (terutama
+           baru keluar dari #pesan, supaya pesan yang masuk
+           selama di sana langsung memunculkan titiknya). */
+        document.addEventListener("sesi-berubah", function () {
+          cekNotifPesan(true);
+        });
+        window.addEventListener("storage", function (e) {
+          if (!e.key || e.key === KUNCI_SESI) cekNotifPesan(true);
+        });
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") {
+            cekNotifPesan(true);
+          }
+        });
+        window.addEventListener("pageshow", function () {
+          cekNotifPesan(true);
+        });
+        window.addEventListener("hashchange", function () {
+          var dariPesan = hashSebelumnya === "#pesan" ||
+            hashSebelumnya === "#inbox";
+          hashSebelumnya = window.location.hash;
+          if (diHalamanPesan()) tampilNotifPesan(0);
+          else cekNotifPesan(dariPesan);
+        });
+        window.setInterval(function () {
+          cekNotifPesan(false);
+        }, 30000);
 
         /* ---------- kotak tulis pesan (Kirim Pesan) ---------- */
         function pesanTulis(teksPesan, jenis) {
@@ -10392,8 +11226,14 @@
           });
         });
 
-        if (window.location.hash === "#pesan" ||
-            window.location.hash === "#inbox") muatPesan();
+        if (diHalamanPesan()) {
+          tandaiPesanDibaca();
+          muatPesan();
+        } else {
+          /* Sudah masuk dari sesi tersimpan: langsung cek titik
+             merahnya tanpa menunggu 30 detik pertama. */
+          cekNotifPesan(true);
+        }
       })();
     </script>
   </body>
