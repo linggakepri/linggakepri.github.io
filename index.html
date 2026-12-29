@@ -15863,7 +15863,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
         }
 
         /* ---------- daftar status + like + komentar ---------- */
-        function kartuStatus(st, suka, komentar, idSaya) {
+        function kartuStatus(st, infoSuka, komentar, idSaya) {
           var kartu = el("article", "bl-status");
           var atas = el("div", "bl-status-atas");
           atas.appendChild(avatar(st.nama, st.foto_profil));
@@ -15905,14 +15905,17 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             foto.loading = "lazy";
             kartu.appendChild(foto);
           }
-          var sayaSuka = suka.some(function (l) { return l.pengguna_id === idSaya; });
+          /* Hanya jumlah disukai + apakah saya sendiri menyukai.
+             Identitas penyuka lain tidak pernah diambil/ditampilkan. */
+          var jumlahSuka = infoSuka && infoSuka.jumlah ? infoSuka.jumlah : 0;
+          var sayaSuka = !!(infoSuka && infoSuka.sayaSuka);
           var aksi = el("div", "bl-aksi");
           var tombolSuka = el("button", "bl-btn" + (sayaSuka ? " suka" : ""));
           tombolSuka.type = "button";
           function labelSuka() {
             tombolSuka.innerHTML = IKON_SUKA;
             tombolSuka.appendChild(document.createTextNode(
-              "Suka" + (suka.length ? " · " + suka.length : "")));
+              "Suka · " + jumlahSuka));
             tombolSuka.classList.toggle("suka", sayaSuka);
           }
           labelSuka();
@@ -15935,10 +15938,10 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
               tombolSuka.disabled = false;
               if (hasil && hasil.ok) {
                 if (sayaSuka) {
-                  suka = suka.filter(function (l) { return l.pengguna_id !== idSaya; });
+                  jumlahSuka = Math.max(0, jumlahSuka - 1);
                   sayaSuka = false;
                 } else {
-                  suka.push({ pengguna_id: idSaya });
+                  jumlahSuka += 1;
                   sayaSuka = true;
                 }
                 labelSuka();
@@ -16052,11 +16055,57 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
               }
               var ids = status.map(function (st) { return st.id; }).join(",");
               var saring = "status_id=in.(" + ids + ")";
+              /* Jumlah disukai diambil sebagai hitungan agregat saja
+                 (RPC jumlah_suka_status) supaya identitas penyuka
+                 tidak pernah sampai ke browser. Bila RPC belum ada
+                 di database, fallback menghitung baris status_id
+                 saja + cek like milik sendiri. */
+              var janjiSuka = denganToken(function (s) {
+                return panggil("/rest/v1/rpc/jumlah_suka_status", {
+                  method: "POST",
+                  kepala: { "Content-Type": "application/json" },
+                  body: { status_ids: status.map(function (st) { return st.id; }) }
+                }, s.access_token);
+              }).then(function (hasilRpc) {
+                if (hasilRpc && hasilRpc.ok && Array.isArray(hasilRpc.data)) {
+                  var peta = {};
+                  hasilRpc.data.forEach(function (r) {
+                    peta[r.status_id] = {
+                      jumlah: Number(r.jumlah) || 0,
+                      sayaSuka: !!r.saya_suka
+                    };
+                  });
+                  return peta;
+                }
+                return Promise.all([
+                  denganToken(function (s) {
+                    return panggil("/rest/v1/status_like?select=status_id&" +
+                      saring, null, s.access_token);
+                  }),
+                  denganToken(function (s) {
+                    return panggil("/rest/v1/status_like?select=status_id&" +
+                      saring + "&pengguna_id=eq." + encodeURIComponent(saya),
+                      null, s.access_token);
+                  })
+                ]).then(function (hasilCadangan) {
+                  var peta = {};
+                  var baris = hasilCadangan[0] && hasilCadangan[0].ok &&
+                    Array.isArray(hasilCadangan[0].data) ? hasilCadangan[0].data : [];
+                  baris.forEach(function (l) {
+                    if (!peta[l.status_id]) peta[l.status_id] = { jumlah: 0, sayaSuka: false };
+                    peta[l.status_id].jumlah += 1;
+                  });
+                  var punyaSaya = hasilCadangan[1] && hasilCadangan[1].ok &&
+                    Array.isArray(hasilCadangan[1].data) ? hasilCadangan[1].data : [];
+                  punyaSaya.forEach(function (l) {
+                    if (!peta[l.status_id]) peta[l.status_id] = { jumlah: 0, sayaSuka: false };
+                    peta[l.status_id].sayaSuka = true;
+                  });
+                  return peta;
+                });
+              }).catch(function () { return {}; });
               return Promise.all([
-                denganToken(function (s) {
-                  return panggil("/rest/v1/status_like?select=status_id,pengguna_id&" +
-                    saring, null, s.access_token);
-                }),
+                janjiSuka,
                 denganToken(function (s) {
                   return panggil("/rest/v1/status_komentar?select=" +
                     "id,status_id,pengguna_id,nama,foto_profil,teks,dibuat&" +
@@ -16064,15 +16113,14 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
                 })
               ]).then(function (hasilLain) {
                 if (idTerakhir !== saya) return;
-                var likes = hasilLain[0] && hasilLain[0].ok && Array.isArray(hasilLain[0].data)
-                  ? hasilLain[0].data : [];
+                var petaSuka = hasilLain[0] || {};
                 var komentar = hasilLain[1] && hasilLain[1].ok && Array.isArray(hasilLain[1].data)
                   ? hasilLain[1].data : [];
                 daftar.textContent = "";
                 pesan.textContent = "";
                 status.forEach(function (st) {
                   daftar.appendChild(kartuStatus(st,
-                    likes.filter(function (l) { return l.status_id === st.id; }),
+                    petaSuka[st.id] || { jumlah: 0, sayaSuka: false },
                     komentar.filter(function (k) { return k.status_id === st.id; }),
                     saya));
                 });
