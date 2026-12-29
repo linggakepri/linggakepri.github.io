@@ -15731,6 +15731,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             fotoData = null;
             pratinjau.classList.remove("tampil");
             berkas.value = "";
+            berkasKamera.value = "";
           });
           pratinjau.appendChild(imgPratinjau);
           pratinjau.appendChild(hapusFoto);
@@ -15744,9 +15745,22 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           tombolFoto.type = "button";
           tombolFoto.innerHTML = IKON_FOTO;
           tombolFoto.appendChild(document.createTextNode("Foto"));
+          tombolFoto.setAttribute("aria-label", "Upload foto status dari galeri");
           tombolFoto.addEventListener("click", function () { berkas.click(); });
-          berkas.addEventListener("change", function () {
-            var f = berkas.files && berkas.files[0];
+          var berkasKamera = document.createElement("input");
+          berkasKamera.type = "file";
+          berkasKamera.accept = "image/*";
+          berkasKamera.setAttribute("capture", "environment");
+          berkasKamera.hidden = true;
+          berkasKamera.setAttribute("aria-label", "Ambil foto status dengan kamera");
+          var tombolKamera = el("button", "bl-btn");
+          tombolKamera.type = "button";
+          tombolKamera.innerHTML = IKON_FOTO;
+          tombolKamera.appendChild(document.createTextNode("Kamera"));
+          tombolKamera.setAttribute("aria-label", "Ambil foto status langsung dengan kamera HP");
+          tombolKamera.addEventListener("click", function () { berkasKamera.click(); });
+          function prosesFotoStatus(input) {
+            var f = input.files && input.files[0];
             if (!f) return;
             kompresFoto(f).then(function (data) {
               fotoData = data;
@@ -15755,7 +15769,9 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             }).catch(function () {
               pesan.textContent = "Foto belum bisa dibaca. Coba foto lain ya.";
             });
-          });
+          }
+          berkas.addEventListener("change", function () { prosesFotoStatus(berkas); });
+          berkasKamera.addEventListener("change", function () { prosesFotoStatus(berkasKamera); });
           var lokasi = document.createElement("input");
           lokasi.className = "bl-lokasi";
           lokasi.maxLength = 80;
@@ -15766,12 +15782,14 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           var kirim = el("button", "bl-btn bl-btn-kirim", "Kirim Status");
           kirim.type = "submit";
           baris.appendChild(tombolFoto);
+          baris.appendChild(tombolKamera);
           baris.appendChild(lokasi);
           baris.appendChild(kirim);
           form.appendChild(area);
           form.appendChild(pratinjau);
           form.appendChild(baris);
           form.appendChild(berkas);
+          form.appendChild(berkasKamera);
           form.addEventListener("submit", function (ev) {
             ev.preventDefault();
             if (sedangKirim) return;
@@ -15806,6 +15824,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
                 fotoData = null;
                 pratinjau.classList.remove("tampil");
                 berkas.value = "";
+                berkasKamera.value = "";
                 pesan.textContent = "Status terkirim. Temanmu bisa melihatnya selama 24 jam.";
                 muatFeed(true);
               } else if (tabelBelumAda(hasil)) {
