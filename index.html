@@ -4750,6 +4750,26 @@ footer{border-top:1px solid var(--emas-tipis)}
 .lowongan-meta{margin:8px 0 0;color:var(--muted);font-size:14.5px;line-height:1.55}
 .lowongan-kosong{background:var(--kaca);border:1px dashed var(--emas-tipis);border-radius:18px;padding:20px 16px;color:var(--muted);font-size:15px;line-height:1.6}
 .lowongan-kosong strong{color:var(--ink)}
+
+/* Semua teks putih terbaca + animasi promosi PASANG IKLAN */
+:root{--ink:#ffffff;--muted:#e9f1f2;--sea-deep:#ffffff}
+body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,.ojek-sopir,.oleh-card,.lowongan-card,.lowongan-meta,.lowongan-status,.banner-iklan-gratis,.banner-iklan-gratis p,.banner-iklan-gratis strong,.banner-iklan-gratis h2,.banner-iklan-detail li,.menu-mengambang-item,.bilah-bawah-item{color:#ffffff}
+.accent,h2 .accent,.lowongan-judul .accent,.lowongan-usaha{color:#ffffff}
+.banner-iklan-gratis{position:relative;overflow:hidden}
+.banner-iklan-gratis::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 32%,rgba(240,212,138,.34) 48%,rgba(255,255,255,.22) 52%,transparent 68%);transform:translateX(-130%);animation:iklan-kilau 4.6s ease-in-out infinite;pointer-events:none}
+.banner-iklan-gratis>*{position:relative;z-index:1}
+@keyframes iklan-kilau{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+.banner-iklan-gratis .gratis-badge{animation:iklan-denyut 2.4s ease-in-out infinite}
+@keyframes iklan-denyut{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(217,180,91,.45)}50%{transform:scale(1.05);box-shadow:0 0 0 9px rgba(217,180,91,0)}}
+.banner-iklan-gratis .megaphone{display:inline-block;animation:iklan-megafon 2.8s ease-in-out infinite;transform-origin:20% 80%}
+@keyframes iklan-megafon{0%,100%{transform:rotate(0)}12%{transform:rotate(-9deg)}24%{transform:rotate(7deg)}36%{transform:rotate(0)}}
+@media (max-width:640px){
+  .banner-iklan-aksi{padding-right:148px}
+  .banner-iklan-detail{padding-right:120px}
+}
+@media (prefers-reduced-motion:reduce){
+  .banner-iklan-gratis::before,.banner-iklan-gratis .gratis-badge,.banner-iklan-gratis .megaphone{animation:none}
+}
 @media (prefers-reduced-motion:reduce){
   main>*:not([hidden]){animation:none}
   a,button,.btn,.menu-mengambang-item,.bilah-bawah-item,.ojek-mode-btn{transition:none}
