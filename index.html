@@ -6210,6 +6210,36 @@ img,video,iframe,table{max-width:100%}
           </button>
           <p class="ojek-sekitar-status" id="statusOjekSekitar" role="status" aria-live="polite">Izinkan lokasi supaya ojek terdekat dari tempatmu tampil paling atas.</p>
           <p class="ojek-sekitar-privasi">Lokasimu hanya dipakai di HP ini untuk menghitung jarak. Tidak disimpan dan tidak ditampilkan ke orang lain. Jarak dihitung dari perkiraan daerah ojek, bukan titik rumahnya.</p>
+          <div class="robot-cari" id="robotCariOjek" hidden
+               role="status" aria-label="Sedang mencari ojek di sekitarmu">
+            <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle class="robot-radar" cx="60" cy="60" r="34"/>
+              <circle class="robot-radar r2" cx="60" cy="60" r="34"/>
+              <circle class="robot-radar r3" cx="60" cy="60" r="34"/>
+              <g class="robot-badan">
+                <path d="M60 14v10"/>
+                <circle cx="60" cy="11" r="4" fill="currentColor" stroke="none"/>
+                <rect x="34" y="24" width="52" height="40" rx="13"/>
+                <path d="M34 42h-6M86 42h6"/>
+                <g class="robot-mata" fill="currentColor" stroke="none">
+                  <circle cx="49" cy="42" r="4"/>
+                  <circle cx="71" cy="42" r="4"/>
+                </g>
+                <path d="M50 55h20"/>
+                <path d="M44 72h32l4 26H40Z"/>
+                <circle cx="60" cy="84" r="4.5"/>
+                <path d="M42 76 28 88"/>
+                <circle cx="26" cy="90" r="4"/>
+                <g class="robot-lengan-kaca">
+                  <path d="M78 74l14 8"/>
+                  <circle cx="98" cy="88" r="13"/>
+                  <path d="m107 97 9 9"/>
+                  <path d="M92 82a8 8 0 0 1 6-5" stroke-width="2.4"/>
+                </g>
+              </g>
+            </svg>
+            <p>Sedang mencari ojek di sekitarmu…</p>
+          </div>
         </div>
 
         <div class="daftar-ojek-bungkus">
@@ -16739,6 +16769,38 @@ img,video,iframe,table{max-width:100%}
         var lokasiPengguna = null;
         var sedangMencari = false;
         var otomatisSudahDicoba = false;
+        var robotCariOjek =
+          document.getElementById("robotCariOjek");
+        var timerRobotOjek = 0;
+        var robotOjekMulai = 0;
+        /* Robot pencari mengambang (permintaan Firdaus):
+           muncul saat tombol Cari Ojek di Sekitar ditekan,
+           gaya sama dengan robot Pengguna di Sekitar,
+           hilang begitu hasil/kosong/GPS ditolak/error
+           tampil. Batas aman 20 detik supaya tidak tampil
+           selamanya, dan tampil minimal sebentar supaya
+           animasinya sempat terlihat bila GPS cepat. */
+        function tampilRobotOjek(tampil) {
+          if (!robotCariOjek) return;
+          window.clearTimeout(timerRobotOjek);
+          if (tampil) {
+            robotOjekMulai = Date.now();
+            robotCariOjek.hidden = false;
+            timerRobotOjek = window.setTimeout(function () {
+              robotCariOjek.hidden = true;
+            }, 20000);
+            return;
+          }
+          if (robotCariOjek.hidden) return;
+          var sisa = 1100 - (Date.now() - robotOjekMulai);
+          if (sisa > 0) {
+            timerRobotOjek = window.setTimeout(function () {
+              robotCariOjek.hidden = true;
+            }, sisa);
+          } else {
+            robotCariOjek.hidden = true;
+          }
+        }
 
         function aturStatus(pesan) { status.textContent = pesan; }
 
@@ -16802,11 +16864,13 @@ img,video,iframe,table{max-width:100%}
           });
         };
 
-        function cariOjekSekitar() {
+        function cariOjekSekitar(dariTombol) {
           if (sedangMencari) return;
+          if (dariTombol) tampilRobotOjek(true);
           if (!navigator.geolocation) {
             aturStatus("HP/browser ini tidak bisa membaca lokasi, " +
               "jadi daftar ojek tampil seperti biasa di bawah.");
+            tampilRobotOjek(false);
             return;
           }
           sedangMencari = true;
@@ -16832,6 +16896,7 @@ img,video,iframe,table{max-width:100%}
               aturStatus("Izin lokasi belum diberikan, jadi daftar " +
                 "ojek tampil seperti biasa. Ketuk tombol " +
                 "\u201cCari Ojek di Sekitar\u201d untuk mencoba lagi.");
+              tampilRobotOjek(false);
             },
             { enableHighAccuracy: false, timeout: 12000,
               maximumAge: 60000 });
@@ -16886,7 +16951,10 @@ img,video,iframe,table{max-width:100%}
           var statusAktif = document.getElementById("statusOjekAktif");
           var daftar = document.getElementById("daftarOjekAktif");
           if (!kotak || !statusAktif || !daftar ||
-              !lokasiPengguna) return;
+              !lokasiPengguna) {
+            tampilRobotOjek(false);
+            return;
+          }
           kotak.hidden = false;
           daftar.textContent = "";
           var sesi = null;
@@ -16898,6 +16966,7 @@ img,video,iframe,table{max-width:100%}
             statusAktif.innerHTML = "Masuk dulu untuk melihat " +
               "ojek yang sedang aktif di sekitarmu. " +
               '<a href="#login">Masuk / Daftar</a>';
+            tampilRobotOjek(false);
             return;
           }
           var idSaya = String((sesi.user && sesi.user.id) || "")
@@ -16937,6 +17006,7 @@ img,video,iframe,table{max-width:100%}
               statusAktif.textContent = "Belum ada ojek aktif " +
                 "di sekitarmu saat ini. Ojek terdaftar " +
                 "terdekat tetap tampil di bawah.";
+              tampilRobotOjek(false);
               return;
             }
             statusAktif.textContent = aktif.length +
@@ -16988,13 +17058,17 @@ img,video,iframe,table{max-width:100%}
               kartu.appendChild(btn);
               daftar.appendChild(kartu);
             });
+            tampilRobotOjek(false);
           }).catch(function () {
             statusAktif.textContent = "Ojek aktif di sekitarmu " +
               "belum bisa dimuat. Ojek terdaftar terdekat " +
               "tetap tampil di bawah.";
+            tampilRobotOjek(false);
           });
         }
-        tombol.addEventListener("click", cariOjekSekitar);
+        tombol.addEventListener("click", function () {
+          cariOjekSekitar(true);
+        });
 
         function diHalamanOjek() {
           /* Otomatis hanya di Ojek Darat; Ojek Laut belum
@@ -17019,6 +17093,7 @@ img,video,iframe,table{max-width:100%}
         }
         window.addEventListener("hashchange", function () {
           aturTampilKotak();
+          if (!diHalamanOjek()) tampilRobotOjek(false);
           otomatisCari();
           /* Ganti menu Motor/Mobil: daftar ojek aktif ikut
              disaring sesuai menu yang dipilih. */
