@@ -40,6 +40,16 @@
           if (hashAwal === "#scan" || hashAwal === "#scan-qr") {
             document.documentElement.classList.add("halaman-scan-aktif");
           }
+          /* Halaman Pesan (#pesan/#inbox) tampil tanpa menu di
+             atas (logo, kolom pencarian, ikon Pesan, dan grid
+             menu) supaya daftar percakapan/ruang chat langsung
+             tampil. Tandai sejak awal supaya menu atasnya tidak
+             sempat berkedip tampil. Skrip rute di bawah
+             memperbarui tanda ini setiap alamat berubah; menu
+             bawah tetap tampil untuk kembali ke Beranda. */
+          if (hashAwal === "#pesan" || hashAwal === "#inbox") {
+            document.documentElement.classList.add("halaman-pesan-aktif");
+          }
         } catch (e) {
           /* Bila deteksi gagal, tombol Download APK tetap tampil
              seperti biasa. */
@@ -4052,6 +4062,7 @@
       }
       .ajakan-notifikasi[hidden]{display:none}
       html.halaman-scan-aktif .ajakan-notifikasi,
+      html.halaman-pesan-aktif .ajakan-notifikasi,
       html.halaman-login-aktif .ajakan-notifikasi{display:none !important}
       .ajakan-notifikasi-ikon{
         width:44px;height:44px;border-radius:14px;flex:none;
@@ -4816,6 +4827,34 @@
       }
       @media (max-width:640px){
         html.halaman-scan-aktif .scan-page{
+          padding-top:max(16px,env(safe-area-inset-top,0px));
+        }
+      }
+
+      /* ---------- halaman Pesan tanpa menu di atas ----------
+         Permintaan Firdaus: khusus halaman Pesan (#pesan/#inbox;
+         kelas halaman-pesan-aktif dipasang skrip awal di <head>
+         dan diperbarui skrip rute), menu di atas disembunyikan
+         seluruhnya — logo, kolom pencarian, ikon Pesan, dan grid
+         menu Pesan Ojek sampai Lowongan Pekerjaan tidak tampil,
+         baik di daftar percakapan maupun ruang chat. Daftar/ruang
+         chat langsung tampil di atas; menu bawah (.bilah-bawah)
+         tetap tampil supaya pengguna bisa kembali ke Beranda, dan
+         di halaman lain menu atas tampil seperti biasa. Aturan
+         ini ditaruh paling akhir supaya menimpa aturan panel/bar
+         atas sebelumnya. */
+      html.halaman-pesan-aktif .nav,
+      html.halaman-pesan-aktif .menu-mengambang,
+      html.halaman-pesan-aktif .cari-panel,
+      html.halaman-pesan-aktif .cari-latar{display:none !important}
+      /* Tanpa menu atas, daftar percakapan/ruang chat langsung
+         naik ke atas; ruang atasnya cukup untuk jarak aman dari
+         tepi layar, bukan lagi ruang panel menu melayang. */
+      html.halaman-pesan-aktif .pesan-page{
+        padding-top:max(18px,env(safe-area-inset-top,0px));
+      }
+      @media (max-width:640px){
+        html.halaman-pesan-aktif .pesan-page{
           padding-top:max(16px,env(safe-area-inset-top,0px));
         }
       }
@@ -7869,6 +7908,28 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
              tidak melayang di atas kamera. */
           document.documentElement.classList.toggle(
             "halaman-scan-aktif", keScan);
+          /* Halaman Pesan tampil tanpa menu di atas (logo, kolom
+             pencarian, ikon Pesan, dan grid menu semuanya hilang)
+             supaya daftar percakapan/ruang chat langsung tampil;
+             menu bawah tetap tampil untuk kembali ke Beranda.
+             Panel pencarian yang sedang terbuka ikut ditutup
+             supaya tidak melayang di atas daftar percakapan. */
+          document.documentElement.classList.toggle(
+            "halaman-pesan-aktif", kePesan);
+          if (kePesan) {
+            var panelCariPesan = document.getElementById("panelCari");
+            var latarCariPesan = document.getElementById("latarCari");
+            if (panelCariPesan) panelCariPesan.hidden = true;
+            if (latarCariPesan) latarCariPesan.hidden = true;
+            ["cariBtnAtas", "cariBtnHp"].forEach(
+              function (idTombolCari) {
+                var tombolCariPesan =
+                  document.getElementById(idTombolCari);
+                if (tombolCariPesan) {
+                  tombolCariPesan.setAttribute("aria-expanded", "false");
+                }
+              });
+          }
           if (keScan) {
             var panelCariScan = document.getElementById("panelCari");
             var latarCariScan = document.getElementById("latarCari");
