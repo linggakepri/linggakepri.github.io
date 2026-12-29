@@ -1179,10 +1179,8 @@
          Pesan Ojek, supaya mudah diketuk jempol di HP: judul langkah
          1 lalu tombol-tombol kecamatan dalam kotak-kotak besar. */
       .penginapan-pilih{margin-top:32px}
-      .penginapan-pilih h2{margin:0;font-size:clamp(24px,3.4vw,32px);line-height:1.2;font-weight:800;letter-spacing:-.01em}
-      .penginapan-pilih h2 .accent{color:#ff9e7d}
-      .penginapan-pilih p{margin:9px 0 0;color:var(--muted);font-size:16px;max-width:40em}
-      .penginapan-pilih p strong{color:var(--ink)}
+      .penginapan-pilih h2{margin:0;display:flex;align-items:center;gap:10px;color:#fff;font-size:clamp(20px,3vw,27px);line-height:1.25;font-weight:800;letter-spacing:-.01em}
+      .penginapan-pilih h2 svg{width:26px;height:26px;flex:0 0 auto;color:#d8b25c}
       .penginapan-page .ojek-daerah-nav{
         display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;
       }
@@ -2746,8 +2744,7 @@
       .ojek-daerah-nav{gap:7px;margin:18px 0 2px}
       .ojek-daerah-nav a,.ojek-daerah-nav button{min-height:40px;padding:8px 13px;font-size:13.5px}
       .penginapan-pilih{margin-top:20px}
-      .penginapan-pilih h2{font-size:clamp(21px,3vw,27px)}
-      .penginapan-pilih p{font-size:15px;margin-top:6px}
+      .penginapan-pilih h2{font-size:clamp(19px,5.2vw,24px)}
 
       /* Kartu-kartu ringkas */
       .ojek-grid{gap:14px;margin-top:14px}
@@ -5533,10 +5530,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
         <div class="wrap">
 
         <div class="penginapan-pilih">
-          <h2>1. Pilih <span class="accent">kecamatan tujuan</span></h2>
-          <p>Ketuk nama kecamatan tempat kamu mau menginap. Setelah itu ketuk
-          tombol <strong>WhatsApp hijau “Tanya kamar kosong”</strong> di
-          kecamatan itu untuk tanya kamar kosong, harga, dan fasilitas.</p>
+          <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg> Pilih Hotel/penginapan sesuai daerahmu</h2>
         </div>
 
         <nav class="ojek-daerah-nav" aria-label="Pilih kecamatan tujuan penginapan">
