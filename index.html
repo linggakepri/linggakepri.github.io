@@ -1002,14 +1002,15 @@
          Firdaus, supaya tidak memakan ruang): pilihan kecamatan
          langsung tampil di bawah tombol Ojek Darat/Ojek Laut. */
       #panelOjekDarat .ojek-daerah-nav{margin-top:14px}
-      .ojek-daerah-nav a{
+      .ojek-daerah-nav a,.ojek-daerah-nav button{
         display:inline-flex;align-items:center;gap:7px;min-height:44px;
         text-decoration:none;font-weight:700;font-size:14.5px;color:var(--ink);
         background:var(--surface);border:1px solid var(--line);
         padding:10px 16px;border-radius:999px;
       }
-      .ojek-daerah-nav a svg{width:16px;height:16px;color:#ffc61a;flex:none}
-      .ojek-daerah-nav a:hover{border-color:#ffc61a;color:#ffe08a}
+      .ojek-daerah-nav a svg,.ojek-daerah-nav button svg{width:16px;height:16px;color:#ffc61a;flex:none}
+      .ojek-daerah-nav button{font:inherit;cursor:pointer}
+      .ojek-daerah-nav a:hover,.ojek-daerah-nav button:hover{border-color:#ffc61a;color:#ffe08a}
       .ojek-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px;align-items:start}
       .ojek-daerah{
         background:var(--surface);border:1px solid var(--line);
@@ -1095,24 +1096,25 @@
       .ojek-cta p{margin:8px 0 0;font-size:16px;max-width:38em;color:#6b4e00;font-weight:600}
       .btn-ojek-cta{background:#4a3200;color:#fff3d1;flex:none}
       .btn-ojek-cta:hover{filter:brightness(1.35)}
-      /* Dua pilihan besar di atas halaman Pesan Ojek: Ojek Darat
-         (motor per kecamatan) dan Ojek Laut (perahu/pompong antar
-         pulau per daerah). Sejajar dua kolom supaya mudah diketuk
-         jempol di HP; yang sedang dipilih berwarna penuh. */
-      .ojek-mode{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+      /* Tiga menu kecil di atas halaman Pesan Ojek (permintaan
+         Firdaus): Motor, Mobil, Perahu. Sejajar tiga kolom,
+         ringkas tapi tetap mudah diketuk jempol di HP; yang
+         sedang dipilih berwarna penuh. */
+      .ojek-mode{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:16px}
       .ojek-mode-btn{
-        display:flex;align-items:center;gap:13px;min-height:74px;
-        text-decoration:none;padding:14px 16px;border-radius:20px;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;
+        gap:5px;min-height:60px;text-align:center;
+        text-decoration:none;padding:9px 6px;border-radius:16px;
         background:var(--surface);border:2px solid var(--line);color:var(--ink);
       }
       .ojek-mode-ikon{
-        width:50px;height:50px;flex:none;border-radius:16px;
+        width:34px;height:34px;flex:none;border-radius:11px;
         display:grid;place-items:center;
       }
-      .ojek-mode-ikon svg{width:29px;height:29px}
+      .ojek-mode-ikon svg{width:21px;height:21px}
       .ojek-mode-darat .ojek-mode-ikon{background:#3a2c05;color:#ffc61a}
       .ojek-mode-laut .ojek-mode-ikon{background:#06303c;color:var(--sea)}
-      .ojek-mode-btn b{display:block;font-size:19px;line-height:1.2;font-weight:800}
+      .ojek-mode-btn b{display:block;font-size:15.5px;line-height:1.2;font-weight:800}
       .ojek-mode-btn small{display:block;margin-top:3px;color:var(--muted);font-weight:600;font-size:13px;line-height:1.35}
       .ojek-mode-btn:active{transform:scale(.98)}
       .ojek-mode-btn:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
@@ -2742,7 +2744,7 @@
 
       /* Pilihan daerah/kecamatan: chip kecil rapi seperti aplikasi */
       .ojek-daerah-nav{gap:7px;margin:18px 0 2px}
-      .ojek-daerah-nav a{min-height:40px;padding:8px 13px;font-size:13.5px}
+      .ojek-daerah-nav a,.ojek-daerah-nav button{min-height:40px;padding:8px 13px;font-size:13.5px}
       .penginapan-pilih{margin-top:20px}
       .penginapan-pilih h2{font-size:clamp(21px,3vw,27px)}
       .penginapan-pilih p{font-size:15px;margin-top:6px}
@@ -5182,14 +5184,18 @@
     
     <div class="ojek-page" id="halamanOjek" hidden>
       <div class="wrap">
-        <nav class="ojek-mode" aria-label="Pilih jenis ojek: darat atau laut">
-          <a class="ojek-mode-btn ojek-mode-darat" id="modeDarat" href="#pesan-ojek" aria-current="true">
+        <nav class="ojek-mode" aria-label="Pilih jenis ojek: motor, mobil, atau perahu">
+          <a class="ojek-mode-btn ojek-mode-darat" id="modeOjekMotor" href="#pesan-ojek" aria-current="true">
             <span class="ojek-mode-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg></span>
-            <span><b>Ojek Darat</b><small>Motor per kecamatan</small></span>
+            <b>Motor</b>
           </a>
-          <a class="ojek-mode-btn ojek-mode-laut" id="modeLaut" href="#pesan-ojek-laut" aria-current="false">
+          <a class="ojek-mode-btn ojek-mode-darat" id="modeOjekMobil" href="#pesan-ojek-mobil" aria-current="false">
+            <span class="ojek-mode-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span>
+            <b>Mobil</b>
+          </a>
+          <a class="ojek-mode-btn ojek-mode-laut" id="modeOjekPerahu" href="#pesan-ojek-laut" aria-current="false">
             <span class="ojek-mode-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16h19l-2.4 3.6a2 2 0 0 1-1.7.9H6.6a2 2 0 0 1-1.7-.9L2.5 16Z"/><path d="M6.5 16v-4h8v4"/><path d="M5 12h11"/><path d="M10.5 12v4"/></svg></span>
-            <span><b>Ojek Laut</b><small>Perahu / pompong antar pulau</small></span>
+            <b>Perahu</b>
           </a>
         </nav>
 
@@ -5240,7 +5246,7 @@
           </form>
         </div>
 
-        <div id="panelOjekDarat" aria-label="Pesan Ojek Darat per kecamatan">
+        <div id="panelOjekDarat" aria-label="Pesan ojek motor dan mobil per kecamatan">
         <div class="ojek-aktif" id="ojekAktifSekitar" hidden>
           <h2>Ojek aktif di sekitarmu</h2>
           <p class="ojek-aktif-status" id="statusOjekAktif" role="status" aria-live="polite"></p>
@@ -5250,7 +5256,7 @@
 
         <div class="ojek-grid" id="gridOjekDarat">
         <div class="ojek-kosong" id="ojekBelumAda">
-          <p><strong>Belum ada tukang ojek terdaftar.</strong>
+          <p><strong>Belum ada tukang ojek motor terdaftar.</strong>
           Tukang ojek yang mendaftar dan disetujui admin akan
           tampil di sini. Kamu tukang ojek motor/mobil?
           Ketuk tombol <strong>Daftar Menjadi Ojek</strong> di atas.</p>
@@ -7300,8 +7306,9 @@
         var pesanMengambang = document.getElementById("pesanMengambang");
         var panelOjekDarat = document.getElementById("panelOjekDarat");
         var panelOjekLaut = document.getElementById("panelOjekLaut");
-        var modeDarat = document.getElementById("modeDarat");
-        var modeLaut = document.getElementById("modeLaut");
+        var modeOjekMotor = document.getElementById("modeOjekMotor");
+        var modeOjekMobil = document.getElementById("modeOjekMobil");
+        var modeOjekPerahu = document.getElementById("modeOjekPerahu");
         var panelRentalMobil = document.getElementById("panelRentalMobil");
         var panelRentalMotor = document.getElementById("panelRentalMotor");
         var modeMobil = document.getElementById("modeMobil");
@@ -7312,7 +7319,8 @@
           var hash = window.location.hash;
           var keOleh = hash === "#oleh-oleh-khas-lingga";
           var keLaut = hash === "#pesan-ojek-laut" || hash.indexOf("#laut-") === 0;
-          var keOjek = hash === "#pesan-ojek" || keLaut || hash.indexOf("#ojek-") === 0;
+          var keOjekMobil = hash === "#pesan-ojek-mobil";
+          var keOjek = hash === "#pesan-ojek" || keOjekMobil || keLaut || hash.indexOf("#ojek-") === 0;
           var kePenginapan = hash === "#penginapan" || hash === "#hotel" ||
             hash.indexOf("#penginapan-") === 0;
           var keMotor = hash === "#rental-kendaraan-motor" || hash === "#rental-motor" ||
@@ -7334,8 +7342,12 @@
           var keScan = hash === "#scan" || hash === "#scan-qr";
           panelOjekDarat.hidden = keLaut;
           panelOjekLaut.hidden = !keLaut;
-          modeDarat.setAttribute("aria-current", keLaut ? "false" : "true");
-          modeLaut.setAttribute("aria-current", keLaut ? "true" : "false");
+          modeOjekMotor.setAttribute("aria-current",
+            (!keLaut && !keOjekMobil) ? "true" : "false");
+          modeOjekMobil.setAttribute("aria-current",
+            keOjekMobil ? "true" : "false");
+          modeOjekPerahu.setAttribute("aria-current",
+            keLaut ? "true" : "false");
           panelRentalMobil.hidden = keMotor;
           panelRentalMotor.hidden = !keMotor;
           modeMobil.setAttribute("aria-current", keMotor ? "false" : "true");
@@ -7444,16 +7456,18 @@
           if (keLogin) navLogin.setAttribute("aria-current", "page");
           if (keOjek) {
             document.title = keLaut
-              ? "Pesan Ojek Laut — Perahu/Pompong Antar Pulau Kabupaten Lingga"
-              : "Pesan Ojek Darat per Kecamatan — Kabupaten Lingga Kepulauan Riau";
-            var daerahOjek = (hash === "#pesan-ojek" || hash === "#pesan-ojek-laut")
+              ? "Pesan Ojek Perahu — Fitur Ojek Laut Belum Tersedia Kabupaten Lingga"
+              : keOjekMobil
+                ? "Pesan Ojek Mobil per Kecamatan — Kabupaten Lingga Kepulauan Riau"
+                : "Pesan Ojek Motor per Kecamatan — Kabupaten Lingga Kepulauan Riau";
+            var daerahOjek = (hash === "#pesan-ojek" || hash === "#pesan-ojek-mobil" || hash === "#pesan-ojek-laut")
               ? null : document.querySelector(hash);
             if (daerahOjek) {
               daerahOjek.scrollIntoView();
             } else {
               window.scrollTo(0, 0);
               if (!pertamaKali) {
-                document.getElementById(keLaut ? "lautJudul" : "modeDarat")
+                document.getElementById(keLaut ? "lautJudul" : "modeOjekMotor")
                   .focus({ preventScroll: true });
               }
             }
@@ -7652,11 +7666,14 @@
         tambahIndeks("Oleh-Oleh Khas Lingga", "Oleh-Oleh", "cari-kat-oleh",
           "Buah tangan khas Lingga: ikan bilis, sagu, kerupuk, dan kuliner Melayu.",
           "oleh-oleh buah tangan kuliner sagu ikan bilis", "#oleh-oleh-khas-lingga", null);
-        tambahIndeks("Pesan Ojek Darat", "Ojek Darat", "cari-kat-ojek",
+        tambahIndeks("Pesan Ojek Motor", "Ojek Motor", "cari-kat-ojek",
           "Daftar tukang ojek motor per kecamatan di Kabupaten Lingga.",
-          "pesan ojek darat motor tukang ojek kecamatan", "#pesan-ojek", null);
-        tambahIndeks("Pesan Ojek Laut", "Ojek Laut", "cari-kat-laut",
-          "Daftar perahu/pompong antar pulau per daerah di Kabupaten Lingga.",
+          "pesan ojek motor tukang ojek kecamatan", "#pesan-ojek", null);
+        tambahIndeks("Pesan Ojek Mobil", "Ojek Mobil", "cari-kat-ojek",
+          "Daftar tukang ojek mobil per kecamatan di Kabupaten Lingga.",
+          "pesan ojek mobil tukang ojek kecamatan carter", "#pesan-ojek-mobil", null);
+        tambahIndeks("Pesan Ojek Perahu", "Ojek Perahu", "cari-kat-laut",
+          "Fitur ojek laut/perahu antar pulau belum tersedia di Kabupaten Lingga.",
           "pesan ojek laut perahu pompong kapal menyeberang antar pulau dermaga",
           "#pesan-ojek-laut", null);
         tambahIndeks("Jasa Tukang Bangunan", "Tukang Bangunan", "cari-kat-tukang",
@@ -14525,23 +14542,38 @@
             grid.appendChild(daerah);
             var navKec = document.getElementById("navKecamatanOjek");
             if (navKec && !navKec.querySelector(
-                'a[href="#' + idDaerah + '"]')) {
-              var chip = document.createElement("a");
-              chip.href = "#" + idDaerah;
+                '[data-kecamatan="' + idDaerah + '"]')) {
+              /* Tombol (bukan tautan hash) supaya menu
+                 Motor/Mobil yang dipilih tidak hilang. */
+              var chip = document.createElement("button");
+              chip.type = "button";
+              chip.setAttribute("data-kecamatan", idDaerah);
               chip.textContent = orang.kecamatan || "";
+              chip.addEventListener("click", function () {
+                var tujuan = document.getElementById(idDaerah);
+                if (tujuan) tujuan.scrollIntoView(
+                  { behavior: "smooth", block: "start" });
+              });
               navKec.appendChild(chip);
             }
           }
-          var belumAda = document.getElementById("ojekBelumAda");
-          if (belumAda) belumAda.hidden = true;
           var nomor = normalisasiWa(orang.nomor_whatsapp);
-          if (nomor && daerah.querySelector(
-              'a[href*="wa.me/' + nomor + '"]')) return; /* sudah ada */
+          var sudahAda = false;
+          daerah.querySelectorAll(".ojek-sopir").forEach(
+            function (k) {
+              if (k.getAttribute("data-jenis") === jenis &&
+                  nomor && k.querySelector(
+                    'a[href*="wa.me/' + nomor + '"]')) {
+                sudahAda = true;
+              }
+            });
+          if (sudahAda) return; /* kartu jenis ini sudah ada */
           var kosong = daerah.querySelector(".ojek-kosong");
           if (kosong) kosong.hidden = true;
           daerah.classList.add("ojek-daerah-ada");
           var kartu = document.createElement("article");
           kartu.className = "ojek-sopir";
+          kartu.setAttribute("data-jenis", jenis);
           /* Titik perkiraan kecamatan untuk hitung jarak ojek
              terdekat (bukan titik rumah). Tambah/ubah di sini
              bila ada daerah baru. */
@@ -14601,14 +14633,56 @@
             kartu.appendChild(btnWa);
           }
           daerah.appendChild(kartu);
+          window.aturFilterOjek();
           if (window.aturUrutOjekSekitar) window.aturUrutOjekSekitar();
-          var tag = daerah.querySelector(".ojek-tag");
-          if (tag) {
-            var jumlah = daerah.querySelectorAll(".ojek-sopir").length;
-            tag.textContent = jumlah + " tukang ojek";
-            tag.classList.remove("ojek-tag-kosong");
-          }
         }
+        /* Menu Motor/Mobil: tampilkan hanya kartu jenis yang
+           dipilih; kecamatan tanpa kartu jenis itu disembunyikan
+           (tanpa kotak kosong), keadaan kosong ringkas bila
+           belum ada sama sekali. */
+        window.aturFilterOjek = function () {
+          var jenis = window.location.hash === "#pesan-ojek-mobil"
+            ? "mobil" : "motor";
+          var ada = false;
+          document.querySelectorAll(
+            "#gridOjekDarat .ojek-daerah").forEach(
+            function (daerah) {
+              var jumlah = 0;
+              daerah.querySelectorAll(".ojek-sopir").forEach(
+                function (k) {
+                  var cocok =
+                    k.getAttribute("data-jenis") === jenis;
+                  k.hidden = !cocok;
+                  if (cocok) jumlah++;
+                });
+              daerah.hidden = jumlah === 0;
+              if (jumlah > 0) ada = true;
+              var tag = daerah.querySelector(".ojek-tag");
+              if (tag) {
+                tag.textContent = jumlah + " tukang ojek";
+                tag.classList.remove("ojek-tag-kosong");
+              }
+              var chip = document.querySelector(
+                '#navKecamatanOjek [data-kecamatan="' +
+                daerah.id + '"]');
+              if (chip) chip.hidden = jumlah === 0;
+            });
+          var belumAda = document.getElementById("ojekBelumAda");
+          if (belumAda) {
+            belumAda.hidden = ada;
+            if (!ada) {
+              belumAda.querySelector("p").innerHTML =
+                "<strong>Belum ada tukang ojek " + jenis +
+                " terdaftar.</strong> Tukang ojek yang mendaftar " +
+                "dan disetujui admin akan tampil di sini. Kamu " +
+                "tukang ojek motor/mobil? Ketuk tombol " +
+                "<strong>Daftar Menjadi Ojek</strong> di atas.";
+            }
+          }
+        };
+        window.addEventListener("hashchange",
+          window.aturFilterOjek);
+        window.aturFilterOjek();
         fetch(SUPABASE_URL_OJEK + "/rest/v1/pendaftaran_ojek" +
           "?select=nama,nomor_whatsapp,jenis,kecamatan,desa_alamat,kendaraan" +
           "&status=eq.disetujui&order=dibuat.asc", {
@@ -14760,8 +14834,14 @@
         }
         function daftarOjekTerdaftar() {
           var hasil = {};
+          var jenisDipilih =
+            window.location.hash === "#pesan-ojek-mobil"
+              ? "mobil" : "motor";
           document.querySelectorAll(
             "#gridOjekDarat .ojek-sopir").forEach(function (k) {
+            if (k.getAttribute("data-jenis") !== jenisDipilih) {
+              return;
+            }
             var namaEl = k.querySelector("h3");
             var waEl = k.querySelector('a[href*="wa.me/"]');
             if (!namaEl || !waEl) return;
@@ -14901,6 +14981,7 @@
              tersedia, jadi tidak perlu meminta lokasi. */
           var hash = window.location.hash;
           return hash === "#pesan-ojek" ||
+            hash === "#pesan-ojek-mobil" ||
             hash.indexOf("#ojek-") === 0;
         }
         function otomatisCari() {
@@ -14919,6 +15000,11 @@
         window.addEventListener("hashchange", function () {
           aturTampilKotak();
           otomatisCari();
+          /* Ganti menu Motor/Mobil: daftar ojek aktif ikut
+             disaring sesuai menu yang dipilih. */
+          if (lokasiPengguna && diHalamanOjek()) {
+            muatOjekAktif();
+          }
         });
         aturTampilKotak();
         otomatisCari();
