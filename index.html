@@ -3700,6 +3700,17 @@
       }
       .btn-sekitar{background:#a3e635;color:#1a2e05}
       .btn-sekitar:hover{filter:brightness(1.07)}
+      /* Tombol Cari Pengguna Di sekitarmu di paling atas
+         halaman Pengguna di Sekitarmu (permintaan Firdaus):
+         selebar halaman, ikon cari + pin maps. */
+      .sekitar-cari-atas{margin:16px 0 14px}
+      .sekitar-cari-atas .btn-sekitar{
+        width:100%;justify-content:center;min-height:56px;
+        padding:15px 18px;font-size:16.5px;text-align:center;
+      }
+      .sekitar-cari-atas .btn-sekitar svg{
+        width:21px;height:21px;flex:none;
+      }
       /* Foto dan nama di kartu bisa diketuk: masuk ke halaman
          profil satu orang saja (lihat .profil-teman-detail).
          Tombol Pesan di samping nama tetap ada seperti semula. */
@@ -6422,6 +6433,13 @@
                  data-profil-aksi></div>
           </article>
         </div>
+        <div class="sekitar-cari-atas">
+          <button type="button" class="btn btn-sekitar" id="sekitarAktifkanLokasi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            Cari Pengguna Di sekitarmu
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          </button>
+        </div>
         <div class="ojek-hero">
           <div class="ojek-hero-judul">
             <span class="logo-ojek-besar ikon-besar-wrap" aria-hidden="true"><svg class="ikon-minimal ikon-besar" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 43s-13-10.6-13-21a13 13 0 0 1 26 0c0 10.4-13 21-13 21z"/><circle cx="24" cy="18" r="4.5"/><path d="M17.5 30c1.6-2.8 3.8-4.2 6.5-4.2s4.9 1.4 6.5 4.2"/></svg></span>
@@ -6433,12 +6451,6 @@
             <li><b>3</b> Ketuk Tambah Teman; setelah disetujui,
               tombol Pesan aktif untuk menyapa</li>
           </ol>
-          <div class="tukang-hero-aksi">
-            <button type="button" class="btn btn-sekitar" id="sekitarAktifkanLokasi">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-              Aktifkan lokasi &amp; cari di sekitarku
-            </button>
-          </div>
         </div>
 
         <div class="tukang-daftar">
