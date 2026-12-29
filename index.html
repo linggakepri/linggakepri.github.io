@@ -7248,7 +7248,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             </button>
           </div>
           <div id="panelPemberitahuan" hidden>
-          <div id="pemberitahuanOjek" hidden></div>
+          <div id="pemberitahuanOjek" hidden style="display:none"></div>
           <div class="permintaan-teman" id="permintaanTeman" hidden>
             <div class="tukang-daftar-head">
               <h2>Permintaan <span class="accent">pertemanan</span></h2>
@@ -7266,8 +7266,9 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
                id="daftarPemberitahuan"></div>
           <div class="pesan-kosong" id="pemberitahuanKosong" hidden>
             <p><strong>Belum ada pemberitahuan.</strong>
-            Permintaan pertemanan, suka, dan komentar pada
-            status Beranda Lingga milikmu nanti tampil di sini.</p>
+            Konfirmasi pertemanan, pengajuan pendaftaran,
+            serta suka dan komentar pada postingan Beranda
+            Lingga milikmu nanti tampil di sini.</p>
           </div>
           </div>
           <div id="tampilanDaftarPesan">
@@ -10850,6 +10851,26 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
         function keadaan() {
           return { statusTabel: statusTabel, idSaya: idSaya() };
         }
+        /* Pertemanan yang sudah dikonfirmasi/disetujui,
+           untuk pemberitahuan "Pertemanan telah
+           dikonfirmasi" di halaman Pesan. */
+        function daftarDisetujui() {
+          if (statusTabel !== "ada" ||
+              idPemilikCache !== idSaya()) return [];
+          return Object.keys(peta).filter(function (id) {
+            return peta[id].status === "disetujui";
+          }).map(function (id) {
+            return {
+              id: id,
+              nama: peta[id].dari_nama || "",
+              arah: peta[id].arah,
+              dibuat: peta[id].dibuat
+            };
+          }).sort(function (a, b) {
+            return String(b.dibuat || "")
+              .localeCompare(String(a.dibuat || ""));
+          });
+        }
 
         /* ---------- tombol aksi pertemanan/pesan ---------- */
         function buatTombol(label, ikon, kelas, keterangan,
@@ -11160,6 +11181,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           statusUntuk: statusUntuk,
           sudahBerteman: sudahBerteman,
           permintaanMasuk: permintaanMasuk,
+          daftarDisetujui: daftarDisetujui,
           keadaan: keadaan,
           buatAksi: buatAksi,
           pasangAksi: pasangAksi
@@ -13846,17 +13868,13 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           if (!pemberitahuanKosong) return;
           var adaPermintaan = kotakPermintaan &&
             !kotakPermintaan.hidden;
-          var kotakOjek =
-            document.getElementById("pemberitahuanOjek");
-          var adaOjek = kotakOjek && !kotakOjek.hidden &&
-            kotakOjek.firstChild;
           var adaDaftar = daftarPemberitahuan &&
             daftarPemberitahuan.firstChild;
           var adaStatus = statusPemberitahuan &&
             !statusPemberitahuan.hidden &&
             statusPemberitahuan.textContent;
           pemberitahuanKosong.hidden = !!(
-            adaPermintaan || adaOjek || adaDaftar || adaStatus);
+            adaPermintaan || adaDaftar || adaStatus);
         }
         function kartuPemberitahuan(ikon, isiTeks, waktu) {
           var kartu = document.createElement("article");
@@ -13892,19 +13910,57 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           'stroke-linecap="round" stroke-linejoin="round">' +
           '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 ' +
           '2-2h14a2 2 0 0 1 2 2z"/></svg>';
+        var IKON_TEMAN_NOTIF =
+          '<svg viewBox="0 0 24 24" fill="none" ' +
+          'stroke="currentColor" stroke-width="2.2" ' +
+          'stroke-linecap="round" stroke-linejoin="round">' +
+          '<circle cx="9" cy="8" r="3.5"/>' +
+          '<path d="M2.5 20c.9-3.3 3.3-5 6.5-5s5.6 1.7 6.5 5"/>' +
+          '<path d="m16.5 11.5 2 2 4-4.5"/></svg>';
+        var IKON_PENGAJUAN_NOTIF =
+          '<svg viewBox="0 0 24 24" fill="none" ' +
+          'stroke="currentColor" stroke-width="2.2" ' +
+          'stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10' +
+          'a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/>' +
+          '<path d="m9 15 2 2 4-4"/></svg>';
         function cuplikanStatus(teksStatus) {
           var bersih = teks(teksStatus).replace(/\s+/g, " ");
           if (!bersih) return "";
           return bersih.length > 80
             ? bersih.slice(0, 80) + "…" : bersih;
         }
-        /* Suka + komentar pada status Beranda Lingga milik
-           pengguna, dari tabel yang sama dengan feed-nya.
-           Jumlah disukai lewat RPC jumlah_suka_status
-           (agregat saja, identitas penyuka tidak pernah
-           sampai ke browser). Gagal/tabel belum ada =
-           bagian ini dilewati diam-diam, pemberitahuan lain
-           tetap tampil. */
+        /* Pembaruan terbaru tentang website untuk pengguna:
+           pertemanan telah dikonfirmasi, pengajuan
+           pendaftaran ojek miliknya yang disetujui (baris
+           menunggu/ditolak tidak bisa dibaca publik dari
+           database, dan pengajuan penjualan barang/kendaraan
+           belum ada tabelnya karena lewat WhatsApp admin,
+           jadi keduanya dilewati dengan jujur), serta suka
+           dan komentar pada postingan Beranda Lingga
+           miliknya. Jumlah disukai lewat RPC
+           jumlah_suka_status (agregat saja, identitas
+           penyuka tidak pernah sampai ke browser). Semua
+           digabung dan diurutkan dari yang terbaru. */
+        function normNomorNotif(n) {
+          var a = String(n || "").replace(/\D/g, "");
+          if (a.indexOf("0062") === 0) a = a.slice(2);
+          if (a.indexOf("08") === 0) a = "62" + a.slice(1);
+          else if (a.indexOf("8") === 0) a = "62" + a;
+          return a;
+        }
+        function nomorAkunSaya(sesi) {
+          var m = (sesi.user && sesi.user.user_metadata) || {};
+          var calon = [m.nomor_telepon, m.phone,
+            m.nomor_whatsapp,
+            String((sesi.user && sesi.user.email) || "")
+              .split("@")[0]];
+          for (var i = 0; i < calon.length; i++) {
+            var n = normNomorNotif(calon[i]);
+            if (n.length >= 10) return n;
+          }
+          return "";
+        }
         function muatPemberitahuan(diam) {
           var sesi = bacaSesi();
           if (!sesi || sedangMuatPemberitahuan) {
@@ -13918,7 +13974,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
               "Memuat pemberitahuan…";
           }
           var idSaya = sesi.user.id;
-          denganToken(function (s) {
+          var janjiStatus = denganToken(function (s) {
             return panggilRest("/rest/v1/status_beranda" +
               "?select=id,teks,dibuat&pemilik_id=eq." +
               encodeURIComponent(idSaya) +
@@ -13957,7 +14013,27 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
               return { statusSaya: statusSaya,
                 komentar: semua[0], suka: semua[1] };
             });
-          }).then(function (data) {
+          }).catch(function () { return null; });
+          /* Pengajuan pendaftaran ojek milik pengguna yang
+             sudah disetujui admin, dicocokkan dari nomor
+             akunnya (sama seperti pemberitahuan ojek yang
+             sudah ada). */
+          var nomorSaya = nomorAkunSaya(sesi);
+          var janjiOjek = nomorSaya
+            ? denganToken(function (s) {
+                return panggilRest("/rest/v1/pendaftaran_ojek" +
+                  "?select=id,nama,nomor_whatsapp,jenis," +
+                  "kecamatan,kendaraan,status,dibuat" +
+                  "&status=eq.disetujui&limit=500",
+                  null, s.access_token);
+              }).catch(function () { return null; })
+            : Promise.resolve(null);
+          var janjiTeman = window.PertemananLingga
+            ? window.PertemananLingga.muat(true)
+                .catch(function () { return null; })
+            : Promise.resolve(null);
+          Promise.all([janjiStatus, janjiOjek, janjiTeman])
+          .then(function (semua) {
             sedangMuatPemberitahuan = false;
             if (statusPemberitahuan) {
               statusPemberitahuan.hidden = true;
@@ -13965,12 +14041,50 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             }
             if (!daftarPemberitahuan) return;
             daftarPemberitahuan.textContent = "";
+            var butir = [];
+            /* Pertemanan telah dikonfirmasi. */
+            if (window.PertemananLingga &&
+                window.PertemananLingga.daftarDisetujui) {
+              window.PertemananLingga.daftarDisetujui()
+              .forEach(function (t) {
+                var profil = profilTerakhir[t.id] || {};
+                var nama = teks(profil.nama) || teks(t.nama) ||
+                  "Pengguna Lingga";
+                butir.push({
+                  waktu: t.dibuat,
+                  ikon: IKON_TEMAN_NOTIF,
+                  isi: "Pertemanan dengan " + nama +
+                    " telah dikonfirmasi. Sekarang kalian " +
+                    "bisa saling berkirim pesan."
+                });
+              });
+            }
+            /* Pengajuan pendaftaran ojek disetujui. */
+            var ojek = semua[1] && semua[1].ok &&
+              Array.isArray(semua[1].data) ? semua[1].data : [];
+            ojek.forEach(function (r) {
+              if (!r || normNomorNotif(r.nomor_whatsapp) !==
+                  nomorSaya) return;
+              var jenis = teks(r.jenis);
+              butir.push({
+                waktu: r.dibuat,
+                ikon: IKON_PENGAJUAN_NOTIF,
+                isi: "Pengajuan pendaftaran ojekmu" +
+                  (jenis ? " (" + jenis + ")" : "") +
+                  (teks(r.kecamatan)
+                    ? " di Kecamatan " + teks(r.kecamatan)
+                    : "") +
+                  " telah disetujui admin. Sekarang kamu " +
+                  "tampil di daftar Pesan Ojek."
+              });
+            });
+            /* Suka + komentar postingan Beranda Lingga. */
+            var data = semua[0];
             if (data) {
               var perStatus = {};
               data.statusSaya.forEach(function (st) {
                 perStatus[st.id] = st;
               });
-              var butir = [];
               var komentar = data.komentar &&
                 data.komentar.ok &&
                 Array.isArray(data.komentar.data)
@@ -13982,10 +14096,10 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
                   waktu: k.dibuat,
                   ikon: IKON_KOMENTAR_NOTIF,
                   isi: (teks(k.nama) || "Pengguna Lingga") +
-                    " mengomentari statusmu: “" +
+                    " mengomentari postinganmu: “" +
                     teks(k.teks) + "”" +
                     (cuplikan
-                      ? " pada status “" + cuplikan + "”" : "")
+                      ? " pada postingan “" + cuplikan + "”" : "")
                 });
               });
               var suka = data.suka && data.suka.ok &&
@@ -13999,19 +14113,20 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
                 butir.push({
                   waktu: st.dibuat,
                   ikon: IKON_SUKA_NOTIF,
-                  isi: "Statusmu disukai " + jumlah + " orang" +
+                  isi: "Postinganmu disukai " + jumlah +
+                    " orang" +
                     (cuplikan ? ": “" + cuplikan + "”" : "")
                 });
               });
-              butir.sort(function (a, b) {
-                return String(b.waktu || "")
-                  .localeCompare(String(a.waktu || ""));
-              });
-              butir.forEach(function (b) {
-                daftarPemberitahuan.appendChild(
-                  kartuPemberitahuan(b.ikon, b.isi, b.waktu));
-              });
             }
+            butir.sort(function (a, b) {
+              return String(b.waktu || "")
+                .localeCompare(String(a.waktu || ""));
+            });
+            butir.forEach(function (b) {
+              daftarPemberitahuan.appendChild(
+                kartuPemberitahuan(b.ikon, b.isi, b.waktu));
+            });
             perbaruiKosongPemberitahuan();
           }).catch(function () {
             sedangMuatPemberitahuan = false;
