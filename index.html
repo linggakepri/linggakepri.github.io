@@ -4114,9 +4114,60 @@
         .ajakan-notifikasi{width:calc(100vw - 156px);padding:14px}
         .ajakan-notifikasi-ikon{display:none}
       }
-      /* Kotak penjelasan "Pesan Saya" sudah dihapus; tombol
-         Cari Teman tampil ringkas di paling atas halaman. */
-      .pesan-page .pesan-cari-aksi{margin-top:0}
+      /* Dua opsi sederhana di atas halaman Pesan (permintaan
+         Firdaus): Pesan (ikon amplop) dan Pemberitahuan (ikon
+         lonceng), menggantikan tombol "Cari teman untuk
+         dikirimi pesan". Opsi aktif berwarna emas jelas. */
+      .pesan-opsi{display:flex;gap:8px;margin:0 0 14px}
+      .pesan-opsi-btn{
+        flex:1;min-height:46px;padding:10px 12px;cursor:pointer;
+        font:inherit;font-weight:800;font-size:15px;color:#ffffff;
+        background:var(--surface);border:1px solid var(--line);
+        border-radius:999px;display:inline-flex;align-items:center;
+        justify-content:center;gap:7px;position:relative;
+        transition:background .25s ease,color .25s ease,
+          border-color .25s ease;
+      }
+      .pesan-opsi-btn svg{width:17px;height:17px;flex:none}
+      .pesan-opsi-btn:hover{border-color:var(--sand)}
+      .pesan-opsi-btn:focus-visible{
+        outline:3px solid var(--sand);outline-offset:2px;
+      }
+      .pesan-opsi-btn.aktif{
+        background:linear-gradient(135deg,#d9b45b,#b8912f);
+        color:#241a02;border-color:transparent;
+      }
+      .pesan-opsi-lencana{
+        min-width:20px;height:20px;padding:0 6px;border-radius:999px;
+        background:#e11d48;color:#ffffff;display:grid;
+        place-items:center;font-size:12px;font-weight:900;line-height:1;
+      }
+      .pesan-opsi-lencana[hidden]{display:none}
+      #tampilanDaftarPesan[hidden],
+      #panelPemberitahuan[hidden]{display:none}
+      .pesan-page .permintaan-teman{margin-top:0}
+      /* Kartu pemberitahuan: suka/komentar status Beranda
+         Lingga milik pengguna (permintaan pertemanan dan
+         persetujuan ojek memakai kartu yang sudah ada). */
+      .pemberitahuan-daftar{display:grid;gap:10px;margin-top:14px}
+      .pemberitahuan-daftar:empty{display:none}
+      .pemberitahuan-card{
+        display:flex;gap:12px;align-items:flex-start;
+        background:var(--surface);border:1px solid var(--line);
+        border-radius:var(--radius);padding:13px 14px;
+      }
+      .pemberitahuan-ikon{
+        flex:none;width:40px;height:40px;border-radius:50%;
+        display:grid;place-items:center;color:var(--emas-terang);
+        background:var(--surface-2);border:1px solid var(--line);
+      }
+      .pemberitahuan-ikon svg{width:19px;height:19px}
+      .pemberitahuan-teks{flex:1;min-width:0;color:#ffffff;
+        font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+      .pemberitahuan-teks small{
+        display:block;margin-top:3px;color:var(--muted);
+        font-size:12.5px;font-weight:600;
+      }
       .pesan-page .ojek-tag{background:#3d0a1c;color:#fda4af}
       .pesan-page .ojek-tag-kosong{background:var(--sea-soft);color:var(--sea-deep)}
       .pesan-isi{max-width:760px;margin-inline:auto}
@@ -7121,15 +7172,23 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
       <div class="wrap">
         
         <div class="pesan-isi">
-          <div id="tampilanDaftarPesan">
-          <div class="tukang-hero-aksi pesan-cari-aksi">
-            <a class="btn btn-cari-teman" id="pesanCariTeman"
-               href="#cari-teman">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.9-3.3 3.3-5 6.5-5s5.6 1.7 6.5 5"/><circle cx="17" cy="9" r="2.8"/><path d="M18 15.3c2.3.4 3.7 1.9 4.3 4.2"/></svg>
-              Cari teman untuk dikirimi pesan
-            </a>
+          <div class="pesan-opsi" role="tablist"
+               aria-label="Pilihan halaman Pesan">
+            <button type="button" class="pesan-opsi-btn aktif"
+                    id="opsiPesan" role="tab" aria-selected="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+              Pesan
+            </button>
+            <button type="button" class="pesan-opsi-btn"
+                    id="opsiPemberitahuan" role="tab"
+                    aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+              Pemberitahuan
+              <span class="pesan-opsi-lencana"
+                    id="lencanaPemberitahuan" hidden></span>
+            </button>
           </div>
-          
+          <div id="panelPemberitahuan" hidden>
           <div id="pemberitahuanOjek" hidden></div>
           <div class="permintaan-teman" id="permintaanTeman" hidden>
             <div class="tukang-daftar-head">
@@ -7142,6 +7201,17 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             <div class="permintaan-daftar"
                  id="daftarPermintaan"></div>
           </div>
+          <p class="pesan-status" id="statusPemberitahuan"
+             role="status" aria-live="polite" hidden></p>
+          <div class="pemberitahuan-daftar"
+               id="daftarPemberitahuan"></div>
+          <div class="pesan-kosong" id="pemberitahuanKosong" hidden>
+            <p><strong>Belum ada pemberitahuan.</strong>
+            Permintaan pertemanan, suka, dan komentar pada
+            status Beranda Lingga milikmu nanti tampil di sini.</p>
+          </div>
+          </div>
+          <div id="tampilanDaftarPesan">
           <p class="pesan-status" id="statusPesan" role="status"
              aria-live="polite">Memuat percakapanmu…</p>
           <div class="percakapan-daftar" id="daftarPercakapan"></div>
@@ -12841,6 +12911,25 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           document.getElementById("statusPermintaan");
         var daftarPermintaan =
           document.getElementById("daftarPermintaan");
+        var tombolOpsiPesan =
+          document.getElementById("opsiPesan");
+        var tombolOpsiPemberitahuan =
+          document.getElementById("opsiPemberitahuan");
+        var lencanaPemberitahuan =
+          document.getElementById("lencanaPemberitahuan");
+        var panelPemberitahuan =
+          document.getElementById("panelPemberitahuan");
+        var statusPemberitahuan =
+          document.getElementById("statusPemberitahuan");
+        var daftarPemberitahuan =
+          document.getElementById("daftarPemberitahuan");
+        var pemberitahuanKosong =
+          document.getElementById("pemberitahuanKosong");
+        /* Opsi halaman Pesan yang sedang dipilih:
+           "pesan" (daftar percakapan + ruang chat) atau
+           "pemberitahuan". */
+        var opsiAktif = "pesan";
+        var sedangMuatPemberitahuan = false;
         /* Profil publik terakhir yang dimuat (nama + foto),
            untuk kartu permintaan pertemanan masuk. */
         var profilTerakhir = {};
@@ -13510,8 +13599,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
         }
         function tampilKosong(pesanHtml, adaCobaLagi, adaTeman) {
           chatTerbukaId = null;
-          if (ruangChat) ruangChat.hidden = true;
-          if (tampilanDaftar) tampilanDaftar.hidden = false;
+          terapkanOpsi();
           document.documentElement.classList
             .remove("chat-terbuka");
           daftar.textContent = "";
@@ -13645,6 +13733,254 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
               { penuh: true, catatan: false }));
             daftarPermintaan.appendChild(kartu);
           });
+          perbaruiLencanaPemberitahuan();
+          perbaruiKosongPemberitahuan();
+        }
+        /* ---------- dua opsi: Pesan / Pemberitahuan ----------
+           Tombol sederhana di atas halaman Pesan. Opsi Pesan
+           menampilkan daftar percakapan dan ruang chat seperti
+           sebelumnya; opsi Pemberitahuan menampilkan permintaan
+           pertemanan masuk (kartu Setujui/Tolak yang sama),
+           pemberitahuan persetujuan pendaftaran ojek, serta
+           suka dan komentar pada status Beranda Lingga milik
+           pengguna. Siapa yang menyukai tidak ditampilkan
+           (hanya jumlahnya, sama seperti di Beranda Lingga). */
+        function terapkanOpsi() {
+          var diPemberitahuan = opsiAktif === "pemberitahuan";
+          if (tombolOpsiPesan) {
+            tombolOpsiPesan.classList.toggle(
+              "aktif", !diPemberitahuan);
+            tombolOpsiPesan.setAttribute("aria-selected",
+              diPemberitahuan ? "false" : "true");
+          }
+          if (tombolOpsiPemberitahuan) {
+            tombolOpsiPemberitahuan.classList.toggle(
+              "aktif", diPemberitahuan);
+            tombolOpsiPemberitahuan.setAttribute(
+              "aria-selected",
+              diPemberitahuan ? "true" : "false");
+          }
+          if (panelPemberitahuan) {
+            panelPemberitahuan.hidden = !diPemberitahuan;
+          }
+          if (tampilanDaftar) {
+            tampilanDaftar.hidden =
+              diPemberitahuan || !!chatTerbukaId;
+          }
+          if (ruangChat) {
+            ruangChat.hidden =
+              diPemberitahuan || !chatTerbukaId;
+          }
+          perbaruiLencanaPemberitahuan();
+        }
+        function perbaruiLencanaPemberitahuan() {
+          if (!lencanaPemberitahuan) return;
+          var jumlah = window.PertemananLingga
+            ? window.PertemananLingga.permintaanMasuk().length
+            : 0;
+          lencanaPemberitahuan.textContent =
+            jumlah > 99 ? "99+" : String(jumlah);
+          lencanaPemberitahuan.hidden = !(jumlah > 0) ||
+            opsiAktif === "pemberitahuan";
+        }
+        function perbaruiKosongPemberitahuan() {
+          if (!pemberitahuanKosong) return;
+          var adaPermintaan = kotakPermintaan &&
+            !kotakPermintaan.hidden;
+          var kotakOjek =
+            document.getElementById("pemberitahuanOjek");
+          var adaOjek = kotakOjek && !kotakOjek.hidden &&
+            kotakOjek.firstChild;
+          var adaDaftar = daftarPemberitahuan &&
+            daftarPemberitahuan.firstChild;
+          var adaStatus = statusPemberitahuan &&
+            !statusPemberitahuan.hidden &&
+            statusPemberitahuan.textContent;
+          pemberitahuanKosong.hidden = !!(
+            adaPermintaan || adaOjek || adaDaftar || adaStatus);
+        }
+        function kartuPemberitahuan(ikon, isiTeks, waktu) {
+          var kartu = document.createElement("article");
+          kartu.className = "pemberitahuan-card";
+          var ikonEl = document.createElement("span");
+          ikonEl.className = "pemberitahuan-ikon";
+          ikonEl.setAttribute("aria-hidden", "true");
+          ikonEl.innerHTML = ikon;
+          kartu.appendChild(ikonEl);
+          var teksEl = document.createElement("p");
+          teksEl.className = "pemberitahuan-teks";
+          teksEl.style.margin = "0";
+          teksEl.appendChild(document.createTextNode(isiTeks));
+          var waktuTeks = formatWaktu(waktu);
+          if (waktuTeks) {
+            var kecil = document.createElement("small");
+            kecil.textContent = waktuTeks;
+            teksEl.appendChild(kecil);
+          }
+          kartu.appendChild(teksEl);
+          return kartu;
+        }
+        var IKON_SUKA_NOTIF =
+          '<svg viewBox="0 0 24 24" fill="none" ' +
+          'stroke="currentColor" stroke-width="2.2" ' +
+          'stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 ' +
+          '16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 ' +
+          '5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>';
+        var IKON_KOMENTAR_NOTIF =
+          '<svg viewBox="0 0 24 24" fill="none" ' +
+          'stroke="currentColor" stroke-width="2.2" ' +
+          'stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 ' +
+          '2-2h14a2 2 0 0 1 2 2z"/></svg>';
+        function cuplikanStatus(teksStatus) {
+          var bersih = teks(teksStatus).replace(/\s+/g, " ");
+          if (!bersih) return "";
+          return bersih.length > 80
+            ? bersih.slice(0, 80) + "…" : bersih;
+        }
+        /* Suka + komentar pada status Beranda Lingga milik
+           pengguna, dari tabel yang sama dengan feed-nya.
+           Jumlah disukai lewat RPC jumlah_suka_status
+           (agregat saja, identitas penyuka tidak pernah
+           sampai ke browser). Gagal/tabel belum ada =
+           bagian ini dilewati diam-diam, pemberitahuan lain
+           tetap tampil. */
+        function muatPemberitahuan(diam) {
+          var sesi = bacaSesi();
+          if (!sesi || sedangMuatPemberitahuan) {
+            perbaruiKosongPemberitahuan();
+            return;
+          }
+          sedangMuatPemberitahuan = true;
+          if (!diam && statusPemberitahuan) {
+            statusPemberitahuan.hidden = false;
+            statusPemberitahuan.textContent =
+              "Memuat pemberitahuan…";
+          }
+          var idSaya = sesi.user.id;
+          denganToken(function (s) {
+            return panggilRest("/rest/v1/status_beranda" +
+              "?select=id,teks,dibuat&pemilik_id=eq." +
+              encodeURIComponent(idSaya) +
+              "&order=dibuat.desc&limit=30",
+              null, s.access_token);
+          }).then(function (hasilStatus) {
+            if (!hasilStatus || !hasilStatus.ok ||
+                !Array.isArray(hasilStatus.data) ||
+                !hasilStatus.data.length) {
+              return null;
+            }
+            var statusSaya = hasilStatus.data;
+            var ids = statusSaya.map(function (st) {
+              return st.id;
+            }).join(",");
+            var saring = "status_id=in.(" + ids + ")";
+            return Promise.all([
+              denganToken(function (s) {
+                return panggilRest("/rest/v1/status_komentar" +
+                  "?select=id,status_id,pengguna_id,nama,teks,dibuat&" +
+                  saring + "&pengguna_id=neq." +
+                  encodeURIComponent(idSaya) +
+                  "&order=dibuat.desc&limit=50",
+                  null, s.access_token);
+              }).catch(function () { return null; }),
+              denganToken(function (s) {
+                return panggilRest(
+                  "/rest/v1/rpc/jumlah_suka_status", {
+                    method: "POST",
+                    kepala: { "Content-Type": "application/json" },
+                    body: { status_ids: statusSaya.map(
+                      function (st) { return st.id; }) }
+                  }, s.access_token);
+              }).catch(function () { return null; })
+            ]).then(function (semua) {
+              return { statusSaya: statusSaya,
+                komentar: semua[0], suka: semua[1] };
+            });
+          }).then(function (data) {
+            sedangMuatPemberitahuan = false;
+            if (statusPemberitahuan) {
+              statusPemberitahuan.hidden = true;
+              statusPemberitahuan.textContent = "";
+            }
+            if (!daftarPemberitahuan) return;
+            daftarPemberitahuan.textContent = "";
+            if (data) {
+              var perStatus = {};
+              data.statusSaya.forEach(function (st) {
+                perStatus[st.id] = st;
+              });
+              var butir = [];
+              var komentar = data.komentar &&
+                data.komentar.ok &&
+                Array.isArray(data.komentar.data)
+                ? data.komentar.data : [];
+              komentar.forEach(function (k) {
+                var st = perStatus[k.status_id] || {};
+                var cuplikan = cuplikanStatus(st.teks);
+                butir.push({
+                  waktu: k.dibuat,
+                  ikon: IKON_KOMENTAR_NOTIF,
+                  isi: (teks(k.nama) || "Pengguna Lingga") +
+                    " mengomentari statusmu: “" +
+                    teks(k.teks) + "”" +
+                    (cuplikan
+                      ? " pada status “" + cuplikan + "”" : "")
+                });
+              });
+              var suka = data.suka && data.suka.ok &&
+                Array.isArray(data.suka.data)
+                ? data.suka.data : [];
+              suka.forEach(function (r) {
+                var jumlah = Number(r.jumlah) || 0;
+                if (jumlah <= 0) return;
+                var st = perStatus[r.status_id] || {};
+                var cuplikan = cuplikanStatus(st.teks);
+                butir.push({
+                  waktu: st.dibuat,
+                  ikon: IKON_SUKA_NOTIF,
+                  isi: "Statusmu disukai " + jumlah + " orang" +
+                    (cuplikan ? ": “" + cuplikan + "”" : "")
+                });
+              });
+              butir.sort(function (a, b) {
+                return String(b.waktu || "")
+                  .localeCompare(String(a.waktu || ""));
+              });
+              butir.forEach(function (b) {
+                daftarPemberitahuan.appendChild(
+                  kartuPemberitahuan(b.ikon, b.isi, b.waktu));
+              });
+            }
+            perbaruiKosongPemberitahuan();
+          }).catch(function () {
+            sedangMuatPemberitahuan = false;
+            if (statusPemberitahuan) {
+              statusPemberitahuan.hidden = true;
+              statusPemberitahuan.textContent = "";
+            }
+            perbaruiKosongPemberitahuan();
+          });
+        }
+        if (tombolOpsiPesan) {
+          tombolOpsiPesan.addEventListener("click", function () {
+            opsiAktif = "pesan";
+            if (chatTerbukaId) tutupChat();
+            else terapkanOpsi();
+            window.scrollTo(0, 0);
+          });
+        }
+        if (tombolOpsiPemberitahuan) {
+          tombolOpsiPemberitahuan.addEventListener("click",
+            function () {
+              opsiAktif = "pemberitahuan";
+              terapkanOpsi();
+              renderPermintaan();
+              muatPemberitahuan();
+              perbaruiKosongPemberitahuan();
+              window.scrollTo(0, 0);
+            });
         }
         /* ---------- daftar percakapan + ruang chat ----------
            Daftar: satu baris ringkas per teman (foto, nama,
@@ -13869,8 +14205,8 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           if (!cariPercakapan(id) || !ruangChat) return;
           chatTerbukaId = id;
           chatTerakhirDibuka[id] = new Date().toISOString();
-          if (tampilanDaftar) tampilanDaftar.hidden = true;
-          ruangChat.hidden = false;
+          opsiAktif = "pesan";
+          terapkanOpsi();
           document.documentElement.classList.add("chat-terbuka");
           chatStatus("");
           isiChat.value = drafChat[id] || "";
@@ -13882,8 +14218,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             drafChat[chatTerbukaId] = isiChat.value;
           }
           chatTerbukaId = null;
-          if (ruangChat) ruangChat.hidden = true;
-          if (tampilanDaftar) tampilanDaftar.hidden = false;
+          terapkanOpsi();
           document.documentElement.classList
             .remove("chat-terbuka");
           renderDaftar();
@@ -14162,7 +14497,9 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
            terbuka ditutup dulu), seperti WhatsApp/Messenger. */
         document.addEventListener("halaman-pesan", function () {
           tandaiPesanDibaca();
+          opsiAktif = "pesan";
           if (chatTerbukaId) tutupChat();
+          else terapkanOpsi();
           muatPesan();
         });
         /* Keadaan pertemanan berubah (permintaan baru masuk,
@@ -14238,6 +14575,9 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
               !pesanSudahDimuat || sedangMemuat ||
               sedangMengirim) return;
           muatPesan(true);
+          if (opsiAktif === "pemberitahuan") {
+            muatPemberitahuan(true);
+          }
         }, 15000);
 
         /* ---------- kotak tulis pesan (Kirim Pesan) ---------- */
