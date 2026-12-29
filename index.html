@@ -5342,6 +5342,14 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
   .iklan-warung-aksi{padding-right:126px;flex-direction:column}
   .iklan-warung-aksi a{width:100%;flex:none}
 }
+
+/* Matikan pembesaran otomatis saat kolom form diketuk di HP
+   (permintaan Firdaus): peramban HP memperbesar halaman sendiri
+   bila huruf kolom isian di bawah 16px, jadi semua kolom isian
+   di HP minimal 16px. Zoom manual pengguna tetap bebas. */
+@media (max-width:640px){
+  input,select,textarea{font-size:16px !important}
+}
 </style>
 </head>
   <body>
