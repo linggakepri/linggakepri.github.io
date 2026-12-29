@@ -4729,6 +4729,27 @@ footer{border-top:1px solid var(--emas-tipis)}
   .banner-iklan-gratis p{font-size:14.5px}
   .menu-mengambang{border-radius:20px}
 }
+
+/* Lowongan Pekerjaan */
+.lowongan-mengambang .ikon-minimal{color:var(--emas-terang)}
+.lowongan-page{padding-top:214px}
+@media (min-width:641px){.lowongan-page{padding-top:150px}}
+.lowongan-atas{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.lowongan-judul{margin:0;font-size:clamp(24px,6vw,32px);color:var(--ink)}
+.lowongan-judul .accent{color:var(--emas-terang)}
+.btn-pasang-lowongan{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#e8c877,#c9a13f);color:#2c1f02;font-weight:800;font-size:14.5px;text-decoration:none;padding:11px 16px;border-radius:999px;border:1px solid #e8c877;box-shadow:0 12px 26px rgba(0,0,0,.4)}
+.lowongan-cari{display:flex;align-items:center;gap:10px;background:rgba(4,24,37,.72);border:1.5px solid var(--emas-tipis);border-radius:999px;padding:5px 8px 5px 17px;margin:0 0 14px}
+.lowongan-cari svg{width:20px;height:20px;flex:none;color:var(--emas-terang)}
+.lowongan-cari input{flex:1;min-width:0;border:0 !important;background:transparent !important;padding:10px 0;font:inherit;font-size:15px}
+.lowongan-cari input:focus{outline:none}
+.lowongan-status{margin:0 2px 12px;color:var(--muted);font-size:14.5px;font-weight:600}
+.lowongan-grid{display:grid;gap:12px}
+.lowongan-card{background:var(--kaca);border:1px solid var(--emas-tipis);border-radius:18px;padding:16px;box-shadow:0 16px 38px rgba(0,0,0,.42)}
+.lowongan-card h3{margin:0;font-size:19px;color:var(--ink)}
+.lowongan-usaha{margin:3px 0 0;color:var(--emas-terang);font-weight:700;font-size:15px}
+.lowongan-meta{margin:8px 0 0;color:var(--muted);font-size:14.5px;line-height:1.55}
+.lowongan-kosong{background:var(--kaca);border:1px dashed var(--emas-tipis);border-radius:18px;padding:20px 16px;color:var(--muted);font-size:15px;line-height:1.6}
+.lowongan-kosong strong{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   main>*:not([hidden]){animation:none}
   a,button,.btn,.menu-mengambang-item,.bilah-bawah-item,.ojek-mode-btn{transition:none}
@@ -4805,6 +4826,10 @@ footer{border-top:1px solid var(--emas-tipis)}
             <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 43s-13-10.6-13-21a13 13 0 0 1 26 0c0 10.4-13 21-13 21z"/><circle cx="24" cy="18" r="4.5"/><path d="M17.5 30c1.6-2.8 3.8-4.2 6.5-4.2s4.9 1.4 6.5 4.2"/></svg>
             Pengguna di Sekitar
           </a>
+          <a class="nav-lowongan" id="navLowongan" href="#lowongan-pekerjaan" aria-label="Buka halaman Lowongan Pekerjaan: daftar lowongan kerja di Kabupaten Lingga">
+            <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="15" width="36" height="26" rx="4"/><path d="M17 15v-3a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v3"/><path d="M6 26h36"/><path d="M21 26v4h6v-4"/></svg>
+            Lowongan Pekerjaan
+          </a>
         </nav>
       </div>
     </header>
@@ -4869,6 +4894,10 @@ footer{border-top:1px solid var(--emas-tipis)}
           <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 43s-13-10.6-13-21a13 13 0 0 1 26 0c0 10.4-13 21-13 21z"/><circle cx="24" cy="18" r="4.5"/><path d="M17.5 30c1.6-2.8 3.8-4.2 6.5-4.2s4.9 1.4 6.5 4.2"/></svg>
           Pengguna di Sekitar
         </a>
+        <a class="menu-mengambang-item lowongan-mengambang" id="lowonganMengambang" href="#lowongan-pekerjaan" aria-label="Buka halaman Lowongan Pekerjaan: daftar lowongan kerja di Kabupaten Lingga">
+          <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="15" width="36" height="26" rx="4"/><path d="M17 15v-3a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v3"/><path d="M6 26h36"/><path d="M21 26v4h6v-4"/></svg>
+          Lowongan Pekerjaan
+        </a>
       </div>
     </nav>
 
@@ -4900,6 +4929,7 @@ footer{border-top:1px solid var(--emas-tipis)}
         <button class="cari-chip" type="button" data-cari="pasang iklan">Pasang iklan</button>
         <button class="cari-chip" type="button" data-cari="cari teman">Cari teman</button>
         <button class="cari-chip" type="button" data-cari="pengguna di sekitar">Pengguna di sekitar</button>
+        <button class="cari-chip" type="button" data-cari="lowongan pekerjaan">Lowongan pekerjaan</button>
       </div>
       <ul class="cari-hasil" id="hasilCari"></ul>
     </div>
@@ -6612,7 +6642,21 @@ footer{border-top:1px solid var(--emas-tipis)}
     </div>
 
     
-    <div class="ojek-page pesan-page" id="halamanPesan" hidden>
+    <div class="ojek-page lowongan-page" id="halamanLowongan" hidden>
+        <div class="wrap">
+          <div class="lowongan-atas">
+            <h1 class="lowongan-judul" id="lowonganJudul" tabindex="-1">Lowongan <span class="accent">Pekerjaan</span></h1>
+            <a class="btn-pasang-lowongan" href="https://wa.me/6282169886856?text=Halo%20admin%2C%20saya%20ingin%20pasang%20lowongan%20pekerjaan%20gratis%20di%20website%20Kabupaten%20Lingga%20Kepulauan%20Riau.%0A%0AJabatan%3A%20%0ANama%20usaha/perusahaan%3A%20%0AKecamatan/alamat%3A%20%0AGaji%3A%20%0ASyarat%20singkat%3A%20%0ANomor%20WhatsApp%20yang%20bisa%20dihubungi%3A%20" target="_blank" rel="noopener">Pasang Lowongan</a>
+          </div>
+          <form class="lowongan-cari" id="formCariLowongan" role="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="inputCariLowongan" type="search" placeholder="Cari jabatan, usaha, atau kecamatan…" aria-label="Cari lowongan pekerjaan berdasarkan jabatan, usaha, atau kecamatan" autocomplete="off">
+          </form>
+          <p class="lowongan-status" id="statusLowongan" role="status" aria-live="polite"></p>
+          <div class="lowongan-grid" id="daftarLowongan"></div>
+        </div>
+      </div>
+      <div class="ojek-page pesan-page" id="halamanPesan" hidden>
       <div class="wrap">
         
         <div class="pesan-isi">
@@ -7422,6 +7466,7 @@ footer{border-top:1px solid var(--emas-tipis)}
         var halamanKafeResto = document.getElementById("halamanKafeResto");
         var halamanCariTeman = document.getElementById("halamanCariTeman");
         var halamanPenggunaSekitar = document.getElementById("halamanPenggunaSekitar");
+        var halamanLowongan = document.getElementById("halamanLowongan");
         var halamanPesan = document.getElementById("halamanPesan");
         var halamanLogin = document.getElementById("halamanLogin");
         var halamanScan = document.getElementById("halamanScan");
@@ -7435,6 +7480,7 @@ footer{border-top:1px solid var(--emas-tipis)}
         var navKafeResto = document.getElementById("navKafeResto");
         var navCariTeman = document.getElementById("navCariTeman");
         var navPenggunaSekitar = document.getElementById("navPenggunaSekitar");
+        var navLowongan = document.getElementById("navLowongan");
         var navPesan = document.getElementById("navPesan");
         var navLogin = document.getElementById("navLogin");
         var olehMengambang = document.getElementById("olehMengambang");
@@ -7447,6 +7493,7 @@ footer{border-top:1px solid var(--emas-tipis)}
         var kafeRestoMengambang = document.getElementById("kafeRestoMengambang");
         var cariTemanMengambang = document.getElementById("cariTemanMengambang");
         var penggunaSekitarMengambang = document.getElementById("penggunaSekitarMengambang");
+        var lowonganMengambang = document.getElementById("lowonganMengambang");
         var pesanMengambang = document.getElementById("pesanMengambang");
         var panelOjekDarat = document.getElementById("panelOjekDarat");
         var panelOjekLaut = document.getElementById("panelOjekLaut");
@@ -7481,6 +7528,7 @@ footer{border-top:1px solid var(--emas-tipis)}
             hash === "#cafe-and-resto" || hash.indexOf("#kafe-and-resto-") === 0;
           var keCariTeman = hash === "#cari-teman";
           var kePenggunaSekitar = hash === "#pengguna-sekitar";
+          var keLowongan = hash === "#lowongan-pekerjaan" || hash === "#lowongan-kerja" || hash === "#loker";
           var kePesan = hash === "#pesan" || hash === "#inbox";
           var keLogin = hash === "#login" || hash === "#masuk" || hash === "#daftar";
           var keScan = hash === "#scan" || hash === "#scan-qr";
@@ -7506,6 +7554,7 @@ footer{border-top:1px solid var(--emas-tipis)}
           halamanKafeResto.hidden = !keKafeResto;
           halamanCariTeman.hidden = !keCariTeman;
           halamanPenggunaSekitar.hidden = !kePenggunaSekitar;
+          halamanLowongan.hidden = !keLowongan;
           halamanPesan.hidden = !kePesan;
           halamanLogin.hidden = !keLogin;
           halamanScan.hidden = !keScan;
@@ -7551,7 +7600,7 @@ footer{border-top:1px solid var(--emas-tipis)}
                 }
               });
           }
-          beranda.hidden = keOleh || keOjek || kePenginapan || keRental || keTukang || keAngkutan || keJualBeli || keKafeResto || keCariTeman || kePenggunaSekitar || kePesan || keLogin || keScan;
+          beranda.hidden = keOleh || keOjek || kePenginapan || keRental || keTukang || keAngkutan || keJualBeli || keKafeResto || keCariTeman || kePenggunaSekitar || keLowongan || kePesan || keLogin || keScan;
           navOleh.toggleAttribute("aria-current", keOleh);
           if (keOleh) navOleh.setAttribute("aria-current", "page");
           olehMengambang.toggleAttribute("aria-current", keOleh);
@@ -7592,6 +7641,10 @@ footer{border-top:1px solid var(--emas-tipis)}
           if (kePenggunaSekitar) navPenggunaSekitar.setAttribute("aria-current", "page");
           penggunaSekitarMengambang.toggleAttribute("aria-current", kePenggunaSekitar);
           if (kePenggunaSekitar) penggunaSekitarMengambang.setAttribute("aria-current", "page");
+          navLowongan.toggleAttribute("aria-current", keLowongan);
+          if (keLowongan) navLowongan.setAttribute("aria-current", "page");
+          lowonganMengambang.toggleAttribute("aria-current", keLowongan);
+          if (keLowongan) lowonganMengambang.setAttribute("aria-current", "page");
           navPesan.toggleAttribute("aria-current", kePesan);
           if (kePesan) navPesan.setAttribute("aria-current", "page");
           pesanMengambang.toggleAttribute("aria-current", kePesan);
@@ -7692,6 +7745,10 @@ footer{border-top:1px solid var(--emas-tipis)}
             document.dispatchEvent(new CustomEvent("halaman-pengguna-sekitar"));
             window.scrollTo(0, 0);
             if (!pertamaKali) document.getElementById("penggunaSekitarJudul").focus({ preventScroll: true });
+          } else if (keLowongan) {
+            document.title = "Lowongan Pekerjaan — Kabupaten Lingga Kepulauan Riau";
+            window.scrollTo(0, 0);
+            if (!pertamaKali) document.getElementById("lowonganJudul").focus({ preventScroll: true });
           } else if (kePesan) {
             document.title = "Pesan — Kabupaten Lingga Kepulauan Riau";
             document.dispatchEvent(new CustomEvent("halaman-pesan"));
@@ -7975,6 +8032,10 @@ footer{border-top:1px solid var(--emas-tipis)}
         });
 
 
+        tambahIndeks("Lowongan Pekerjaan", "Pekerjaan", "",
+          "Daftar lowongan pekerjaan di Kabupaten Lingga dan pasang lowongan gratis lewat WhatsApp admin.",
+          "lowongan pekerjaan kerja loker cari kerja jabatan usaha gaji pasang lowongan",
+          "#lowongan-pekerjaan", null);
         tambahIndeks("Scan QR & Barang", "Halaman", "",
           "Klik Scan langsung membuka kamera untuk scan kode QR, atau tangkap foto barang untuk dikenali dan dicari kecocokannya di website.",
           "scan qr qris kamera barcode tangkap foto barang galon kipas angin kenali gambar kata kunci",
@@ -15263,6 +15324,47 @@ footer{border-top:1px solid var(--emas-tipis)}
     if(location.hash==="#pesan")window.__tandaiOjekDibaca();
     cek();});
   window.addEventListener("storage",cek);
+})();
+</script>
+
+<script>
+/* Lowongan Pekerjaan: daftar nyata ditambah admin di array ini.
+   Kosong = belum ada lowongan, tampil keadaan kosong jujur. */
+(function () {
+  var LOWONGAN = [];
+  var daftar = document.getElementById("daftarLowongan");
+  var status = document.getElementById("statusLowongan");
+  var input = document.getElementById("inputCariLowongan");
+  var form = document.getElementById("formCariLowongan");
+  if (!daftar || !status || !input) return;
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function render() {
+    var q = input.value.trim().toLowerCase();
+    var cocok = LOWONGAN.filter(function (l) {
+      return !q || [l.jabatan, l.usaha, l.kecamatan, l.alamat].join(" ").toLowerCase().indexOf(q) !== -1;
+    });
+    if (!LOWONGAN.length) {
+      status.textContent = "";
+      daftar.innerHTML = '<div class="lowongan-kosong"><strong>Belum ada lowongan pekerjaan yang terpasang.</strong><br>Punya usaha dan butuh pekerja? Ketuk tombol <strong>Pasang Lowongan</strong> di atas untuk memasang lowongan gratis lewat WhatsApp admin.</div>';
+      return;
+    }
+    status.textContent = cocok.length ? ("Menampilkan " + cocok.length + " lowongan.") : "";
+    if (!cocok.length) {
+      daftar.innerHTML = '<div class="lowongan-kosong"><strong>Tidak ada lowongan yang cocok</strong> dengan pencarianmu. Coba kata lain, misalnya nama kecamatan.</div>';
+      return;
+    }
+    daftar.innerHTML = cocok.map(function (l) {
+      var wa = l.whatsapp ? '<p style="margin:12px 0 0"><a class="btn btn-wa" href="https://wa.me/' + esc(String(l.whatsapp).replace(/[^0-9]/g, "")) + '?text=' + encodeURIComponent("Halo, saya ingin melamar lowongan " + l.jabatan + " di " + l.usaha + ".") + '" target="_blank" rel="noopener">Lamar via WhatsApp</a></p>' : "";
+      return '<article class="lowongan-card"><h3>' + esc(l.jabatan) + '</h3>' +
+        '<p class="lowongan-usaha">' + esc(l.usaha) + '</p>' +
+        '<p class="lowongan-meta">' + esc([l.kecamatan, l.alamat].filter(Boolean).join(" · ")) +
+        (l.gaji ? '<br>Gaji: ' + esc(l.gaji) : '') +
+        (l.syarat ? '<br>Syarat: ' + esc(l.syarat) : '') + '</p>' + wa + '</article>';
+    }).join("");
+  }
+  input.addEventListener("input", render);
+  if (form) form.addEventListener("submit", function (e) { e.preventDefault(); render(); });
+  render();
 })();
 </script>
 </body>
