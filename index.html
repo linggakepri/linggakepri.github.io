@@ -3789,6 +3789,22 @@
       }
       .teman-foto img{width:100%;height:100%;object-fit:cover}
       .teman-foto svg{width:20px;height:20px}
+      /* Titik merah tanda online: menempel di pojok kanan
+         bawah foto profil (lingkaran foto/inisial), tampil
+         hanya bila pengguna itu sedang online. Pembungkus
+         .foto-online-bungkus memeluk foto persis seukuran
+         foto, jadi titiknya selalu di tepi lingkaran foto
+         di kartu ringkas maupun foto besar. */
+      .foto-online-bungkus{
+        position:relative;display:inline-grid;flex:none;line-height:0;
+      }
+      .titik-online{
+        position:absolute;right:1px;bottom:1px;z-index:2;
+        width:clamp(11px,30%,17px);aspect-ratio:1;border-radius:50%;
+        background:#e11d2e;border:2.5px solid #ffffff;
+        box-shadow:0 1px 4px rgba(0,0,0,.45);pointer-events:none;
+      }
+      .titik-online[hidden]{display:none}
       .teman-nama{margin:0;font-size:15px;line-height:1.25;font-weight:800;overflow-wrap:anywhere}
       .teman-lokasi{margin:2px 0 0;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.4}
       .teman-bio{margin:0;color:var(--muted);font-size:13px;line-height:1.45;overflow-wrap:anywhere}
@@ -10872,6 +10888,157 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
       })();
     </script>
     <script>
+      /* Titik merah tanda online di pojok foto profil.
+         Selagi pengguna login dan website/aplikasi terbuka,
+         kehadirannya diperbarui berkala (heartbeat tiap 30
+         detik) lewat RPC tandai_online (server hanya
+         menandai baris pengguna itu sendiri). Pengguna
+         dianggap online
+         bila terakhir_online masih dalam 2 menit terakhir;
+         menutup aplikasi/website langsung menandainya
+         offline, dan tanpa pembaruan titiknya hilang
+         sendiri. Titik merah menempel di pojok foto profil
+         pengguna lain di Cari Teman, Pengguna di Sekitar,
+         daftar percakapan + kepala ruang chat Pesan, dan
+         status Beranda Lingga. Pengguna yang menyembunyikan
+         profil tidak ditandai online ke orang lain (barisnya
+         tidak terbaca orang lain + disaring di sini), dan
+         titik tidak tampil untuk diri sendiri. Yang dibaca
+         orang lain hanya id pengguna yang sedang online
+         (RPC pengguna_online), bukan lokasi persis atau
+         data pribadi tambahan. Sebelum SQL
+         tanda online dijalankan admin, semua permintaan di
+         sini gagal diam-diam: titik cukup tidak tampil dan
+         website tetap rapi tanpa pesan error. */
+      window.OnlineLingga = (function () {
+        var URL_SB = "https://smxfuaaztwbrimvradex.supabase.co";
+        var KEY_SB = "sb_publishable_BhnWG2HAPsK7n3bxXise_g_9Ieo0Mz7";
+        var online = {}; /* id -> true */
+        function sesi() {
+          try {
+            return JSON.parse(window.localStorage
+              .getItem("linggakepri-sesi") || "null");
+          } catch (e) { return null; }
+        }
+        function idSaya() {
+          var s = sesi();
+          return (s && s.user && s.user.id) || "";
+        }
+        /* Bungkus foto profil + titik merah di pojoknya.
+           Mengembalikan pembungkus untuk dipasang pemanggil;
+           bila foto sudah di halaman, pembungkus disisipkan
+           di tempat foto itu. Aman dipanggil ulang untuk
+           foto yang sama (id pengguna diperbarui). */
+        function pasang(foto, id) {
+          if (!foto) return foto;
+          var bungkus = foto.parentNode &&
+            foto.parentNode.classList &&
+            foto.parentNode.classList.contains("foto-online-bungkus")
+            ? foto.parentNode : null;
+          if (!bungkus) {
+            bungkus = document.createElement("span");
+            bungkus.className = "foto-online-bungkus";
+            if (foto.parentNode) {
+              foto.parentNode.insertBefore(bungkus, foto);
+            }
+            bungkus.appendChild(foto);
+            var titik = document.createElement("span");
+            titik.className = "titik-online";
+            titik.setAttribute("aria-hidden", "true");
+            titik.title = "Sedang online";
+            titik.hidden = true;
+            bungkus.appendChild(titik);
+          }
+          bungkus.setAttribute("data-online-id",
+            typeof id === "string" ? id : "");
+          segarkanTitik(bungkus);
+          return bungkus;
+        }
+        function segarkanTitik(bungkus) {
+          var id = bungkus.getAttribute("data-online-id") || "";
+          var titik = bungkus.querySelector(".titik-online");
+          if (titik) {
+            titik.hidden = !(id && id !== idSaya() && online[id]);
+          }
+        }
+        function segarkanSemua() {
+          document.querySelectorAll(".foto-online-bungkus")
+            .forEach(segarkanTitik);
+        }
+        /* Tandai diri sendiri online (atau offline saat
+           aplikasi ditutup) lewat RPC server: fungsi hanya
+           mengubah baris auth.uid() pemanggil, jadi tidak
+           bisa menandai orang lain. */
+        function tandai(aktif) {
+          var s = sesi();
+          if (!s || !s.user || !s.user.id || !s.access_token) return;
+          try {
+            fetch(URL_SB + "/rest/v1/rpc/" +
+              (aktif ? "tandai_online" : "tandai_offline"), {
+              method: "POST",
+              headers: {
+                "apikey": KEY_SB,
+                "Authorization": "Bearer " + s.access_token,
+                "Content-Type": "application/json"
+              },
+              body: "{}",
+              keepalive: !aktif
+            }).catch(function () { /* SQL belum jalan: abaikan */ });
+          } catch (e) { /* abaikan */ }
+        }
+        /* Ambil id pengguna yang sedang online dari RPC
+           pengguna_online (server menyaring yang terakhir
+           online dalam 2 menit dan tidak menyembunyikan
+           profil; hanya id yang dikembalikan). */
+        function muatOnline() {
+          var s = sesi();
+          return fetch(URL_SB + "/rest/v1/rpc/pengguna_online", {
+            method: "POST",
+            headers: {
+              "apikey": KEY_SB,
+              "Authorization": "Bearer " +
+                ((s && s.access_token) || KEY_SB),
+              "Content-Type": "application/json"
+            },
+            body: "{}"
+          }).then(function (res) {
+            if (!res.ok) throw new Error("online " + res.status);
+            return res.json();
+          }).then(function (data) {
+            if (!Array.isArray(data)) return;
+            var baru = {};
+            data.forEach(function (b) {
+              var id = typeof b === "string" ? b : (b && b.id);
+              if (id) baru[id] = true;
+            });
+            online = baru;
+            segarkanSemua();
+          }).catch(function () {
+            /* RPC belum ada / offline: titik tidak tampil. */
+            online = {};
+            segarkanSemua();
+          });
+        }
+        function detak() {
+          if (document.hidden) return;
+          tandai(true);
+          muatOnline();
+        }
+        detak();
+        window.setInterval(detak, 30000);
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) tandai(false);
+          else detak();
+        });
+        window.addEventListener("pagehide", function () {
+          tandai(false);
+        });
+        document.addEventListener("halaman-login", detak);
+        window.addEventListener("storage", detak);
+        return { pasang: pasang, segarkan: detak };
+      })();
+    </script>
+    <script>
       /* Halaman Cari Teman (#cari-teman): daftar profil publik
          dari tabel Supabase profil_publik lewat REST
          GET /rest/v1/profil_publik kolom publik saja (tanpa lat/lng)
@@ -11066,6 +11233,11 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           tujuan.nama = nama;
           isiFoto(kotak.querySelector("[data-profil-foto]"),
             baris, nama);
+          if (window.OnlineLingga) {
+            window.OnlineLingga.pasang(
+              kotak.querySelector("[data-profil-foto]"),
+              teks(baris.id));
+          }
           var namaEl = kotak.querySelector("[data-profil-nama]");
           namaEl.textContent = nama;
           var lokasi = lokasiTeman(baris);
@@ -11150,7 +11322,9 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           foto.addEventListener("click", function () {
             bukaProfil(baris, labelTambahan, sumber, foto);
           });
-          atas.appendChild(foto);
+          atas.appendChild(window.OnlineLingga
+            ? window.OnlineLingga.pasang(foto, teks(baris.id))
+            : foto);
           var kepala = document.createElement("div");
           kepala.className = "teman-kepala";
           var judul = document.createElement("h3");
@@ -13299,7 +13473,9 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
               foto.textContent =
                 (nama.charAt(0) || "?").toUpperCase();
             }
-            kepala.appendChild(foto);
+            kepala.appendChild(window.OnlineLingga
+              ? window.OnlineLingga.pasang(foto, permintaan.id)
+              : foto);
             var kepalaTeks = document.createElement("div");
             var namaEl = document.createElement("h3");
             namaEl.className = "percakapan-nama";
@@ -13327,7 +13503,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
            dari muatPesan). Mengetuk baris membuka ruang chat
            berdua; tombol kembali di kepala ruang chat
            mengembalikan ke daftar. */
-        function buatFotoPercakapan(nama, foto) {
+        function buatFotoPercakapan(nama, foto, id) {
           var el = document.createElement("span");
           el.className = "percakapan-foto";
           el.setAttribute("aria-hidden", "true");
@@ -13341,7 +13517,8 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             el.textContent =
               (String(nama || "").charAt(0) || "?").toUpperCase();
           }
-          return el;
+          return window.OnlineLingga
+            ? window.OnlineLingga.pasang(el, id || "") : el;
         }
         /* Jumlah pesan masuk yang belum dibaca di satu
            percakapan: yang lebih baru dari batas kunjungan
@@ -13372,7 +13549,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           baris.type = "button";
           baris.className = "percakapan-baris";
           baris.appendChild(buatFotoPercakapan(
-            percakapan.nama, percakapan.foto));
+            percakapan.nama, percakapan.foto, percakapan.id));
           var terakhir =
             percakapan.pesan[percakapan.pesan.length - 1];
           var belum = hitungBelumDibaca(percakapan, idSaya);
@@ -13478,6 +13655,9 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           } else {
             fotoChat.textContent =
               (percakapan.nama.charAt(0) || "?").toUpperCase();
+          }
+          if (window.OnlineLingga) {
+            window.OnlineLingga.pasang(fotoChat, percakapan.id);
           }
           utasChat.textContent = "";
           var tanggalTerakhir = "";
@@ -16460,7 +16640,10 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
         function kartuStatus(st, infoSuka, komentar, idSaya) {
           var kartu = el("article", "bl-status");
           var atas = el("div", "bl-status-atas");
-          atas.appendChild(avatar(st.nama, st.foto_profil));
+          var fotoStatus = avatar(st.nama, st.foto_profil);
+          atas.appendChild(window.OnlineLingga
+            ? window.OnlineLingga.pasang(fotoStatus, st.pemilik_id)
+            : fotoStatus);
           var kepala = el("div", "bl-status-kepala");
           kepala.appendChild(el("p", "bl-nama", teks(st.nama) || "Pengguna Lingga"));
           var meta = el("p", "bl-meta");
