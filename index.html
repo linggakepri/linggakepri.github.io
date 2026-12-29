@@ -5814,12 +5814,12 @@ img,video,iframe,table{max-width:100%}
         })();
       </script>
 
-      <section id="beranda-lingga" class="bl-sec" aria-label="Beranda Lingga: status dan aktivitas teman selama 24 jam">
+      <section id="beranda-lingga" class="bl-sec" aria-label="Moment Hari Ini: moment seharian warga Lingga selama 24 jam, terlihat semua pengunjung">
         <div class="wrap">
           <article class="bl-kartu">
             <div class="bl-kepala">
-              <h2>Beranda Lingga</h2>
-              <span>Status teman &middot; hilang dalam 24 jam</span>
+              <h2>Moment Hari Ini</h2>
+              <span>Moment seharian &middot; hilang dalam 24 jam</span>
             </div>
             <div id="blFormWadah"></div>
             <p class="bl-pesan" id="blPesan" role="status" aria-live="polite"></p>
@@ -7503,8 +7503,8 @@ img,video,iframe,table{max-width:100%}
           <div class="pesan-kosong" id="pemberitahuanKosong" hidden>
             <p><strong>Belum ada pemberitahuan.</strong>
             Konfirmasi pertemanan, pengajuan pendaftaran,
-            serta suka dan komentar pada postingan Beranda
-            Lingga milikmu nanti tampil di sini.</p>
+            serta suka dan komentar pada Moment Hari Ini
+            milikmu nanti tampil di sini.</p>
           </div>
           </div>
           <div id="tampilanDaftarPesan">
@@ -10928,9 +10928,17 @@ img,video,iframe,table{max-width:100%}
            kedaluwarsa (401/403) disegarkan sekali memakai
            refresh_token lalu permintaan diulangi, sama seperti
            skrip Pesan. */
-        function denganToken(permintaan) {
+        function denganToken(permintaan, publik) {
           var sesi = bacaSesi();
-          if (!sesi) return Promise.resolve(null);
+          if (!sesi) {
+            /* Bacaan publik Moment Hari Ini: tamu memakai
+               publishable key; kirim/suka/komentar tidak pernah
+               lewat jalur ini. */
+            return publik
+              ? permintaan({ access_token: SUPABASE_KEY,
+                             user: { id: "" } })
+              : Promise.resolve(null);
+          }
           return permintaan(sesi).then(function (hasil) {
             if (!hasil || (hasil.status !== 401 &&
                 hasil.status !== 403) || !sesi.refresh_token) {
@@ -17363,14 +17371,19 @@ img,video,iframe,table{max-width:100%}
 })();
 </script>
     <script>
-      /* Beranda Lingga: status/aktivitas teman 24 jam, tepat di
-         atas widget cuaca. Status hanya dilihat pemilik dan teman
-         yang pertemanannya disetujui (ditegakkan RLS Supabase pada
-         tabel status_beranda, status_like, status_komentar).
-         Status kedaluwarsa disaring saat tampil dan dibersihkan
-         dari database lewat RPC bersihkan_status_kedaluwarsa
-         setiap feed dimuat (+ jadwal pg_cron dari SQL admin).
-         Sebelum SQL admin dijalankan, tampil pesan jujur. */
+      /* Moment Hari Ini: beranda media sosial versi ringan
+         untuk berbagi moment seharian, tepat di atas widget
+         cuaca. Moment terlihat SEMUA pengunjung termasuk yang
+         belum login (ditegakkan RLS Supabase pada tabel
+         status_beranda, status_like, status_komentar); profil
+         yang disembunyikan momentnya tidak tampil ke orang
+         lain. Mengirim moment, menyukai, dan berkomentar tetap
+         harus login; identitas penyuka tidak pernah tampil,
+         hanya jumlahnya. Moment kedaluwarsa disaring saat
+         tampil dan dibersihkan dari database lewat RPC
+         bersihkan_status_kedaluwarsa setiap feed dimuat
+         (+ jadwal pg_cron dari SQL admin). Sebelum SQL moment
+         publik dijalankan admin, tamu melihat pesan jujur. */
       (function () {
         var SUPABASE_URL = "https://smxfuaaztwbrimvradex.supabase.co";
         var SUPABASE_KEY = "sb_publishable_BhnWG2HAPsK7n3bxXise_g_9Ieo0Mz7";
@@ -17489,14 +17502,13 @@ img,video,iframe,table{max-width:100%}
           if (!sesi) {
             var p = el("p", "bl-login");
             p.appendChild(document.createTextNode(
-              "Masuk dulu untuk update status dan melihat status temanmu. "));
+              "Lihat moment hari ini dari warga Lingga. " +
+              "Masuk untuk membagikan momentmu, menyukai, " +
+              "dan berkomentar. "));
             var a = el("a", "", "Login di sini");
             a.href = "#login";
             p.appendChild(a);
             wadahForm.appendChild(p);
-            daftar.textContent = "";
-            pesan.textContent = "";
-            idTerakhir = "";
             return;
           }
           var form = el("form", "bl-form");
@@ -17514,10 +17526,10 @@ img,video,iframe,table{max-width:100%}
           }
           area.addEventListener("input", sesuaikanPil);
           area.placeholder = "Apa yg anda pikirkan?";
-          area.setAttribute("aria-label", "Tulis update status atau aktivitasmu");
+          area.setAttribute("aria-label", "Tulis momentmu hari ini");
           var pratinjau = el("div", "bl-pratinjau");
           var imgPratinjau = document.createElement("img");
-          imgPratinjau.alt = "Pratinjau foto status";
+          imgPratinjau.alt = "Pratinjau foto moment";
           var hapusFoto = el("button", "", "Hapus foto");
           hapusFoto.type = "button";
           hapusFoto.addEventListener("click", function () {
@@ -17533,24 +17545,24 @@ img,video,iframe,table{max-width:100%}
           berkas.type = "file";
           berkas.accept = "image/*";
           berkas.hidden = true;
-          berkas.setAttribute("aria-label", "Upload foto status");
+          berkas.setAttribute("aria-label", "Upload foto moment");
           var tombolFoto = el("button", "bl-btn");
           tombolFoto.type = "button";
           tombolFoto.innerHTML = IKON_UNGGAH;
           tombolFoto.appendChild(document.createTextNode("Unggah"));
-          tombolFoto.setAttribute("aria-label", "Unggah foto status dari galeri");
+          tombolFoto.setAttribute("aria-label", "Unggah foto moment dari galeri");
           tombolFoto.addEventListener("click", function () { berkas.click(); });
           var berkasKamera = document.createElement("input");
           berkasKamera.type = "file";
           berkasKamera.accept = "image/*";
           berkasKamera.setAttribute("capture", "environment");
           berkasKamera.hidden = true;
-          berkasKamera.setAttribute("aria-label", "Ambil foto status dengan kamera");
+          berkasKamera.setAttribute("aria-label", "Ambil foto moment dengan kamera");
           var tombolKamera = el("button", "bl-btn");
           tombolKamera.type = "button";
           tombolKamera.innerHTML = IKON_FOTO;
           tombolKamera.appendChild(document.createTextNode("Kamera"));
-          tombolKamera.setAttribute("aria-label", "Ambil foto status langsung dengan kamera HP");
+          tombolKamera.setAttribute("aria-label", "Ambil foto moment langsung dengan kamera HP");
           tombolKamera.addEventListener("click", function () { berkasKamera.click(); });
           function prosesFotoStatus(input) {
             var f = input.files && input.files[0];
@@ -17617,7 +17629,7 @@ img,video,iframe,table{max-width:100%}
               }, { timeout: 8000, maximumAge: 60000 });
             });
           }
-          var kirim = el("button", "bl-btn bl-btn-kirim", "Kirim Status");
+          var kirim = el("button", "bl-btn bl-btn-kirim", "Kirim");
           kirim.type = "submit";
           baris.appendChild(kirim);
           /* Gaya mengikuti contoh Firdaus: foto profil di kiri,
@@ -17632,7 +17644,7 @@ img,video,iframe,table{max-width:100%}
           tombolIkonFoto.type = "button";
           tombolIkonFoto.innerHTML = IKON_GAMBAR;
           tombolIkonFoto.setAttribute("aria-label",
-            "Tambahkan foto status");
+            "Tambahkan foto moment");
           tombolIkonFoto.setAttribute("aria-expanded", "false");
           tombolIkonFoto.addEventListener("click", function () {
             menuFoto.hidden = !menuFoto.hidden;
@@ -17706,7 +17718,7 @@ img,video,iframe,table{max-width:100%}
             }).then(function (hasil) {
               sedangKirim = false;
               kirim.disabled = false;
-              kirim.textContent = "Kirim Status";
+              kirim.textContent = "Kirim";
               if (hasil && hasil.ok) {
                 area.value = "";
                 sesuaikanPil();
@@ -17714,18 +17726,18 @@ img,video,iframe,table{max-width:100%}
                 pratinjau.classList.remove("tampil");
                 berkas.value = "";
                 berkasKamera.value = "";
-                pesan.textContent = "Status terkirim. Temanmu bisa melihatnya selama 24 jam.";
+                pesan.textContent = "Moment terkirim. Semua pengunjung bisa melihatnya selama 24 jam.";
                 muatFeed(true);
               } else if (tabelBelumAda(hasil)) {
-                pesan.textContent = "Beranda Lingga segera aktif setelah admin mengaktifkannya di database.";
+                pesan.textContent = "Moment Hari Ini segera aktif setelah admin mengaktifkannya di database.";
               } else {
-                pesan.textContent = "Status belum bisa dikirim. Periksa koneksi internetmu, lalu coba lagi.";
+                pesan.textContent = "Moment belum bisa dikirim. Periksa koneksi internetmu, lalu coba lagi.";
               }
             }).catch(function () {
               sedangKirim = false;
               kirim.disabled = false;
-              kirim.textContent = "Kirim Status";
-              pesan.textContent = "Status belum bisa dikirim. Periksa koneksi internetmu, lalu coba lagi.";
+              kirim.textContent = "Kirim";
+              pesan.textContent = "Moment belum bisa dikirim. Periksa koneksi internetmu, lalu coba lagi.";
             });
             });
           });
@@ -17783,7 +17795,7 @@ img,video,iframe,table{max-width:100%}
                   encodeURIComponent(st.id), { method: "DELETE" }, s.access_token);
               }).then(function (hasil) {
                 if (hasil && hasil.ok) { kartu.remove(); }
-                else { hapus.disabled = false; pesan.textContent = "Status belum bisa dihapus. Coba lagi ya."; }
+                else { hapus.disabled = false; pesan.textContent = "Moment belum bisa dihapus. Coba lagi ya."; }
               }).catch(function () { hapus.disabled = false; });
             });
             atas.appendChild(hapus);
@@ -17794,7 +17806,7 @@ img,video,iframe,table{max-width:100%}
             var foto = document.createElement("img");
             foto.className = "bl-foto";
             foto.src = st.foto;
-            foto.alt = "Foto status " + (teks(st.nama) || "teman");
+            foto.alt = "Foto moment " + (teks(st.nama) || "warga Lingga");
             foto.loading = "lazy";
             kartu.appendChild(foto);
           }
@@ -17813,6 +17825,7 @@ img,video,iframe,table{max-width:100%}
           }
           labelSuka();
           tombolSuka.addEventListener("click", function () {
+            if (!idSaya) { window.location.hash = "#login"; return; }
             tombolSuka.disabled = true;
             var janji = sayaSuka
               ? denganToken(function (s) {
@@ -17871,6 +17884,22 @@ img,video,iframe,table{max-width:100%}
             labelKomentar();
           }
           gambarKomentar();
+          if (!idSaya) {
+            /* Komentar terlihat publik, menulisnya harus login. */
+            var ajakanKomentar = el("p", "bl-login");
+            ajakanKomentar.appendChild(document.createTextNode(
+              "Masuk untuk berkomentar. "));
+            var tautanMasuk = el("a", "", "Login di sini");
+            tautanMasuk.href = "#login";
+            ajakanKomentar.appendChild(tautanMasuk);
+            wadahKomentar.appendChild(daftarKomentar);
+            wadahKomentar.appendChild(ajakanKomentar);
+            tombolKomentar.addEventListener("click", function () {
+              wadahKomentar.classList.toggle("tampil");
+            });
+            kartu.appendChild(wadahKomentar);
+            return kartu;
+          }
           var formKomentar = el("form", "bl-komentar-form");
           var masukan = document.createElement("input");
           masukan.maxLength = 300;
@@ -17920,30 +17949,29 @@ img,video,iframe,table{max-width:100%}
 
         function muatFeed(paksa) {
           var sesi = bacaSesi();
-          if (!sesi) return;
-          var saya = sesi.user.id;
-          /* Bersihkan status kedaluwarsa dari database, abaikan gagal. */
+          var saya = sesi ? sesi.user.id : "";
+          /* Bersihkan moment kedaluwarsa dari database, abaikan gagal. */
           denganToken(function (s) {
             return panggil("/rest/v1/rpc/bersihkan_status_kedaluwarsa", {
               method: "POST",
               kepala: { "Content-Type": "application/json" },
               body: {}
             }, s.access_token);
-          }).catch(function () {});
+          }, true).catch(function () {});
           denganToken(function (s) {
             return panggil("/rest/v1/status_beranda?select=" +
               "id,pemilik_id,nama,foto_profil,teks,foto,lokasi,dibuat,kedaluwarsa" +
               "&kedaluwarsa=gt." + encodeURIComponent(new Date().toISOString()) +
               "&order=dibuat.desc&limit=30", null, s.access_token);
-          }).then(function (hasil) {
+          }, true).then(function (hasil) {
             if (idTerakhir !== saya) return;
             if (hasil && hasil.ok && Array.isArray(hasil.data)) {
               var status = hasil.data;
               if (!status.length) {
                 daftar.textContent = "";
-                pesan.textContent = "Belum ada status dari temanmu. " +
-                  "Update aktivitasmu hari ini, teman yang sudah " +
-                  "saling berteman bisa melihatnya selama 24 jam.";
+                pesan.textContent = "Belum ada moment hari ini. " +
+                  "Bagikan momentmu, semua pengunjung bisa " +
+                  "melihatnya selama 24 jam.";
                 return;
               }
               var ids = status.map(function (st) { return st.id; }).join(",");
@@ -17959,7 +17987,7 @@ img,video,iframe,table{max-width:100%}
                   kepala: { "Content-Type": "application/json" },
                   body: { status_ids: status.map(function (st) { return st.id; }) }
                 }, s.access_token);
-              }).then(function (hasilRpc) {
+              }, true).then(function (hasilRpc) {
                 if (hasilRpc && hasilRpc.ok && Array.isArray(hasilRpc.data)) {
                   var peta = {};
                   hasilRpc.data.forEach(function (r) {
@@ -18003,7 +18031,7 @@ img,video,iframe,table{max-width:100%}
                   return panggil("/rest/v1/status_komentar?select=" +
                     "id,status_id,pengguna_id,nama,foto_profil,teks,dibuat&" +
                     saring + "&order=dibuat.asc", null, s.access_token);
-                })
+                }, true)
               ]).then(function (hasilLain) {
                 if (idTerakhir !== saya) return;
                 var petaSuka = hasilLain[0] || {};
@@ -18021,11 +18049,14 @@ img,video,iframe,table{max-width:100%}
             }
             daftar.textContent = "";
             pesan.textContent = tabelBelumAda(hasil)
-              ? "Beranda Lingga segera aktif setelah admin mengaktifkannya di database."
-              : "Status teman belum bisa dimuat. Periksa koneksi internetmu, lalu muat ulang halaman ini.";
+              ? "Moment Hari Ini segera aktif setelah admin mengaktifkannya di database."
+              : (!saya && hasil &&
+                 (hasil.status === 401 || hasil.status === 403))
+                ? "Moment Hari Ini akan tampil di sini. Masuk dulu untuk membagikan momentmu hari ini."
+                : "Moment belum bisa dimuat. Periksa koneksi internetmu, lalu muat ulang halaman ini.";
           }).catch(function () {
             if (idTerakhir !== saya) return;
-            pesan.textContent = "Status teman belum bisa dimuat. Periksa koneksi internetmu, lalu muat ulang halaman ini.";
+            pesan.textContent = "Moment belum bisa dimuat. Periksa koneksi internetmu, lalu muat ulang halaman ini.";
           });
         }
 
@@ -18035,17 +18066,17 @@ img,video,iframe,table{max-width:100%}
           if (id === idTerakhir && wadahForm.firstChild) return;
           idTerakhir = id;
           gambarForm();
-          if (id) muatFeed(true);
+          muatFeed(true);
         }
         segarkan();
         document.addEventListener("halaman-login", segarkan);
         document.addEventListener("pertemanan-berubah", function () {
-          if (bacaSesi()) muatFeed(true);
+          muatFeed(true);
         });
         window.addEventListener("storage", segarkan);
         window.setInterval(function () {
           segarkan();
-          if (!document.hidden && bacaSesi() &&
+          if (!document.hidden &&
               (!window.location.hash || window.location.hash === "#atas" ||
                window.location.hash === "#beranda-lingga")) {
             muatFeed(false);
