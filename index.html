@@ -2916,7 +2916,7 @@
         /* Saat halaman digulir, panel menyusut jadi bar ikon mini
            satu baris (8 ikon saja) supaya isi halaman lega;
            kembali ke atas, grid menu tampil lagi. */
-        .menu-mengambang.panel-mini .menu-mengambang-baris{grid-template-columns:repeat(10,1fr)}
+        .menu-mengambang.panel-mini .menu-mengambang-baris{grid-template-columns:repeat(12,1fr)}
         .menu-mengambang.panel-mini .menu-mengambang-baris .menu-mengambang-item{
           min-height:42px;padding:4px 0;font-size:0;gap:0;border-radius:12px;
         }
@@ -5205,6 +5205,15 @@ footer{border-top:1px solid var(--emas-tipis)}
 .lowongan-kosong{background:var(--kaca);border:1px dashed var(--emas-tipis);border-radius:18px;padding:20px 16px;color:var(--muted);font-size:15px;line-height:1.6}
 .lowongan-kosong strong{color:var(--ink)}
 
+/* Pakaian (jual beli pakaian): rangka sama seperti Lowongan
+   Pekerjaan/Jual Beli Kendaraan, ikon kaos garis emas. */
+.pakaian-mengambang .ikon-minimal,.nav-pakaian .ikon-minimal{color:var(--emas-terang)}
+.pakaian-foto{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:0 0 12px}
+.pakaian-harga{margin:4px 0 0;color:var(--emas-terang);font-weight:800;font-size:17px}
+.btn-beli-pakaian{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#1faa55;color:#fff;font-weight:800;font-size:14.5px;text-decoration:none;padding:11px 18px;border-radius:999px}
+.btn-beli-pakaian:hover{filter:brightness(1.12)}
+.btn-beli-pakaian:focus-visible{outline:3px solid var(--emas);outline-offset:3px}
+
 
 /* Sembunyikan Profil */
 .sembunyi-saya{margin-top:10px}
@@ -5384,7 +5393,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           "#pesan-ojek-laut", "#rental-kendaraan", "#penginapan",
           "#oleh-oleh-khas-lingga", "#jasa-tukang-bangunan",
           "#jasa-angkutan", "#jual-beli-kendaraan", "#kafe-and-resto",
-          "#cari-teman", "#pengguna-sekitar", "#lowongan-pekerjaan",
+          "#cari-teman", "#pengguna-sekitar", "#lowongan-pekerjaan", "#pakaian",
           "#pesan", "#inbox", "#login", "#masuk", "#daftar", "#scan", "#scan-qr"];
         window.addEventListener("hashchange", function () {
           if (halaman.indexOf(window.location.hash) === -1) return;
@@ -5465,6 +5474,10 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="15" width="36" height="26" rx="4"/><path d="M17 15v-3a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v3"/><path d="M6 26h36"/><path d="M21 26v4h6v-4"/></svg>
             Lowongan Pekerjaan
           </a>
+          <a class="nav-pakaian" id="navPakaian" href="#pakaian" aria-label="Buka halaman Pakaian: jual beli pakaian di Kabupaten Lingga">
+            <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 12l3 7 4-2v20h20V17l4 2 3-7-10-5Q24 15 17 7Z"/></svg>
+            Pakaian
+          </a>
         </nav>
       </div>
     </header>
@@ -5533,6 +5546,10 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="15" width="36" height="26" rx="4"/><path d="M17 15v-3a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v3"/><path d="M6 26h36"/><path d="M21 26v4h6v-4"/></svg>
           Lowongan Pekerjaan
         </a>
+        <a class="menu-mengambang-item pakaian-mengambang" id="pakaianMengambang" href="#pakaian" aria-label="Buka halaman Pakaian: jual beli pakaian di Kabupaten Lingga">
+          <svg class="ikon-minimal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 12l3 7 4-2v20h20V17l4 2 3-7-10-5Q24 15 17 7Z"/></svg>
+          Pakaian
+        </a>
       </div>
     </nav>
 
@@ -5565,6 +5582,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
         <button class="cari-chip" type="button" data-cari="cari teman">Cari teman</button>
         <button class="cari-chip" type="button" data-cari="pengguna di sekitar">Pengguna di sekitar</button>
         <button class="cari-chip" type="button" data-cari="lowongan pekerjaan">Lowongan pekerjaan</button>
+        <button class="cari-chip" type="button" data-cari="pakaian">Pakaian</button>
       </div>
       <ul class="cari-hasil" id="hasilCari"></ul>
     </div>
@@ -7337,6 +7355,20 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           <div class="lowongan-grid" id="daftarLowongan"></div>
         </div>
       </div>
+      <div class="ojek-page lowongan-page pakaian-page" id="halamanPakaian" hidden>
+        <div class="wrap">
+          <div class="lowongan-atas">
+            <h1 class="lowongan-judul" id="pakaianJudul" tabindex="-1">Jual Beli <span class="accent">Pakaian</span></h1>
+            <a class="btn-pasang-lowongan" href="https://wa.me/6282169886856?text=Halo%20admin%2C%20saya%20mau%20pasang%20iklan%20jual%20pakaian%20gratis%20di%20halaman%20Pakaian%20website%20Kabupaten%20Lingga%20Kepulauan%20Riau.%0ANama%20pakaian%3A%20%0AUkuran%3A%20%0AKondisi%3A%20%0AHarga%3A%20%0AAlamat%3A%20%0AFoto%20pakaian%20saya%20kirim%20setelah%20pesan%20ini." target="_blank" rel="noopener" aria-label="Jual pakaian gratis lewat WhatsApp admin">Jual Pakaian</a>
+          </div>
+          <form class="lowongan-cari" id="formCariPakaian" role="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="inputCariPakaian" type="search" placeholder="Cari pakaian, ukuran, atau alamat…" aria-label="Cari pakaian yang dijual berdasarkan nama pakaian, ukuran, kondisi, atau alamat" autocomplete="off">
+          </form>
+          <p class="lowongan-status" id="statusPakaian" role="status" aria-live="polite"></p>
+          <div class="lowongan-grid" id="daftarPakaian"></div>
+        </div>
+      </div>
       <div class="ojek-page pesan-page" id="halamanPesan" hidden>
       <div class="wrap">
         
@@ -8200,6 +8232,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
         var halamanCariTeman = document.getElementById("halamanCariTeman");
         var halamanPenggunaSekitar = document.getElementById("halamanPenggunaSekitar");
         var halamanLowongan = document.getElementById("halamanLowongan");
+        var halamanPakaian = document.getElementById("halamanPakaian");
         var halamanPesan = document.getElementById("halamanPesan");
         var halamanLogin = document.getElementById("halamanLogin");
         var halamanScan = document.getElementById("halamanScan");
@@ -8214,6 +8247,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
         var navCariTeman = document.getElementById("navCariTeman");
         var navPenggunaSekitar = document.getElementById("navPenggunaSekitar");
         var navLowongan = document.getElementById("navLowongan");
+        var navPakaian = document.getElementById("navPakaian");
         var navPesan = document.getElementById("navPesan");
         var navLogin = document.getElementById("navLogin");
         var olehMengambang = document.getElementById("olehMengambang");
@@ -8227,6 +8261,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
         var cariTemanMengambang = document.getElementById("cariTemanMengambang");
         var penggunaSekitarMengambang = document.getElementById("penggunaSekitarMengambang");
         var lowonganMengambang = document.getElementById("lowonganMengambang");
+        var pakaianMengambang = document.getElementById("pakaianMengambang");
         var pesanMengambang = document.getElementById("pesanMengambang");
         var panelOjekDarat = document.getElementById("panelOjekDarat");
         var panelOjekLaut = document.getElementById("panelOjekLaut");
@@ -8276,6 +8311,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           var keCariTeman = hash === "#cari-teman";
           var kePenggunaSekitar = hash === "#pengguna-sekitar";
           var keLowongan = hash === "#lowongan-pekerjaan" || hash === "#lowongan-kerja" || hash === "#loker";
+          var kePakaian = hash === "#pakaian" || hash === "#jual-pakaian" || hash === "#baju";
           var kePesan = hash === "#pesan" || hash === "#inbox";
           var keLogin = hash === "#login" || hash === "#masuk" || hash === "#daftar";
           var keScan = hash === "#scan" || hash === "#scan-qr";
@@ -8303,6 +8339,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           halamanCariTeman.hidden = !keCariTeman;
           halamanPenggunaSekitar.hidden = !kePenggunaSekitar;
           halamanLowongan.hidden = !keLowongan;
+          halamanPakaian.hidden = !kePakaian;
           halamanPesan.hidden = !kePesan;
           halamanLogin.hidden = !keLogin;
           halamanScan.hidden = !keScan;
@@ -8370,7 +8407,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
                 }
               });
           }
-          beranda.hidden = keOleh || keOjek || kePenginapan || keRental || keTukang || keAngkutan || keJualBeli || keKafeResto || keCariTeman || kePenggunaSekitar || keLowongan || kePesan || keLogin || keScan;
+          beranda.hidden = keOleh || keOjek || kePenginapan || keRental || keTukang || keAngkutan || keJualBeli || keKafeResto || keCariTeman || kePenggunaSekitar || keLowongan || kePakaian || kePesan || keLogin || keScan;
           navOleh.toggleAttribute("aria-current", keOleh);
           if (keOleh) navOleh.setAttribute("aria-current", "page");
           olehMengambang.toggleAttribute("aria-current", keOleh);
@@ -8415,6 +8452,10 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           if (keLowongan) navLowongan.setAttribute("aria-current", "page");
           lowonganMengambang.toggleAttribute("aria-current", keLowongan);
           if (keLowongan) lowonganMengambang.setAttribute("aria-current", "page");
+          navPakaian.toggleAttribute("aria-current", kePakaian);
+          if (kePakaian) navPakaian.setAttribute("aria-current", "page");
+          pakaianMengambang.toggleAttribute("aria-current", kePakaian);
+          if (kePakaian) pakaianMengambang.setAttribute("aria-current", "page");
           navPesan.toggleAttribute("aria-current", kePesan);
           if (kePesan) navPesan.setAttribute("aria-current", "page");
           pesanMengambang.toggleAttribute("aria-current", kePesan);
@@ -8519,6 +8560,10 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             document.title = "Lowongan Pekerjaan — Kabupaten Lingga Kepulauan Riau";
             window.scrollTo(0, 0);
             if (!pertamaKali) document.getElementById("lowonganJudul").focus({ preventScroll: true });
+          } else if (kePakaian) {
+            document.title = "Pakaian — Jual Beli Pakaian Kabupaten Lingga Kepulauan Riau";
+            window.scrollTo(0, 0);
+            if (!pertamaKali) document.getElementById("pakaianJudul").focus({ preventScroll: true });
           } else if (kePesan) {
             document.title = "Pesan — Kabupaten Lingga Kepulauan Riau";
             document.dispatchEvent(new CustomEvent("halaman-pesan"));
@@ -8802,6 +8847,10 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
         });
 
 
+        tambahIndeks("Pakaian", "Jual Beli Pakaian", "",
+          "Jual beli pakaian di Kabupaten Lingga: daftar pakaian dijual dan jual pakaian gratis lewat WhatsApp admin.",
+          "pakaian jual beli pakaian baju kaos celana ukuran kondisi harga alamat jual pakaian beli pakaian",
+          "#pakaian", null);
         tambahIndeks("Lowongan Pekerjaan", "Pekerjaan", "",
           "Daftar lowongan pekerjaan di Kabupaten Lingga dan pasang lowongan gratis lewat WhatsApp admin.",
           "lowongan pekerjaan kerja loker cari kerja jabatan usaha gaji pasang lowongan",
@@ -17071,6 +17120,53 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
         '<p class="lowongan-meta">' + esc([l.kecamatan, l.alamat].filter(Boolean).join(" · ")) +
         (l.gaji ? '<br>Gaji: ' + esc(l.gaji) : '') +
         (l.syarat ? '<br>Syarat: ' + esc(l.syarat) : '') + '</p>' + wa + '</article>';
+    }).join("");
+  }
+  input.addEventListener("input", render);
+  if (form) form.addEventListener("submit", function (e) { e.preventDefault(); render(); });
+  render();
+})();
+</script>
+
+<script>
+/* Pakaian (jual beli pakaian): daftar nyata ditambah admin di array ini.
+   Kosong = belum ada pakaian dijual, tampil keadaan kosong jujur.
+   Pembeli yang berminat diarahkan ke WhatsApp admin, sama seperti
+   Jual Beli Kendaraan (tidak ada unggah mandiri penjual). */
+(function () {
+  var PAKAIAN = [];
+  var daftar = document.getElementById("daftarPakaian");
+  var status = document.getElementById("statusPakaian");
+  var input = document.getElementById("inputCariPakaian");
+  var form = document.getElementById("formCariPakaian");
+  if (!daftar || !status || !input) return;
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function render() {
+    var q = input.value.trim().toLowerCase();
+    var cocok = PAKAIAN.filter(function (p) {
+      return !q || [p.nama, p.ukuran, p.kondisi, p.harga, p.alamat].join(" ").toLowerCase().indexOf(q) !== -1;
+    });
+    if (!PAKAIAN.length) {
+      status.textContent = "";
+      daftar.innerHTML = '<div class="lowongan-kosong"><strong>Belum ada pakaian yang dijual.</strong><br>Punya pakaian yang mau dijual? Ketuk tombol <strong>Jual Pakaian</strong> di atas untuk memasang iklan gratis lewat WhatsApp admin.</div>';
+      return;
+    }
+    status.textContent = cocok.length ? ("Menampilkan " + cocok.length + " pakaian.") : "";
+    if (!cocok.length) {
+      daftar.innerHTML = '<div class="lowongan-kosong"><strong>Tidak ada pakaian yang cocok</strong> dengan pencarianmu. Coba kata lain, misalnya ukuran atau nama desa.</div>';
+      return;
+    }
+    daftar.innerHTML = cocok.map(function (p) {
+      var pesan = "Halo admin, saya berminat dengan pakaian " + p.nama +
+        (p.ukuran ? " ukuran " + p.ukuran : "") +
+        (p.harga ? " harga " + p.harga : "") +
+        " di halaman Pakaian website Kabupaten Lingga Kepulauan Riau. Masih tersedia?";
+      var foto = p.foto ? '<img class="pakaian-foto" src="' + esc(p.foto) + '" alt="Foto ' + esc(p.nama) + '" loading="lazy">' : '';
+      var meta = [p.ukuran ? "Ukuran: " + p.ukuran : "", p.kondisi ? "Kondisi: " + p.kondisi : "", p.alamat || ""].filter(Boolean).join("<br>");
+      return '<article class="lowongan-card pakaian-item">' + foto + '<h3>' + esc(p.nama) + '</h3>' +
+        (p.harga ? '<p class="pakaian-harga">' + esc(p.harga) + '</p>' : '') +
+        (meta ? '<p class="lowongan-meta">' + esc(meta).replace(/&lt;br&gt;/g, "<br>") + '</p>' : '') +
+        '<a class="btn-beli-pakaian" href="https://wa.me/6282169886856?text=' + encodeURIComponent(pesan) + '" target="_blank" rel="noopener">Berminat? Hubungi Admin</a></article>';
     }).join("");
   }
   input.addEventListener("input", render);
