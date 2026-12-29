@@ -5123,9 +5123,100 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
   .banner-iklan-aksi{padding-right:132px}
   .banner-iklan-gratis .btn-banner{width:100%}
 }
+
+/* ---------- ikon loading website ----------
+   Logo website berputar dengan tulisan "loading" dan titik
+   mengetik di bawahnya, tampil saat halaman sedang loading
+   (awal membuka dan pindah halaman). Hilang sendiri begitu
+   selesai, dengan batas waktu aman di skripnya. */
+.loading-website{
+  position:fixed;inset:0;z-index:200;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  background:radial-gradient(120% 90% at 50% 0%,#0a2e3d 0%,#051a26 55%,#03121c 100%);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .3s ease,visibility .3s ease;
+}
+.loading-website.tampil{opacity:1;visibility:visible;pointer-events:auto}
+.loading-website img{
+  width:92px;height:92px;aspect-ratio:1/1;object-fit:contain;border-radius:50%;
+  box-shadow:0 0 0 2px rgba(212,175,55,.75),0 10px 28px rgba(0,0,0,.45);
+  animation:loading-website-putar 1.6s linear infinite;
+}
+@keyframes loading-website-putar{to{transform:rotate(360deg)}}
+.loading-website .loading-teks{
+  color:#fff;font-size:17px;font-weight:600;letter-spacing:.14em;
+  text-transform:lowercase;line-height:1;
+}
+.loading-website .loading-titik span{opacity:0;animation:loading-titik-ketik 1.2s infinite}
+.loading-website .loading-titik span:nth-child(2){animation-delay:.2s}
+.loading-website .loading-titik span:nth-child(3){animation-delay:.4s}
+@keyframes loading-titik-ketik{0%,55%{opacity:0}25%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .loading-website{transition:none}
+  .loading-website img{animation:none}
+  .loading-website .loading-titik span{opacity:1;animation:none}
+}
 </style>
 </head>
   <body>
+    <div class="loading-website tampil" id="loading-website" role="status" aria-label="loading">
+      <img id="loading-website-logo" alt="" width="92" height="92" />
+      <div class="loading-teks">loading<span class="loading-titik"><span>.</span><span>.</span><span>.</span></span></div>
+    </div>
+    <script>
+      (function () {
+        var kotak = document.getElementById("loading-website");
+        if (!kotak) return;
+        /* Logo memakai ikon website yang sama dengan favicon,
+           tanpa menggandakan gambarnya di halaman. */
+        try {
+          var ikon = document.querySelector('link[rel="icon"]');
+          var logo = document.getElementById("loading-website-logo");
+          if (ikon && logo && ikon.href) logo.src = ikon.href;
+        } catch (e) {}
+        var timerSembunyi = null;
+        var mulaiTampil = Date.now();
+        function sembunyikan() {
+          if (timerSembunyi) { clearTimeout(timerSembunyi); timerSembunyi = null; }
+          kotak.classList.remove("tampil");
+        }
+        function tampilkan(maksimalMs) {
+          mulaiTampil = Date.now();
+          kotak.classList.add("tampil");
+          if (timerSembunyi) clearTimeout(timerSembunyi);
+          /* Batas waktu aman: loading tidak boleh menghalangi
+             halaman selamanya. */
+          timerSembunyi = setTimeout(sembunyikan, maksimalMs || 4000);
+        }
+        window.tampilkanLoadingWebsite = tampilkan;
+        window.sembunyikanLoadingWebsite = sembunyikan;
+        /* Awal membuka: hilang begitu halaman selesai dimuat,
+           tapi tampil sebentar supaya terlihat berputar. */
+        function selesaiAwal() {
+          var sisa = 650 - (Date.now() - mulaiTampil);
+          if (timerSembunyi) clearTimeout(timerSembunyi);
+          timerSembunyi = setTimeout(sembunyikan, Math.max(0, sisa));
+        }
+        if (document.readyState === "complete") selesaiAwal();
+        else window.addEventListener("load", selesaiAwal);
+        setTimeout(sembunyikan, 5000);
+        /* Pindah halaman (menu) yang memuat data: tampilkan
+           sebentar lalu hilang sendiri. Jangkar di halaman
+           yang sama tidak memicu loading. */
+        var halaman = ["#atas", "#pesan-ojek", "#pesan-ojek-mobil",
+          "#pesan-ojek-laut", "#rental-kendaraan", "#penginapan",
+          "#oleh-oleh-khas-lingga", "#jasa-tukang-bangunan",
+          "#jasa-angkutan", "#jual-beli-kendaraan", "#kafe-and-resto",
+          "#cari-teman", "#pengguna-sekitar", "#lowongan-pekerjaan",
+          "#pesan", "#inbox", "#login", "#masuk", "#daftar", "#scan", "#scan-qr"];
+        window.addEventListener("hashchange", function () {
+          if (halaman.indexOf(window.location.hash) === -1) return;
+          tampilkan(900);
+          if (timerSembunyi) clearTimeout(timerSembunyi);
+          timerSembunyi = setTimeout(sembunyikan, 650);
+        });
+      })();
+    </script>
     <header class="nav">
       <div class="wrap nav-in">
         <div class="brand-group">
