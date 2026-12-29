@@ -10654,7 +10654,8 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           return typeof nilai === "string" ? nilai.trim() : "";
         }
         /* Id pengguna yang sedang masuk (dari sesi Login yang
-           sama), untuk menandai kartu profil sendiri. */
+           sama), untuk menyembunyikan profil sendiri dari
+           daftar Cari Teman. */
         function idPenggunaMasuk() {
           try {
             var sesi = JSON.parse(
@@ -10936,43 +10937,58 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           var kataKata = normalisasi(inputCari ?
             inputCari.value : "").split(" ")
             .filter(function (kata) { return kata; });
-          var hasil = semuaTeman.filter(function (b) {
+          /* Profil sendiri tidak pernah tampil di daftar
+             Cari Teman (permintaan Firdaus): hanya pengguna
+             lain yang terlihat, termasuk di hasil pencarian
+             nama dan hitungan "Menampilkan X profil teman".
+             Profil sendiri tetap bisa dilihat dan diedit
+             lewat halaman Profil. */
+          var idSayaTeman = idPenggunaMasuk();
+          var daftarLain = semuaTeman.filter(function (b) {
+            return !idSayaTeman || teks(b.id) !== idSayaTeman;
+          });
+          var hasil = daftarLain.filter(function (b) {
             return cocokPencarian(b, kataKata);
           });
           daftar.textContent = "";
           hasil.forEach(function (b) {
             daftar.appendChild(buatKartu(b, null, "teman"));
           });
-          if (!semuaTeman.length) {
+          if (!daftarLain.length) {
             tag.textContent = "Belum ada yang terdaftar";
             tag.classList.add("ojek-tag-kosong");
             status.hidden = true;
             tidakDitemukan.hidden = true;
-            tampilKosong("<strong>Belum ada teman yang " +
+            tampilKosong(idSayaTeman
+              ? "<strong>Belum ada pengguna lain yang " +
+                "terdaftar.</strong> Profilmu sendiri tidak " +
+                "ditampilkan di daftar ini; lihat atau edit " +
+                "profilmu lewat menu <strong>Profil</strong>."
+              : "<strong>Belum ada teman yang " +
               "terdaftar.</strong> Jadilah yang pertama: masuk " +
               "ke akunmu, isi data profilmu, lalu ketuk " +
               "<strong>Simpan profil</strong> — profilmu akan " +
-              "tampil di sini.", false, true);
+              "tampil di sini.", false, !idSayaTeman);
             return;
           }
           kosong.hidden = true;
           status.hidden = false;
           if (kataKata.length) {
             tag.textContent = hasil.length + " dari " +
-              semuaTeman.length + " teman";
+              daftarLain.length + " teman";
             tag.classList.toggle("ojek-tag-kosong", !hasil.length);
             status.textContent = hasil.length
               ? "Menampilkan " + hasil.length + " dari " +
-                semuaTeman.length +
+                daftarLain.length +
                 " teman terdaftar yang cocok dengan pencarianmu."
               : "Tidak ada teman terdaftar yang cocok dengan " +
                 "pencarianmu.";
           } else {
-            tag.textContent = semuaTeman.length +
+            tag.textContent = daftarLain.length +
               " teman terdaftar";
             tag.classList.remove("ojek-tag-kosong");
             status.textContent = "Menampilkan " +
-              semuaTeman.length +
+              daftarLain.length +
               " profil teman di Kabupaten Lingga. Ketuk " +
               "Tambah Teman dulu; tombol Pesan aktif setelah " +
               "permintaan pertemananmu disetujui.";
@@ -11032,8 +11048,12 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
               var sesiSaya = null;
               try { sesiSaya = JSON.parse(window.localStorage.getItem("linggakepri-sesi") || "null"); } catch (e) { sesiSaya = null; }
               var idSayaCari = sesiSaya && sesiSaya.user ? sesiSaya.user.id : null;
+              /* Hanya pengguna lain: profil sendiri dan
+                 profil yang disembunyikan pemiliknya
+                 (Sembunyikan Profil) tidak masuk daftar. */
               var baris = hasil.data.filter(function (b) {
-                return b && typeof b === "object" && (!b.sembunyikan || b.id === idSayaCari);
+                return b && typeof b === "object" &&
+                  !b.sembunyikan && b.id !== idSayaCari;
               }).sort(function (a, b) {
                 return teks(a.nama).localeCompare(teks(b.nama), "id");
               });
