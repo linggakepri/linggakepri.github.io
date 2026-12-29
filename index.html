@@ -5332,11 +5332,24 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
 .iklan-warung-aksi a:focus-visible{outline:3px solid var(--emas);outline-offset:3px}
 @media (max-width:640px){
   /* Telepon di samping WhatsApp Pemesanan, satu baris
-     (permintaan Firdaus 2026-12-29) */
-  .iklan-warung-aksi{flex-direction:row;flex-wrap:nowrap;gap:8px}
-  .iklan-warung-aksi a{flex:1 1 0;min-width:0;padding:11px 8px;font-size:13.5px;gap:6px;white-space:nowrap}
-  .iklan-warung-wa{flex-grow:1.5}
-  .iklan-warung-aksi svg{width:17px;height:17px}
+     (permintaan Firdaus 2026-12-29). Teks dirapikan agar tetap
+     di dalam tombol dengan ruang napas: tombol WhatsApp lebih
+     lebar, Telepon lebih ramping, huruf dan ikon sedikit lebih
+     kecil. */
+  .iklan-warung-isi{padding:14px 14px 16px}
+  .iklan-warung-aksi{flex-direction:row;flex-wrap:nowrap;gap:7px}
+  .iklan-warung-aksi a{flex:1 1 0;min-width:0;padding:11px 10px;font-size:13px;letter-spacing:-.01em;gap:5px;white-space:nowrap}
+  .iklan-warung-wa{flex-grow:1.9}
+  .iklan-warung-aksi svg{width:16px;height:16px}
+}
+@media (max-width:380px){
+  /* HP sempit: ruang isi dirapatkan supaya teks tombol tetap
+     muat di dalam tombol dan tidak mepet tepi. */
+  .iklan-warung-isi{padding:12px 12px 14px}
+  .iklan-warung-aksi{gap:6px}
+  .iklan-warung-aksi a{padding:10px 7px;font-size:12px;gap:4px}
+  .iklan-warung-wa{flex-grow:2}
+  .iklan-warung-aksi svg{width:15px;height:15px}
 }
 
 /* Matikan pembesaran otomatis saat kolom form diketuk di HP
