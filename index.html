@@ -3874,17 +3874,29 @@
         width:21px;height:21px;flex:none;
       }
       /* Robot pencari berkaca pembesar (permintaan Firdaus):
-         tampil selagi data pengguna di sekitar dimuat setelah
-         tombol Cari Pengguna Di sekitarmu diketuk, hilang
+         setelah tombol Cari Pengguna Di sekitarmu diketuk,
+         robot tampil MENGAMBANG di tengah layar seperti
+         logo loading selama pencarian berjalan, lalu hilang
          sendiri begitu hasil/kosong/error tampil. */
       .robot-cari{
-        display:grid;justify-items:center;gap:6px;
-        margin:18px 0 6px;padding:20px 16px 16px;
-        background:var(--surface);border:1px solid var(--line);
-        border-radius:var(--radius);color:var(--emas,#d9b45b);
+        position:fixed;inset:0;z-index:190;
+        display:grid;place-content:center;justify-items:center;
+        gap:10px;padding:24px;text-align:center;
+        background:radial-gradient(120% 90% at 50% 0%,
+          rgba(10,46,61,.88) 0%,rgba(5,26,38,.92) 55%,
+          rgba(3,18,28,.94) 100%);
+        color:var(--emas,#d9b45b);
+        animation:robot-cari-masuk .35s ease both;
+      }
+      @keyframes robot-cari-masuk{
+        from{opacity:0}
+        to{opacity:1}
       }
       .robot-cari[hidden]{display:none}
-      .robot-cari svg{width:118px;height:118px;overflow:visible}
+      .robot-cari svg{
+        width:150px;height:150px;overflow:visible;
+        filter:drop-shadow(0 14px 30px rgba(0,0,0,.55));
+      }
       .robot-cari p{
         margin:0;color:#ffffff;font-size:15px;font-weight:700;
         text-align:center;
@@ -3924,6 +3936,7 @@
         100%{transform:scale(1.25);opacity:0}
       }
       @media (prefers-reduced-motion:reduce){
+        .robot-cari{animation:none}
         .robot-cari .robot-badan,.robot-cari .robot-lengan-kaca,
         .robot-cari .robot-mata,.robot-cari .robot-radar{
           animation:none;
@@ -4918,14 +4931,24 @@
         overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);
         white-space:nowrap;border:0;
       }
+      /* Slot iklan aktif menggantikan banner PASANG IKLAN
+         MURAH di posisi paling atas Beranda, jadi jarak
+         atasnya harus sama persis dengan banner: iklan
+         tetap berada di bawah panel menu utama dan tampil
+         utuh (foto + nama), tidak tertutup menu. Tanpa ini
+         iklan naik ke bawah panel saat banner disembunyikan
+         selama iklan aktif. */
       @media (max-width:1080px){
-        #atas .pasang-iklan-sec{padding-top:30px}
+        #atas .pasang-iklan-sec,
+        #atas [data-iklan-terbit]{padding-top:30px}
       }
       @media (max-width:640px){
-        #atas .pasang-iklan-sec{padding-top:274px}
+        #atas .pasang-iklan-sec,
+        #atas [data-iklan-terbit]{padding-top:274px}
       }
       @media (max-width:380px){
-        #atas .pasang-iklan-sec{padding-top:268px}
+        #atas .pasang-iklan-sec,
+        #atas [data-iklan-terbit]{padding-top:268px}
       }
 
       /* ---------- halaman Scan tanpa bar atas sama sekali ----------
@@ -7243,7 +7266,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           </button>
         </div>
 
-        <div class="tukang-daftar">
+        <div class="tukang-daftar" id="hasilSekitar" hidden>
           <div class="tukang-daftar-head">
             <h2>Di sekitarmu <span class="accent">(1 km)</span></h2>
             <span class="ojek-tag ojek-tag-kosong" id="sekitarTag">Menunggu lokasi</span>
@@ -11458,6 +11481,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
         var hapusPencarian =
           document.getElementById("temanHapusPencarian");
         var daftarSekitar = document.getElementById("daftarSekitar");
+        var hasilSekitar = document.getElementById("hasilSekitar");
         var statusSekitar = document.getElementById("statusSekitar");
         var tagSekitar = document.getElementById("sekitarTag");
         var kosongSekitar = document.getElementById("sekitarKosong");
@@ -12013,8 +12037,13 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
         }
         /* ---------- Pengguna di Sekitar (#pengguna-sekitar) ----------
            BUKAN sekecamatan: radius hanya 1 kilometer dari
-           lokasi GPS HP pengguna. Saat halaman dibuka, minta
-           izin lokasi (geolocation), simpan lat/lng sendiri ke
+           lokasi GPS HP pengguna. Halaman dibuka hanya
+           menampilkan tombol hijau Cari Pengguna Di
+           sekitarmu; daftar tidak langsung muncul dan GPS
+           tidak dicari otomatis. Setelah tombol itu diketuk,
+           robot berkaca pembesar tampil mengambang di tengah
+           layar selama pencarian, minta izin lokasi
+           (geolocation), simpan lat/lng sendiri ke
            profil_publik (kolom lat, lng), lalu server (RPC
            pengguna_sekitar) menghitung jarak haversine dan
            hanya mengembalikan yang <= 1 km beserta jaraknya —
@@ -12673,11 +12702,31 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             muatSekitar();
           }
         }
+        /* Halaman Pengguna di Sekitar dibuka lewat menu:
+           daftar TIDAK langsung tampil, hasil lama
+           dibersihkan, dan GPS tidak dicari otomatis. Yang
+           tampil hanya tombol hijau Cari Pengguna Di
+           sekitarmu; pengguna di sekitar baru muncul setelah
+           tombol itu diketuk. */
+        function resetSekitarAwal() {
+          muatUlangSekitar = false;
+          tampilRobotSekitar(false);
+          if (daftarSekitar) daftarSekitar.textContent = "";
+          if (kosongSekitar) kosongSekitar.hidden = true;
+          if (statusSekitar) statusSekitar.hidden = true;
+          if (tagSekitar) {
+            tagSekitar.textContent = "Menunggu lokasi";
+            tagSekitar.classList.add("ojek-tag-kosong");
+          }
+          if (hasilSekitar) hasilSekitar.hidden = true;
+        }
         function muatSekitar() {
           if (!daftarSekitar) return;
+          if (hasilSekitar) hasilSekitar.hidden = false;
           perbaruiStatusSayaSekitar();
           if (sedangMemuatSekitar) {
             muatUlangSekitar = true;
+            tampilRobotSekitar(true);
             return;
           }
           var sesi = sesiPengguna();
@@ -12957,13 +13006,17 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
         perbaruiStatusSayaSekitar();
         document.addEventListener("halaman-pengguna-sekitar",
           function () {
-            /* Masuk lagi lewat menu: tampilkan daftarnya,
-               bukan profil satu orang yang tadi dibuka. */
+            /* Masuk lewat menu: hanya tombol hijau Cari
+               Pengguna Di sekitarmu yang tampil. Daftar tidak
+               langsung muncul dan hasil lama dibersihkan;
+               pengguna di sekitar baru dicari setelah tombol
+               cari diketuk. Profil satu orang yang tadi
+               dibuka juga ditutup. */
             tutupProfil("sekitar");
-            muatSekitar();
+            resetSekitarAwal();
           });
         if (window.location.hash === "#pengguna-sekitar") {
-          muatSekitar();
+          resetSekitarAwal();
         }
 
         /* Form pencarian: mengetik langsung menyaring daftar
