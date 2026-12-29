@@ -4846,7 +4846,13 @@
       html.halaman-pesan-aktif .nav,
       html.halaman-pesan-aktif .menu-mengambang,
       html.halaman-pesan-aktif .cari-panel,
-      html.halaman-pesan-aktif .cari-latar{display:none !important}
+      html.halaman-pesan-aktif .cari-latar,
+      /* Tombol melayang WhatsApp/Telepon/Download APK (beserta
+         status unduhan APK-nya) juga disembunyikan di menu Pesan
+         dan ruang chat, permintaan Firdaus; di halaman lain
+         tampil seperti biasa. */
+      html.halaman-pesan-aktif .mengambang-kanan,
+      html.halaman-pesan-aktif .apk-status{display:none !important}
       /* Tanpa menu atas, daftar percakapan/ruang chat langsung
          naik ke atas; ruang atasnya cukup untuk jarak aman dari
          tepi layar, bukan lagi ruang panel menu melayang. */
