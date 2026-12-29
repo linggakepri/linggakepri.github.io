@@ -7699,6 +7699,7 @@ img,video,iframe,table{max-width:100%}
               <div class="lokasi-saya-teks">
                 <p class="lokasi-saya-judul"
                    id="judulLokasiSaya">Fitur pengguna sekitar di matikan</p>
+                <p class="sembunyi-kecil">Aktif secara bawaan untuk pengguna baru. Hidup: kamu terlihat di menu Pengguna di Sekitar dalam radius 1 km. Bisa dimatikan kapan saja di sini demi privasi dan kenyamananmu.</p>
                 <p class="lokasi-saya-status" id="statusLokasiSaya"
                    role="status" aria-live="polite" hidden>Mati.</p>
               </div>
@@ -12392,10 +12393,15 @@ img,video,iframe,table{max-width:100%}
            ikut dihapus. Membuka menu Pengguna di Sekitar saat
            saklar mati juga tidak menyimpan lokasinya.
            Pilihan saklar disimpan di localStorage per
-           pengguna, jadi pengguna lain yang masuk di HP yang
-           sama mulai dari mati. Tanpa izin lokasi saklar
-           dimatikan lagi (sekalian menghapus lat/lng) dengan
-           penjelasan. */
+           pengguna. Pengguna baru (belum pernah memilih)
+           hidup secara bawaan sesuai keputusan Firdaus;
+           ia tetap bisa mematikannya kapan saja di Profil
+           demi privasi dan kenyamanan, dan pilihan mati itu
+           tersimpan sehingga tidak dihidupkan lagi sendiri.
+           Pengguna lama yang sudah memilih mati tetap mati.
+           Tanpa izin lokasi saklar dimatikan lagi (sekalian
+           menghapus lat/lng) dengan penjelasan, jadi lokasi
+           tidak dibagikan tanpa izin. */
         var saklarLokasiSaya =
           document.getElementById("saklarLokasiSaya");
         var judulLokasiSaya =
@@ -12431,8 +12437,11 @@ img,video,iframe,table{max-width:100%}
 
         function lokasiAktifTersimpan(id) {
           try {
+            /* Belum pernah memilih (pengguna baru) = hidup
+               secara bawaan; hanya pilihan mati ("0") yang
+               membuat saklar mati. */
             return window.localStorage
-              .getItem(KUNCI_LOKASI_AKTIF + id) === "1";
+              .getItem(KUNCI_LOKASI_AKTIF + id) !== "0";
           } catch (e) { return false; }
         }
         function simpanPilihanLokasi(id, aktif) {
@@ -12463,9 +12472,10 @@ img,video,iframe,table{max-width:100%}
         /* Tombol kecil Hidupkan Saklar di halaman Pengguna
            di Sekitar: hanya tampil bila belum masuk atau
            saklar saya masih mati. Saklar utamanya tetap di
-           Profil (di bawah nama profil) dan tetap pilihan
-           pengguna — tidak otomatis hidup saat pertama
-           masuk. Pencarian radius 1 km tidak berubah. */
+           Profil (di bawah nama profil). Pengguna baru
+           hidup secara bawaan, tetapi tetap bisa
+           mematikannya kapan saja di Profil. Pencarian
+           radius 1 km tidak berubah. */
         function perbaruiStatusSayaSekitar() {
           if (!hidupkanSaklarSekitar) return;
           var sesi = sesiPengguna();
