@@ -5613,25 +5613,6 @@
         </nav>
 
         <div id="panelRentalMobil">
-        <div class="ojek-hero">
-          <div class="ojek-hero-judul">
-            <span class="logo-ojek-besar ikon-besar-wrap" aria-hidden="true"><svg class="ikon-minimal ikon-besar" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 19l3-8h10l4 8"/><path d="M5 19h23v10H5z"/><circle cx="11" cy="32" r="3.5"/><circle cx="22" cy="32" r="3.5"/><circle cx="31" cy="37" r="4.5"/><circle cx="43" cy="37" r="4.5"/><path d="M31 37l5-9h4l3 9"/><path d="M40 28l2-5h3"/><path d="M30 27h6"/></svg></span>
-            <h1 id="rentalMobilJudul" tabindex="-1">Rental Mobil di <span class="accent">Kabupaten Lingga</span></h1>
-          </div>
-          <p>
-            Butuh mobil untuk jalan-jalan atau keperluan keluarga? Pilih
-            <strong>daerahmu, Singkep atau Lingga</strong>, lalu ketuk tombol
-            WhatsApp rental mobil di daerah itu. Tanyakan <strong>mobil yang
-            tersedia</strong>, <strong>harga sewanya</strong>, dan
-            <strong>syaratnya</strong> (lepas kunci atau dengan sopir) langsung
-            ke rentalnya sebelum berangkat.
-          </p>
-          <ol class="ojek-langkah">
-            <li><b>1</b> Pilih daerahmu</li>
-            <li><b>2</b> Ketuk WhatsApp rentalnya</li>
-            <li><b>3</b> Tanya mobil &amp; harga sewa</li>
-          </ol>
-        </div>
 
         <nav class="ojek-daerah-nav" aria-label="Loncat ke daerah rental mobil">
           <a href="#rental-mobil-singkep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg> Singkep</a>
@@ -5679,24 +5660,6 @@
         </div>
 
         <div id="panelRentalMotor">
-        <div class="ojek-hero rental-motor-hero">
-          <div class="ojek-hero-judul">
-            <span class="logo-ojek-besar ikon-besar-wrap" aria-hidden="true"><svg class="ikon-minimal ikon-besar" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 19l3-8h10l4 8"/><path d="M5 19h23v10H5z"/><circle cx="11" cy="32" r="3.5"/><circle cx="22" cy="32" r="3.5"/><circle cx="31" cy="37" r="4.5"/><circle cx="43" cy="37" r="4.5"/><path d="M31 37l5-9h4l3 9"/><path d="M40 28l2-5h3"/><path d="M30 27h6"/></svg></span>
-            <h1 id="rentalMotorJudul" tabindex="-1">Rental Motor di <span class="accent">Kabupaten Lingga</span></h1>
-          </div>
-          <p>
-            Butuh motor untuk keliling Singkep atau Daik? Pilih
-            <strong>daerahmu, Singkep atau Lingga</strong>, lalu ketuk tombol
-            WhatsApp rental motor di daerah itu. Tanyakan <strong>motor yang
-            tersedia</strong>, <strong>harga sewanya</strong>, dan
-            <strong>syaratnya</strong> langsung ke rentalnya sebelum berangkat.
-          </p>
-          <ol class="ojek-langkah">
-            <li><b>1</b> Pilih daerahmu</li>
-            <li><b>2</b> Ketuk WhatsApp rentalnya</li>
-            <li><b>3</b> Tanya motor &amp; harga sewa</li>
-          </ol>
-        </div>
 
         <nav class="ojek-daerah-nav rental-motor-nav" aria-label="Loncat ke daerah rental motor">
           <a href="#rental-motor-singkep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg> Singkep</a>
@@ -7505,7 +7468,7 @@
             } else {
               window.scrollTo(0, 0);
               if (!pertamaKali) {
-                document.getElementById(keMotor ? "rentalMotorJudul" : "rentalMobilJudul")
+                document.getElementById(keMotor ? "modeMotor" : "modeMobil")
                   .focus({ preventScroll: true });
               }
             }
