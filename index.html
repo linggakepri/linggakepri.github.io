@@ -5295,8 +5295,17 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
   border-radius:20px;overflow:hidden;color:#fff;
   box-shadow:0 20px 44px rgba(0,0,0,.48);
 }
-.iklan-warung-foto{position:relative;margin:0}
-.iklan-warung-foto img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:center 42%}
+.iklan-warung-foto{position:relative;margin:0;overflow:hidden}
+.iklan-warung-foto img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:center 42%;
+  /* Animasi halus foto iklan (permintaan Firdaus 2026-12-29):
+     zoom perlahan bolak-balik, terpotong rapi di dalam bingkai
+     foto sehingga halaman tidak bergeser dan label tetap diam. */
+  animation:iklan-warung-zoom 14s ease-in-out infinite alternate;
+  will-change:transform}
+@keyframes iklan-warung-zoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){
+  .iklan-warung-foto img{animation:none}
+}
 .iklan-warung-lencana{
   position:absolute;top:10px;left:10px;
   background:var(--emas);color:#241703;
