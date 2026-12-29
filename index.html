@@ -17414,8 +17414,7 @@ img,video,iframe,table{max-width:100%}
               area.scrollHeight > 56 ? "22px" : "999px";
           }
           area.addEventListener("input", sesuaikanPil);
-          area.placeholder = "Apa aktivitasmu hari ini, " +
-            namaSaya(sesi).split(" ")[0] + "?";
+          area.placeholder = "Apa yg anda pikirkan?";
           area.setAttribute("aria-label", "Tulis update status atau aktivitasmu");
           var pratinjau = el("div", "bl-pratinjau");
           var imgPratinjau = document.createElement("img");
