@@ -3660,27 +3660,27 @@
       .teman-grid{
         display:grid;
         grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));
-        gap:16px;margin-top:20px;align-items:start;
+        gap:8px;margin-top:12px;align-items:start;
       }
       .teman-card{
         background:var(--surface);border:1px solid var(--line);
-        border-radius:var(--radius);padding:20px;
-        display:grid;gap:12px;align-content:start;
+        border-radius:14px;padding:10px 12px;
+        display:grid;gap:6px;align-content:start;
       }
       /* Baris atas kartu: foto profil, nama akun (+lokasi),
          lalu tombol Pesan jelas terlihat di samping nama. */
-      .teman-atas{display:flex;align-items:center;gap:12px;min-width:0}
+      .teman-atas{display:flex;align-items:center;gap:9px;min-width:0}
       .teman-kepala{flex:1;min-width:0}
       .teman-foto{
-        width:56px;height:56px;flex:none;border-radius:50%;overflow:hidden;
+        width:40px;height:40px;flex:none;border-radius:50%;overflow:hidden;
         display:grid;place-items:center;background:var(--sea);color:#04222b;
-        font-size:23px;font-weight:900;line-height:1;
+        font-size:17px;font-weight:900;line-height:1;
       }
       .teman-foto img{width:100%;height:100%;object-fit:cover}
-      .teman-foto svg{width:28px;height:28px}
-      .teman-nama{margin:0;font-size:19px;line-height:1.3;font-weight:800;overflow-wrap:anywhere}
-      .teman-lokasi{margin:3px 0 0;color:var(--muted);font-size:14.5px;font-weight:600;line-height:1.45}
-      .teman-bio{margin:0;color:var(--muted);font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+      .teman-foto svg{width:20px;height:20px}
+      .teman-nama{margin:0;font-size:15px;line-height:1.25;font-weight:800;overflow-wrap:anywhere}
+      .teman-lokasi{margin:2px 0 0;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.4}
+      .teman-bio{margin:0;color:var(--muted);font-size:13px;line-height:1.45;overflow-wrap:anywhere}
       .teman-kosong{
         margin-top:20px;border:1.5px dashed #7f1d3a;background:var(--surface-2);
         border-radius:18px;padding:22px;display:grid;gap:14px;justify-items:start;
@@ -3723,8 +3723,8 @@
         box-shadow:0 6px 16px rgba(163,230,53,.35);
       }
       .sekitar-label{
-        display:inline-flex;margin-top:7px;padding:3px 10px;border-radius:999px;
-        background:#243a08;color:#bef264;font-size:12px;font-weight:800;line-height:1.4;
+        display:inline-flex;margin-top:4px;padding:2px 8px;border-radius:999px;
+        background:#243a08;color:#bef264;font-size:11px;font-weight:800;line-height:1.35;
       }
       /* Tombol Hidupkan Saklar kecil satu baris di Pengguna
          di Sekitar, hanya tampil bila saklar saya masih mati
@@ -4089,9 +4089,10 @@
       }
       .aksi-teman .aksi-teman-btn{
         margin-left:0;max-width:100%;
-        padding:10px 13px;font-size:13.5px;line-height:1.3;
+        padding:7px 10px;font-size:12px;line-height:1.25;min-height:36px;gap:6px;
         white-space:normal;text-align:center;justify-content:center;
       }
+      .aksi-teman .aksi-teman-btn svg{width:15px;height:15px}
       .aksi-teman .tombol-tambah-teman,
       .pengguna-sekitar-page .aksi-teman .tombol-tambah-teman{
         background:var(--sea);color:#04222b;
@@ -4116,7 +4117,7 @@
       }
       .aksi-teman-catatan{
         flex:1 1 100%;margin:0;color:var(--muted);
-        font-size:14px;font-weight:600;line-height:1.55;
+        font-size:12.5px;font-weight:600;line-height:1.45;
       }
       .aksi-teman-galat{
         flex:1 1 100%;margin:0;color:#fecaca;
