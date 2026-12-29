@@ -5348,19 +5348,41 @@ img,video,iframe,table{max-width:100%}
 @media (max-width:430px){
   .bl-btn-kirim{order:4}
 }
-/* Kotak form update status hanya berisi kolom status: kolom
-   lokasi manual dan ikon pin dihilangkan (permintaan
-   Firdaus 2026-12-29). Lokasi kini otomatis dari GPS saat status
-   dikirim dan tampil di status yang diterbitkan. */
-.bl-form-kotak{
-  background:rgba(255,255,255,.06);border:1px solid rgba(240,179,87,.32);
-  border-radius:12px;overflow:hidden;min-width:0;max-width:100%;
+/* Gaya form update status mengikuti contoh yang dikirim
+   Firdaus 2026-12-29 ("Ubah gaya"): foto profil di kiri,
+   kolom status berbentuk pil memanjang di tengah, ikon foto
+   di kanan membuka pilihan Foto/Kamera. Tema tetap elegan
+   Melayu premium situs. Lokasi otomatis dari GPS saat status
+   dikirim, tanpa kolom lokasi. */
+.bl-form-atas{display:flex;align-items:flex-start;gap:9px;min-width:0;max-width:100%}
+.bl-avatar-form{width:42px;height:42px;font-size:17px;margin-top:1px}
+.bl-form textarea.bl-pil{
+  flex:1;min-width:0;width:auto;resize:none;overflow:hidden;
+  min-height:44px;border-radius:999px;padding:11px 16px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(240,179,87,.35);outline:none;
+  line-height:1.35;
 }
-.bl-form-kotak:focus-within{border-color:rgba(240,179,87,.65)}
-.bl-form-kotak textarea{
-  border:0;background:none;border-radius:0;min-height:52px;
-  padding:10px 12px;outline:none;
+.bl-form textarea.bl-pil:focus{border-color:rgba(240,179,87,.7)}
+.bl-ikon-foto-bungkus{position:relative;flex:none}
+.bl-ikon-foto{
+  width:44px;height:44px;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;color:var(--sand);
+  background:rgba(240,179,87,.12);
+  border:1px solid rgba(240,179,87,.5);
+  transition:transform .22s ease,background .22s ease;
 }
+.bl-ikon-foto:active{transform:scale(.94)}
+.bl-ikon-foto svg{width:22px;height:22px}
+.bl-menu-foto{
+  position:absolute;right:0;top:50px;z-index:6;display:grid;gap:6px;
+  background:rgba(10,38,50,.97);border:1px solid rgba(240,179,87,.45);
+  border-radius:14px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.45);
+}
+.bl-menu-foto[hidden]{display:none}
+.bl-menu-foto .bl-btn{justify-content:flex-start;white-space:nowrap}
+.bl-form-baris{justify-content:flex-end}
+@media (prefers-reduced-motion: reduce){.bl-ikon-foto{transition:none}}
 </style>
 </head>
   <body>
@@ -17263,6 +17285,7 @@ img,video,iframe,table{max-width:100%}
         var sedangKirim = false;
         var idTerakhir = "";
         var IKON_FOTO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+        var IKON_GAMBAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="m21 15-4.5-4.5L6 21"/></svg>';
         var IKON_SUKA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>';
         var IKON_KOMENTAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
         var IKON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px;vertical-align:-1px"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
@@ -17379,7 +17402,18 @@ img,video,iframe,table{max-width:100%}
           }
           var form = el("form", "bl-form");
           var area = document.createElement("textarea");
+          area.className = "bl-pil";
+          area.rows = 1;
           area.maxLength = 500;
+          /* Pil memanjang mengikuti isi ketikan, lalu kembali
+             ramping setelah status terkirim. */
+          function sesuaikanPil() {
+            area.style.height = "auto";
+            area.style.height = Math.min(area.scrollHeight, 132) + "px";
+            area.style.borderRadius =
+              area.scrollHeight > 56 ? "22px" : "999px";
+          }
+          area.addEventListener("input", sesuaikanPil);
           area.placeholder = "Apa aktivitasmu hari ini, " +
             namaSaya(sesi).split(" ")[0] + "?";
           area.setAttribute("aria-label", "Tulis update status atau aktivitasmu");
@@ -17487,14 +17521,43 @@ img,video,iframe,table{max-width:100%}
           }
           var kirim = el("button", "bl-btn bl-btn-kirim", "Kirim Status");
           kirim.type = "submit";
-          baris.appendChild(tombolFoto);
-          baris.appendChild(tombolKamera);
           baris.appendChild(kirim);
-          /* Kotak form hanya kolom status; lokasi otomatis saat
-             kirim, tidak ada kolom lokasi untuk diisi. */
-          var kotakForm = el("div", "bl-form-kotak");
-          kotakForm.appendChild(area);
-          form.appendChild(kotakForm);
+          /* Gaya mengikuti contoh Firdaus: foto profil di kiri,
+             pil status di tengah, ikon foto di kanan membuka
+             pilihan Foto/Kamera yang sudah ada. Lokasi otomatis
+             saat kirim, tidak ada kolom lokasi untuk diisi. */
+          var menuFoto = el("div", "bl-menu-foto");
+          menuFoto.hidden = true;
+          menuFoto.appendChild(tombolFoto);
+          menuFoto.appendChild(tombolKamera);
+          var tombolIkonFoto = el("button", "bl-ikon-foto");
+          tombolIkonFoto.type = "button";
+          tombolIkonFoto.innerHTML = IKON_GAMBAR;
+          tombolIkonFoto.setAttribute("aria-label",
+            "Tambahkan foto status");
+          tombolIkonFoto.setAttribute("aria-expanded", "false");
+          tombolIkonFoto.addEventListener("click", function () {
+            menuFoto.hidden = !menuFoto.hidden;
+            tombolIkonFoto.setAttribute("aria-expanded",
+              menuFoto.hidden ? "false" : "true");
+          });
+          [tombolFoto, tombolKamera].forEach(function (t) {
+            t.addEventListener("click", function () {
+              menuFoto.hidden = true;
+              tombolIkonFoto.setAttribute("aria-expanded", "false");
+            });
+          });
+          var bungkusIkonFoto = el("div", "bl-ikon-foto-bungkus");
+          bungkusIkonFoto.appendChild(tombolIkonFoto);
+          bungkusIkonFoto.appendChild(menuFoto);
+          var fotoSaya = avatar(namaSaya(sesi),
+            metaSaya(sesi).foto_profil);
+          fotoSaya.classList.add("bl-avatar-form");
+          var barisAtas = el("div", "bl-form-atas");
+          barisAtas.appendChild(fotoSaya);
+          barisAtas.appendChild(area);
+          barisAtas.appendChild(bungkusIkonFoto);
+          form.appendChild(barisAtas);
           form.appendChild(pratinjau);
           form.appendChild(baris);
           form.appendChild(berkas);
@@ -17533,6 +17596,7 @@ img,video,iframe,table{max-width:100%}
               kirim.textContent = "Kirim Status";
               if (hasil && hasil.ok) {
                 area.value = "";
+                sesuaikanPil();
                 fotoData = null;
                 pratinjau.classList.remove("tampil");
                 berkas.value = "";
