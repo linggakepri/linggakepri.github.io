@@ -4057,16 +4057,17 @@
          Pencarian, Pesan, dan Login semuanya terlihat penuh
          tanpa tumpang tindih dengan grid menu di kanannya.
          Dibuat menyala kontras tinggi (permintaan Firdaus):
-         lingkaran putih terang berbingkai pink menyala dengan
+         lingkaran putih terang berbingkai biru menyala dengan
          cahaya di sekelilingnya dan amplop besar bergaris tebal
-         berwarna pink gelap, supaya langsung terlihat di latar
+         berwarna biru gelap (varian biru, permintaan Firdaus
+         2026-12-29), supaya langsung terlihat di latar
          gelap pojok kanan atas. Titik merah notif tetap. */
       .nav-pesan{
         position:relative;
         text-decoration:none;flex:none;width:42px;height:42px;
-        background:#ffffff;color:#c9184a;
-        border:3px solid #ff2e7a;
-        box-shadow:0 0 0 2px #ffffff,0 0 20px rgba(255,46,122,.95),0 0 36px rgba(255,46,122,.55),0 8px 20px rgba(0,0,0,.45);
+        background:#ffffff;color:#0b4fa8;
+        border:3px solid #1e90ff;
+        box-shadow:0 0 0 2px #ffffff,0 0 20px rgba(30,144,255,.95),0 0 36px rgba(30,144,255,.55),0 8px 20px rgba(0,0,0,.45);
         padding:0;border-radius:50%;
         display:inline-flex;align-items:center;justify-content:center;
       }
@@ -4078,22 +4079,22 @@
         .nav-cari{min-width:150px}
         .nav-login{padding:6px 11px 6px 9px}
       }
-      .nav-pesan:hover{background:#ff2e7a;color:#ffffff;border-color:#ffffff}
+      .nav-pesan:hover{background:#1273e6;color:#ffffff;border-color:#ffffff}
       .nav-pesan:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
-      .nav-pesan[aria-current="page"]{background:#ff2e7a;color:#ffffff;border-color:#ffffff}
+      .nav-pesan[aria-current="page"]{background:#1273e6;color:#ffffff;border-color:#ffffff}
       @media (max-width:640px){.nav-pesan{display:none}}
       .pesan-mengambang{
         position:relative;
         flex:none;width:42px;height:42px;border-radius:50%;
         display:grid;place-items:center;text-decoration:none;
-        background:#ffffff;color:#c9184a;
-        border:3px solid #ff2e7a;
-        box-shadow:0 0 0 2px #ffffff,0 0 20px rgba(255,46,122,.95),0 0 36px rgba(255,46,122,.55),0 8px 20px rgba(0,0,0,.45);
+        background:#ffffff;color:#0b4fa8;
+        border:3px solid #1e90ff;
+        box-shadow:0 0 0 2px #ffffff,0 0 20px rgba(30,144,255,.95),0 0 36px rgba(30,144,255,.55),0 8px 20px rgba(0,0,0,.45);
       }
       .pesan-mengambang .ikon-minimal{width:24px;height:24px;stroke-width:4.6}
-      .pesan-mengambang:active{background:#ff2e7a;color:#ffffff;border-color:#ffffff}
+      .pesan-mengambang:active{background:#1273e6;color:#ffffff;border-color:#ffffff}
       .pesan-mengambang:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
-      .pesan-mengambang[aria-current="page"]{background:#ff2e7a;color:#ffffff;border-color:#ffffff}
+      .pesan-mengambang[aria-current="page"]{background:#1273e6;color:#ffffff;border-color:#ffffff}
       /* Titik merah notif pesan masuk belum dibaca, di pojok
          kanan atas ikon amplop, berisi angka jumlahnya.
          Tetap seperti semula, hanya bingkai putih dan cahayanya
@@ -5066,7 +5067,7 @@ a:active,button:active,.btn:active{transform:scale(.985)}
   box-shadow:0 10px 24px rgba(0,0,0,.38);
 }
 .menu-mengambang-cari svg{color:#8a6a1d}
-.pesan-mengambang{border:1.5px solid var(--emas-tipis)}
+.pesan-mengambang{border:2.5px solid #1e90ff}
 /* Bar atas layar lebar */
 .nav{background:rgba(4,20,31,.88);border-bottom:1px solid var(--emas-tipis)}
 .nav-links a{border:1px solid transparent}
