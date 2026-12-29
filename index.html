@@ -17567,7 +17567,17 @@ img,video,iframe,table{max-width:100%}
             if (sedangKirim) return;
             var isi = teks(area.value);
             if (!isi && !fotoData) {
-              pesan.textContent = "Tulis status atau tambahkan foto dulu ya.";
+              pesan.textContent = "";
+              area.focus();
+              if (form.animate && !window.matchMedia(
+                  "(prefers-reduced-motion: reduce)").matches) {
+                form.animate([
+                  { transform: "translateX(0)" },
+                  { transform: "translateX(-6px)" },
+                  { transform: "translateX(6px)" },
+                  { transform: "translateX(0)" }
+                ], { duration: 300 });
+              }
               return;
             }
             sedangKirim = true;
