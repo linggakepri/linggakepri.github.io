@@ -4167,6 +4167,42 @@
         .ajakan-notifikasi{width:calc(100vw - 156px);padding:14px}
         .ajakan-notifikasi-ikon{display:none}
       }
+      /* Dialog persetujuan saklar Pengguna di Sekitar:
+         muncul saat menghidupkan dan mematikan fitur,
+         dengan opsi Setuju/Tolak (permintaan Firdaus). */
+      .persetujuan-sekitar-latar{
+        position:fixed;inset:0;z-index:80;display:grid;
+        place-items:center;padding:20px;
+        background:rgba(2,20,27,.72);
+      }
+      .persetujuan-sekitar{
+        width:min(400px,100%);background:var(--surface);
+        color:var(--ink);border:1px solid var(--sea);
+        border-radius:20px;padding:20px;box-shadow:var(--shadow);
+      }
+      .persetujuan-sekitar h2{
+        margin:0;font-size:17px;line-height:1.3;font-weight:800;
+      }
+      .persetujuan-sekitar p{
+        margin:10px 0 0;color:var(--muted);font-size:15px;
+        line-height:1.55;font-weight:600;
+      }
+      .persetujuan-sekitar-aksi{
+        display:flex;gap:10px;margin-top:18px;
+      }
+      .persetujuan-sekitar-aksi button{
+        flex:1;font:inherit;font-weight:800;font-size:15px;
+        cursor:pointer;border-radius:999px;padding:12px 16px;
+        min-height:48px;
+      }
+      .btn-setuju-sekitar{
+        background:var(--sea);color:#04222b;
+        border:1px solid var(--sea);
+      }
+      .btn-tolak-sekitar{
+        background:transparent;color:var(--muted);
+        border:1px solid var(--line);
+      }
       /* Dua opsi sederhana di atas halaman Pesan (permintaan
          Firdaus): Pesan (ikon amplop) dan Pemberitahuan (ikon
          lonceng), menggantikan tombol "Cari teman untuk
@@ -12393,11 +12429,18 @@ img,video,iframe,table{max-width:100%}
            ikut dihapus. Membuka menu Pengguna di Sekitar saat
            saklar mati juga tidak menyimpan lokasinya.
            Pilihan saklar disimpan di localStorage per
-           pengguna. Pengguna baru (belum pernah memilih)
-           hidup secara bawaan sesuai keputusan Firdaus;
-           ia tetap bisa mematikannya kapan saja di Profil
-           demi privasi dan kenyamanan, dan pilihan mati itu
-           tersimpan sehingga tidak dihidupkan lagi sendiri.
+           pengguna. Pengguna yang baru mendaftar/pengguna
+           baru (belum pernah memilih) tetap terlihat/publik
+           di Pengguna di Sekitar secara bawaan walaupun
+           saklarnya di Profil. Menghidupkan dan mematikan
+           saklar
+           selalu lewat dialog itu (mematikan: "Jika di
+           matikan maka profil anda tidak akan terlihat pada
+           fitur pencarian teman di sekitar"); Tolak
+           membatalkan perubahan. Ia tetap bisa
+           mematikannya kapan saja di Profil demi privasi
+           dan kenyamanan, dan pilihan mati itu tersimpan
+           sehingga tidak dihidupkan lagi sendiri.
            Pengguna lama yang sudah memilih mati tetap mati.
            Tanpa izin lokasi saklar dimatikan lagi (sekalian
            menghapus lat/lng) dengan penjelasan, jadi lokasi
@@ -12450,6 +12493,70 @@ img,video,iframe,table{max-width:100%}
               aktif ? "1" : "0");
           } catch (e) { /* penyimpanan diblokir: saklar tetap
                            bekerja selama halaman terbuka */ }
+        }
+        function lokasiSudahDipilih(id) {
+          try {
+            return window.localStorage
+              .getItem(KUNCI_LOKASI_AKTIF + id) !== null;
+          } catch (e) { return true; }
+        }
+        /* Dialog persetujuan Setuju/Tolak saat menghidupkan
+           dan mematikan fitur Pengguna di Sekitar. */
+        var dialogPersetujuanSekitarTampil = false;
+        function mintaPersetujuanSaklarSekitar(aktif, selesai) {
+          if (dialogPersetujuanSekitarTampil) return;
+          dialogPersetujuanSekitarTampil = true;
+          var latar = document.createElement("div");
+          latar.className = "persetujuan-sekitar-latar";
+          var kotak = document.createElement("div");
+          kotak.className = "persetujuan-sekitar";
+          kotak.setAttribute("role", "alertdialog");
+          kotak.setAttribute("aria-modal", "true");
+          kotak.setAttribute("aria-labelledby",
+            "judulPersetujuanSekitar");
+          kotak.setAttribute("aria-describedby",
+            "teksPersetujuanSekitar");
+          var judul = document.createElement("h2");
+          judul.id = "judulPersetujuanSekitar";
+          judul.textContent = "Aktifkan Pengguna Sekitar";
+          var teksDialog = document.createElement("p");
+          teksDialog.id = "teksPersetujuanSekitar";
+          teksDialog.textContent = aktif
+            ? "Jika di aktifkan maka profil anda bisa " +
+              "terlihat pada fitur pencarian teman di sekitar"
+            : "Jika di matikan maka profil anda tidak akan " +
+              "terlihat pada fitur pencarian teman di sekitar";
+          var aksi = document.createElement("div");
+          aksi.className = "persetujuan-sekitar-aksi";
+          var tombolTolak = document.createElement("button");
+          tombolTolak.type = "button";
+          tombolTolak.className = "btn-tolak-sekitar";
+          tombolTolak.textContent = "Tolak";
+          var tombolSetuju = document.createElement("button");
+          tombolSetuju.type = "button";
+          tombolSetuju.className = "btn-setuju-sekitar";
+          tombolSetuju.textContent = "Setuju";
+          function tutup(setuju) {
+            dialogPersetujuanSekitarTampil = false;
+            if (latar.parentNode) {
+              latar.parentNode.removeChild(latar);
+            }
+            selesai(setuju);
+          }
+          tombolSetuju.addEventListener("click", function () {
+            tutup(true);
+          });
+          tombolTolak.addEventListener("click", function () {
+            tutup(false);
+          });
+          aksi.appendChild(tombolTolak);
+          aksi.appendChild(tombolSetuju);
+          kotak.appendChild(judul);
+          kotak.appendChild(teksDialog);
+          kotak.appendChild(aksi);
+          latar.appendChild(kotak);
+          document.body.appendChild(latar);
+          tombolSetuju.focus();
         }
         function lokasiSudahTerhapus(id) {
           try {
@@ -12834,12 +12941,35 @@ img,video,iframe,table{max-width:100%}
             }
             var aktifBaru = saklarLokasiSaya
               .getAttribute("aria-checked") !== "true";
-            if (aktifBaru) {
-              simpanPilihanLokasi(sesi.user.id, true);
-              mulaiWatchLokasi();
-            } else {
-              matikanSaklarLokasi();
-            }
+            mintaPersetujuanSaklarSekitar(aktifBaru,
+              function (setuju) {
+                var sesiKini = sesiPengguna();
+                if (!sesiKini || !sesiKini.user ||
+                    sesiKini.user.id !== sesi.user.id) return;
+                if (!setuju) {
+                  /* Tolak: keadaan tidak berubah. */
+                  tampilSaklarLokasi(!aktifBaru,
+                    aktifBaru
+                      ? "Mati. Kamu tidak terlihat di " +
+                        "Pengguna di Sekitar."
+                      : "Tetap aktif. Kamu tetap terlihat " +
+                        "di Pengguna di Sekitar.",
+                    aktifBaru ? "" : "aktif");
+                  if (aktifBaru &&
+                      !lokasiSudahDipilih(sesi.user.id)) {
+                    matikanSaklarLokasi(
+                      "Mati. Kamu tidak terlihat di " +
+                      "Pengguna di Sekitar.");
+                  }
+                  return;
+                }
+                if (aktifBaru) {
+                  simpanPilihanLokasi(sesi.user.id, true);
+                  mulaiWatchLokasi();
+                } else {
+                  matikanSaklarLokasi();
+                }
+              });
           });
         }
         document.addEventListener("sesi-berubah",
@@ -13155,13 +13285,28 @@ img,video,iframe,table{max-width:100%}
                 window.location.hash = "#login";
                 return;
               }
-              simpanPilihanLokasi(sesi.user.id, true);
-              mulaiWatchLokasi();
-              perbaruiStatusSayaSekitar();
-              /* Langsung simpan lokasi + cari lagi, supaya
-                 status berubah jadi tersimpan tanpa menunggu
-                 berpindah tempat. */
-              muatSekitar();
+              mintaPersetujuanSaklarSekitar(true,
+                function (setuju) {
+                  var sesiKini = sesiPengguna();
+                  if (!sesiKini || !sesiKini.user ||
+                      sesiKini.user.id !== sesi.user.id) return;
+                  if (!setuju) {
+                    if (!lokasiSudahDipilih(sesi.user.id)) {
+                      matikanSaklarLokasi(
+                        "Mati. Kamu tidak terlihat di " +
+                        "Pengguna di Sekitar.");
+                    }
+                    perbaruiStatusSayaSekitar();
+                    return;
+                  }
+                  simpanPilihanLokasi(sesi.user.id, true);
+                  mulaiWatchLokasi();
+                  perbaruiStatusSayaSekitar();
+                  /* Langsung simpan lokasi + cari lagi,
+                     supaya status berubah jadi tersimpan
+                     tanpa menunggu berpindah tempat. */
+                  muatSekitar();
+                });
             });
         }
         perbaruiStatusSayaSekitar();
