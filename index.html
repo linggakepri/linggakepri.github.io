@@ -3873,6 +3873,63 @@
       .sekitar-cari-atas .btn-sekitar svg{
         width:21px;height:21px;flex:none;
       }
+      /* Robot pencari berkaca pembesar (permintaan Firdaus):
+         tampil selagi data pengguna di sekitar dimuat setelah
+         tombol Cari Pengguna Di sekitarmu diketuk, hilang
+         sendiri begitu hasil/kosong/error tampil. */
+      .robot-cari{
+        display:grid;justify-items:center;gap:6px;
+        margin:18px 0 6px;padding:20px 16px 16px;
+        background:var(--surface);border:1px solid var(--line);
+        border-radius:var(--radius);color:var(--emas,#d9b45b);
+      }
+      .robot-cari[hidden]{display:none}
+      .robot-cari svg{width:118px;height:118px;overflow:visible}
+      .robot-cari p{
+        margin:0;color:#ffffff;font-size:15px;font-weight:700;
+        text-align:center;
+      }
+      .robot-cari .robot-badan{
+        animation:robot-mengambang 1.6s ease-in-out infinite;
+        transform-origin:60px 62px;
+      }
+      .robot-cari .robot-lengan-kaca{
+        animation:robot-memindai 1.4s ease-in-out infinite;
+        transform-origin:78px 74px;
+      }
+      .robot-cari .robot-mata{
+        animation:robot-berkedip 2.8s ease-in-out infinite;
+        transform-origin:60px 44px;
+      }
+      .robot-cari .robot-radar{
+        animation:robot-radar 1.8s ease-out infinite;
+        transform-origin:60px 60px;opacity:0;
+      }
+      .robot-cari .robot-radar.r2{animation-delay:.6s}
+      .robot-cari .robot-radar.r3{animation-delay:1.2s}
+      @keyframes robot-mengambang{
+        0%,100%{transform:translateY(0)}
+        50%{transform:translateY(-5px)}
+      }
+      @keyframes robot-memindai{
+        0%,100%{transform:rotate(-14deg)}
+        50%{transform:rotate(16deg)}
+      }
+      @keyframes robot-berkedip{
+        0%,92%,100%{transform:scaleY(1)}
+        95%{transform:scaleY(.12)}
+      }
+      @keyframes robot-radar{
+        0%{transform:scale(.55);opacity:.75}
+        100%{transform:scale(1.25);opacity:0}
+      }
+      @media (prefers-reduced-motion:reduce){
+        .robot-cari .robot-badan,.robot-cari .robot-lengan-kaca,
+        .robot-cari .robot-mata,.robot-cari .robot-radar{
+          animation:none;
+        }
+        .robot-cari .robot-radar{opacity:.25}
+      }
       /* Foto dan nama di kartu bisa diketuk: masuk ke halaman
          profil satu orang saja (lihat .profil-teman-detail).
          Tombol Pesan di samping nama tetap ada seperti semula. */
@@ -7198,6 +7255,36 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             Hidupkan Saklar</button>
           <p class="teman-status" id="statusSekitar" role="status"
              aria-live="polite">Menunggu izin lokasi…</p>
+          <div class="robot-cari" id="robotCariSekitar" hidden
+               role="status" aria-label="Sedang mencari pengguna di sekitarmu">
+            <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle class="robot-radar" cx="60" cy="60" r="34"/>
+              <circle class="robot-radar r2" cx="60" cy="60" r="34"/>
+              <circle class="robot-radar r3" cx="60" cy="60" r="34"/>
+              <g class="robot-badan">
+                <path d="M60 14v10"/>
+                <circle cx="60" cy="11" r="4" fill="currentColor" stroke="none"/>
+                <rect x="34" y="24" width="52" height="40" rx="13"/>
+                <path d="M34 42h-6M86 42h6"/>
+                <g class="robot-mata" fill="currentColor" stroke="none">
+                  <circle cx="49" cy="42" r="4"/>
+                  <circle cx="71" cy="42" r="4"/>
+                </g>
+                <path d="M50 55h20"/>
+                <path d="M44 72h32l4 26H40Z"/>
+                <circle cx="60" cy="84" r="4.5"/>
+                <path d="M42 76 28 88"/>
+                <circle cx="26" cy="90" r="4"/>
+                <g class="robot-lengan-kaca">
+                  <path d="M78 74l14 8"/>
+                  <circle cx="98" cy="88" r="13"/>
+                  <path d="m107 97 9 9"/>
+                  <path d="M92 82a8 8 0 0 1 6-5" stroke-width="2.4"/>
+                </g>
+              </g>
+            </svg>
+            <p>Sedang mencari pengguna di sekitarmu…</p>
+          </div>
           <div class="teman-grid" id="daftarSekitar"></div>
           <div class="teman-kosong" id="sekitarKosong" hidden>
             <p id="sekitarKosongTeks"></p>
@@ -11384,6 +11471,22 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           document.getElementById("sekitarCobaLagi");
         var aktifkanLokasi =
           document.getElementById("sekitarAktifkanLokasi");
+        var robotCariSekitar =
+          document.getElementById("robotCariSekitar");
+        var timerRobotSekitar = 0;
+        /* Robot pencari berkaca pembesar selagi data dimuat;
+           batas aman 20 detik supaya tidak tampil selamanya
+           bila GPS/data gagal. */
+        function tampilRobotSekitar(tampil) {
+          if (!robotCariSekitar) return;
+          window.clearTimeout(timerRobotSekitar);
+          robotCariSekitar.hidden = !tampil;
+          if (tampil) {
+            timerRobotSekitar = window.setTimeout(function () {
+              robotCariSekitar.hidden = true;
+            }, 20000);
+          }
+        }
         var hidupkanSaklarSekitar =
           document.getElementById("hidupkanSaklarSekitar");
         /* null = belum diketahui/menunggu GPS, true = lat/lng
@@ -12564,6 +12667,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
 
         function selesaiMuatSekitar() {
           sedangMemuatSekitar = false;
+          tampilRobotSekitar(false);
           if (muatUlangSekitar) {
             muatUlangSekitar = false;
             muatSekitar();
@@ -12579,6 +12683,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           var sesi = sesiPengguna();
           var idSaya = (sesi && sesi.user && sesi.user.id) || "";
           if (!idSaya) {
+            tampilRobotSekitar(false);
             tagSekitar.textContent = "Masuk dulu";
             tagSekitar.classList.add("ojek-tag-kosong");
             statusSekitar.hidden = true;
@@ -12592,6 +12697,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             return;
           }
           if (!navigator.geolocation) {
+            tampilRobotSekitar(false);
             tagSekitar.textContent = "Lokasi tidak tersedia";
             tagSekitar.classList.add("ojek-tag-kosong");
             statusSekitar.hidden = true;
@@ -12604,6 +12710,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             return;
           }
           sedangMemuatSekitar = true;
+          tampilRobotSekitar(true);
           tagSekitar.textContent = "Menunggu lokasi";
           tagSekitar.classList.add("ojek-tag-kosong");
           statusSekitar.textContent = "Meminta izin lokasi " +
