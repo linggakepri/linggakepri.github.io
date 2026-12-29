@@ -3236,6 +3236,25 @@
         .cuaca-gagal p{font-size:12.5px;line-height:1.35}
         .cuaca-gagal button{flex:none;padding:7px 13px;min-height:36px;font-size:13px}
       }
+      /* Widget cuaca dua baris di HP: tidak ada teks terpotong */
+      @media (max-width:640px){
+        .cuaca-kartu{padding:12px 14px}
+        .cuaca-isi{flex-direction:column;align-items:stretch;gap:8px}
+        .cuaca-atas{flex-direction:column;align-items:stretch;gap:8px;flex-wrap:wrap}
+        .cuaca-kiri{gap:12px}
+        .cuaca-ikon{width:40px;height:40px}
+        .cuaca-kiri>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0}
+        .cuaca-judul{display:block;width:100%;font-size:11px;color:#fff}
+        .cuaca-suhu{font-size:26px;color:#fff}
+        .cuaca-kondisi{font-size:14px;white-space:normal;overflow:visible;text-overflow:clip;max-width:none;color:#fff}
+        .cuaca-stat{margin-left:0;width:100%;gap:6px 16px;flex-wrap:wrap}
+        .cuaca-stat div{flex:none}
+        .cuaca-stat div:last-child{display:block}
+        .cuaca-stat small{display:inline;font-size:10.5px;color:#fff}
+        .cuaca-stat b{font-size:13px;color:#fff}
+        .cuaca-sumber{font-size:10.5px;white-space:normal;color:#fff}
+        .cuaca-sumber a{font-size:10.5px;color:#fff}
+      }
       /* ---------- menu & halaman Login/Profil ----------
          Tombol Login kecil di bar atas (layar besar) dan menu
          Login/Profil di bilah menu bawah menggantikan Jasa
