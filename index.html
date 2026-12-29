@@ -3210,12 +3210,24 @@
       }
       .bl-form textarea::placeholder{color:#c7dcdd}
       .bl-form-baris{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-      .bl-lokasi{
-        flex:1 1 150px;min-width:0;box-sizing:border-box;
+      .bl-lokasi-wadah{
+        flex:1 1 150px;min-width:0;display:flex;align-items:center;gap:2px;
         background:rgba(255,255,255,.06);border:1px solid rgba(240,179,87,.32);
-        border-radius:999px;padding:9px 13px;color:#fff;font:inherit;font-size:13.5px;
+        border-radius:999px;padding:2px 4px 2px 6px;box-sizing:border-box;
+      }
+      .bl-lokasi{
+        flex:1 1 auto;min-width:0;box-sizing:border-box;background:none;border:0;
+        padding:7px 6px;color:#fff;font:inherit;font-size:13.5px;outline:none;
       }
       .bl-lokasi::placeholder{color:#c7dcdd}
+      .bl-lokasi-gps{
+        flex:none;display:inline-flex;align-items:center;justify-content:center;
+        width:32px;height:32px;border:0;border-radius:50%;cursor:pointer;
+        background:rgba(240,179,87,.16);color:var(--sand);
+      }
+      .bl-lokasi-gps svg{width:16px;height:16px}
+      .bl-lokasi-gps:active{transform:scale(.94)}
+      .bl-lokasi-gps[disabled]{opacity:.55;cursor:wait}
       .bl-btn{
         display:inline-flex;align-items:center;gap:6px;cursor:pointer;
         border:1px solid rgba(240,179,87,.5);border-radius:999px;
@@ -15772,18 +15784,69 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           }
           berkas.addEventListener("change", function () { prosesFotoStatus(berkas); });
           berkasKamera.addEventListener("change", function () { prosesFotoStatus(berkasKamera); });
+          /* Kolom lokasi awalnya kosong (tidak terisi otomatis
+             dari profil). Ketuk ikon lokasi untuk mengisi otomatis
+             memakai GPS: koordinat hanya dipakai di browser untuk
+             memilih kecamatan terdekat, tidak disimpan/ditampilkan. */
+          var wadahLokasi = el("div", "bl-lokasi-wadah");
           var lokasi = document.createElement("input");
           lokasi.className = "bl-lokasi";
           lokasi.maxLength = 80;
-          lokasi.placeholder = "Lokasi, mis. Dabo Singkep";
-          lokasi.setAttribute("aria-label", "Lokasi update");
-          var kec = teks(metaSaya(sesi).kecamatan);
-          if (kec) lokasi.value = "Kecamatan " + kec;
+          lokasi.placeholder = "Lokasi (boleh kosong)";
+          lokasi.setAttribute("aria-label", "Lokasi update, boleh kosong, bisa diisi manual");
+          var tombolGps = el("button", "bl-lokasi-gps");
+          tombolGps.type = "button";
+          tombolGps.innerHTML = IKON_PIN;
+          tombolGps.title = "Isi lokasi otomatis dengan GPS";
+          tombolGps.setAttribute("aria-label", "Isi lokasi otomatis menggunakan GPS");
+          tombolGps.addEventListener("click", function () {
+            if (!navigator.geolocation) {
+              pesan.textContent = "GPS tidak tersedia di HP ini. Isi lokasi manual ya, atau kosongkan saja.";
+              return;
+            }
+            tombolGps.disabled = true;
+            pesan.textContent = "Mencari lokasimu…";
+            navigator.geolocation.getCurrentPosition(function (posisi) {
+              tombolGps.disabled = false;
+              var lat = posisi.coords.latitude;
+              var lng = posisi.coords.longitude;
+              var titikKecamatan = [
+                ["Singkep", -0.521, 104.513],
+                ["Singkep Barat", -0.487, 104.444],
+                ["Lingga", -0.191, 104.591],
+                ["Lingga Timur", -0.255, 104.798],
+                ["Lingga Utara", -0.204, 104.753],
+                ["Senayang", 0.060, 104.647],
+                ["Selayar", -0.290, 104.433],
+                ["Bakung Serumpun", -0.050, 104.550],
+                ["Kepulauan Posek", -0.150, 104.320]
+              ];
+              var terdekat = null;
+              var jarakMin = Infinity;
+              titikKecamatan.forEach(function (t) {
+                var dLat = lat - t[1];
+                var dLng = lng - t[2];
+                var jarak = dLat * dLat + dLng * dLng;
+                if (jarak < jarakMin) { jarakMin = jarak; terdekat = t[0]; }
+              });
+              if (terdekat) {
+                lokasi.value = "Kecamatan " + terdekat;
+                pesan.textContent = "Lokasi terisi otomatis: Kecamatan " + terdekat +
+                  ". Bisa kamu ubah atau hapus sebelum mengirim.";
+              }
+            }, function () {
+              tombolGps.disabled = false;
+              pesan.textContent = "Izin lokasi ditolak atau GPS gagal. " +
+                "Isi lokasi manual ya, atau kosongkan saja.";
+            }, { timeout: 12000, maximumAge: 60000 });
+          });
+          wadahLokasi.appendChild(tombolGps);
+          wadahLokasi.appendChild(lokasi);
           var kirim = el("button", "bl-btn bl-btn-kirim", "Kirim Status");
           kirim.type = "submit";
           baris.appendChild(tombolFoto);
           baris.appendChild(tombolKamera);
-          baris.appendChild(lokasi);
+          baris.appendChild(wadahLokasi);
           baris.appendChild(kirim);
           form.appendChild(area);
           form.appendChild(pratinjau);
@@ -15821,6 +15884,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
               kirim.textContent = "Kirim Status";
               if (hasil && hasil.ok) {
                 area.value = "";
+                lokasi.value = "";
                 fotoData = null;
                 pratinjau.classList.remove("tampil");
                 berkas.value = "";
