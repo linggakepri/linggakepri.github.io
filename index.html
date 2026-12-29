@@ -4099,10 +4099,29 @@
       .pesan-status{margin:18px 2px 0;color:var(--muted);font-size:15px;font-weight:600}
       .pesan-status.sukses{color:#8fe6b0}
       .pesan-status.gagal{color:#fecaca}
-      .percakapan-daftar{display:grid;gap:18px;margin-top:20px}
-      .percakapan-card{
+      /* Daftar percakapan ala WhatsApp/Messenger: tiap teman
+         satu baris ringkas (foto, nama, cuplikan pesan
+         terakhir, waktu, lencana belum dibaca). Isi pesan
+         TIDAK terbuka sekaligus; mengetuk baris/nama membuka
+         ruang chat berdua di bawah ini. */
+      .percakapan-daftar{
+        display:grid;margin-top:14px;overflow:hidden;
         background:var(--surface);border:1px solid var(--line);
-        border-radius:var(--radius);padding:20px;display:grid;gap:14px;
+        border-radius:var(--radius);
+      }
+      .percakapan-daftar:empty{display:none}
+      .percakapan-baris{
+        display:flex;align-items:center;gap:12px;width:100%;
+        font:inherit;text-align:left;color:var(--ink);
+        background:transparent;border:0;cursor:pointer;
+        border-bottom:1px solid var(--line);
+        padding:13px 14px;min-height:74px;
+      }
+      .percakapan-baris:last-child{border-bottom:0}
+      .percakapan-baris:hover,
+      .percakapan-baris:active{background:rgba(212,175,55,.09)}
+      .percakapan-baris:focus-visible{
+        outline:3px solid var(--sand);outline-offset:-3px;
       }
       .percakapan-kepala{display:flex;align-items:center;gap:13px;min-width:0}
       .percakapan-foto{
@@ -4110,40 +4129,143 @@
         display:grid;place-items:center;background:#fb7185;color:#4c0519;
         font-size:22px;font-weight:900;line-height:1;
       }
+      .percakapan-baris .percakapan-foto{width:50px;height:50px}
       .percakapan-foto img{width:100%;height:100%;object-fit:cover}
       .percakapan-foto svg{width:27px;height:27px}
-      .percakapan-nama{margin:0;font-size:18px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+      .percakapan-baris-teks{flex:1;min-width:0}
+      .percakapan-nama{
+        margin:0;font-size:17px;font-weight:800;line-height:1.3;
+        white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+      }
+      .percakapan-cuplikan{
+        margin:3px 0 0;color:var(--muted);font-size:14px;
+        line-height:1.4;white-space:nowrap;overflow:hidden;
+        text-overflow:ellipsis;
+      }
+      .percakapan-cuplikan.belum{color:#ffffff;font-weight:800}
+      .percakapan-baris-kanan{
+        flex:none;display:flex;flex-direction:column;
+        align-items:flex-end;gap:6px;
+      }
+      .percakapan-waktu{
+        font-size:12px;font-weight:700;color:var(--muted);
+        white-space:nowrap;
+      }
+      .percakapan-waktu.belum{color:#57d977}
+      .percakapan-lencana{
+        min-width:21px;height:21px;padding:0 6px;border-radius:999px;
+        background:#1faa55;color:#ffffff;display:grid;
+        place-items:center;font-size:12px;font-weight:900;line-height:1;
+      }
       .percakapan-terakhir{margin:2px 0 0;color:var(--muted);font-size:13.5px;font-weight:600}
-      .percakapan-utas{display:grid;gap:9px}
+      /* Ruang chat berdua ala WhatsApp/Messenger: kepala
+         (kembali + foto + nama), gelembung saya di kanan dan
+         teman di kiri, kolom tulis menempel di bawah tepat di
+         atas bilah menu bawah. Selagi ruang chat terbuka,
+         tumpukan tombol melayang WhatsApp/Telepon/Download
+         APK dan kartu ajakan notifikasi disembunyikan supaya
+         tidak menutupi kolom tulis/tombol kirim. */
+      html.chat-terbuka .mengambang-kanan,
+      html.chat-terbuka .apk-status,
+      html.chat-terbuka .ajakan-notifikasi{display:none !important}
+      .ruang-chat[hidden]{display:none}
+      .ruang-chat-kepala{
+        display:flex;align-items:center;gap:11px;
+        padding:2px 0 12px;border-bottom:1px solid var(--line);
+      }
+      .chat-kembali{
+        flex:none;width:44px;height:44px;border-radius:50%;
+        display:grid;place-items:center;cursor:pointer;
+        background:var(--surface);color:var(--ink);
+        border:1px solid var(--line);font:inherit;
+      }
+      .chat-kembali svg{width:22px;height:22px}
+      .chat-kembali:hover{border-color:var(--sand);color:var(--sand)}
+      .chat-kembali:focus-visible{
+        outline:3px solid var(--sand);outline-offset:2px;
+      }
+      .ruang-chat-kepala .percakapan-foto{width:46px;height:46px}
+      .ruang-chat-judul{flex:1;min-width:0}
+      .chat-utas{display:grid;gap:8px;padding:16px 2px 14px}
+      .chat-tanggal{
+        justify-self:center;margin:8px 0 2px;padding:4px 13px;
+        background:var(--surface-2);border:1px solid var(--line);
+        border-radius:999px;color:var(--muted);
+        font-size:12px;font-weight:800;
+      }
       .gelembung-pesan{
-        max-width:86%;padding:10px 14px;border-radius:18px;
-        font-size:15.5px;line-height:1.55;overflow-wrap:anywhere;
-        white-space:pre-wrap;
+        max-width:82%;padding:9px 13px 7px;border-radius:16px;
+        font-size:15.5px;line-height:1.5;color:#ffffff;
+        overflow-wrap:anywhere;white-space:pre-wrap;
       }
       .gelembung-pesan small{
-        display:block;margin-top:5px;font-size:12px;font-weight:600;opacity:.75;
+        display:block;margin-top:3px;text-align:right;
+        font-size:11.5px;font-weight:600;opacity:.82;
       }
       .gelembung-masuk{
         justify-self:start;background:var(--surface-2);
-        border:1px solid var(--line);border-bottom-left-radius:6px;
+        border:1px solid var(--line);border-bottom-left-radius:5px;
       }
       .gelembung-keluar{
-        justify-self:end;background:var(--sea);color:#04222b;
-        border-bottom-right-radius:6px;
+        justify-self:end;color:#ffffff;
+        background:linear-gradient(135deg,#8a6a1a,#6e5410);
+        border:1px solid rgba(212,175,55,.65);
+        border-bottom-right-radius:5px;
       }
-      .balas-pesan-form{display:grid;gap:10px}
-      .balas-pesan-form label{font-weight:700;font-size:14.5px}
-      .balas-pesan-form textarea,.tulis-pesan-form textarea{
+      .chat-status{
+        margin:0 2px 8px;color:var(--muted);
+        font-size:13.5px;font-weight:700;
+      }
+      .chat-status[hidden]{display:none}
+      .chat-status.sukses{color:#8fe6b0}
+      .chat-status.gagal{color:#fecaca}
+      .chat-bukan-teman{
+        margin-top:6px;background:var(--surface);
+        border:1px solid var(--line);border-radius:18px;
+        padding:16px;display:grid;gap:12px;
+      }
+      .chat-bukan-teman[hidden]{display:none}
+      .form-chat{
+        position:sticky;z-index:5;
+        bottom:calc(var(--bilah-bawah,66px) + 8px +
+          max(env(safe-area-inset-bottom, 0px),
+            var(--bottom-padding, 0px)));
+        display:flex;gap:9px;align-items:flex-end;
+        background:var(--surface);border:1px solid var(--line);
+        border-radius:26px;padding:7px;
+        box-shadow:0 12px 30px rgba(0,0,0,.45);
+      }
+      .form-chat[hidden]{display:none}
+      .form-chat textarea{
+        flex:1;min-width:0;font:inherit;font-size:16px;
+        color:var(--ink);background:var(--surface-2);
+        border:1.5px solid var(--line);border-radius:20px;
+        padding:11px 15px;min-height:46px;max-height:132px;
+        resize:none;line-height:1.45;overflow-y:auto;
+      }
+      .form-chat textarea::placeholder{color:#7d9aa0}
+      .form-chat textarea:focus{outline:none;border-color:#fb7185}
+      .form-chat textarea:disabled{opacity:.65}
+      .tombol-kirim-chat{
+        flex:none;width:48px;height:48px;border-radius:50%;
+        border:0;cursor:pointer;display:grid;place-items:center;
+        background:#fb7185;color:#4c0519;
+        box-shadow:0 6px 16px rgba(251,113,133,.35);
+      }
+      .tombol-kirim-chat svg{width:21px;height:21px}
+      .tombol-kirim-chat:hover{filter:brightness(1.07)}
+      .tombol-kirim-chat:focus-visible{
+        outline:3px solid var(--sand);outline-offset:2px;
+      }
+      .tombol-kirim-chat:disabled{opacity:.6;cursor:wait}
+      .tulis-pesan-form textarea{
         font:inherit;font-size:16px;color:var(--ink);width:100%;
         background:var(--surface-2);border:2px solid var(--line);
         border-radius:14px;padding:12px 14px;min-height:76px;
         resize:vertical;line-height:1.55;
       }
-      .balas-pesan-form textarea::placeholder,
       .tulis-pesan-form textarea::placeholder{color:#7d9aa0}
-      .balas-pesan-form textarea:focus,
       .tulis-pesan-form textarea:focus{outline:none;border-color:#fb7185}
-      .balas-pesan-form textarea:disabled,
       .tulis-pesan-form textarea:disabled{opacity:.65}
       .tombol-kirim-pesan{
         font:inherit;font-weight:800;font-size:15.5px;cursor:pointer;
@@ -6788,6 +6910,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
       <div class="wrap">
         
         <div class="pesan-isi">
+          <div id="tampilanDaftarPesan">
           <div class="tukang-hero-aksi pesan-cari-aksi">
             <a class="btn btn-cari-teman" id="pesanCariTeman"
                href="#cari-teman">
@@ -6808,10 +6931,6 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             <div class="permintaan-daftar"
                  id="daftarPermintaan"></div>
           </div>
-          <div class="tukang-daftar-head">
-            <h2>Daftar <span class="accent">percakapan</span></h2>
-            <span class="ojek-tag ojek-tag-kosong" id="pesanTag">Memuat…</span>
-          </div>
           <p class="pesan-status" id="statusPesan" role="status"
              aria-live="polite">Memuat percakapanmu…</p>
           <div class="percakapan-daftar" id="daftarPercakapan"></div>
@@ -6821,6 +6940,36 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
                href="#cari-teman">Lihat daftar teman</a>
             <button type="button" class="btn btn-ghost"
                     id="pesanCobaLagi" hidden>Coba lagi</button>
+          </div>
+          </div>
+          <div class="ruang-chat" id="ruangChat" hidden>
+            <div class="ruang-chat-kepala">
+              <button type="button" class="chat-kembali"
+                      id="tombolKembaliChat"
+                      aria-label="Kembali ke daftar percakapan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>
+              </button>
+              <span class="percakapan-foto" id="fotoChat"
+                    aria-hidden="true"></span>
+              <div class="ruang-chat-judul">
+                <h2 class="percakapan-nama" id="namaChat"></h2>
+                <p class="percakapan-terakhir" id="subChat"></p>
+              </div>
+            </div>
+            <div class="chat-utas" id="utasChat"></div>
+            <p class="chat-status" id="statusChat" role="status"
+               aria-live="polite" hidden></p>
+            <div class="chat-bukan-teman" id="chatBukanTeman"
+                 hidden></div>
+            <form class="form-chat" id="formChat">
+              <textarea id="isiChat" rows="1" maxlength="1000"
+                        placeholder="Tulis pesan…"
+                        aria-label="Tulis pesan"></textarea>
+              <button type="submit" class="tombol-kirim-chat"
+                      id="tombolKirimChat" aria-label="Kirim pesan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              </button>
+            </form>
           </div>
         </div>
       </div>
@@ -12208,9 +12357,17 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
          Cari Teman, tersambung ke tabel Supabase pesan (kolom
          id, dari_id, dari_nama, ke_id, isi, dibuat) lewat REST
          memakai access_token sesi Login yang sama:
-         - Halaman #pesan memuat pesan dari/ke pengguna yang
-           masuk, dikelompokkan per lawan bicara, dan tiap
-           percakapan bisa dibalas langsung.
+         - Halaman #pesan menampilkan DAFTAR percakapan ala
+           WhatsApp/Messenger: tiap teman yang mengirim pesan
+           satu baris ringkas (foto, nama, cuplikan pesan
+           terakhir, waktu, lencana jumlah belum dibaca), urut
+           pesan terbaru. Isi pesan tidak terbuka sekaligus;
+           mengetuk baris/nama membuka RUANG CHAT berdua
+           (gelembung saya kanan, teman kiri, kolom tulis +
+           tombol kirim di bawah, tombol kembali ke daftar).
+           Selagi di #pesan, daftar/ruang chat disegarkan
+           berkala (polling 15 detik) tanpa memuat ulang
+           halaman, jadi pesan baru tampil sendiri.
          - Tombol Kirim Pesan di kartu Cari Teman membuka kotak
            tulis pesan ke pengguna itu; kirim = insert baris
            baru ke tabel pesan. Nomor WhatsApp tidak pernah
@@ -12245,7 +12402,22 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
         var SUPABASE_KEY = "sb_publishable_BhnWG2HAPsK7n3bxXise_g_9Ieo0Mz7";
         var KUNCI_SESI = "linggakepri-sesi";
         var status = document.getElementById("statusPesan");
-        var tag = document.getElementById("pesanTag");
+        var tampilanDaftar =
+          document.getElementById("tampilanDaftarPesan");
+        var ruangChat = document.getElementById("ruangChat");
+        var tombolKembaliChat =
+          document.getElementById("tombolKembaliChat");
+        var fotoChat = document.getElementById("fotoChat");
+        var namaChat = document.getElementById("namaChat");
+        var subChat = document.getElementById("subChat");
+        var utasChat = document.getElementById("utasChat");
+        var statusChat = document.getElementById("statusChat");
+        var chatBukanTeman =
+          document.getElementById("chatBukanTeman");
+        var formChat = document.getElementById("formChat");
+        var isiChat = document.getElementById("isiChat");
+        var tombolKirimChat =
+          document.getElementById("tombolKirimChat");
         var kosong = document.getElementById("pesanKosong");
         var kosongTeks = document.getElementById("pesanKosongTeks");
         var kosongTeman = document.getElementById("pesanKosongTeman");
@@ -12293,6 +12465,21 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
         var hashSebelumnya = window.location.hash;
         var tujuanPesan = null;
         var pembukaTulis = null;
+        /* Keadaan daftar + ruang chat: percakapan terakhir
+           yang dimuat (urut pesan terbaru), id saya, id lawan
+           yang ruang chatnya sedang terbuka (null = sedang di
+           daftar), batas waktu belum-dibaca yang ditangkap
+           saat masuk #pesan (sebelum waktu terakhir membuka
+           dimajukan), waktu tiap percakapan terakhir dibuka
+           di kunjungan ini, dan draf ketikan per percakapan
+           supaya tidak hilang saat pindah-pindah. */
+        var percakapanTerakhir = [];
+        var idSayaTerakhir = "";
+        var chatTerbukaId = null;
+        var batasBelumDibaca = "";
+        var batasBelumDibacaUntuk = "";
+        var chatTerakhirDibuka = {};
+        var drafChat = {};
 
         function bacaSesi() {
           try {
@@ -12404,6 +12591,13 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           tampilNotifPesan(0);
           var sesi = bacaSesi();
           if (sesi) {
+            /* Batas belum-dibaca untuk lencana di daftar:
+               waktu terakhir membuka SEBELUM kunjungan ini.
+               Pesan masuk yang lebih baru dari batas itu
+               terhitung belum dibaca di baris percakapannya
+               sampai ruang chatnya dibuka. */
+            batasBelumDibaca = bacaTerakhirDibuka(sesi.user.id);
+            batasBelumDibacaUntuk = sesi.user.id;
             simpanTerakhirDibuka(sesi.user.id,
               new Date().toISOString());
           }
@@ -12861,6 +13055,62 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             });
           } catch (e) { return tanggal.toLocaleString(); }
         }
+        function formatJam(dibuat) {
+          var tanggal = new Date(dibuat);
+          if (isNaN(tanggal.getTime())) return "";
+          try {
+            return tanggal.toLocaleTimeString("id-ID", {
+              hour: "2-digit", minute: "2-digit"
+            }).replace(":", ".");
+          } catch (e) { return ""; }
+        }
+        /* Waktu ringkas di baris daftar ala WhatsApp: hari
+           ini jamnya, kemarin "Kemarin", tahun ini tanggal +
+           bulan, lebih lama tanggal lengkap. */
+        function formatWaktuRingkas(dibuat) {
+          var tanggal = new Date(dibuat);
+          if (isNaN(tanggal.getTime())) return "";
+          var kini = new Date();
+          var awalHari = new Date(kini.getFullYear(),
+            kini.getMonth(), kini.getDate()).getTime();
+          var awalTanggal = new Date(tanggal.getFullYear(),
+            tanggal.getMonth(), tanggal.getDate()).getTime();
+          var selisihHari = Math.round(
+            (awalHari - awalTanggal) / 86400000);
+          if (selisihHari <= 0) return formatJam(dibuat);
+          if (selisihHari === 1) return "Kemarin";
+          try {
+            if (tanggal.getFullYear() === kini.getFullYear()) {
+              return tanggal.toLocaleDateString("id-ID", {
+                day: "numeric", month: "short"
+              });
+            }
+            return tanggal.toLocaleDateString("id-ID", {
+              day: "numeric", month: "short", year: "numeric"
+            });
+          } catch (e) { return formatWaktu(dibuat); }
+        }
+        /* Pemisah tanggal di ruang chat. */
+        function formatTanggalChat(dibuat) {
+          var tanggal = new Date(dibuat);
+          if (isNaN(tanggal.getTime())) return "";
+          var kini = new Date();
+          var awalHari = new Date(kini.getFullYear(),
+            kini.getMonth(), kini.getDate()).getTime();
+          var awalTanggal = new Date(tanggal.getFullYear(),
+            tanggal.getMonth(), tanggal.getDate()).getTime();
+          var selisihHari = Math.round(
+            (awalHari - awalTanggal) / 86400000);
+          if (selisihHari <= 0) return "Hari ini";
+          if (selisihHari === 1) return "Kemarin";
+          try {
+            return tanggal.toLocaleDateString("id-ID", {
+              weekday: "long", day: "numeric", month: "long",
+              year: tanggal.getFullYear() ===
+                kini.getFullYear() ? undefined : "numeric"
+            });
+          } catch (e) { return formatWaktu(dibuat); }
+        }
         function pesanStatus(teksPesan, jenis) {
           status.textContent = teksPesan;
           status.className = "pesan-status" +
@@ -12868,6 +13118,11 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           status.hidden = !teksPesan;
         }
         function tampilKosong(pesanHtml, adaCobaLagi, adaTeman) {
+          chatTerbukaId = null;
+          if (ruangChat) ruangChat.hidden = true;
+          if (tampilanDaftar) tampilanDaftar.hidden = false;
+          document.documentElement.classList
+            .remove("chat-terbuka");
           daftar.textContent = "";
           kosongTeks.innerHTML = pesanHtml;
           kosong.hidden = false;
@@ -12881,11 +13136,10 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             (keluar ? "gelembung-keluar" : "gelembung-masuk");
           gelembung.appendChild(
             document.createTextNode(teks(baris.isi)));
-          var waktu = formatWaktu(baris.dibuat);
+          var waktu = formatJam(baris.dibuat);
           if (waktu) {
             var kecil = document.createElement("small");
-            kecil.textContent = (keluar ? "Kamu" :
-              (teks(baris.dari_nama) || "Teman")) + " · " + waktu;
+            kecil.textContent = waktu;
             gelembung.appendChild(kecil);
           }
           return gelembung;
@@ -12999,98 +13253,283 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             daftarPermintaan.appendChild(kartu);
           });
         }
-        function buatKartuPercakapan(percakapan, idSaya) {
-          var kartu = document.createElement("article");
-          kartu.className = "percakapan-card";
-          var kepala = document.createElement("div");
-          kepala.className = "percakapan-kepala";
-          var foto = document.createElement("span");
-          foto.className = "percakapan-foto";
-          foto.setAttribute("aria-hidden", "true");
+        /* ---------- daftar percakapan + ruang chat ----------
+           Daftar: satu baris ringkas per teman (foto, nama,
+           cuplikan pesan terakhir, waktu ringkas, lencana
+           jumlah belum dibaca), urut pesan terbaru (urutan
+           dari muatPesan). Mengetuk baris membuka ruang chat
+           berdua; tombol kembali di kepala ruang chat
+           mengembalikan ke daftar. */
+        function buatFotoPercakapan(nama, foto) {
+          var el = document.createElement("span");
+          el.className = "percakapan-foto";
+          el.setAttribute("aria-hidden", "true");
+          if (fotoSah(foto)) {
+            var img = document.createElement("img");
+            img.src = foto;
+            img.alt = "";
+            img.loading = "lazy";
+            el.appendChild(img);
+          } else {
+            el.textContent =
+              (String(nama || "").charAt(0) || "?").toUpperCase();
+          }
+          return el;
+        }
+        /* Jumlah pesan masuk yang belum dibaca di satu
+           percakapan: yang lebih baru dari batas kunjungan
+           ini DAN lebih baru dari terakhir ruang chatnya
+           dibuka. Belum pernah membuka #pesan (batas kosong)
+           = semua pesan masuk terhitung, sama seperti titik
+           merah di ikon amplop. */
+        function hitungBelumDibaca(percakapan, idSaya) {
+          var batas = batasBelumDibacaUntuk === idSaya
+            ? batasBelumDibaca : "";
+          var dibuka = chatTerakhirDibuka[percakapan.id] || "";
+          if (dibuka && (!batas ||
+              Date.parse(dibuka) > Date.parse(batas))) {
+            batas = dibuka;
+          }
+          var jumlah = 0;
+          percakapan.pesan.forEach(function (baris) {
+            if (baris.dari_id === idSaya) return;
+            if (!batas || (baris.dibuat &&
+                Date.parse(baris.dibuat) > Date.parse(batas))) {
+              jumlah++;
+            }
+          });
+          return jumlah;
+        }
+        function buatBarisPercakapan(percakapan, idSaya) {
+          var baris = document.createElement("button");
+          baris.type = "button";
+          baris.className = "percakapan-baris";
+          baris.appendChild(buatFotoPercakapan(
+            percakapan.nama, percakapan.foto));
+          var terakhir =
+            percakapan.pesan[percakapan.pesan.length - 1];
+          var belum = hitungBelumDibaca(percakapan, idSaya);
+          var tengah = document.createElement("span");
+          tengah.className = "percakapan-baris-teks";
+          var nama = document.createElement("span");
+          nama.className = "percakapan-nama";
+          nama.textContent = percakapan.nama;
+          tengah.appendChild(nama);
+          var cuplikan = document.createElement("span");
+          cuplikan.className = "percakapan-cuplikan" +
+            (belum > 0 ? " belum" : "");
+          cuplikan.style.display = "block";
+          if (terakhir) {
+            cuplikan.textContent =
+              (terakhir.dari_id === idSaya ? "Kamu: " : "") +
+              teks(terakhir.isi).replace(/\s+/g, " ");
+          }
+          tengah.appendChild(cuplikan);
+          baris.appendChild(tengah);
+          var kanan = document.createElement("span");
+          kanan.className = "percakapan-baris-kanan";
+          var waktu = document.createElement("span");
+          waktu.className = "percakapan-waktu" +
+            (belum > 0 ? " belum" : "");
+          waktu.textContent = terakhir
+            ? formatWaktuRingkas(terakhir.dibuat) : "";
+          kanan.appendChild(waktu);
+          if (belum > 0) {
+            var lencana = document.createElement("span");
+            lencana.className = "percakapan-lencana";
+            lencana.textContent = belum > 99 ? "99+" : belum;
+            kanan.appendChild(lencana);
+          }
+          baris.appendChild(kanan);
+          baris.setAttribute("aria-label",
+            "Buka percakapan dengan " + percakapan.nama +
+            (belum > 0 ? ". Ada " + belum +
+              " pesan belum dibaca" : ""));
+          baris.addEventListener("click", function () {
+            bukaChat(percakapan.id);
+          });
+          return baris;
+        }
+        function renderDaftar() {
+          daftar.textContent = "";
+          percakapanTerakhir.forEach(function (item) {
+            daftar.appendChild(
+              buatBarisPercakapan(item, idSayaTerakhir));
+          });
+        }
+        function cariPercakapan(id) {
+          for (var i = 0; i < percakapanTerakhir.length; i++) {
+            if (percakapanTerakhir[i].id === id) {
+              return percakapanTerakhir[i];
+            }
+          }
+          return null;
+        }
+        function chatStatus(teksPesan, jenis) {
+          if (!statusChat) return;
+          statusChat.textContent = teksPesan;
+          statusChat.className = "chat-status" +
+            (jenis ? " " + jenis : "");
+          statusChat.hidden = !teksPesan;
+        }
+        function sesuaikanKolomChat() {
+          if (!isiChat) return;
+          isiChat.style.height = "auto";
+          isiChat.style.height =
+            Math.min(isiChat.scrollHeight, 132) + "px";
+        }
+        function gulirChatKeBawah() {
+          window.requestAnimationFrame(function () {
+            window.scrollTo(0,
+              document.documentElement.scrollHeight);
+          });
+        }
+        /* Gambar ulang ruang chat yang sedang terbuka dari
+           data terakhir. pertahankanPosisi = penyegaran
+           berkala: posisi gulir hanya ikut ke bawah bila
+           pengguna memang sedang di dekat bawah (sedang
+           membaca pesan lama tidak diganggu). Kolom tulis
+           tidak ikut digambar ulang, jadi ketikan aman. */
+        function renderChat(pertahankanPosisi) {
+          var percakapan = cariPercakapan(chatTerbukaId);
+          if (!percakapan || !ruangChat) return false;
+          var dekatBawah = window.innerHeight +
+            window.scrollY >=
+            document.documentElement.scrollHeight - 260;
+          namaChat.textContent = percakapan.nama;
+          var terakhir =
+            percakapan.pesan[percakapan.pesan.length - 1];
+          subChat.textContent = terakhir
+            ? "Pesan terakhir " +
+              formatWaktu(terakhir.dibuat) : "";
+          fotoChat.textContent = "";
           if (fotoSah(percakapan.foto)) {
             var img = document.createElement("img");
             img.src = percakapan.foto;
             img.alt = "";
-            img.loading = "lazy";
-            foto.appendChild(img);
+            fotoChat.appendChild(img);
           } else {
-            foto.textContent =
+            fotoChat.textContent =
               (percakapan.nama.charAt(0) || "?").toUpperCase();
           }
-          kepala.appendChild(foto);
-          var kepalaTeks = document.createElement("div");
-          var nama = document.createElement("h3");
-          nama.className = "percakapan-nama";
-          nama.textContent = percakapan.nama;
-          kepalaTeks.appendChild(nama);
-          var terakhir = percakapan.pesan[percakapan.pesan.length - 1];
-          var waktuTerakhir = terakhir &&
-            formatWaktu(terakhir.dibuat);
-          if (waktuTerakhir) {
-            var sub = document.createElement("p");
-            sub.className = "percakapan-terakhir";
-            sub.textContent = "Pesan terakhir " + waktuTerakhir;
-            kepalaTeks.appendChild(sub);
-          }
-          kepala.appendChild(kepalaTeks);
-          kartu.appendChild(kepala);
-          var utas = document.createElement("div");
-          utas.className = "percakapan-utas";
+          utasChat.textContent = "";
+          var tanggalTerakhir = "";
           percakapan.pesan.forEach(function (baris) {
-            utas.appendChild(buatGelembung(baris, idSaya));
+            var labelTanggal = formatTanggalChat(baris.dibuat);
+            if (labelTanggal &&
+                labelTanggal !== tanggalTerakhir) {
+              tanggalTerakhir = labelTanggal;
+              var pemisah = document.createElement("div");
+              pemisah.className = "chat-tanggal";
+              pemisah.textContent = labelTanggal;
+              utasChat.appendChild(pemisah);
+            }
+            utasChat.appendChild(
+              buatGelembung(baris, idSayaTerakhir));
           });
-          kartu.appendChild(utas);
-          /* Aturan pertemanan: balasan hanya bisa dikirim
-             setelah pertemanan disetujui. Belum berteman
-             form balas diganti aksi pertemanan (Tambah
-             Teman / Menunggu persetujuan / Setujui-Tolak /
-             Segera aktif). */
+          /* Pesan masuk di ruang chat yang terbuka dianggap
+             sudah dibaca (lencananya hilang di daftar). */
+          percakapan.pesan.forEach(function (baris) {
+            if (baris.dari_id !== idSayaTerakhir &&
+                baris.dibuat) {
+              var lama = chatTerakhirDibuka[percakapan.id];
+              if (!lama || Date.parse(baris.dibuat) >
+                  Date.parse(lama)) {
+                chatTerakhirDibuka[percakapan.id] = baris.dibuat;
+              }
+            }
+          });
+          /* Aturan pertemanan: kolom tulis hanya tampil bila
+             pertemanan sudah disetujui; belum berteman diganti
+             aksi pertemanan (Tambah Teman / Menunggu /
+             Setujui-Tolak), sama seperti sebelumnya. */
           if (window.PertemananLingga &&
               !window.PertemananLingga
                 .sudahBerteman(percakapan.id)) {
-            var catatanBalas = document.createElement("p");
-            catatanBalas.className = "aksi-teman-catatan";
-            catatanBalas.textContent =
-              "Balasan hanya bisa dikirim setelah " +
-              "pertemanan dengan " + percakapan.nama +
-              " disetujui.";
-            kartu.appendChild(catatanBalas);
-            kartu.appendChild(window.PertemananLingga.buatAksi(
-              percakapan.id, percakapan.nama,
-              { penuh: true, catatan: false }));
-            return kartu;
+            formChat.hidden = true;
+            chatBukanTeman.hidden = false;
+            chatBukanTeman.textContent = "";
+            var catatan = document.createElement("p");
+            catatan.className = "aksi-teman-catatan";
+            catatan.textContent =
+              "Pesan hanya bisa dikirim setelah pertemanan " +
+              "dengan " + percakapan.nama + " disetujui.";
+            chatBukanTeman.appendChild(catatan);
+            chatBukanTeman.appendChild(
+              window.PertemananLingga.buatAksi(
+                percakapan.id, percakapan.nama,
+                { penuh: true, catatan: false }));
+          } else {
+            chatBukanTeman.hidden = true;
+            formChat.hidden = false;
           }
-          /* Form balas: insert baris baru ke tabel pesan. */
-          var form = document.createElement("form");
-          form.className = "balas-pesan-form";
-          var label = document.createElement("label");
-          var idKolom = "balas-" + percakapan.id;
-          label.setAttribute("for", idKolom);
-          label.textContent = "Balas pesan " + percakapan.nama;
-          form.appendChild(label);
-          var kolom = document.createElement("textarea");
-          kolom.id = idKolom;
-          kolom.rows = 3;
-          kolom.maxLength = 1000;
-          kolom.placeholder = "Tulis balasanmu…";
-          form.appendChild(kolom);
-          var tombol = document.createElement("button");
-          tombol.type = "submit";
-          tombol.className = "tombol-kirim-pesan";
-          tombol.innerHTML =
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>' +
-            "Kirim Balasan";
-          tombol.setAttribute("aria-label",
-            "Kirim balasan ke " + percakapan.nama);
-          form.appendChild(tombol);
-          form.addEventListener("submit", function (e) {
+          if (!pertahankanPosisi || dekatBawah) {
+            gulirChatKeBawah();
+          }
+          return true;
+        }
+        function bukaChat(id) {
+          if (!cariPercakapan(id) || !ruangChat) return;
+          chatTerbukaId = id;
+          chatTerakhirDibuka[id] = new Date().toISOString();
+          if (tampilanDaftar) tampilanDaftar.hidden = true;
+          ruangChat.hidden = false;
+          document.documentElement.classList.add("chat-terbuka");
+          chatStatus("");
+          isiChat.value = drafChat[id] || "";
+          sesuaikanKolomChat();
+          renderChat(false);
+        }
+        function tutupChat() {
+          if (chatTerbukaId && isiChat) {
+            drafChat[chatTerbukaId] = isiChat.value;
+          }
+          chatTerbukaId = null;
+          if (ruangChat) ruangChat.hidden = true;
+          if (tampilanDaftar) tampilanDaftar.hidden = false;
+          document.documentElement.classList
+            .remove("chat-terbuka");
+          renderDaftar();
+          window.scrollTo(0, 0);
+        }
+        if (tombolKembaliChat) {
+          tombolKembaliChat.addEventListener("click", tutupChat);
+        }
+        if (isiChat) {
+          isiChat.addEventListener("input", function () {
+            if (chatTerbukaId) {
+              drafChat[chatTerbukaId] = isiChat.value;
+            }
+            sesuaikanKolomChat();
+          });
+          /* Di perangkat berkursor (desktop) Enter mengirim,
+             Shift+Enter baris baru; di HP Enter tetap baris
+             baru seperti WhatsApp/Messenger. */
+          isiChat.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" && !e.shiftKey &&
+                window.matchMedia &&
+                window.matchMedia("(pointer: fine)").matches) {
+              e.preventDefault();
+              if (formChat.requestSubmit) {
+                formChat.requestSubmit();
+              }
+            }
+          });
+        }
+        /* Kirim pesan dari ruang chat: insert baris baru ke
+           tabel pesan, gelembungnya langsung tampil tanpa
+           memuat ulang halaman. */
+        if (formChat) {
+          formChat.addEventListener("submit", function (e) {
             e.preventDefault();
-            if (sedangMengirim) return;
-            var isi = kolom.value.trim().slice(0, 1000);
+            if (sedangMengirim || !chatTerbukaId) return;
+            var percakapan = cariPercakapan(chatTerbukaId);
+            if (!percakapan) return;
+            var isi = isiChat.value.trim().slice(0, 1000);
             if (!isi) {
-              pesanStatus("Tulis dulu balasanmu untuk " +
+              chatStatus("Tulis dulu pesanmu untuk " +
                 percakapan.nama + ".", "gagal");
-              kolom.focus();
+              isiChat.focus();
               return;
             }
             if (!bacaSesi()) {
@@ -13100,81 +13539,87 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             if (window.PertemananLingga &&
                 !window.PertemananLingga
                   .sudahBerteman(percakapan.id)) {
-              pesanStatus("Balasan hanya bisa dikirim " +
-                "setelah pertemanan dengan " +
-                percakapan.nama + " disetujui.", "gagal");
+              chatStatus("Pesan hanya bisa dikirim setelah " +
+                "pertemanan dengan " + percakapan.nama +
+                " disetujui.", "gagal");
               return;
             }
             sedangMengirim = true;
-            kolom.disabled = true;
-            tombol.disabled = true;
-            tombol.textContent = "Mengirim…";
-            pesanStatus("Mengirim balasan ke " +
-              percakapan.nama + "…");
+            isiChat.disabled = true;
+            tombolKirimChat.disabled = true;
+            chatStatus("Mengirim…");
             kirimPesan(percakapan.id, isi).then(function (hasil) {
               sedangMengirim = false;
-              kolom.disabled = false;
-              tombol.disabled = false;
-              tombol.innerHTML =
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>' +
-                "Kirim Balasan";
+              isiChat.disabled = false;
+              tombolKirimChat.disabled = false;
               if (hasil && hasil.ok) {
                 var barisBaru = Array.isArray(hasil.data) &&
                   hasil.data[0] ? hasil.data[0] : {
-                    dari_id: idSaya,
+                    dari_id: idSayaTerakhir,
                     dari_nama: namaSaya(bacaSesi()),
                     ke_id: percakapan.id,
                     isi: isi,
                     dibuat: new Date().toISOString()
                   };
-                utas.appendChild(buatGelembung(barisBaru, idSaya));
-                kolom.value = "";
-                pesanStatus("Balasan terkirim ke " +
-                  percakapan.nama + ".", "sukses");
+                percakapan.pesan.push(barisBaru);
+                /* Percakapan ini jadi yang terbaru di daftar. */
+                percakapanTerakhir.sort(function (a, b) {
+                  var akhirA = a.pesan[a.pesan.length - 1];
+                  var akhirB = b.pesan[b.pesan.length - 1];
+                  return String(akhirB.dibuat || "")
+                    .localeCompare(String(akhirA.dibuat || ""));
+                });
+                isiChat.value = "";
+                drafChat[percakapan.id] = "";
+                sesuaikanKolomChat();
+                chatStatus("");
+                renderChat(false);
+                isiChat.focus({ preventScroll: true });
               } else if (hasil && tabelBelumAda(hasil)) {
-                pesanStatus("Menu Pesan segera aktif. " +
-                  "Balasanmu belum bisa dikirim sekarang, " +
+                chatStatus("Menu Pesan segera aktif. " +
+                  "Pesanmu belum bisa dikirim sekarang, " +
                   "coba lagi nanti ya.", "gagal");
               } else if (hasil && (hasil.status === 401 ||
                   hasil.status === 403)) {
-                pesanStatus("Sesi masukmu sudah berakhir. " +
-                  "Masuk lagi dulu, lalu kirim balasannya.",
+                chatStatus("Sesi masukmu sudah berakhir. " +
+                  "Masuk lagi dulu, lalu kirim pesannya.",
                   "gagal");
               } else {
-                pesanStatus("Balasan belum bisa dikirim. " +
+                chatStatus("Pesan belum bisa dikirim. " +
                   "Periksa koneksi internetmu, lalu coba lagi.",
                   "gagal");
               }
             }).catch(function () {
               sedangMengirim = false;
-              kolom.disabled = false;
-              tombol.disabled = false;
-              tombol.innerHTML =
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>' +
-                "Kirim Balasan";
-              pesanStatus("Balasan belum bisa dikirim. " +
+              isiChat.disabled = false;
+              tombolKirimChat.disabled = false;
+              chatStatus("Pesan belum bisa dikirim. " +
                 "Periksa koneksi internetmu, lalu coba lagi.",
                 "gagal");
             });
           });
-          kartu.appendChild(form);
-          return kartu;
         }
-        function muatPesan() {
+        /* Muat percakapan dari tabel pesan. diam = penyegaran
+           berkala selagi di #pesan: tanpa teks "Memuat…" dan
+           tanpa mengosongkan tampilan, daftar/ruang chat yang
+           sedang terbuka digambar ulang di tempatnya (pesan
+           baru tampil tanpa memuat ulang halaman); gagal
+           jaringan saat diam = tampilan lama dibiarkan. */
+        function muatPesan(diam) {
           var sesi = bacaSesi();
           if (!sesi) {
             /* Belum masuk: arahkan ke Login. */
-            window.location.hash = "#login";
+            if (!diam) window.location.hash = "#login";
             return;
           }
           if (sedangMemuat) return;
           sedangMemuat = true;
           pesanSudahDimuat = true;
           renderPermintaan();
-          tag.textContent = "Memuat…";
-          tag.classList.add("ojek-tag-kosong");
-          kosong.hidden = true;
-          pesanStatus("Memuat percakapanmu…");
+          if (!diam) {
+            kosong.hidden = true;
+            pesanStatus("Memuat percakapanmu…");
+          }
           var idSaya = sesi.user.id;
           var saring = encodeURIComponent(
             "(dari_id.eq." + idSaya + ",ke_id.eq." + idSaya + ")");
@@ -13255,21 +13700,20 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
                 if (masukTerbaru) {
                   simpanTerakhirDibuka(idSaya, masukTerbaru);
                 }
-                daftar.textContent = "";
-                percakapan.forEach(function (item) {
-                  daftar.appendChild(
-                    buatKartuPercakapan(item, idSaya));
-                });
+                percakapanTerakhir = percakapan;
+                idSayaTerakhir = idSaya;
                 if (percakapan.length) {
-                  tag.textContent = percakapan.length + " percakapan";
-                  tag.classList.remove("ojek-tag-kosong");
                   kosong.hidden = true;
-                  pesanStatus("Menampilkan " + percakapan.length +
-                    " percakapanmu. Ketuk kolom balasan di bawah " +
-                    "percakapan untuk membalas.");
+                  pesanStatus("");
+                  if (chatTerbukaId &&
+                      cariPercakapan(chatTerbukaId)) {
+                    renderChat(true);
+                    renderDaftar();
+                  } else {
+                    if (chatTerbukaId) tutupChat();
+                    else renderDaftar();
+                  }
                 } else {
-                  tag.textContent = "Belum ada percakapan";
-                  tag.classList.add("ojek-tag-kosong");
                   pesanStatus("");
                   tampilKosong("<strong>Belum ada pesan.</strong> " +
                     "Ketuk tombol <strong>Tambah Teman</strong> " +
@@ -13280,9 +13724,13 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
                 }
                 return;
               }
+              if (diam && pesanSudahDimuat &&
+                  percakapanTerakhir.length) {
+                /* Penyegaran berkala gagal: biarkan daftar/
+                   ruang chat yang sudah tampil apa adanya. */
+                return;
+              }
               if (hasil && tabelBelumAda(hasil)) {
-                tag.textContent = "Segera aktif";
-                tag.classList.add("ojek-tag-kosong");
                 pesanStatus("");
                 tampilKosong("<strong>Menu Pesan segera " +
                   "aktif.</strong> Kotak pesan antar pengguna " +
@@ -13293,8 +13741,6 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
                   hasil.status === 403)) {
                 window.location.hash = "#login";
               } else {
-                tag.textContent = "Belum bisa dimuat";
-                tag.classList.add("ojek-tag-kosong");
                 pesanStatus("");
                 tampilKosong("<strong>Percakapanmu belum bisa " +
                   "dimuat.</strong> Periksa koneksi internetmu, " +
@@ -13302,41 +13748,41 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
               }
             }).catch(function () {
               sedangMemuat = false;
-              tag.textContent = "Belum bisa dimuat";
-              tag.classList.add("ojek-tag-kosong");
+              if (diam && percakapanTerakhir.length) return;
               pesanStatus("");
               tampilKosong("<strong>Percakapanmu belum bisa " +
                 "dimuat.</strong> Periksa koneksi internetmu, " +
                 "lalu coba lagi.", true, false);
             });
         }
-        cobaLagi.addEventListener("click", muatPesan);
+        cobaLagi.addEventListener("click", function () {
+          muatPesan();
+        });
         /* Membuka #pesan menghilangkan titik merah notif dan
-           memperbarui waktu terakhir membuka, lalu percakapan
-           dimuat seperti biasa. */
+           memperbarui waktu terakhir membuka, lalu daftar
+           percakapan dimuat. Mengklik menu/ikon Pesan selalu
+           masuk ke DAFTAR percakapan (ruang chat yang tadi
+           terbuka ditutup dulu), seperti WhatsApp/Messenger. */
         document.addEventListener("halaman-pesan", function () {
           tandaiPesanDibaca();
+          if (chatTerbukaId) tutupChat();
           muatPesan();
         });
         /* Keadaan pertemanan berubah (permintaan baru masuk,
            disetujui, ditolak, tabelnya baru aktif): daftar
            permintaan masuk dan titik merah diperbarui, dan
-           bila sedang di #pesan percakapannya dimuat ulang
-           supaya form balas langsung aktif setelah
-           persetujuan — kecuali pengguna sedang mengetik
-           balasan, supaya ketikannya tidak hilang. */
+           bila sedang di #pesan daftar/ruang chat disegarkan
+           diam-diam supaya kolom tulis langsung aktif setelah
+           persetujuan. Ketikan di kolom tulis tidak hilang
+           karena kolomnya tidak digambar ulang. */
         document.addEventListener("pertemanan-berubah",
           function () {
             renderPermintaan();
             tampilNotifPesan();
             prosesNotifikasiPermintaan();
-            var sedangMengetik = document.activeElement &&
-              document.activeElement.tagName === "TEXTAREA" &&
-              daftar.contains(document.activeElement);
             if (diHalamanPesan() && pesanSudahDimuat &&
-                !sedangMemuat && !sedangMengirim &&
-                !sedangMengetik) {
-              muatPesan();
+                !sedangMemuat && !sedangMengirim) {
+              muatPesan(true);
             }
           });
         /* Cek titik merah berkala: saat masuk/login (kejadian
@@ -13359,6 +13805,10 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
         document.addEventListener("visibilitychange", function () {
           if (document.visibilityState === "visible") {
             cekNotifPesan(true);
+            if (diHalamanPesan() && pesanSudahDimuat &&
+                !sedangMemuat && !sedangMengirim) {
+              muatPesan(true);
+            }
           }
         });
         window.addEventListener("pageshow", function () {
@@ -13369,12 +13819,29 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
             hashSebelumnya === "#inbox";
           hashSebelumnya = window.location.hash;
           if (diHalamanPesan()) tampilNotifPesan(0);
-          else cekNotifPesan(dariPesan);
+          else {
+            /* Pindah halaman selagi ruang chat terbuka:
+               tombol melayang WhatsApp/Telepon/APK tampil
+               lagi di halaman lain. */
+            document.documentElement.classList
+              .remove("chat-terbuka");
+            cekNotifPesan(dariPesan);
+          }
           perbaruiAjakanNotifikasi();
         });
         window.setInterval(function () {
           cekNotifPesan(false);
         }, 30000);
+        /* Polling selagi di #pesan (daftar maupun ruang
+           chat): pesan baru tampil tanpa memuat ulang
+           halaman. Dilewati saat tab tersembunyi, sedang
+           memuat, atau sedang mengirim. */
+        window.setInterval(function () {
+          if (document.hidden || !diHalamanPesan() ||
+              !pesanSudahDimuat || sedangMemuat ||
+              sedangMengirim) return;
+          muatPesan(true);
+        }, 15000);
 
         /* ---------- kotak tulis pesan (Kirim Pesan) ---------- */
         function pesanTulis(teksPesan, jenis) {
