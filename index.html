@@ -3220,24 +3220,6 @@
       }
       .bl-form textarea::placeholder{color:#c7dcdd}
       .bl-form-baris{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-      .bl-lokasi-wadah{
-        flex:1 1 150px;min-width:0;display:flex;align-items:center;gap:2px;
-        background:rgba(255,255,255,.06);border:1px solid rgba(240,179,87,.32);
-        border-radius:999px;padding:2px 4px 2px 6px;box-sizing:border-box;
-      }
-      .bl-lokasi{
-        flex:1 1 auto;min-width:0;box-sizing:border-box;background:none;border:0;
-        padding:7px 6px;color:#fff;font:inherit;font-size:13.5px;outline:none;
-      }
-      .bl-lokasi::placeholder{color:#c7dcdd}
-      .bl-lokasi-gps{
-        flex:none;display:inline-flex;align-items:center;justify-content:center;
-        width:32px;height:32px;border:0;border-radius:50%;cursor:pointer;
-        background:rgba(240,179,87,.16);color:var(--sand);
-      }
-      .bl-lokasi-gps svg{width:16px;height:16px}
-      .bl-lokasi-gps:active{transform:scale(.94)}
-      .bl-lokasi-gps[disabled]{opacity:.55;cursor:wait}
       .bl-btn{
         display:inline-flex;align-items:center;gap:6px;cursor:pointer;
         border:1px solid rgba(240,179,87,.5);border-radius:999px;
@@ -5363,28 +5345,21 @@ img,video,iframe,table{max-width:100%}
 .bl-form textarea{max-width:100%}
 .bl-form-baris{max-width:100%}
 .bl-form-baris .bl-btn{flex:0 1 auto;min-width:0}
-.bl-lokasi-wadah{flex:1 1 130px;min-width:0;max-width:100%}
-.bl-lokasi{width:100%;min-width:0}
 @media (max-width:430px){
-  .bl-lokasi-wadah{flex:1 1 100%;order:3}
   .bl-btn-kirim{order:4}
 }
-/* Pilihan lokasi/maps berada di dalam kotak form update status
-   (permintaan Firdaus 2026-12-29): ikon pin dan kolom lokasi di
-   bagian bawah dalam kotak yang sama dengan kolom status, tanpa
-   baris lokasi terpisah di bawah tombol Foto/Kamera. */
+/* Kotak form update status hanya berisi kolom status: kolom
+   lokasi manual dan ikon pin dihilangkan (permintaan
+   Firdaus 2026-12-29). Lokasi kini otomatis dari GPS saat status
+   dikirim dan tampil di status yang diterbitkan. */
 .bl-form-kotak{
   background:rgba(255,255,255,.06);border:1px solid rgba(240,179,87,.32);
   border-radius:12px;overflow:hidden;min-width:0;max-width:100%;
 }
 .bl-form-kotak:focus-within{border-color:rgba(240,179,87,.65)}
 .bl-form-kotak textarea{
-  border:0;background:none;border-radius:0;min-height:46px;
-  padding:10px 12px 4px;outline:none;
-}
-.bl-form-kotak .bl-lokasi-wadah{
-  flex:none;width:auto;margin:2px 8px 8px;max-width:calc(100% - 16px);
-  background:rgba(8,32,42,.55);
+  border:0;background:none;border-radius:0;min-height:52px;
+  padding:10px 12px;outline:none;
 }
 </style>
 </head>
@@ -17458,75 +17433,67 @@ img,video,iframe,table{max-width:100%}
           }
           berkas.addEventListener("change", function () { prosesFotoStatus(berkas); });
           berkasKamera.addEventListener("change", function () { prosesFotoStatus(berkasKamera); });
-          /* Kolom lokasi awalnya kosong (tidak terisi otomatis
-             dari profil). Ketuk ikon lokasi untuk mengisi otomatis
-             memakai GPS: koordinat hanya dipakai di browser untuk
-             memilih kecamatan terdekat, tidak disimpan/ditampilkan. */
-          var wadahLokasi = el("div", "bl-lokasi-wadah");
-          var lokasi = document.createElement("input");
-          lokasi.className = "bl-lokasi";
-          lokasi.maxLength = 80;
-          lokasi.placeholder = "Lokasi (boleh kosong)";
-          lokasi.setAttribute("aria-label", "Lokasi update, boleh kosong, bisa diisi manual");
-          var tombolGps = el("button", "bl-lokasi-gps");
-          tombolGps.type = "button";
-          tombolGps.innerHTML = IKON_PIN;
-          tombolGps.title = "Isi lokasi otomatis dengan GPS";
-          tombolGps.setAttribute("aria-label", "Isi lokasi otomatis menggunakan GPS");
-          tombolGps.addEventListener("click", function () {
-            if (!navigator.geolocation) {
-              pesan.textContent = "GPS tidak tersedia di HP ini. Isi lokasi manual ya, atau kosongkan saja.";
-              return;
-            }
-            tombolGps.disabled = true;
-            pesan.textContent = "Mencari lokasimu…";
-            navigator.geolocation.getCurrentPosition(function (posisi) {
-              tombolGps.disabled = false;
-              var lat = posisi.coords.latitude;
-              var lng = posisi.coords.longitude;
-              var titikKecamatan = [
-                ["Singkep", -0.521, 104.513],
-                ["Singkep Barat", -0.487, 104.444],
-                ["Lingga", -0.191, 104.591],
-                ["Lingga Timur", -0.255, 104.798],
-                ["Lingga Utara", -0.204, 104.753],
-                ["Senayang", 0.060, 104.647],
-                ["Selayar", -0.290, 104.433],
-                ["Bakung Serumpun", -0.050, 104.550],
-                ["Kepulauan Posek", -0.150, 104.320]
-              ];
-              var terdekat = null;
-              var jarakMin = Infinity;
-              titikKecamatan.forEach(function (t) {
-                var dLat = lat - t[1];
-                var dLng = lng - t[2];
-                var jarak = dLat * dLat + dLng * dLng;
-                if (jarak < jarakMin) { jarakMin = jarak; terdekat = t[0]; }
-              });
-              if (terdekat) {
-                lokasi.value = "Kecamatan " + terdekat;
-                pesan.textContent = "Lokasi terisi otomatis: Kecamatan " + terdekat +
-                  ". Bisa kamu ubah atau hapus sebelum mengirim.";
+          /* Lokasi status OTOMATIS (permintaan Firdaus 2026-12-29:
+             "Hilangkan" kolom lokasi, "Lokasi otomatis", "Akan
+             tampil di status"). Tidak ada kolom lokasi yang diisi
+             pengguna. Saat Kirim Status ditekan, GPS diambil sekali
+             untuk menentukan kecamatan terdekat di Kabupaten Lingga;
+             hanya nama kecamatan yang disimpan bersama status dan
+             tampil di samping waktu status. Koordinat persis tidak
+             disimpan dan tidak ditampilkan. Bila izin GPS ditolak,
+             gagal, atau timeout, status tetap terkirim tanpa lokasi
+             dan tanpa pesan error yang mengganggu. */
+          function lokasiOtomatis() {
+            return new Promise(function (selesai) {
+              if (!navigator.geolocation) { selesai(""); return; }
+              var beres = false;
+              function jawab(nilai) {
+                if (beres) return;
+                beres = true;
+                selesai(nilai || "");
               }
-            }, function () {
-              tombolGps.disabled = false;
-              pesan.textContent = "Izin lokasi ditolak atau GPS gagal. " +
-                "Isi lokasi manual ya, atau kosongkan saja.";
-            }, { timeout: 12000, maximumAge: 60000 });
-          });
-          wadahLokasi.appendChild(tombolGps);
-          wadahLokasi.appendChild(lokasi);
+              /* Penjaga batas waktu: pengiriman tidak menggantung
+                 lama menunggu GPS/izin lokasi. */
+              var penjaga = setTimeout(function () { jawab(""); }, 9000);
+              navigator.geolocation.getCurrentPosition(function (posisi) {
+                clearTimeout(penjaga);
+                var lat = posisi.coords.latitude;
+                var lng = posisi.coords.longitude;
+                var titikKecamatan = [
+                  ["Singkep", -0.521, 104.513],
+                  ["Singkep Barat", -0.487, 104.444],
+                  ["Lingga", -0.191, 104.591],
+                  ["Lingga Timur", -0.255, 104.798],
+                  ["Lingga Utara", -0.204, 104.753],
+                  ["Senayang", 0.060, 104.647],
+                  ["Selayar", -0.290, 104.433],
+                  ["Bakung Serumpun", -0.050, 104.550],
+                  ["Kepulauan Posek", -0.150, 104.320]
+                ];
+                var terdekat = null;
+                var jarakMin = Infinity;
+                titikKecamatan.forEach(function (t) {
+                  var dLat = lat - t[1];
+                  var dLng = lng - t[2];
+                  var jarak = dLat * dLat + dLng * dLng;
+                  if (jarak < jarakMin) { jarakMin = jarak; terdekat = t[0]; }
+                });
+                jawab(terdekat ? "Kecamatan " + terdekat : "");
+              }, function () {
+                clearTimeout(penjaga);
+                jawab("");
+              }, { timeout: 8000, maximumAge: 60000 });
+            });
+          }
           var kirim = el("button", "bl-btn bl-btn-kirim", "Kirim Status");
           kirim.type = "submit";
           baris.appendChild(tombolFoto);
           baris.appendChild(tombolKamera);
           baris.appendChild(kirim);
-          /* Pilihan lokasi/maps di dalam kotak form update status:
-             kolom status dan pilihan lokasi satu kotak, lokasi di
-             bagian bawah dalam kotak. */
+          /* Kotak form hanya kolom status; lokasi otomatis saat
+             kirim, tidak ada kolom lokasi untuk diisi. */
           var kotakForm = el("div", "bl-form-kotak");
           kotakForm.appendChild(area);
-          kotakForm.appendChild(wadahLokasi);
           form.appendChild(kotakForm);
           form.appendChild(pratinjau);
           form.appendChild(baris);
@@ -17543,7 +17510,10 @@ img,video,iframe,table{max-width:100%}
             sedangKirim = true;
             kirim.disabled = true;
             kirim.textContent = "Mengirim…";
-            var sesiKini = bacaSesi();
+            /* Lokasi otomatis: kecamatan terdekat dari GPS, atau
+               kosong bila GPS ditolak/gagal/timeout. Status tetap
+               terkirim apa pun hasil GPS-nya. */
+            lokasiOtomatis().then(function (lokasiStatus) {
             denganToken(function (s) {
               return panggil("/rest/v1/status_beranda", {
                 method: "POST",
@@ -17554,7 +17524,7 @@ img,video,iframe,table{max-width:100%}
                   foto_profil: fotoSah(metaSaya(s).foto_profil) ? metaSaya(s).foto_profil : null,
                   teks: isi,
                   foto: fotoData,
-                  lokasi: teks(lokasi.value)
+                  lokasi: lokasiStatus
                 }
               }, s.access_token);
             }).then(function (hasil) {
@@ -17563,7 +17533,6 @@ img,video,iframe,table{max-width:100%}
               kirim.textContent = "Kirim Status";
               if (hasil && hasil.ok) {
                 area.value = "";
-                lokasi.value = "";
                 fotoData = null;
                 pratinjau.classList.remove("tampil");
                 berkas.value = "";
@@ -17580,6 +17549,7 @@ img,video,iframe,table{max-width:100%}
               kirim.disabled = false;
               kirim.textContent = "Kirim Status";
               pesan.textContent = "Status belum bisa dikirim. Periksa koneksi internetmu, lalu coba lagi.";
+            });
             });
           });
           wadahForm.appendChild(form);
