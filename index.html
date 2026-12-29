@@ -5208,6 +5208,14 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
   .loading-website .loading-titik span{opacity:1;animation:none}
 }
 
+/* ---------- slot iklan Beranda: hanya satu iklan ----------
+   Selama ada iklan terbit yang masih aktif, banner
+   PASANG IKLAN MURAH disembunyikan; iklan terhapus
+   otomatis setelah 1 minggu dan banner muncul lagi.
+   Dipilih skrip kecil tepat setelah bagian iklan
+   berdasarkan tanggal terbit/berakhir di data-iklan-*. */
+#pasang-iklan[hidden],
+[data-iklan-terbit][hidden]{display:none !important}
 /* ---------- iklan Warung Aisyah di Beranda ---------- */
 .iklan-warung-sec{padding:8px 0 14px}
 .iklan-warung{
@@ -5573,7 +5581,9 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
 
       
 
-      <section id="iklan-warung-aisyah" class="iklan-warung-sec" aria-label="Iklan Warung Aisyah">
+      <section id="iklan-warung-aisyah" class="iklan-warung-sec" aria-label="Iklan Warung Aisyah"
+               data-iklan-terbit="2026-12-29T00:00:00+07:00"
+               data-iklan-berakhir="2027-01-05T00:00:00+07:00">
         <div class="wrap">
           <article class="iklan-warung" aria-label="Iklan Warung Aisyah, Batu Berdaun, Kecamatan Singkep">
             <figure class="iklan-warung-foto">
@@ -5592,6 +5602,55 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           </article>
         </div>
       </section>
+
+      <script>
+        /* Slot iklan Beranda: hanya satu iklan aktif.
+           Iklan berikutnya cukup ganti bagian iklannya dan
+           tanggal data-iklan-terbit / data-iklan-berakhir
+           (masa tayang 1 minggu). Selama iklan aktif, banner
+           PASANG IKLAN MURAH disembunyikan; setelah tanggal
+           berakhir lewat, iklan disembunyikan otomatis dan
+           banner muncul kembali. Diperiksa saat halaman
+           dibuka dan tepat pada batas tanggalnya. */
+        (function () {
+          var banner = document.getElementById("pasang-iklan");
+          var iklan = Array.prototype.slice.call(
+            document.querySelectorAll("[data-iklan-terbit]"));
+          if (!banner || !iklan.length) return;
+          function pilihSlotIklan() {
+            var sekarang = Date.now();
+            var aktif = null;
+            var batasBerikutnya = Infinity;
+            iklan.forEach(function (bagian) {
+              var terbit = Date.parse(
+                bagian.getAttribute("data-iklan-terbit") || "");
+              var berakhir = Date.parse(
+                bagian.getAttribute("data-iklan-berakhir") || "");
+              if (!isNaN(terbit) && terbit > sekarang) {
+                batasBerikutnya = Math.min(batasBerikutnya, terbit);
+              }
+              if (!isNaN(berakhir) && berakhir > sekarang) {
+                batasBerikutnya =
+                  Math.min(batasBerikutnya, berakhir);
+              }
+              var sedangAktif = !isNaN(terbit) &&
+                !isNaN(berakhir) && sekarang >= terbit &&
+                sekarang < berakhir;
+              if (sedangAktif && !aktif) aktif = bagian;
+            });
+            iklan.forEach(function (bagian) {
+              bagian.hidden = bagian !== aktif;
+            });
+            banner.hidden = !!aktif;
+            if (isFinite(batasBerikutnya)) {
+              window.setTimeout(pilihSlotIklan,
+                Math.min(batasBerikutnya - sekarang + 1000,
+                  2147483647));
+            }
+          }
+          pilihSlotIklan();
+        })();
+      </script>
 
       <section id="beranda-lingga" class="bl-sec" aria-label="Beranda Lingga: status dan aktivitas teman selama 24 jam">
         <div class="wrap">
