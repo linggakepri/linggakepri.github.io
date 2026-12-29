@@ -1197,6 +1197,14 @@
         .penginapan-page .ojek-daerah-nav a:last-child{grid-column:span 2}
         .penginapan-page .ojek-daerah-nav a{min-height:60px;font-size:15px}
       }
+      /* Filter Penginapan per kecamatan: hanya panel daerah yang
+         dipilih yang tampil, pilihan aktif berwarna penuh. */
+      .penginapan-page .ojek-daerah[hidden]{display:none !important}
+      .penginapan-page .ojek-daerah-nav a[aria-current="true"]{
+        background:#ff9e7d;border-color:#ff9e7d;color:#4a1a05;
+        box-shadow:0 0 0 2px rgba(255,158,125,.45);
+      }
+      .penginapan-page .ojek-daerah-nav a[aria-current="true"] svg{color:#4a1a05}
       /* Tombol WhatsApp utama untuk tamu: tanya kamar kosong.
          Hijau WhatsApp, selebar kartu, besar untuk diketuk di HP.
          Karena belum ada penginapan terdaftar, pesannya masuk ke
@@ -7509,6 +7517,20 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
         var modeMotor = document.getElementById("modeMotor");
         var judulAsli = document.title;
         var pertamaKali = true;
+        function saringPenginapan(hash) {
+          var panel = halamanPenginapan.querySelectorAll(".ojek-daerah");
+          var tautan = halamanPenginapan.querySelectorAll(
+            ".ojek-daerah-nav a[href^='#penginapan-']");
+          var dipilih = "penginapan-singkep";
+          panel.forEach(function (el) {
+            if ("#" + el.id === hash) dipilih = el.id;
+          });
+          panel.forEach(function (el) { el.hidden = el.id !== dipilih; });
+          tautan.forEach(function (a) {
+            a.setAttribute("aria-current",
+              a.getAttribute("href") === "#" + dipilih ? "true" : "false");
+          });
+        }
         function tampilkanHalaman() {
           var hash = window.location.hash;
           var keOleh = hash === "#oleh-oleh-khas-lingga";
@@ -7550,6 +7572,7 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
           halamanOleh.hidden = !keOleh;
           halamanOjek.hidden = !keOjek;
           halamanPenginapan.hidden = !kePenginapan;
+          if (kePenginapan) saringPenginapan(hash);
           halamanRental.hidden = !keRental;
           halamanTukang.hidden = !keTukang;
           halamanAngkutan.hidden = !keAngkutan;
