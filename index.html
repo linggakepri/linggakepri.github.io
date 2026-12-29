@@ -2,7 +2,7 @@
 <html lang="id">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     
     <script>
@@ -5349,6 +5349,25 @@ body,p,li,label,h1,h2,h3,h4,strong,.sec-head p,.card p,.teman-card,.tukang-card,
    di HP minimal 16px. Zoom manual pengguna tetap bebas. */
 @media (max-width:640px){
   input,select,textarea{font-size:16px !important}
+}
+/* Pembesaran/zoom dimatikan total (permintaan Firdaus 2026-12-29):
+   skala tampilan HP dikunci lewat viewport maximum-scale=1 dan
+   user-scalable=no, gerakan cubit untuk zoom tidak dipakai, dan
+   halaman tidak bisa bergeser/melebar ke samping. */
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
+body{touch-action:pan-y}
+img,video,iframe,table{max-width:100%}
+/* Form status Beranda Lingga tidak boleh melebar atau tumpang tindih
+   di HP: semua kolom dan tombol menyusut mengikuti lebar kartu. */
+.bl-sec,.bl-kartu,.bl-form,.bl-daftar,.bl-status{min-width:0;max-width:100%}
+.bl-form textarea{max-width:100%}
+.bl-form-baris{max-width:100%}
+.bl-form-baris .bl-btn{flex:0 1 auto;min-width:0}
+.bl-lokasi-wadah{flex:1 1 130px;min-width:0;max-width:100%}
+.bl-lokasi{width:100%;min-width:0}
+@media (max-width:430px){
+  .bl-lokasi-wadah{flex:1 1 100%;order:3}
+  .bl-btn-kirim{order:4}
 }
 </style>
 </head>
