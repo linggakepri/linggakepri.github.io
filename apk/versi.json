@@ -1,23 +1,17 @@
 {
   "nama": "Lingga Kepri",
-  "versi": "3.15",
-  "versionCode": 29,
-  "berkas": "linggakepri-v3-15.apk",
-  "ukuran": 17989618,
-  "ukuranTampil": "18,0 MB",
-  "sha256": "846be6b3721f50cc2762b1107e578cf63360a87329468f3dd58292e285ef32d0",
+  "versi": "3.16",
+  "versionCode": 30,
+  "berkas": "linggakepri-v3-16.apk",
+  "ukuran": 8744875,
+  "ukuranTampil": "8,7 MB",
+  "sha256": "82b0949e6b30b43081f9125965b3cd3981d7ea6c75611874351bd46af7db8960",
   "bagian": [
-    "apk/linggakepri-v3-15.apk.b64.01",
-    "apk/linggakepri-v3-15.apk.b64.02",
-    "apk/linggakepri-v3-15.apk.b64.03",
-    "apk/linggakepri-v3-15.apk.b64.04",
-    "apk/linggakepri-v3-15.apk.b64.05",
-    "apk/linggakepri-v3-15.apk.b64.06",
-    "apk/linggakepri-v3-15.apk.b64.07",
-    "apk/linggakepri-v3-15.apk.b64.08",
-    "apk/linggakepri-v3-15.apk.b64.09",
-    "apk/linggakepri-v3-15.apk.b64.10",
-    "apk/linggakepri-v3-15.apk.b64.11",
-    "apk/linggakepri-v3-15.apk.b64.12"
+    "apk/linggakepri-v3-16.apk.b64.01",
+    "apk/linggakepri-v3-16.apk.b64.02",
+    "apk/linggakepri-v3-16.apk.b64.03",
+    "apk/linggakepri-v3-16.apk.b64.04",
+    "apk/linggakepri-v3-16.apk.b64.05",
+    "apk/linggakepri-v3-16.apk.b64.06"
   ]
 }
