@@ -1,17 +1,17 @@
 {
-  "nama": "Lingga Kepri",
-  "versi": "3.16",
-  "versionCode": 30,
-  "berkas": "linggakepri-v3-16.apk",
-  "ukuran": 8744875,
+  "nama": "LinggaKu",
+  "versi": "3.17",
+  "versionCode": 31,
+  "berkas": "linggaku-v3-17.apk",
+  "ukuran": 8720299,
   "ukuranTampil": "8,7 MB",
-  "sha256": "82b0949e6b30b43081f9125965b3cd3981d7ea6c75611874351bd46af7db8960",
+  "sha256": "9f4817ec747d31d59584d9913ad18bfa37b4ab4d49ab135b992783a29d4b5b74",
   "bagian": [
-    "apk/linggakepri-v3-16.apk.b64.01",
-    "apk/linggakepri-v3-16.apk.b64.02",
-    "apk/linggakepri-v3-16.apk.b64.03",
-    "apk/linggakepri-v3-16.apk.b64.04",
-    "apk/linggakepri-v3-16.apk.b64.05",
-    "apk/linggakepri-v3-16.apk.b64.06"
+    "apk/linggaku-v3-17.apk.b64.01",
+    "apk/linggaku-v3-17.apk.b64.02",
+    "apk/linggaku-v3-17.apk.b64.03",
+    "apk/linggaku-v3-17.apk.b64.04",
+    "apk/linggaku-v3-17.apk.b64.05",
+    "apk/linggaku-v3-17.apk.b64.06"
   ]
 }
